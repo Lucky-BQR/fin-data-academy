@@ -17,6 +17,7 @@ import {
   HardDriveDownload,
   RotateCcw,
   ClipboardCheck,
+  ArrowUp,
 } from 'lucide-react';
 import { db } from './data/db';
 import { useStudyStore } from './store/useStudyStore';
@@ -25,6 +26,7 @@ import { Dashboard } from './pages/Dashboard';
 import type { ReviewDraftSeed } from './pages/StudyReviewHub';
 import type { LabTab } from './pages/QuantLab';
 import type { SandboxSubTab } from './pages/MacroSandbox';
+import type { MonthlyBattlePlan } from './components/AnnualBattleCalendar';
 import type { DrillMode } from './pages/DrillCamp';
 import { DetailDrawer } from './components/DetailDrawer';
 import { CommandSearchModal } from './components/CommandSearchModal';
@@ -96,10 +98,17 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showBackTop, setShowBackTop] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [activeTab]);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 420);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -157,6 +166,20 @@ export function App() {
       title: `专题精读复盘 · 第${String(ch.chapterNum).padStart(2, '0')}篇《${ch.title.slice(0, 18)}》`,
       cycleType: '事件专题复盘',
       thesisHint: `核心问题：${ch.coreQuestion}\n我的核心理解与市场对照：\n`,
+      stamp: Date.now(),
+    });
+    setActiveTab('review');
+    setMobileMenuOpen(false);
+  };
+
+  const handleStartMonthReview = (plan: MonthlyBattlePlan) => {
+    const year = new Date().getFullYear();
+    setReviewDraftSeed({
+      title: `${year}-${String(plan.month).padStart(2, '0')} 月度宏观与作战月历复盘`,
+      cycleType: '月度复盘',
+      thesisHint: `【${plan.month}月主线】${plan.headline}\n• 央行/政策关注：${plan.centralBankAndPolicy[0] || ''}\n• 商品季节性焦点：${plan.commoditySeasonality[0] || ''}\n• 资金面与汇率暗流：${plan.liquidityAndFx[0] || ''}\n\n我的当月核心判断与观察：\n`,
+      kpisHint: `【本月头号排雷警报】${plan.pitfall}`,
+      actionHint: `重点核查关联指标：${plan.relatedCodes.join(' / ')}，月末对照五维背离红绿灯回看验证`,
       stamp: Date.now(),
     });
     setActiveTab('review');
@@ -395,6 +418,7 @@ export function App() {
           >
             {activeTab === 'review' && (
               <StudyReviewHub
+                theme={state.theme}
                 draftSeed={reviewDraftSeed}
                 statuses={state.statuses}
                 bookmarks={state.bookmarks}
@@ -403,6 +427,7 @@ export function App() {
                 chapterNotes={state.chapterNotes}
                 wrongQuizIds={state.wrongQuizIds}
                 solvedQuizIds={state.solvedQuizIds}
+                crisisSolvedCount={Object.keys(state.crisisResults || {}).length}
                 reviewLogs={state.reviewLogs || []}
                 readBooks={state.readBooks || []}
                 onToggleBookRead={toggleBookRead}
@@ -465,6 +490,7 @@ export function App() {
                 theme={state.theme}
                 initialSubTab={targetSandboxTab}
                 onSelectItem={(it) => setDetailItem(it)}
+                onStartMonthReview={handleStartMonthReview}
               />
             )}
 
@@ -548,6 +574,18 @@ export function App() {
           </button>
         </div>
       </nav>
+
+      {/* 全站悬浮「一键回顶」按钮（手机端自动避开底部 TabBar） */}
+      {showBackTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="回到页面顶部"
+          title="回到页面顶部"
+          className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-[#0D1321]/90 text-slate-700 dark:text-slate-200 shadow-lg backdrop-blur-md hover:border-blue-500 hover:text-blue-500 transition"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
+      )}
 
       {/* 全局四区聚合秒搜、跨端同步导出中心 & 右侧详情抽屉 */}
       <CommandSearchModal

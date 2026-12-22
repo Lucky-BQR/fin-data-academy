@@ -9,6 +9,7 @@ import {
   Sparkles,
   ArrowUpRight,
   RotateCcw,
+  ClipboardCheck,
 } from 'lucide-react';
 import { findItemByRelatedCode } from '../data/db';
 import type { DataItem } from '../types';
@@ -387,9 +388,13 @@ export const ANNUAL_BATTLE_CALENDAR: MonthlyBattlePlan[] = [
 
 interface AnnualBattleCalendarProps {
   onSelectItem: (item: DataItem) => void;
+  onStartMonthReview?: (plan: MonthlyBattlePlan) => void;
 }
 
-export const AnnualBattleCalendar: React.FC<AnnualBattleCalendarProps> = ({ onSelectItem }) => {
+export const AnnualBattleCalendar: React.FC<AnnualBattleCalendarProps> = ({
+  onSelectItem,
+  onStartMonthReview,
+}) => {
   const currentMonth = new Date().getMonth() + 1;
   const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth);
 
@@ -498,7 +503,18 @@ export const AnnualBattleCalendar: React.FC<AnnualBattleCalendarProps> = ({ onSe
           </div>
         </div>
 
-        <h4 className="text-base sm:text-xl font-bold leading-snug">{plan.headline}</h4>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <h4 className="text-base sm:text-xl font-bold leading-snug">{plan.headline}</h4>
+          {onStartMonthReview && (
+            <button
+              onClick={() => onStartMonthReview(plan)}
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-3.5 py-2 text-xs font-bold text-slate-950 shadow transition"
+            >
+              <ClipboardCheck className="w-3.5 h-3.5" />
+              写入 {plan.month} 月复盘日志 →
+            </button>
+          )}
+        </div>
 
         <div className="rounded-xl border border-amber-400/35 bg-amber-500/15 p-3 flex items-start gap-2">
           <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />

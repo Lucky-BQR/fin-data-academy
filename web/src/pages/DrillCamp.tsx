@@ -138,6 +138,65 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
     setQIdx((prev) => (prev + 1) % Math.max(quizPool.length, 1));
   };
 
+  // ==================== v12.0 桌面端全键盘极速流 ====================
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (document.activeElement?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (mode === 'quiz' && currentQ) {
+        const k = e.key.toLowerCase();
+        const optMap: Record<string, number> = {
+          '1': 0,
+          '2': 1,
+          '3': 2,
+          '4': 3,
+          a: 0,
+          b: 1,
+          c: 2,
+          d: 3,
+        };
+        if (k in optMap && selectedOpt === null && optMap[k] < currentQ.options.length) {
+          e.preventDefault();
+          handleAnswer(optMap[k]);
+        } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && quizPool.length > 0) {
+          e.preventDefault();
+          nextQuestion();
+        } else if (e.key === 'ArrowLeft' && quizPool.length > 0) {
+          e.preventDefault();
+          setSelectedOpt(null);
+          setQIdx((prev) => (prev - 1 + quizPool.length) % quizPool.length);
+        }
+      } else if (mode === 'flashcard' && currentCard) {
+        if (e.code === 'Space' || e.key === ' ') {
+          e.preventDefault();
+          setFlipped((f) => !f);
+        } else if (e.key === '1') {
+          e.preventDefault();
+          handleSm2Rate('again');
+        } else if (e.key === '2') {
+          e.preventDefault();
+          handleSm2Rate('hard');
+        } else if (e.key === '3') {
+          e.preventDefault();
+          handleSm2Rate('good');
+        } else if (e.key === '4') {
+          e.preventDefault();
+          handleSm2Rate('easy');
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          moveCard(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          moveCard(1);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   return (
     <div className="space-y-5">
       {/* 顶部模式切换栏 */}
@@ -369,6 +428,17 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
                 >
                   <ChevronLeft className="w-4 h-4" /> 上一题
                 </button>
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                  键盘极速流：
+                  <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px]">
+                    A-D / 1-4
+                  </kbd>
+                  选答 ·
+                  <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px]">
+                    Enter
+                  </kbd>
+                  下一题
+                </span>
                 <button
                   onClick={nextQuestion}
                   className="inline-flex items-center gap-1 rounded-lg bg-blue-600 hover:bg-blue-500 px-5 py-2 text-xs font-semibold text-white transition"
@@ -550,17 +620,20 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
                 <div className="grid grid-cols-4 gap-2">
                   {(
                     [
-                      ['again', '完全忘了', 'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20'],
-                      ['hard', '有点吃力', 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20'],
-                      ['good', '记住了', 'border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20'],
-                      ['easy', '秒答精通', 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25'],
+                      ['again', '完全忘了', '1', 'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20'],
+                      ['hard', '有点吃力', '2', 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20'],
+                      ['good', '记住了', '3', 'border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20'],
+                      ['easy', '秒答精通', '4', 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25'],
                     ] as const
-                  ).map(([rating, label, cls]) => (
+                  ).map(([rating, label, shortcut, cls]) => (
                     <button
                       key={rating}
                       onClick={() => handleSm2Rate(rating)}
-                      className={`rounded-xl border py-2.5 px-2 text-center transition ${cls}`}
+                      className={`relative rounded-xl border py-2.5 px-2 text-center transition ${cls}`}
                     >
+                      <kbd className="hidden sm:inline-block absolute right-1.5 top-1 rounded bg-black/5 dark:bg-white/10 px-1 py-0.2 font-mono text-[9px] opacity-75">
+                        {shortcut}
+                      </kbd>
                       <div className="text-xs font-bold">{label}</div>
                       <div className="font-mono text-[10px] opacity-80 mt-0.5">
                         {formatIntervalLabel(rating)}
@@ -576,8 +649,20 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
                   >
                     <ChevronLeft className="w-3.5 h-3.5" /> 上一张
                   </button>
-                  <span className="text-[11px] text-slate-400">
-                    SM-2 艾宾浩斯调度算法会根据你的每次评级动态拉长复习周期
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                    键盘流：
+                    <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px]">
+                      Space
+                    </kbd>
+                    翻面 ·
+                    <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px]">
+                      1-4
+                    </kbd>
+                    评分 ·
+                    <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px]">
+                      ←/→
+                    </kbd>
+                    切卡
                   </span>
                   <button
                     onClick={() => moveCard(1)}

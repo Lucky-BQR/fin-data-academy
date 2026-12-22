@@ -14,7 +14,10 @@ import {
 } from 'lucide-react';
 import { db, itemByUid, findItemByRelatedCode } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
-import { AnnualBattleCalendar } from '../components/AnnualBattleCalendar';
+import {
+  AnnualBattleCalendar,
+  type MonthlyBattlePlan,
+} from '../components/AnnualBattleCalendar';
 import type { DataItem } from '../types';
 
 export type SandboxSubTab = 'macro' | 'chains' | 'galaxy' | 'calendar';
@@ -23,12 +26,14 @@ interface MacroSandboxProps {
   theme: 'dark' | 'light';
   initialSubTab?: SandboxSubTab;
   onSelectItem: (item: DataItem) => void;
+  onStartMonthReview?: (plan: MonthlyBattlePlan) => void;
 }
 
 export const MacroSandbox: React.FC<MacroSandboxProps> = ({
   theme,
   initialSubTab,
   onSelectItem,
+  onStartMonthReview,
 }) => {
   const isDark = theme === 'dark';
   const [subTab, setSubTab] = useState<SandboxSubTab>(initialSubTab || 'macro');
@@ -480,7 +485,12 @@ export const MacroSandbox: React.FC<MacroSandboxProps> = ({
         </div>
       )}
 
-      {subTab === 'calendar' && <AnnualBattleCalendar onSelectItem={onSelectItem} />}
+      {subTab === 'calendar' && (
+        <AnnualBattleCalendar
+          onSelectItem={onSelectItem}
+          onStartMonthReview={onStartMonthReview}
+        />
+      )}
     </div>
   );
 };

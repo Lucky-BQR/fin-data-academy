@@ -1,5 +1,5 @@
-// FinData Terminal v9.0 离线缓存 Service Worker（仅在生产环境注册，支持断网完整学习复盘）
-const CACHE_NAME = 'findata-terminal-v9-cache';
+// FinData Terminal v12.0 离线缓存 Service Worker（有网自动秒更 + 断网 100% 离线可用）
+const CACHE_NAME = 'findata-terminal-v12-cache';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -19,15 +19,32 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 同源 GET 请求采用 Network-First（在线拿最新，断网秒读缓存）
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // 1. 带构建内容哈希的 /assets/* 静态资源：Cache-First 极速秒开（断网 0ms 加载）
+  if (url.pathname.includes('/assets/')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((resp) => {
+          if (resp && resp.status === 200 && resp.type === 'basic') {
+            const cloned = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, cloned));
+          }
+          return resp;
+        });
+      })
+    );
+    return;
+  }
+
+  // 2. HTML 导航与入口资源：Network-First（有网强制校验拿到最新上线版，断网秒回退本地缓存）
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: req.mode === 'navigate' ? 'no-cache' : 'default' })
       .then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const cloned = resp.clone();

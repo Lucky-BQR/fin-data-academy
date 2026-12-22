@@ -20,6 +20,11 @@ import {
   ListTree,
   X,
   ClipboardCheck,
+  Maximize2,
+  Minimize2,
+  ChevronDown,
+  ChevronUp,
+  PenLine,
 } from 'lucide-react';
 import { db, findItemByRelatedCode } from '../data/db';
 import type { DataItem, NavTab, AcademyChapter } from '../types';
@@ -35,19 +40,80 @@ interface AcademyProps {
   onStartChapterReview?: (chapter: AcademyChapter) => void;
 }
 
+const inlineCodeCache = new Map<string, DataItem | null>();
+
 /**
- * 渲染行内 `代码` 胶囊片段
+ * 精准识别正文反引号中的百科代码/核心金融术语（如 US10Y、HY OAS、Vanna、DR007、ERP 等），
+ * 仅对高置信度匹配返回 DataItem，避免把纯数学表达式或普通英文短语误判为百科链接。
  */
-function renderCodeSegments(text: string): React.ReactNode {
+function resolveInlineCodeItem(rawToken: string): DataItem | undefined {
+  const token = rawToken.trim();
+  if (!token || token.length < 2 || token.length > 36) return undefined;
+  // 排除明显数学等式或运算符表达式
+  if (/[=×÷<>+]|≈|→/.test(token)) return undefined;
+
+  const key = token.toLowerCase();
+  if (inlineCodeCache.has(key)) {
+    return inlineCodeCache.get(key) || undefined;
+  }
+
+  let hit = db.items.find((it) => it.code.toLowerCase() === key);
+  if (!hit) {
+    hit = db.items.find((it) =>
+      it.code
+        .toLowerCase()
+        .split(/[\/,\s()]+/)
+        .some((part) => part.length >= 2 && part === key)
+    );
+  }
+  if (!hit && token.length >= 3) {
+    hit = db.items.find(
+      (it) =>
+        it.name.toLowerCase() === key ||
+        it.name.toLowerCase().includes(`(${key})`) ||
+        it.name.toLowerCase().includes(`（${key}）`)
+    );
+  }
+
+  inlineCodeCache.set(key, hit || null);
+  return hit;
+}
+
+/**
+ * 渲染行内 `代码` 胶囊片段：命中全库百科条目时升级为可点击一键直穿详情抽屉的交互胶囊
+ */
+function renderCodeSegments(
+  text: string,
+  onSelectItem?: (item: DataItem) => void
+): React.ReactNode {
   const parts = text.split(/(`[^`]+`)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('`') && part.endsWith('`')) {
+      const inner = part.slice(1, -1);
+      const matchedItem = onSelectItem ? resolveInlineCodeItem(inner) : undefined;
+      if (matchedItem && onSelectItem) {
+        return (
+          <button
+            key={idx}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectItem(matchedItem);
+            }}
+            title={`点击查看百科详情：${matchedItem.name} (${matchedItem.code})`}
+            className="mx-0.5 inline-flex items-baseline gap-0.5 rounded bg-blue-500/15 hover:bg-blue-600 border border-blue-500/35 hover:border-blue-600 px-1.5 py-0.2 font-mono text-[0.86em] font-semibold text-blue-700 dark:text-cyan-300 hover:text-white dark:hover:text-white transition cursor-pointer align-baseline"
+          >
+            <span>{inner}</span>
+            <span className="text-[0.75em] opacity-75">↗</span>
+          </button>
+        );
+      }
       return (
         <code
           key={idx}
           className="mx-0.5 rounded bg-blue-500/15 border border-blue-500/25 px-1.5 py-0.5 font-mono text-[0.86em] font-semibold text-blue-700 dark:text-cyan-300"
         >
-          {part.slice(1, -1)}
+          {inner}
         </code>
       );
     }
@@ -56,19 +122,22 @@ function renderCodeSegments(text: string): React.ReactNode {
 }
 
 /**
- * 轻量级安全行内富文本渲染：支持 **加粗**（含内部嵌套 `代码` 胶囊）与独立 `代码` 标记
+ * 轻量级安全行内富文本渲染：支持 **加粗**（含内部嵌套可点击 `代码` 胶囊）与独立 `代码` 标记
  */
-function renderInlineRichText(text: string): React.ReactNode {
+function renderInlineRichText(
+  text: string,
+  onSelectItem?: (item: DataItem) => void
+): React.ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
         <strong key={idx} className="font-bold text-slate-900 dark:text-white">
-          {renderCodeSegments(part.slice(2, -2))}
+          {renderCodeSegments(part.slice(2, -2), onSelectItem)}
         </strong>
       );
     }
-    return <React.Fragment key={idx}>{renderCodeSegments(part)}</React.Fragment>;
+    return <React.Fragment key={idx}>{renderCodeSegments(part, onSelectItem)}</React.Fragment>;
   });
 }
 
@@ -93,13 +162,20 @@ export const Academy: React.FC<AcademyProps> = ({
   const [query, setQuery] = useState('');
   const [volumeFilter, setVolumeFilter] = useState<string>('ALL');
   const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
+  const [focusMode, setFocusMode] = useState(false);
+  const [openSelfChecks, setOpenSelfChecks] = useState<Record<number, boolean>>({});
   const [mobileCatalogOpen, setMobileCatalogOpen] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const readerTopRef = useRef<HTMLDivElement>(null);
+  const noteTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (initialChapterId) setActiveId(initialChapterId);
   }, [initialChapterId]);
+
+  useEffect(() => {
+    setOpenSelfChecks({});
+  }, [activeId]);
 
   // 实时追踪文章阅读滚动进度条 (0% ~ 100%)
   useEffect(() => {
@@ -172,6 +248,19 @@ export const Academy: React.FC<AcademyProps> = ({
   const openRelatedCode = (code: string) => {
     const hit = findItemByRelatedCode(code);
     if (hit) onSelectItem(hit);
+  };
+
+  const appendSelfCheckToNote = (question: string, index: number) => {
+    if (!current) return;
+    const cleanQ = question.replace(/\*\*|`/g, '');
+    const existing = chapterNotes[current.id] || '';
+    const snippet = `【自检 #${index + 1}】${cleanQ}\n我的回答：`;
+    const next = existing.trim() ? `${existing.trim()}\n\n${snippet}` : snippet;
+    onSetChapterNote(current.id, next);
+    setTimeout(() => {
+      document.getElementById('academy-note-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      noteTextareaRef.current?.focus();
+    }, 60);
   };
 
   const typo = FONT_SIZE_MAP[fontScale];
@@ -308,7 +397,8 @@ export const Academy: React.FC<AcademyProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* 顶部深度学院总览横幅 */}
+      {/* 顶部深度学院总览横幅（专注模式下收起，腾出整屏研读空间） */}
+      {!focusMode && (
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-r from-[#0F172A] via-[#17203A] to-[#0D1321] p-4 sm:p-5 text-white shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div>
@@ -350,6 +440,7 @@ export const Academy: React.FC<AcademyProps> = ({
           </div>
         </div>
       </div>
+      )}
 
       {/* 移动端专属吸顶目录速切条（仅 < xl 显示，一进来直接读正文不翻长目录！） */}
       <div className="xl:hidden sticky top-[52px] z-20 rounded-xl border border-slate-200 dark:border-slate-700/90 bg-white/95 dark:bg-[#0D1321]/95 backdrop-blur-md px-3 py-2 shadow-sm flex items-center justify-between gap-2">
@@ -411,17 +502,19 @@ export const Academy: React.FC<AcademyProps> = ({
         </div>
       )}
 
-      {/* 主体双栏书房布局：桌面左目录 + 右沉浸研读区（移动端全宽直读正文） */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        {/* 左侧 4 列：桌面端常驻 4 卷 16 篇结构化目录树 */}
-        <aside className="hidden xl:block xl:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm xl:sticky xl:top-24">
-          {renderCatalogBody('max-h-[620px]')}
-        </aside>
+      {/* 主体双栏书房布局：桌面左目录 + 右沉浸研读区（专注模式下正文宽屏居中） */}
+      <div className={focusMode ? 'max-w-4xl mx-auto' : 'grid grid-cols-1 xl:grid-cols-12 gap-5 items-start'}>
+        {/* 左侧 4 列：桌面端常驻 8 卷 32 篇结构化目录树 */}
+        {!focusMode && (
+          <aside className="hidden xl:block xl:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm xl:sticky xl:top-24">
+            {renderCatalogBody('max-h-[620px]')}
+          </aside>
+        )}
 
         {/* 右侧 8 列：沉浸式研报级阅读主体 */}
         <article
           ref={readerTopRef}
-          className="xl:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] shadow-sm overflow-hidden scroll-mt-28"
+          className={`${focusMode ? 'w-full' : 'xl:col-span-8'} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] shadow-sm overflow-hidden scroll-mt-28`}
         >
           {/* 顶部阅读操控条 + 实时阅读进度细线 */}
           <div className="sticky top-[52px] xl:top-[56px] z-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-[#090F1D]/95 backdrop-blur-md">
@@ -448,6 +541,29 @@ export const Academy: React.FC<AcademyProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
+              {/* 专注沉浸阅读开关（桌面隐藏左侧目录与顶栏，全宽书房体验） */}
+              <button
+                onClick={() => setFocusMode((f) => !f)}
+                title={focusMode ? '退出专注阅读，恢复左侧书卷目录' : '专注阅读模式：收起左侧目录，大屏沉浸研读'}
+                className={`hidden sm:inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                  focusMode
+                    ? 'border-purple-500 bg-purple-600 text-white shadow-sm'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-purple-500/60'
+                }`}
+              >
+                {focusMode ? (
+                  <>
+                    <Minimize2 className="w-3.5 h-3.5" />
+                    退出专注
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    专注阅读
+                  </>
+                )}
+              </button>
+
               {/* 字号调节 */}
               <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 text-[11px]">
                 <Type className="w-3 h-3 text-slate-400 mx-1.5" />
@@ -584,12 +700,12 @@ export const Academy: React.FC<AcademyProps> = ({
                       className="inline-block h-4 w-1 rounded-full shrink-0"
                       style={{ backgroundColor: current.volumeColor }}
                     />
-                    <span>{renderInlineRichText(sec.heading)}</span>
+                    <span>{renderInlineRichText(sec.heading, onSelectItem)}</span>
                   </h3>
 
                   {sec.lead && (
                     <p className={`${typo.body} text-slate-700 dark:text-slate-300`}>
-                      {renderInlineRichText(sec.lead)}
+                      {renderInlineRichText(sec.lead, onSelectItem)}
                     </p>
                   )}
 
@@ -621,7 +737,7 @@ export const Academy: React.FC<AcademyProps> = ({
                                       : 'text-slate-700 dark:text-slate-300'
                                   }`}
                                 >
-                                  {renderInlineRichText(cell)}
+                                  {renderInlineRichText(cell, onSelectItem)}
                                 </td>
                               ))}
                             </tr>
@@ -643,7 +759,7 @@ export const Academy: React.FC<AcademyProps> = ({
                             className="mt-2.5 h-1.5 w-1.5 rounded-full shrink-0"
                             style={{ backgroundColor: current.volumeColor }}
                           />
-                          <span>{renderInlineRichText(b)}</span>
+                          <span>{renderInlineRichText(b, onSelectItem)}</span>
                         </li>
                       ))}
                     </ul>
@@ -682,7 +798,7 @@ export const Academy: React.FC<AcademyProps> = ({
                           {sec.callout.title}
                         </div>
                         <p className="text-xs sm:text-[13.5px] leading-relaxed">
-                          {renderInlineRichText(sec.callout.text)}
+                          {renderInlineRichText(sec.callout.text, onSelectItem)}
                         </p>
                       </div>
                     </div>
@@ -734,18 +850,100 @@ export const Academy: React.FC<AcademyProps> = ({
               </section>
             )}
 
-            {/* 本篇自检思考题 */}
+            {/* 本篇自检思考题（带交互式参考线索折叠卡 + 一键摘入心得作答） */}
             {current.selfCheck.length > 0 && (
-              <section className="rounded-xl border border-purple-500/25 bg-purple-500/5 p-4 space-y-2.5">
-                <div className="text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
-                  <HelpCircle className="w-4 h-4" />
-                  合上屏幕自检：真正读懂本篇的 3 个硬核追问
+              <section className="rounded-xl border border-purple-500/25 bg-purple-500/5 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
+                    <HelpCircle className="w-4 h-4" />
+                    合上屏幕自检：真正读懂本篇的 {current.selfCheck.length} 个硬核追问
+                  </div>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    先自己口述答案，再展开线索核对或一键摘入笔记
+                  </span>
                 </div>
-                <ol className="space-y-2 list-decimal list-inside text-xs sm:text-[13.5px] text-slate-700 dark:text-slate-200 leading-relaxed">
-                  {current.selfCheck.map((q, qi) => (
-                    <li key={qi}>{renderInlineRichText(q)}</li>
-                  ))}
-                </ol>
+                <div className="space-y-2.5">
+                  {current.selfCheck.map((q, qi) => {
+                    const isOpen = Boolean(openSelfChecks[qi]);
+                    const hintSec = current.sections[qi % Math.max(current.sections.length, 1)];
+                    const hintEq = current.keyEquations[qi % Math.max(current.keyEquations.length, 1)];
+                    return (
+                      <div
+                        key={qi}
+                        className="rounded-xl border border-purple-500/20 bg-white/80 dark:bg-[#0B1222] p-3 space-y-2"
+                      >
+                        <div className="flex items-start gap-2 text-xs sm:text-[13.5px] text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
+                          <span className="mt-0.5 h-5 w-5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                            {qi + 1}
+                          </span>
+                          <span className="flex-1">{renderInlineRichText(q, onSelectItem)}</span>
+                        </div>
+
+                        <div className="pl-7 flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setOpenSelfChecks((prev) => ({ ...prev, [qi]: !prev[qi] }))
+                            }
+                            className="inline-flex items-center gap-1 rounded-md border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 px-2 py-0.5 text-[11px] font-semibold text-purple-700 dark:text-purple-300 transition"
+                          >
+                            {isOpen ? (
+                              <>
+                                <ChevronUp className="w-3 h-3" /> 收起破题线索
+                              </>
+                            ) : (
+                              <>
+                                <ChevronDown className="w-3 h-3" /> 展开破题线索
+                              </>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => appendSelfCheckToNote(q, qi)}
+                            className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300 transition"
+                          >
+                            <PenLine className="w-3 h-3" />
+                            摘入心得作答
+                          </button>
+                        </div>
+
+                        {isOpen && (
+                          <div className="ml-7 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#080D18] p-2.5 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+                            {hintSec && (
+                              <div>
+                                <span className="font-bold text-blue-600 dark:text-blue-400">
+                                  核心对照章节：
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    document
+                                      .getElementById(`academy-sec-${qi % current.sections.length}`)
+                                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                                  }
+                                  className="underline hover:text-blue-500"
+                                >
+                                  {hintSec.heading.replace(/`+/g, '')} ↗
+                                </button>
+                                {hintSec.lead && (
+                                  <p className="mt-1 text-[11.5px] opacity-90 line-clamp-2">
+                                    {hintSec.lead.replace(/\*\*|`/g, '')}
+                                  </p>
+                                )}
+                              </div>
+                            )}
+                            {hintEq && (
+                              <div className="font-mono text-[11px] text-amber-700 dark:text-amber-300">
+                                参考方程：{hintEq.label} → {hintEq.formula}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </section>
             )}
 
@@ -764,6 +962,7 @@ export const Academy: React.FC<AcademyProps> = ({
                 </span>
               </div>
               <textarea
+                ref={noteTextareaRef}
                 rows={4}
                 value={chapterNotes[current.id] || ''}
                 onChange={(e) => onSetChapterNote(current.id, e.target.value)}

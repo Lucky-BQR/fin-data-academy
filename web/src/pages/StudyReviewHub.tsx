@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { db, itemByUid } from '../data/db';
 import { AnnualReportAndBooks } from '../components/AnnualReportAndBooks';
+import { SkillRadarPanel } from '../components/SkillRadarPanel';
 import type {
   DataItem,
   NavTab,
@@ -31,10 +32,13 @@ export interface ReviewDraftSeed {
   title: string;
   cycleType: ReviewLogEntry['cycleType'];
   thesisHint: string;
+  kpisHint?: string;
+  actionHint?: string;
   stamp: number;
 }
 
 interface StudyReviewHubProps {
+  theme: 'dark' | 'light';
   draftSeed?: ReviewDraftSeed;
   statuses: Record<string, StudyStatus>;
   bookmarks: string[];
@@ -43,6 +47,7 @@ interface StudyReviewHubProps {
   chapterNotes: Record<string, string>;
   wrongQuizIds: string[];
   solvedQuizIds: string[];
+  crisisSolvedCount: number;
   reviewLogs: ReviewLogEntry[];
   readBooks: string[];
   onToggleBookRead: (bookId: string) => void;
@@ -153,6 +158,7 @@ const RADAR_DIMS: { key: keyof ReviewLogEntry['radarSignals']; label: string; hi
 ];
 
 export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
+  theme,
   draftSeed,
   statuses,
   bookmarks,
@@ -161,6 +167,7 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
   chapterNotes,
   wrongQuizIds,
   solvedQuizIds,
+  crisisSolvedCount,
   reviewLogs,
   readBooks,
   onToggleBookRead,
@@ -195,13 +202,15 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
   const [actionPlan, setActionPlan] = useState('');
   const [saveToast, setSaveToast] = useState(false);
 
-  // 从深度学院点击「基于本篇新建复盘」时自动切入复盘表单并预填上下文
+  // 从深度学院或全年作战月历点击「新建复盘」时自动切入复盘表单并预填上下文
   useEffect(() => {
     if (!draftSeed) return;
     setSubTab('journal');
     setPeriodLabel(draftSeed.title);
     setCycleType(draftSeed.cycleType);
     setCoreThesis(draftSeed.thesisHint);
+    if (draftSeed.kpisHint !== undefined) setFalsifiableKpis(draftSeed.kpisHint);
+    if (draftSeed.actionHint !== undefined) setActionPlan(draftSeed.actionHint);
   }, [draftSeed]);
 
   // 全局进度指标
@@ -344,9 +353,23 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
         </button>
       </div>
 
-      {/* ==================== SUBTAB 1: 4 阶系统通关路线图 ==================== */}
+      {/* ==================== SUBTAB 1: 八维能力雷达图 & 4 阶系统通关路线图 ==================== */}
       {subTab === 'roadmap' && (
         <div className="space-y-4">
+          <SkillRadarPanel
+            theme={theme}
+            statuses={statuses}
+            readChapters={readChapters}
+            solvedQuizIds={solvedQuizIds}
+            wrongQuizIds={wrongQuizIds}
+            crisisSolvedCount={crisisSolvedCount}
+            reviewLogsCount={reviewLogs.length}
+            readBooksCount={readBooks.length}
+            onNavigateChapter={onNavigateChapter}
+            onNavigateModule={onNavigateModule}
+            onNavigateLab={onNavigateLab}
+            onNavigateTab={onNavigateTab}
+          />
           {ROADMAP_STAGES.map((st) => {
             const stageChs = st.chapterIds
               .map((id) => db.academyChapters?.find((c) => c.id === id))
