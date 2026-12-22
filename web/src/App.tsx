@@ -33,15 +33,17 @@ import { CommandSearchModal } from './components/CommandSearchModal';
 import { MarketPulseBar } from './components/MarketPulseBar';
 import { BackupModal } from './components/BackupModal';
 
+const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 6;
+
 const NAV_ITEMS: { id: NavTab; label: string; sub: string; icon: React.ElementType }[] = [
   { id: 'dashboard', label: '全景驾驶舱', sub: '24h交易钟 · 进度', icon: LayoutDashboard },
-  { id: 'academy', label: '深度学院大典', sub: `4卷 ${db.academyChapters?.length || 16}篇专著`, icon: BookOpen },
+  { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 24}篇专著`, icon: BookOpen },
   { id: 'atlas', label: '全球作战地图', sub: '5大图层 · 20经济体', icon: Globe2 },
   { id: 'explorer', label: '全市场数据百科', sub: `${db.meta.totalModules}模块 ${db.meta.totalItems}条`, icon: Database },
-  { id: 'comparator', label: '横向对比台', sub: '同屏破除混淆', icon: GitCompare },
-  { id: 'sandbox', label: '宏观与星系图', sub: '沙盘 · 链 · 星系', icon: Compass },
+  { id: 'comparator', label: '横向对比台', sub: `${db.comparePresets.length}组同屏破盲区`, icon: GitCompare },
+  { id: 'sandbox', label: '宏观与星系图', sub: `${db.macroScenarios.length}情景 · ${db.industryChains.length}条链`, icon: Compass },
   { id: 'lab', label: '量化计算实验室', sub: '期权/期货/相关性', icon: Calculator },
-  { id: 'drill', label: 'SM-2闪卡与百题', sub: '100题 + 间隔复习', icon: GraduationCap },
+  { id: 'drill', label: 'SM-2闪卡与题库', sub: `${db.meta.totalQuizzes}题 + 间隔复习`, icon: GraduationCap },
 ];
 
 export function App() {

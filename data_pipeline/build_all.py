@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-单一数据源总构建管线 v4.0 全球作战地图终极版 (Single Source of Truth Compiler)
+单一数据源总构建管线 v6.0 殿堂全量版 (Single Source of Truth Compiler)
 一键同时产出：
-  1. 终极机构版 Excel v4.0：全球与中国金融市场全景数据手册_终极机构版v4.xlsx (17表 579条)
-  2. 网站完整结构化数据底座：web/src/data/database.json (含 100道真题 + 跨资产知识星系图 + 全球5大图层地理作战坐标)
+  1. 终极机构版 Excel v5.0：全球与中国金融市场全景数据手册_终极机构版v5.xlsx (19表 641条) + 同步副本至 handbook/
+  2. 网站完整结构化数据底座：web/src/data/database.json (18大模块 + 6卷24篇深度学院 + 130道真题 + 12宏观情景 + 9产业链 + 全球5大图层作战地图)
 """
 
 import json
 import os
+import shutil
 import datetime
 from typing import Dict, List, Any
 
@@ -21,8 +22,12 @@ from data_part6_v3_expansion import INDUSTRY_KPIS_DATA, CRISIS_HISTORY_DATA, FIN
 from data_part7_global_atlas import GLOBAL_ECONOMIES_DATA, GLOBAL_ATLAS
 from data_part8_academy_v1v2 import ACADEMY_CHAPTERS_V1_V2
 from data_part8_academy_v3v4 import ACADEMY_CHAPTERS_V3_V4
+from data_part8_academy_v5 import ACADEMY_CHAPTERS_V5
+from data_part8_academy_v6 import ACADEMY_CHAPTERS_V6
+from data_part9_v6_expansion import INSTITUTIONAL_PLAYERS_DATA, CORP_ECON_MODELS_DATA
 from data_interactive import MACRO_SCENARIOS, INDUSTRY_CHAINS, COMPARE_PRESETS, QUIZ_BANK
 from data_quiz_v3 import QUIZ_BANK_V3_EXTRA
+from data_quiz_v6 import QUIZ_BANK_V6_EXTRA
 from build_excel import generate_excel
 
 
@@ -30,7 +35,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
 WORKSPACE_ROOT = os.path.dirname(PROJECT_ROOT)
 
-EXCEL_OUTPUT_PATH = os.path.join(WORKSPACE_ROOT, "全球与中国金融市场全景数据手册_终极机构版v4.xlsx")
+EXCEL_OUTPUT_PATH = os.path.join(WORKSPACE_ROOT, "全球与中国金融市场全景数据手册_终极机构版v5.xlsx")
+HANDBOOK_COPY_PATH = os.path.join(PROJECT_ROOT, "handbook", "全球与中国金融市场全景数据手册_终极机构版v5.xlsx")
 JSON_OUTPUT_PATH = os.path.join(PROJECT_ROOT, "web", "src", "data", "database.json")
 
 
@@ -52,6 +58,8 @@ def assemble_dataset() -> Dict[str, List[Dict[str, Any]]]:
         "crisis_history": CRISIS_HISTORY_DATA,
         "finance_strategies": FINANCE_STRATEGIES_DATA,
         "global_economies": GLOBAL_ECONOMIES_DATA,
+        "institutional_players": INSTITUTIONAL_PLAYERS_DATA,
+        "corp_econ_models": CORP_ECON_MODELS_DATA,
     }
 
 
@@ -66,6 +74,8 @@ def extract_primary_code(item: Dict[str, Any]) -> str:
 def extract_summary(item: Dict[str, Any]) -> str:
     for k in (
         "strategic_chokepoint",
+        "trading_pattern",
+        "trading_meaning",
         "transmission",
         "mechanism",
         "weighting",
@@ -197,7 +207,7 @@ def build_knowledge_graph(unified: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[str, Any]], all_quizzes: List[Dict[str, Any]]):
-    assert len(MODULES) == 16, f"期望16大模块，当前为{len(MODULES)}"
+    assert len(MODULES) == 18, f"期望18大模块，当前为{len(MODULES)}"
     total = 0
     level_counts = {"L1入门": 0, "L2进阶": 0, "L3机构": 0}
 
@@ -232,30 +242,38 @@ def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[st
     assert len(GLOBAL_ATLAS["techNodes"]) >= 6, "科技链节点数量不足"
     assert len(GLOBAL_ATLAS["crisisEpicenters"]) >= 10, "危机震中数量不足"
 
-    academy_chapters = ACADEMY_CHAPTERS_V1_V2 + ACADEMY_CHAPTERS_V3_V4
-    assert len(academy_chapters) == 16, f"深度学院期望16篇，当前为{len(academy_chapters)}"
+    academy_chapters = (
+        ACADEMY_CHAPTERS_V1_V2
+        + ACADEMY_CHAPTERS_V3_V4
+        + ACADEMY_CHAPTERS_V5
+        + ACADEMY_CHAPTERS_V6
+    )
+    assert len(academy_chapters) == 24, f"深度学院期望24篇，当前为{len(academy_chapters)}"
     ch_ids = set()
     for ch in academy_chapters:
         assert ch["id"] not in ch_ids, f"重复篇章 ID: {ch['id']}"
         ch_ids.add(ch["id"])
         assert ch.get("title") and ch.get("sections"), f"篇章 {ch['id']} 缺少标题或正文段落"
 
-    print(f"[校验通过 v5.0] 16 大模块合计 {total} 条机构级金融数据！")
+    print(f"[校验通过 v6.0] 18 大模块合计 {total} 条机构级金融数据！")
     print(f"[难度分布] L1入门: {level_counts['L1入门']} | L2进阶: {level_counts['L2进阶']} | L3机构: {level_counts['L3机构']}")
-    print(f"[题库规模] 合计 {len(all_quizzes)} 道高含金量真题（含 20 道盘面快照诊断题）")
+    print(f"[题库规模] 合计 {len(all_quizzes)} 道高含金量真题（含 30 道盘面/配置实战诊断题）")
+    print(f"[宏观推演 & 产业链] {len(MACRO_SCENARIOS)} 个跨资产情景 | {len(INDUSTRY_CHAINS)} 条实体产业链 | {len(COMPARE_PRESETS)} 组同屏对比")
     print(f"[全球作战地图] 20金融枢纽 | {len(GLOBAL_ATLAS['capitalFlows'])}条资金流 | {len(GLOBAL_ATLAS['commodityNodes'])}个大宗产区与咽喉 | {len(GLOBAL_ATLAS['techNodes'])}个AI芯片节点 | {len(GLOBAL_ATLAS['crisisEpicenters'])}个危机震中")
-    print(f"[深度学院] 4 大书卷 · {len(academy_chapters)} 篇机构级深度长文专著（经济学/货币/全局资本/二级市场/金融史/估值/量化）")
+    print(f"[深度学院] 6 大书卷 · {len(academy_chapters)} 篇机构级深度长文专著（宏观/微观/机构博弈/公司金融/资产配置/行为风控）")
 
 
 def main():
     dataset = assemble_dataset()
     unified = build_unified_items(dataset)
-    all_quizzes = QUIZ_BANK + QUIZ_BANK_V3_EXTRA
+    all_quizzes = QUIZ_BANK + QUIZ_BANK_V3_EXTRA + QUIZ_BANK_V6_EXTRA
     validate_all(dataset, unified, all_quizzes)
 
-    # 1. 生成终极机构版 Excel v4.0
+    # 1. 生成终极机构版 Excel v5.0 并同步至仓库 handbook 目录
     generate_excel(dataset, EXCEL_OUTPUT_PATH)
-    print(f"[Excel v4.0 已生成] {EXCEL_OUTPUT_PATH}")
+    os.makedirs(os.path.dirname(HANDBOOK_COPY_PATH), exist_ok=True)
+    shutil.copy2(EXCEL_OUTPUT_PATH, HANDBOOK_COPY_PATH)
+    print(f"[Excel v5.0 已生成并同步] {EXCEL_OUTPUT_PATH} -> {HANDBOOK_COPY_PATH}")
 
     # 2. 构建跨资产知识星系图
     knowledge_graph = build_knowledge_graph(unified)
@@ -295,11 +313,16 @@ def main():
         if "calc" in item
     ]
 
-    academy_chapters = ACADEMY_CHAPTERS_V1_V2 + ACADEMY_CHAPTERS_V3_V4
+    academy_chapters = (
+        ACADEMY_CHAPTERS_V1_V2
+        + ACADEMY_CHAPTERS_V3_V4
+        + ACADEMY_CHAPTERS_V5
+        + ACADEMY_CHAPTERS_V6
+    )
 
     db_payload = {
         "meta": {
-            "version": "5.0",
+            "version": "6.0",
             "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "totalItems": len(unified),
             "totalModules": len(MODULES),
@@ -322,7 +345,7 @@ def main():
 
     with open(JSON_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(db_payload, f, ensure_ascii=False, indent=2)
-    print(f"[JSON v5.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
+    print(f"[JSON v6.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

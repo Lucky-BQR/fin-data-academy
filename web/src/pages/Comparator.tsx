@@ -82,7 +82,7 @@ export const Comparator: React.FC<ComparatorProps> = ({
               同屏多标的横向对比台（最多 4 列并行拆解）
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              专治“名字极像但底层规则天差地别”的数据盲区，支持从 8 组经典易混预设一键加载，或自由添加全库 {db.meta.totalItems} 条任意标的。
+              专治“名字极像但底层规则天差地别”的数据盲区，支持从 {db.comparePresets.length} 组经典易混预设一键加载，或自由添加全库 {db.meta.totalItems} 条任意标的。
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -97,7 +97,7 @@ export const Comparator: React.FC<ComparatorProps> = ({
           </div>
         </div>
 
-        {/* 8组高频易混预设卡片 */}
+        {/* 高频易混预设卡片 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {db.comparePresets.map((p) => (
             <button

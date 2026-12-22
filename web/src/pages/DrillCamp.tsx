@@ -127,10 +127,10 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-emerald-500" />
-            Anki SM-2 记忆闪卡 & 100 题实战盲测营
+            Anki SM-2 记忆闪卡 & {db.quizBank.length} 题实战盲测营
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            v3.0 升级：新增 20 道真实盘面快照诊断题 + 完整 SM-2 艾宾浩斯间隔重复调度引擎 + 全量错题本。
+            v{db.meta.version} 殿堂题库：内含 {snapshotCount} 道真实盘面与配置诊断题 + 完整 SM-2 艾宾浩斯间隔重复调度引擎 + 全量错题本。
           </p>
         </div>
 
@@ -144,7 +144,7 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">百题盲测 ({solvedQuizIds.length}/{db.quizBank.length})</span>
+            <span className="truncate">真题盲测 ({solvedQuizIds.length}/{db.quizBank.length})</span>
           </button>
           <button
             onClick={() => setMode('flashcard')}
@@ -195,7 +195,7 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
                 }}
                 className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1.5 text-xs focus:outline-none"
               >
-                <option value="all">全库 100 道盲测真题</option>
+                <option value="all">全库 {db.quizBank.length} 道盲测真题</option>
                 <option value="snapshot">★ 盘面快照实战诊断 ({snapshotCount} 题)</option>
                 <option value="wrong">我的错题本 ({wrongQuizIds.length} 题)</option>
                 {db.modules.map((m) => (
@@ -236,7 +236,7 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
             <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 py-16 text-center text-sm text-slate-500">
               {quizFilter === 'wrong'
                 ? '太棒了！你的错题本目前是空的，可以切回全库或盘面快照专场继续刷题。'
-                : '该专题暂无专项题目，请切换“全库 100 道真题”或“盘面快照专场”。'}
+                : `该专题暂无专项题目，请切换“全库 ${db.quizBank.length} 道真题”或“盘面快照专场”。`}
             </div>
           ) : (
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-6 shadow-sm space-y-5">

@@ -165,13 +165,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 border border-blue-400/30 px-2.5 sm:px-3 py-0.5 text-[11px] sm:text-xs font-medium text-blue-300 mb-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span className="truncate">FinData Terminal v{db.meta.version} · 4卷16篇 + 579条机构数据</span>
+              <span className="truncate">
+                FinData Terminal v{db.meta.version} · {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size}卷{db.academyChapters?.length || 24}篇 + {db.meta.totalItems}条机构数据
+              </span>
             </div>
             <h1 className="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
               经济学、金融学与全球资本运行 · 个人全景学习主阵地
             </h1>
             <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
-              集成 4 大书卷 {db.academyChapters?.length || 16} 篇沉浸式深度专著、5 大图层离线世界作战地图、{db.meta.totalModules} 大硬核专题 {db.meta.totalItems} 条机构数据、88 枢纽知识星系图、多腿期权与凯利实验室及 {db.meta.totalQuizzes} 道真题，随时离线慢读深研。
+              集成 {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size} 大书卷 {db.academyChapters?.length || 24} 篇沉浸式深度专著、5 大图层离线世界作战地图、{db.meta.totalModules} 大硬核专题 {db.meta.totalItems} 条机构数据、88 枢纽知识星系图、多腿期权与凯利实验室及 {db.meta.totalQuizzes} 道真题，随时离线慢读深研。
             </p>
           </div>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 shrink-0">
@@ -211,7 +213,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <span className="font-mono text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
               {stats.total}
             </span>
-            <span className="text-xs text-emerald-500 font-medium">+235% vs v1旧版</span>
+            <span className="text-xs text-emerald-500 font-medium">+270% vs v1旧版</span>
           </div>
           <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             覆盖 {db.meta.totalModules} 大硬核金融专题模块
@@ -260,7 +262,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>100 题盲测与盘面诊断进度</span>
+            <span>{db.meta.totalQuizzes} 题盲测与盘面诊断进度</span>
             <Trophy className="w-4 h-4 text-purple-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
@@ -273,7 +275,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             onClick={() => onNavigateTab('drill')}
             className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
           >
-            挑战 20 道盘面快照诊断题 <ArrowUpRight className="w-3.5 h-3.5" />
+            挑战 {db.quizBank.filter((q) => q.module === 'snapshot').length} 道实战诊断题 <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -289,10 +291,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {db.meta.totalModules} 大核心专题数据规模与个人掌握分布
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              实战进阶底座：行业高频 KPI ({db.modules.find((m) => m.id === 'industry_kpis')?.count ?? 37}) · 金融史极端危机复盘 ({db.modules.find((m) => m.id === 'crisis_history')?.count ?? 20}) · 财报排雷与策略 ({db.modules.find((m) => m.id === 'finance_strategies')?.count ?? 36}) · 全球20经济体 ({db.modules.find((m) => m.id === 'global_economies')?.count ?? 20})
+              实战进阶底座：行业KPI ({db.modules.find((m) => m.id === 'industry_kpis')?.count ?? 37}) · 金融危机 ({db.modules.find((m) => m.id === 'crisis_history')?.count ?? 20}) · 财报策略 ({db.modules.find((m) => m.id === 'finance_strategies')?.count ?? 36}) · 20经济体 ({db.modules.find((m) => m.id === 'global_economies')?.count ?? 20}) · 机构玩家 ({db.modules.find((m) => m.id === 'institutional_players')?.count ?? 30}) · 经济模型 ({db.modules.find((m) => m.id === 'corp_econ_models')?.count ?? 32})
             </p>
           </div>
-          <EChartBox option={moduleBarOption} height={410} />
+          <EChartBox option={moduleBarOption} height={455} />
         </div>
 
         <div className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-5 shadow-sm flex flex-col justify-between">
@@ -327,8 +329,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             tab: 'academy' as NavTab,
             icon: BookOpen,
             color: 'text-purple-500',
-            title: `深度学院 · 4卷 ${db.academyChapters?.length || 16} 篇金融大典`,
-            desc: '系统涵盖现代货币银行、国际收支循环、四周期与化债、债市微操、GEX微观结构、大国金融史、DCF估值与量化回测！',
+            title: `深度学院 · ${new Set((db.academyChapters || []).map((c) => c.volumeCode)).size}卷 ${db.academyChapters?.length || 24} 篇金融大典`,
+            desc: '涵盖现代货币与国际收支、微观博弈与宏观五大流派、30类机构对手盘、公司金融运作、大类资产配置、跨境税务与风控工程！',
           },
           {
             tab: 'atlas' as NavTab,
@@ -342,14 +344,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
             icon: GitCompare,
             color: 'text-cyan-500',
             title: '同屏横向对比台',
-            desc: '8组高频易混预设一键载入：中证1000 vs 国证1000、沪深300 vs A500、ETF期权 vs 股指期权。',
+            desc: `${db.comparePresets.length}组高频易混预设一键载入：宽基、期权、黄金工具、中美机构玩家硬约束与经济学经典定律同屏拆解。`,
           },
           {
             tab: 'sandbox' as NavTab,
             icon: Compass,
             color: 'text-amber-500',
             title: '宏观沙盘 & 知识星系图',
-            desc: '8大宏观冲击推演 + 6条实体产业链 + 88 枢纽 ECharts 跨资产交互星系网络图。',
+            desc: `${db.macroScenarios.length}大宏观冲击推演 + ${db.industryChains.length}条实体产业链(含AI芯片/电网/创新药) + 88枢纽 ECharts 跨资产交互星系图。`,
           },
           {
             tab: 'lab' as NavTab,
@@ -362,8 +364,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             tab: 'drill' as NavTab,
             icon: GraduationCap,
             color: 'text-emerald-500',
-            title: 'SM-2 闪卡 & 100 题库',
-            desc: 'Anki 间隔重复记忆调度 + 100 道机构级真题（含 20 道真实盘面快照诊断专场）。',
+            title: `SM-2 闪卡 & ${db.meta.totalQuizzes} 题库`,
+            desc: `Anki 间隔重复记忆调度 + ${db.meta.totalQuizzes} 道机构级真题（含 ${db.quizBank.filter((q) => q.module === 'snapshot').length} 道真实盘面与配置诊断专场）。`,
           },
         ].map((card) => (
           <button

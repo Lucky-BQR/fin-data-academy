@@ -6,7 +6,7 @@
 
 from typing import List, Dict, Any
 
-# 16 大核心模块定义（按学习逻辑与跨资产自上而下顺序排列）
+# 18 大核心模块定义（按学习逻辑与跨资产自上而下顺序排列）
 MODULES: List[Dict[str, Any]] = [
     {
         "id": "macro",
@@ -358,6 +358,49 @@ MODULES: List[Dict[str, Any]] = [
             ("level", "难度", 9),
         ],
     },
+    {
+        "id": "institutional_players",
+        "sheet_name": "17_全球机构玩家与资金行为图谱",
+        "short_name": "机构资金图谱",
+        "title": "全球与中国二级市场 30 类核心机构玩家、负债久期、制度约束与博弈行为图谱",
+        "subtitle": "穿透K线背后的真实对手盘：系统拆解主权基金、被动ETF巨头、多策略Pod Shop、风险平价/CTA、企业回购、中国汇金、险资OCI、公募考核、理财赎回与量化踩踏机制",
+        "group": "实战进阶底座",
+        "color": "#7C3AED",
+        "columns": [
+            ("id_num", "序号", 7),
+            ("category", "资金阵营", 18),
+            ("name", "机构/资金类型名称", 26),
+            ("code", "核心简称/代表机构", 22),
+            ("funding_source", "资金来源与负债久期", 28),
+            ("kpi_constraint", "考核周期与刚性制度约束", 32),
+            ("trading_pattern", "典型建仓调仓与盘面冲击行为", 36),
+            ("key_signals", "可观测的高频追踪数据锚", 30),
+            ("mapped_assets", "主战场市场与偏好资产", 26),
+            ("pitfall", "资金踩踏红线与认知盲区", 42),
+            ("level", "难度", 9),
+        ],
+    },
+    {
+        "id": "corp_econ_models",
+        "sheet_name": "18_公司金融与经济学核心模型库",
+        "short_name": "经济与公司金融",
+        "title": "宏观/微观经济学 16 大经典定律 + 公司金融与一级至二级资本运作 16 大核心机制",
+        "subtitle": "把抽象教科书变成二级市场定价武器：覆盖泰勒规则、自然利率r*、明斯基时刻、莱特定律、博弈论，以及绿鞋IPO、回购注销、转债博弈、并购商誉、LBO、ABS/CLO与清偿顺位",
+        "group": "实战进阶底座",
+        "color": "#059669",
+        "columns": [
+            ("id_num", "序号", 7),
+            ("category", "学科与维度", 18),
+            ("name", "定律/模型/运作名称", 26),
+            ("code", "英文官方名/简称", 24),
+            ("formula", "核心公式或运行机理", 36),
+            ("real_world_case", "全球/中国二级市场经典映射", 34),
+            ("trading_meaning", "对估值定价与决策的直接含义", 34),
+            ("boundary_cond", "适用边界与失效前置条件", 30),
+            ("pitfall", "常见误用陷阱与机构排雷铁律", 42),
+            ("level", "难度", 9),
+        ],
+    },
 ]
 
 # 权威免费数据源导航（供 Excel 仪表盘和网站驾驶舱共用）
@@ -374,4 +417,8 @@ OFFICIAL_DATA_SOURCES: List[Dict[str, str]] = [
     {"name": "上海证券交易所期权投教专区", "url": "https://www.sse.com.cn/assortment/options/", "category": "期权数据", "desc": "50/300/500/科创50 ETF期权合约清单、波动率指数参考与官方从零到高阶系统化教材"},
     {"name": "CFTC 美国商品期货交易委员会", "url": "https://www.cftc.gov/MarketReports/CommitmentofTraders/index.htm", "category": "资金与仓位", "desc": "每周五发布COT持仓报告，公开黄金、原油、美债、外汇与股指期货商业套保与对冲基金净多空持仓"},
     {"name": "理杏仁 / 集思录 / TradingView", "url": "https://www.jisilu.cn", "category": "实战数据工具", "desc": "个人投资者高频查全市场指数PE/PB分位、ERP股债性价比、ETF溢折价、可转债双低与全球实时K线的常用利器"},
+    {"name": "SEC EDGAR 美国证监会财报库", "url": "https://www.sec.gov/edgar/searchedgar/companysearch", "category": "美股一手财报", "desc": "全球最透明的免费法定披露库：原汁原味查美股 10-K/10-Q 财报、13F 顶级对冲基金持仓、8-K 重大事项与高管 Form 4 增减持"},
+    {"name": "巨潮资讯网 (CNINFO)", "url": "http://www.cninfo.com.cn", "category": "A股法定披露", "desc": "中国证监会指定上市公司信息披露官方网站：第一时间查A股年报/季报、机构调研纪要、定增/回购/可转债下修强赎及大股东减持原件"},
+    {"name": "国际清算银行 (BIS) 统计门户", "url": "https://data.bis.org", "category": "跨境全球流动性", "desc": "央行的央行！独家免费提供全球跨境银行信贷、离岸美元融资规模、各国实际有效汇率(REER)与私人部门宏观杠杆率权威序列"},
+    {"name": "美联储 H.4.1 周度资产负债表", "url": "https://www.federalreserve.gov/releases/h41/", "category": "美元流动性阀门", "desc": "每周四美东16:30发布，机构必读：精准追踪美联储总资产、国债/MBS缩表进度、TGA账户余额、ON RRP与银行准备金周度变化"},
 ]

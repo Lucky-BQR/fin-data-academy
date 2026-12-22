@@ -147,7 +147,7 @@ export const MacroSandbox: React.FC<MacroSandboxProps> = ({ theme, onSelectItem 
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
-            宏观场景沙盘 (8)
+            宏观场景沙盘 ({db.macroScenarios.length})
           </button>
           <button
             onClick={() => setSubTab('chains')}
@@ -158,7 +158,7 @@ export const MacroSandbox: React.FC<MacroSandboxProps> = ({ theme, onSelectItem 
             }`}
           >
             <GitBranch className="w-3.5 h-3.5" />
-            产业链→ETF (6)
+            产业链→ETF ({db.industryChains.length})
           </button>
           <button
             onClick={() => setSubTab('galaxy')}

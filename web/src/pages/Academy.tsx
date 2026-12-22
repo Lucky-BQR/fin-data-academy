@@ -162,7 +162,7 @@ export const Academy: React.FC<AcademyProps> = ({
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="全文检索 16 篇关键词（如 欧洲美元 / DCF / GEX）..."
+          placeholder={`全文检索 ${chapters.length} 篇关键词（如 欧洲美元 / FVOCI / 泰勒规则 / 杠铃）...`}
           className="w-full rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#080D18] pl-8 pr-3 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
         />
       </div>
@@ -177,7 +177,7 @@ export const Academy: React.FC<AcademyProps> = ({
               : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
           }`}
         >
-          全 4 卷 ({chapters.length})
+          全 {volumes.length} 卷 ({chapters.length})
         </button>
         {volumes.map((v) => (
           <button
@@ -289,13 +289,13 @@ export const Academy: React.FC<AcademyProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/20 border border-purple-400/30 px-2.5 py-0.5 text-[10.5px] sm:text-[11px] font-semibold text-purple-200 mb-1.5 sm:mb-2">
               <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              4 大书卷 · {chapters.length} 篇深度金融与经济学专著
+              {volumes.length} 大书卷 · {chapters.length} 篇深度金融与经济学专著
             </div>
             <h1 className="text-lg sm:text-2xl font-bold tracking-tight">
               深度学院 · 经济学、金融学与全球资本运行书房
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed hidden sm:block">
-              从全球宏观水龙头、指数/衍生品硬参数与行业 KPI，下潜至美债拍卖与做市商微观结构，直抵现代货币创造、国际收支循环、四周期化债、金融史、DCF 估值建模与量化回测——随时慢慢精读，文中所有代码一键穿透 579 条全库档案。
+              覆盖全球数据底座、交易台微观结构、现代货币与国际收支、大国金融史、DCF估值与量化回测、微观博弈与宏观五大流派、30类机构对手盘、公司金融运作、大类资产配置与风控工程——文中所有代码一键穿透 {db.meta.totalItems} 条全库档案。
             </p>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
@@ -316,7 +316,7 @@ export const Academy: React.FC<AcademyProps> = ({
               </div>
             </div>
             <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2 text-center hidden sm:block">
-              <div className="text-[10px] text-slate-300">全 4 卷精读体量</div>
+              <div className="text-[10px] text-slate-300">全 {volumes.length} 卷精读体量</div>
               <div className="mt-0.5 font-mono text-lg font-bold text-amber-300 tabular-nums">
                 ~{Math.round((totalMinutes / 60) * 10) / 10}h
               </div>
@@ -372,7 +372,7 @@ export const Academy: React.FC<AcademyProps> = ({
             <div className="flex items-center justify-between px-4 pb-2.5 border-b border-slate-200 dark:border-slate-800">
               <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-purple-500" />
-                深度学院全 4 卷书卷目录 ({readChapters.length}/{chapters.length} 已精读)
+                深度学院全 {volumes.length} 卷书卷目录 ({readChapters.length}/{chapters.length} 已精读)
               </div>
               <button
                 onClick={() => setMobileCatalogOpen(false)}
@@ -631,7 +631,7 @@ export const Academy: React.FC<AcademyProps> = ({
               <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090F1D] p-4 space-y-2.5">
                 <div className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                   <ExternalLink className="w-3.5 h-3.5 text-blue-500" />
-                  一键穿透本篇关联的 579 条全库硬核档案（点击即滑出右侧详情抽屉）
+                  一键穿透本篇关联的 {db.meta.totalItems} 条全库硬核档案（点击即滑出详情抽屉）
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {current.relatedCodes.map((code) => (
@@ -678,7 +678,7 @@ export const Academy: React.FC<AcademyProps> = ({
                 </div>
                 <ol className="space-y-2 list-decimal list-inside text-xs sm:text-[13.5px] text-slate-700 dark:text-slate-200 leading-relaxed">
                   {current.selfCheck.map((q, qi) => (
-                    <li key={qi}>{q}</li>
+                    <li key={qi}>{renderInlineRichText(q)}</li>
                   ))}
                 </ol>
               </section>
