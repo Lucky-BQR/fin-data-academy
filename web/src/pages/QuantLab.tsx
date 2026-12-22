@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Calculator,
   Sliders,
@@ -9,9 +9,17 @@ import {
   Plus,
   Trash2,
   Gauge,
+  FileSpreadsheet,
+  Activity,
+  Umbrella,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
+import {
+  DcfValuationEngine,
+  YieldCurveEngine,
+  PortfolioStressEngine,
+} from '../components/QuantLabV8Engines';
 import {
   OPTION_STRATEGIES,
   buildPresetLegs,
@@ -24,15 +32,29 @@ import {
   type CustomOptionLeg,
 } from '../utils/financeMath';
 
+export type LabTab =
+  | 'options'
+  | 'futures'
+  | 'basis_parity'
+  | 'bond_erp'
+  | 'corr_kelly'
+  | 'fi_quant_v7'
+  | 'dcf_v8'
+  | 'yield_curve_v8'
+  | 'stress_dca_v8';
+
 interface QuantLabProps {
   theme: 'dark' | 'light';
+  initialLabTab?: LabTab;
 }
 
-type LabTab = 'options' | 'futures' | 'basis_parity' | 'bond_erp' | 'corr_kelly' | 'fi_quant_v7';
-
-export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
+export const QuantLab: React.FC<QuantLabProps> = ({ theme, initialLabTab }) => {
   const isDark = theme === 'dark';
-  const [activeTab, setActiveTab] = useState<LabTab>('options');
+  const [activeTab, setActiveTab] = useState<LabTab>(initialLabTab || 'options');
+
+  useEffect(() => {
+    if (initialLabTab) setActiveTab(initialLabTab);
+  }, [initialLabTab]);
 
   // ==================== 1. 期权 BSM + 自定义多腿 + IV Crush 沙盘状态 ====================
   const [strategy, setStrategy] = useState<StrategyId>('long_call');
@@ -441,7 +463,7 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
             金融数据量化与机制计算实验室
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            六大核心引擎：多腿期权+IV Crush、52期货风控、基差内外盘、久期ERP、相关性与凯利、以及固收DV01凸性与Grinold IR/肥尾CVaR精算台。
+            九大机构交互精算引擎：期权多腿/IV Crush、52期货风控、基差内外盘、久期ERP、相关性与凯利、固收DV01/IR/肥尾CVaR、DCF估值建模、中美收益率曲线与全天候危机压力测试。
           </p>
         </div>
 
@@ -453,7 +475,10 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
               ['basis_parity', '基差 & 内外盘', Scale],
               ['bond_erp', '久期 & ERP', TrendingUp],
               ['corr_kelly', '相关性 · 费率 · 凯利', Grid],
-              ['fi_quant_v7', '固收DV01 · IR · 肥尾CVaR (v7)', Gauge],
+              ['fi_quant_v7', 'DV01 · IR · 肥尾CVaR', Gauge],
+              ['dcf_v8', 'DCF三张表估值台', FileSpreadsheet],
+              ['yield_curve_v8', '中美曲线 & 骑乘推演', Activity],
+              ['stress_dca_v8', '全天候定投 & 危机压测', Umbrella],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -1412,6 +1437,15 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
           </div>
         </div>
       )}
+
+      {/* ==================== TAB 7: v8.0 DCF 三张表自由现金流估值建模台 ==================== */}
+      {activeTab === 'dcf_v8' && <DcfValuationEngine theme={theme} />}
+
+      {/* ==================== TAB 8: v8.0 中美收益率曲线、倒挂与骑乘推演台 ==================== */}
+      {activeTab === 'yield_curve_v8' && <YieldCurveEngine theme={theme} />}
+
+      {/* ==================== TAB 9: v8.0 全天候定投复利 & 四大极端危机压力测试器 ==================== */}
+      {activeTab === 'stress_dca_v8' && <PortfolioStressEngine theme={theme} />}
     </div>
   );
 };

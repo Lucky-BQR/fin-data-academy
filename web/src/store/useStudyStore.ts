@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import type { StudyStatus, Sm2CardState, Sm2Rating } from '../types';
+import type { StudyStatus, Sm2CardState, Sm2Rating, ReviewLogEntry } from '../types';
 import { db, itemByUid } from '../data/db';
 
 const STORAGE_KEY = 'fin_data_academy_v3_state';
@@ -17,6 +17,7 @@ export interface PersistedStudyState {
   solvedQuizIds: string[];
   readChapters: string[];
   chapterNotes: Record<string, string>;
+  reviewLogs: ReviewLogEntry[];
 }
 
 const DEFAULT_STATE: PersistedStudyState = {
@@ -30,6 +31,7 @@ const DEFAULT_STATE: PersistedStudyState = {
   solvedQuizIds: [],
   readChapters: [],
   chapterNotes: {},
+  reviewLogs: [],
 };
 
 function loadInitial(): PersistedStudyState {
@@ -236,6 +238,34 @@ export function useStudyStore() {
     });
   }, []);
 
+  const addReviewLog = useCallback((entry: Omit<ReviewLogEntry, 'id' | 'createdAt'>) => {
+    const newEntry: ReviewLogEntry = {
+      ...entry,
+      id: `rev_${Date.now()}`,
+      createdAt: new Date().toLocaleString('zh-CN'),
+    };
+    setState((prev) => ({
+      ...prev,
+      reviewLogs: [newEntry, ...(prev.reviewLogs || [])],
+    }));
+  }, []);
+
+  const updateReviewRetro = useCallback((id: string, retroVerdict: string) => {
+    setState((prev) => ({
+      ...prev,
+      reviewLogs: (prev.reviewLogs || []).map((r) =>
+        r.id === id ? { ...r, retroVerdict } : r
+      ),
+    }));
+  }, []);
+
+  const deleteReviewLog = useCallback((id: string) => {
+    setState((prev) => ({
+      ...prev,
+      reviewLogs: (prev.reviewLogs || []).filter((r) => r.id !== id),
+    }));
+  }, []);
+
   const exportBackupJson = useCallback(() => {
     return JSON.stringify(
       {
@@ -325,6 +355,25 @@ export function useStudyStore() {
         lines.push('');
       }
     }
+
+    const logs = state.reviewLogs || [];
+    if (logs.length > 0) {
+      lines.push(`## 五、个人周期复盘与五维宏观档案 (${logs.length} 期)`);
+      for (const lg of logs) {
+        lines.push(`### [${lg.cycleType}] ${lg.periodLabel} (${lg.createdAt})`);
+        lines.push(`- **宏观象限判断**：${lg.macroRegime}`);
+        lines.push(
+          `- **五维背离红绿灯**：信用(${lg.radarSignals.credit}) · 曲线(${lg.radarSignals.curve}) · 商品(${lg.radarSignals.commodity}) · 宽度(${lg.radarSignals.breadth}) · 情绪(${lg.radarSignals.sentiment})`
+        );
+        if (lg.waterValveNote) lines.push(`- **水龙头快照**：${lg.waterValveNote}`);
+        if (lg.coreThesis) lines.push(`- **核心研判与学习收获**：${lg.coreThesis}`);
+        if (lg.falsifiableKpis) lines.push(`- **可证伪客观 KPI**：${lg.falsifiableKpis}`);
+        if (lg.biasChecked.length > 0) lines.push(`- **行为偏差自省**：${lg.biasChecked.join(' / ')}`);
+        if (lg.actionPlan) lines.push(`- **下周期行动计划**：${lg.actionPlan}`);
+        if (lg.retroVerdict) lines.push(`- **事后回看验证**：${lg.retroVerdict}`);
+        lines.push('');
+      }
+    }
     return lines.join('\n');
   }, [state]);
 
@@ -348,6 +397,9 @@ export function useStudyStore() {
     recordQuizResult,
     toggleChapterRead,
     setChapterNote,
+    addReviewLog,
+    updateReviewRetro,
+    deleteReviewLog,
     exportBackupJson,
     importBackupJson,
     exportMarkdownHandbook,

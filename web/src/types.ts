@@ -1,6 +1,29 @@
 export type StudyStatus = 'unlearned' | 'familiar' | 'mastered';
-export type NavTab = 'dashboard' | 'atlas' | 'academy' | 'explorer' | 'comparator' | 'sandbox' | 'lab' | 'drill';
+export type NavTab = 'dashboard' | 'atlas' | 'academy' | 'explorer' | 'comparator' | 'sandbox' | 'lab' | 'drill' | 'review';
 export type Sm2Rating = 'again' | 'hard' | 'good' | 'easy';
+
+export type RadarSignalLevel = 'green' | 'neutral' | 'red';
+
+export interface ReviewLogEntry {
+  id: string;
+  periodLabel: string; // 如 "2026-12 月度宏观与学习复盘"
+  cycleType: '周度复盘' | '月度复盘' | '季/年度复盘' | '事件专题复盘';
+  createdAt: string;
+  macroRegime: string; // 如 "低利率资产荒" / "软着陆宽松" / "再通胀/滞胀" / "衰退防御"
+  radarSignals: {
+    credit: RadarSignalLevel; // HY OAS 信用利差
+    curve: RadarSignalLevel; // 2s10s 收益率曲线
+    commodity: RadarSignalLevel; // 铜金比 & 商品期限结构
+    breadth: RadarSignalLevel; // 市场宽度 & ERP / AH溢价
+    sentiment: RadarSignalLevel; // COT / 新发基金 / 回购情绪
+  };
+  waterValveNote: string; // 全球中美水龙头快照记录
+  coreThesis: string; // 本期核心研判与主要学习收获
+  falsifiableKpis: string; // 2个未来可证伪的客观验证KPI
+  biasChecked: string[]; // 本期行为偏差自省
+  actionPlan: string; // 下一周期学习/演练/观察行动清单
+  retroVerdict?: string; // 几个月后回看验证：当初看对/看错了什么？
+}
 
 export interface Sm2CardState {
   repetitions: number;

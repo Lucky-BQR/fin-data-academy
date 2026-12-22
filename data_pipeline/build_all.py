@@ -259,7 +259,7 @@ def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[st
     )
     assert len(academy_chapters) == 32, f"深度学院期望32篇，当前为{len(academy_chapters)}"
     ch_ids = set()
-    valid_tabs = {"dashboard", "academy", "atlas", "explorer", "comparator", "sandbox", "lab", "drill"}
+    valid_tabs = {"dashboard", "academy", "atlas", "explorer", "comparator", "sandbox", "lab", "drill", "review"}
     for ch in academy_chapters:
         assert ch["id"] not in ch_ids, f"重复篇章 ID: {ch['id']}"
         ch_ids.add(ch["id"])
@@ -336,7 +336,7 @@ def main():
 
     db_payload = {
         "meta": {
-            "version": "7.0",
+            "version": "8.0",
             "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "totalItems": len(unified),
             "totalModules": len(MODULES),

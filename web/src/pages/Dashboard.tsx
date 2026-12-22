@@ -12,6 +12,7 @@ import {
   Calculator,
   GitCompare,
   GraduationCap,
+  ClipboardCheck,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
@@ -173,16 +174,23 @@ export const Dashboard: React.FC<DashboardProps> = ({
               经济学、金融学与全球资本运行 · 个人全景学习主阵地
             </h1>
             <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
-              集成 {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size} 大书卷 {db.academyChapters?.length || 24} 篇沉浸式深度专著、5 大图层离线世界作战地图、{db.meta.totalModules} 大硬核专题 {db.meta.totalItems} 条机构数据、88 枢纽知识星系图、多腿期权与凯利实验室及 {db.meta.totalQuizzes} 道真题，随时离线慢读深研。
+              集成 {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size} 大书卷 {db.academyChapters?.length || 32} 篇深度专著、4 阶系统通关路线与五维周期复盘作战室、5 大图层世界作战地图、{db.meta.totalModules} 专题 {db.meta.totalItems} 条机构数据、9 大交互精算引擎及 {db.meta.totalQuizzes} 道真题。
             </p>
           </div>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 shrink-0">
+            <button
+              onClick={() => onNavigateTab('review')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
+            >
+              <ClipboardCheck className="w-4 h-4 shrink-0" />
+              路线与复盘室
+            </button>
             <button
               onClick={() => onNavigateTab('academy')}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
             >
               <BookOpen className="w-4 h-4 shrink-0" />
-              深度学院 ({readChaptersCount}/{db.academyChapters?.length || 16})
+              深度学院 ({readChaptersCount}/{db.academyChapters?.length || 32})
             </button>
             <button
               onClick={() => onNavigateTab('atlas')}
@@ -193,7 +201,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
             <button
               onClick={() => onNavigateTab('explorer')}
-              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
             >
               <Database className="w-4 h-4 text-cyan-300 shrink-0" />
               全库百科 ({db.meta.totalItems})
@@ -357,8 +365,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             tab: 'lab' as NavTab,
             icon: Calculator,
             color: 'text-indigo-500',
-            title: '六大机构量化精算实验室',
-            desc: '多腿期权+IV Crush、52期货风控、8×8相关性热力图、凯利算盘，以及新增固收DV01/正凸性曲线与Grinold IR/肥尾CVaR引擎。',
+            title: '九大机构量化精算实验室 (v8)',
+            desc: '期权多腿/IV Crush、52期货风控、8×8相关性、DV01/IR/肥尾CVaR，及全新 DCF三张表估值、中美曲线骑乘与全天候危机压测！',
           },
           {
             tab: 'drill' as NavTab,

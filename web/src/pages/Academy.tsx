@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   BookOpen,
   CheckCircle2,
@@ -24,6 +24,7 @@ import { db, findItemByRelatedCode } from '../data/db';
 import type { DataItem, NavTab, AcademyChapter } from '../types';
 
 interface AcademyProps {
+  initialChapterId?: string;
   readChapters: string[];
   chapterNotes: Record<string, string>;
   onToggleChapterRead: (chapterId: string) => void;
@@ -76,6 +77,7 @@ const FONT_SIZE_MAP = {
 };
 
 export const Academy: React.FC<AcademyProps> = ({
+  initialChapterId,
   readChapters,
   chapterNotes,
   onToggleChapterRead,
@@ -84,12 +86,16 @@ export const Academy: React.FC<AcademyProps> = ({
   onNavigateTab,
 }) => {
   const chapters = db.academyChapters || [];
-  const [activeId, setActiveId] = useState<string>(chapters[0]?.id || 'ch01');
+  const [activeId, setActiveId] = useState<string>(initialChapterId || chapters[0]?.id || 'ch01');
   const [query, setQuery] = useState('');
   const [volumeFilter, setVolumeFilter] = useState<string>('ALL');
   const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
   const [mobileCatalogOpen, setMobileCatalogOpen] = useState(false);
   const readerTopRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialChapterId) setActiveId(initialChapterId);
+  }, [initialChapterId]);
 
   const volumes = useMemo(() => {
     const map = new Map<string, { code: string; name: string; color: string; items: AcademyChapter[] }>();

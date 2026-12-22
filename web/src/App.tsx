@@ -16,33 +16,36 @@ import {
   Terminal,
   HardDriveDownload,
   RotateCcw,
+  ClipboardCheck,
 } from 'lucide-react';
 import { db } from './data/db';
 import { useStudyStore } from './store/useStudyStore';
 import type { DataItem, NavTab } from './types';
 import { Dashboard } from './pages/Dashboard';
+import { StudyReviewHub } from './pages/StudyReviewHub';
 import { Academy } from './pages/Academy';
 import { GlobalAtlas } from './pages/GlobalAtlas';
 import { Explorer } from './pages/Explorer';
 import { Comparator } from './pages/Comparator';
 import { MacroSandbox } from './pages/MacroSandbox';
-import { QuantLab } from './pages/QuantLab';
+import { QuantLab, type LabTab } from './pages/QuantLab';
 import { DrillCamp } from './pages/DrillCamp';
 import { DetailDrawer } from './components/DetailDrawer';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { MarketPulseBar } from './components/MarketPulseBar';
 import { BackupModal } from './components/BackupModal';
 
-const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 6;
+const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 8;
 
 const NAV_ITEMS: { id: NavTab; label: string; sub: string; icon: React.ElementType }[] = [
   { id: 'dashboard', label: '全景驾驶舱', sub: '24h交易钟 · 进度', icon: LayoutDashboard },
-  { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 24}篇专著`, icon: BookOpen },
+  { id: 'review', label: '学习路线与复盘', sub: '4阶路线 · 五维日志', icon: ClipboardCheck },
+  { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 32}篇专著`, icon: BookOpen },
   { id: 'atlas', label: '全球作战地图', sub: '5大图层 · 20经济体', icon: Globe2 },
   { id: 'explorer', label: '全市场数据百科', sub: `${db.meta.totalModules}模块 ${db.meta.totalItems}条`, icon: Database },
   { id: 'comparator', label: '横向对比台', sub: `${db.comparePresets.length}组同屏破盲区`, icon: GitCompare },
   { id: 'sandbox', label: '宏观与星系图', sub: `${db.macroScenarios.length}情景 · ${db.industryChains.length}条链`, icon: Compass },
-  { id: 'lab', label: '量化计算实验室', sub: '期权/期货/相关性', icon: Calculator },
+  { id: 'lab', label: '量化精算实验室', sub: '9大交互引擎(含DCF)', icon: Calculator },
   { id: 'drill', label: 'SM-2闪卡与题库', sub: `${db.meta.totalQuizzes}题 + 间隔复习`, icon: GraduationCap },
 ];
 
@@ -60,6 +63,9 @@ export function App() {
     recordQuizResult,
     toggleChapterRead,
     setChapterNote,
+    addReviewLog,
+    updateReviewRetro,
+    deleteReviewLog,
     exportBackupJson,
     importBackupJson,
     exportMarkdownHandbook,
@@ -69,6 +75,8 @@ export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [selectedModule, setSelectedModule] = useState<string>('all');
   const [levelFilter, setLevelFilter] = useState<string>('all');
+  const [targetChapterId, setTargetChapterId] = useState<string | undefined>(undefined);
+  const [targetLabTab, setTargetLabTab] = useState<LabTab | undefined>(undefined);
   const [detailItem, setDetailItem] = useState<DataItem | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -102,6 +110,18 @@ export function App() {
     setSelectedModule(modId);
     setLevelFilter(lv);
     setActiveTab('explorer');
+    setMobileMenuOpen(false);
+  };
+
+  const handleNavigateChapter = (chapterId: string) => {
+    setTargetChapterId(chapterId);
+    setActiveTab('academy');
+    setMobileMenuOpen(false);
+  };
+
+  const handleNavigateLab = (labTab: LabTab) => {
+    setTargetLabTab(labTab);
+    setActiveTab('lab');
     setMobileMenuOpen(false);
   };
 
@@ -320,8 +340,31 @@ export function App() {
             />
           )}
 
+          {activeTab === 'review' && (
+            <StudyReviewHub
+              statuses={state.statuses}
+              bookmarks={state.bookmarks}
+              notes={state.notes}
+              readChapters={state.readChapters}
+              chapterNotes={state.chapterNotes}
+              wrongQuizIds={state.wrongQuizIds}
+              solvedQuizIds={state.solvedQuizIds}
+              reviewLogs={state.reviewLogs || []}
+              onAddReviewLog={addReviewLog}
+              onUpdateReviewRetro={updateReviewRetro}
+              onDeleteReviewLog={deleteReviewLog}
+              onNavigateTab={(t) => setActiveTab(t)}
+              onNavigateModule={(mid) => handleNavigateModule(mid)}
+              onNavigateChapter={handleNavigateChapter}
+              onNavigateLab={handleNavigateLab}
+              onSelectItem={(it) => setDetailItem(it)}
+              onOpenBackup={() => setBackupOpen(true)}
+            />
+          )}
+
           {activeTab === 'academy' && (
             <Academy
+              initialChapterId={targetChapterId}
               readChapters={state.readChapters}
               chapterNotes={state.chapterNotes}
               onToggleChapterRead={toggleChapterRead}
@@ -364,7 +407,7 @@ export function App() {
             <MacroSandbox theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
           )}
 
-          {activeTab === 'lab' && <QuantLab theme={state.theme} />}
+          {activeTab === 'lab' && <QuantLab theme={state.theme} initialLabTab={targetLabTab} />}
 
           {activeTab === 'drill' && (
             <DrillCamp
@@ -388,8 +431,8 @@ export function App() {
         <div className="grid grid-cols-5 h-14 max-w-lg mx-auto">
           {(
             [
-              { id: 'dashboard', label: '驾驶舱', icon: LayoutDashboard },
               { id: 'academy', label: '学院', icon: BookOpen },
+              { id: 'review', label: '复盘', icon: ClipboardCheck },
               { id: 'atlas', label: '地图', icon: Globe2 },
               { id: 'explorer', label: '百科', icon: Database },
             ] as const
@@ -417,16 +460,16 @@ export function App() {
             );
           })}
 
-          {/* 第 5 键：更多工具（对比/沙盘/量化/闪卡百题/全部16专题） */}
+          {/* 第 5 键：驾驶舱、9大实验室、160题与全20专题抽屉 */}
           <button
             onClick={() => setMobileMenuOpen(true)}
             className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ${
-              ['comparator', 'sandbox', 'lab', 'drill'].includes(activeTab)
+              ['dashboard', 'comparator', 'sandbox', 'lab', 'drill'].includes(activeTab)
                 ? 'text-blue-600 dark:text-blue-400'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            {['comparator', 'sandbox', 'lab', 'drill'].includes(activeTab) && (
+            {['dashboard', 'comparator', 'sandbox', 'lab', 'drill'].includes(activeTab) && (
               <span className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-blue-600 dark:bg-blue-400" />
             )}
             <div className="relative">

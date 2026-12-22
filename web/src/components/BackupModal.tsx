@@ -85,7 +85,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({
                 导出完整进度与笔记备份 (.json)
               </div>
               <div className="text-xs text-slate-500 mt-0.5">
-                完整保留 {db.meta.totalItems} 条学习进度、{db.academyChapters?.length || 24} 篇深度学院精读与心得笔记、Anki SM-2 参数与 {db.meta.totalQuizzes} 题答题记录
+                完整保留 {db.meta.totalItems} 条学习进度、{db.academyChapters?.length || 32} 篇深度学院精读心得、个人周期复盘档案、Anki SM-2 参数与 {db.meta.totalQuizzes} 题答题记录
               </div>
             </div>
           </button>
