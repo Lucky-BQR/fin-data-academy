@@ -1,0 +1,678 @@
+import React, { useState, useMemo, useRef } from 'react';
+import {
+  BookOpen,
+  CheckCircle2,
+  Circle,
+  Clock,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Sparkles,
+  AlertTriangle,
+  Lightbulb,
+  BookMarked,
+  ArrowUpRight,
+  ExternalLink,
+  HelpCircle,
+  StickyNote,
+  Type,
+  Layers,
+} from 'lucide-react';
+import { db, findItemByRelatedCode } from '../data/db';
+import type { DataItem, NavTab, AcademyChapter } from '../types';
+
+interface AcademyProps {
+  readChapters: string[];
+  chapterNotes: Record<string, string>;
+  onToggleChapterRead: (chapterId: string) => void;
+  onSetChapterNote: (chapterId: string, text: string) => void;
+  onSelectItem: (item: DataItem) => void;
+  onNavigateTab: (tab: NavTab) => void;
+}
+
+/**
+ * 渲染行内 `代码` 胶囊片段
+ */
+function renderCodeSegments(text: string): React.ReactNode {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={idx}
+          className="mx-0.5 rounded bg-blue-500/15 border border-blue-500/25 px-1.5 py-0.5 font-mono text-[0.86em] font-semibold text-blue-700 dark:text-cyan-300"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+/**
+ * 轻量级安全行内富文本渲染：支持 **加粗**（含内部嵌套 `代码` 胶囊）与独立 `代码` 标记
+ */
+function renderInlineRichText(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-bold text-slate-900 dark:text-white">
+          {renderCodeSegments(part.slice(2, -2))}
+        </strong>
+      );
+    }
+    return <React.Fragment key={idx}>{renderCodeSegments(part)}</React.Fragment>;
+  });
+}
+
+const FONT_SIZE_MAP = {
+  sm: { body: 'text-[13px] leading-relaxed', heading: 'text-base', title: 'text-xl' },
+  md: { body: 'text-[14.5px] leading-7', heading: 'text-lg', title: 'text-2xl' },
+  lg: { body: 'text-[16px] leading-8', heading: 'text-xl', title: 'text-2xl sm:text-3xl' },
+};
+
+export const Academy: React.FC<AcademyProps> = ({
+  readChapters,
+  chapterNotes,
+  onToggleChapterRead,
+  onSetChapterNote,
+  onSelectItem,
+  onNavigateTab,
+}) => {
+  const chapters = db.academyChapters || [];
+  const [activeId, setActiveId] = useState<string>(chapters[0]?.id || 'ch01');
+  const [query, setQuery] = useState('');
+  const [volumeFilter, setVolumeFilter] = useState<string>('ALL');
+  const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
+  const readerTopRef = useRef<HTMLDivElement>(null);
+
+  const volumes = useMemo(() => {
+    const map = new Map<string, { code: string; name: string; color: string; items: AcademyChapter[] }>();
+    for (const ch of chapters) {
+      if (!map.has(ch.volumeCode)) {
+        map.set(ch.volumeCode, {
+          code: ch.volumeCode,
+          name: ch.volume,
+          color: ch.volumeColor,
+          items: [],
+        });
+      }
+      map.get(ch.volumeCode)!.items.push(ch);
+    }
+    return Array.from(map.values());
+  }, [chapters]);
+
+  const filteredChapters = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return chapters.filter((ch) => {
+      if (volumeFilter !== 'ALL' && ch.volumeCode !== volumeFilter) return false;
+      if (!q) return true;
+      return (
+        ch.title.toLowerCase().includes(q) ||
+        ch.subtitle.toLowerCase().includes(q) ||
+        ch.coreQuestion.toLowerCase().includes(q) ||
+        ch.relatedCodes.some((c) => c.toLowerCase().includes(q)) ||
+        ch.sections.some(
+          (s) =>
+            s.heading.toLowerCase().includes(q) ||
+            (s.lead && s.lead.toLowerCase().includes(q)) ||
+            (s.bullets && s.bullets.some((b) => b.toLowerCase().includes(q)))
+        )
+      );
+    });
+  }, [chapters, query, volumeFilter]);
+
+  const activeIndex = chapters.findIndex((c) => c.id === activeId);
+  const current = chapters[activeIndex] || chapters[0];
+  const prevChapter = activeIndex > 0 ? chapters[activeIndex - 1] : null;
+  const nextChapter = activeIndex >= 0 && activeIndex < chapters.length - 1 ? chapters[activeIndex + 1] : null;
+
+  const isRead = current ? readChapters.includes(current.id) : false;
+  const totalMinutes = useMemo(() => chapters.reduce((acc, c) => acc + c.readMinutes, 0), [chapters]);
+  const readPct = chapters.length ? Math.round((readChapters.length / chapters.length) * 100) : 0;
+
+  const selectChapter = (id: string) => {
+    setActiveId(id);
+    readerTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openRelatedCode = (code: string) => {
+    const hit = findItemByRelatedCode(code);
+    if (hit) onSelectItem(hit);
+  };
+
+  const typo = FONT_SIZE_MAP[fontScale];
+
+  if (!current) return null;
+
+  return (
+    <div className="space-y-5">
+      {/* 顶部深度学院总览横幅 */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-r from-[#0F172A] via-[#17203A] to-[#0D1321] p-5 text-white shadow-lg">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-purple-500/20 border border-purple-400/30 px-3 py-0.5 text-[11px] font-semibold text-purple-200 mb-2">
+              <BookOpen className="w-3.5 h-3.5" />
+              Personal Economics & Global Capital Academy · 4 大书卷 · {chapters.length} 篇系统专著
+            </div>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+              深度学院 · 经济学、金融学与全球资本运行全景书房
+            </h1>
+            <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+              从全球宏观水龙头、指数/衍生品硬参数与行业 KPI，下潜至美债拍卖与做市商微观结构，直抵现代货币创造、国际收支循环、四周期化债、金融史、DCF 估值建模与量化回测——随时慢慢精读，文中所有代码一键穿透 579 条全库档案。
+            </p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 min-w-[140px]">
+              <div className="flex items-center justify-between text-[10px] text-slate-300">
+                <span>精读进度</span>
+                <span className="font-mono text-emerald-400 font-bold">{readPct}%</span>
+              </div>
+              <div className="mt-1 font-mono text-lg font-bold text-white tabular-nums">
+                {readChapters.length}
+                <span className="text-xs text-slate-400"> / {chapters.length} 篇</span>
+              </div>
+              <div className="mt-1.5 h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all"
+                  style={{ width: `${readPct}%` }}
+                />
+              </div>
+            </div>
+            <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-center hidden sm:block">
+              <div className="text-[10px] text-slate-300">全 4 卷精读体量</div>
+              <div className="mt-1 font-mono text-lg font-bold text-amber-300 tabular-nums">
+                ~{Math.round(totalMinutes / 60 * 10) / 10}h
+              </div>
+              <div className="text-[10px] text-slate-400">{totalMinutes} 分钟系统干货</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 主体双栏书房布局：左目录 + 右沉浸研读区 */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        {/* 左侧 4 列：4 卷 16 篇结构化目录树 */}
+        <aside className="xl:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm xl:sticky xl:top-24 space-y-3">
+          {/* 目录内搜索 */}
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="全文检索 16 篇关键词（如 欧洲美元 / DCF / GEX）..."
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#080D18] pl-8 pr-3 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+            />
+          </div>
+
+          {/* 4 大书卷快速筛选胶囊 */}
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              onClick={() => setVolumeFilter('ALL')}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                volumeFilter === 'ALL'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+              }`}
+            >
+              全 4 卷 ({chapters.length})
+            </button>
+            {volumes.map((v) => (
+              <button
+                key={v.code}
+                onClick={() => setVolumeFilter(v.code)}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition flex items-center gap-1.5 ${
+                  volumeFilter === v.code
+                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: v.color }} />
+                {v.code}
+              </button>
+            ))}
+          </div>
+
+          {/* 篇章列表 */}
+          <div className="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+            {volumes
+              .filter((v) => volumeFilter === 'ALL' || v.code === volumeFilter)
+              .map((vol) => {
+                const volChapters = vol.items.filter((c) => filteredChapters.some((f) => f.id === c.id));
+                if (volChapters.length === 0) return null;
+                const volReadCount = vol.items.filter((c) => readChapters.includes(c.id)).length;
+                return (
+                  <div key={vol.code} className="space-y-1.5">
+                    <div className="flex items-center justify-between px-1.5 pt-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                        <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ backgroundColor: vol.color }} />
+                        <span>{vol.name}</span>
+                      </div>
+                      <span className="font-mono text-[10px] text-slate-400">
+                        {volReadCount}/{vol.items.length}
+                      </span>
+                    </div>
+                    <div className="space-y-1">
+                      {volChapters.map((ch) => {
+                        const active = ch.id === current.id;
+                        const done = readChapters.includes(ch.id);
+                        const hasNote = Boolean(chapterNotes[ch.id]?.trim());
+                        return (
+                          <button
+                            key={ch.id}
+                            onClick={() => selectChapter(ch.id)}
+                            className={`w-full text-left rounded-xl border p-2.5 transition-all flex items-start gap-2.5 ${
+                              active
+                                ? 'border-blue-500 bg-blue-500/10 shadow-sm'
+                                : 'border-slate-200/70 dark:border-slate-800/80 hover:border-blue-500/40 bg-slate-50/40 dark:bg-[#090F1D]'
+                            }`}
+                          >
+                            <div className="mt-0.5 shrink-0">
+                              {done ? (
+                                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                              ) : (
+                                <span
+                                  className={`inline-flex h-4 w-4 items-center justify-center rounded-full font-mono text-[9.5px] font-bold ${
+                                    active
+                                      ? 'bg-blue-600 text-white'
+                                      : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                                  }`}
+                                >
+                                  {ch.chapterNum}
+                                </span>
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div
+                                className={`text-xs font-bold leading-snug ${
+                                  active
+                                    ? 'text-blue-600 dark:text-blue-400'
+                                    : 'text-slate-800 dark:text-slate-100'
+                                }`}
+                              >
+                                第 {String(ch.chapterNum).padStart(2, '0')} 篇 · {ch.title}
+                              </div>
+                              <div className="mt-1 flex items-center gap-2 text-[10px] text-slate-400">
+                                <span className="inline-flex items-center gap-0.5">
+                                  <Clock className="w-2.5 h-2.5" /> {ch.readMinutes}分
+                                </span>
+                                <span>{ch.level}</span>
+                                {hasNote && (
+                                  <span className="text-amber-500 font-semibold">含心得笔记</span>
+                                )}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+
+            {filteredChapters.length === 0 && (
+              <div className="py-10 text-center text-xs text-slate-400">
+                未检索到匹配关键词的篇章，请尝试换一个金融词汇。
+              </div>
+            )}
+          </div>
+        </aside>
+
+        {/* 右侧 8 列：沉浸式研报级阅读主体 */}
+        <article
+          ref={readerTopRef}
+          className="xl:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] shadow-sm overflow-hidden"
+        >
+          {/* 顶部阅读操控条 */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#090F1D]">
+            <div className="flex items-center gap-2">
+              <span
+                className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold text-white"
+                style={{ backgroundColor: current.volumeColor }}
+              >
+                {current.volumeCode} · 第 {String(current.chapterNum).padStart(2, '0')} 篇
+              </span>
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 hidden sm:inline">
+                {current.volume}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {/* 字号调节 */}
+              <div className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 text-[11px]">
+                <Type className="w-3 h-3 text-slate-400 mx-1.5" />
+                {(['sm', 'md', 'lg'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    onClick={() => setFontScale(sz)}
+                    className={`rounded px-2 py-0.5 font-semibold transition ${
+                      fontScale === sz
+                        ? 'bg-blue-600 text-white'
+                        : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {sz === 'sm' ? '紧凑' : sz === 'md' ? '标准' : '舒适'}
+                  </button>
+                ))}
+              </div>
+
+              {/* 标记已精读按钮 */}
+              <button
+                onClick={() => onToggleChapterRead(current.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  isRead
+                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                    : 'bg-blue-600 hover:bg-blue-500 text-white shadow-sm'
+                }`}
+              >
+                {isRead ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
+                {isRead ? '已精读打卡' : '标记已精读'}
+              </button>
+            </div>
+          </div>
+
+          {/* 文章核心正文内容 */}
+          <div className="p-5 sm:p-8 space-y-7">
+            {/* 篇章标题头 */}
+            <header className="space-y-3 border-b border-slate-200/80 dark:border-slate-800 pb-6">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-semibold text-slate-600 dark:text-slate-300">
+                  {current.level}
+                </span>
+                <span className="inline-flex items-center gap-1 text-slate-500">
+                  <Clock className="w-3.5 h-3.5" /> 预计深度研读 {current.readMinutes} 分钟
+                </span>
+                <span className="inline-flex items-center gap-1 text-slate-500">
+                  <Layers className="w-3.5 h-3.5" /> 共 {current.sections.length} 大核心章节
+                </span>
+              </div>
+              <h2 className={`${typo.title} font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug`}>
+                {current.title}
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {current.subtitle}
+              </p>
+
+              {/* 本篇终极核心问题框 */}
+              <div className="mt-4 rounded-xl border border-blue-500/25 bg-blue-500/5 dark:bg-blue-500/10 p-4 flex items-start gap-3">
+                <Sparkles className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                    本篇解决的终极问题
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+                    {current.coreQuestion}
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            {/* 本篇必背核心方程卡片组 */}
+            {current.keyEquations.length > 0 && (
+              <section className="space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <BookMarked className="w-3.5 h-3.5 text-cyan-500" />
+                  本篇核心底层方程与量化恒等式
+                </div>
+                <div className="grid grid-cols-1 gap-3">
+                  {current.keyEquations.map((eq, i) => (
+                    <div
+                      key={i}
+                      className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-900 dark:bg-[#070C17] p-4 text-white shadow-sm"
+                    >
+                      <div className="text-[11px] font-semibold text-cyan-400 mb-1.5">{eq.label}</div>
+                      <div className="font-mono text-sm sm:text-base font-bold text-amber-300 leading-relaxed break-words">
+                        {eq.formula}
+                      </div>
+                      <div className="mt-2 text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-2">
+                        {eq.note}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* 正文各章节深度渲染 */}
+            <div className="space-y-8">
+              {current.sections.map((sec, sIdx) => (
+                <section key={sIdx} className="space-y-3.5">
+                  <h3
+                    className={`${typo.heading} font-bold text-slate-900 dark:text-white flex items-center gap-2.5 pb-1.5 border-b border-slate-100 dark:border-slate-800/80`}
+                  >
+                    <span
+                      className="inline-block h-4 w-1 rounded-full shrink-0"
+                      style={{ backgroundColor: current.volumeColor }}
+                    />
+                    <span>{sec.heading}</span>
+                  </h3>
+
+                  {sec.lead && (
+                    <p className={`${typo.body} text-slate-700 dark:text-slate-300`}>
+                      {renderInlineRichText(sec.lead)}
+                    </p>
+                  )}
+
+                  {/* 结构化对比数据表 */}
+                  {sec.table && (
+                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                      <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
+                        <thead>
+                          <tr className="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
+                            {sec.table.headers.map((h, hi) => (
+                              <th key={hi} className="px-3 py-2.5 font-bold border-b border-slate-200 dark:border-slate-700">
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
+                          {sec.table.rows.map((row, ri) => (
+                            <tr
+                              key={ri}
+                              className="bg-white dark:bg-[#0B111E] hover:bg-blue-50/40 dark:hover:bg-slate-800/40 transition"
+                            >
+                              {row.map((cell, ci) => (
+                                <td
+                                  key={ci}
+                                  className={`px-3 py-2.5 leading-relaxed align-top ${
+                                    ci === 0
+                                      ? 'font-bold text-slate-900 dark:text-white min-w-[92px]'
+                                      : 'text-slate-700 dark:text-slate-300'
+                                  }`}
+                                >
+                                  {renderInlineRichText(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* 核心要点列表 */}
+                  {sec.bullets && sec.bullets.length > 0 && (
+                    <ul className="space-y-2.5">
+                      {sec.bullets.map((b, bi) => (
+                        <li
+                          key={bi}
+                          className={`flex items-start gap-2.5 ${typo.body} text-slate-700 dark:text-slate-300`}
+                        >
+                          <span
+                            className="mt-2.5 h-1.5 w-1.5 rounded-full shrink-0"
+                            style={{ backgroundColor: current.volumeColor }}
+                          />
+                          <span>{renderInlineRichText(b)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* 警示 / 洞察 / 经典案例高光盒 */}
+                  {sec.callout && (
+                    <div
+                      className={`rounded-xl border p-4 flex items-start gap-3 ${
+                        sec.callout.type === 'pitfall'
+                          ? 'border-rose-500/35 bg-rose-500/5 text-slate-800 dark:text-slate-200'
+                          : sec.callout.type === 'case'
+                          ? 'border-amber-500/35 bg-amber-500/5 text-slate-800 dark:text-slate-200'
+                          : 'border-cyan-500/35 bg-cyan-500/5 text-slate-800 dark:text-slate-200'
+                      }`}
+                    >
+                      {sec.callout.type === 'pitfall' ? (
+                        <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+                      ) : (
+                        <Lightbulb
+                          className={`w-5 h-5 shrink-0 mt-0.5 ${
+                            sec.callout.type === 'case' ? 'text-amber-500' : 'text-cyan-500'
+                          }`}
+                        />
+                      )}
+                      <div className="space-y-1">
+                        <div
+                          className={`text-xs font-bold ${
+                            sec.callout.type === 'pitfall'
+                              ? 'text-rose-600 dark:text-rose-400'
+                              : sec.callout.type === 'case'
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-cyan-600 dark:text-cyan-400'
+                          }`}
+                        >
+                          {sec.callout.title}
+                        </div>
+                        <p className="text-xs sm:text-[13.5px] leading-relaxed">
+                          {renderInlineRichText(sec.callout.text)}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {/* 关联全库 579 条档案一键穿透区 */}
+            {current.relatedCodes.length > 0 && (
+              <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#090F1D] p-4 space-y-2.5">
+                <div className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <ExternalLink className="w-3.5 h-3.5 text-blue-500" />
+                  一键穿透本篇关联的 579 条全库硬核档案（点击即滑出右侧详情抽屉）
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {current.relatedCodes.map((code) => (
+                    <button
+                      key={code}
+                      onClick={() => openRelatedCode(code)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-blue-500/30 bg-white dark:bg-slate-900 hover:bg-blue-600 hover:text-white hover:border-blue-600 px-2.5 py-1 font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 transition shadow-xs"
+                    >
+                      {code}
+                      <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* 终端互动实验室联动直达 */}
+            {current.linkedTools.length > 0 && (
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {current.linkedTools.map((tool, ti) => (
+                  <button
+                    key={ti}
+                    onClick={() => onNavigateTab(tool.tab)}
+                    className="group text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-50 to-white dark:from-[#0C1324] dark:to-[#090E1B] p-3.5 hover:border-blue-500/60 transition"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-blue-600 dark:text-blue-400">
+                      <span>{tool.label}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                    </div>
+                    <p className="mt-1 text-[11.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      {tool.hint}
+                    </p>
+                  </button>
+                ))}
+              </section>
+            )}
+
+            {/* 本篇自检思考题 */}
+            {current.selfCheck.length > 0 && (
+              <section className="rounded-xl border border-purple-500/25 bg-purple-500/5 p-4 space-y-2.5">
+                <div className="text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
+                  <HelpCircle className="w-4 h-4" />
+                  合上屏幕自检：真正读懂本篇的 3 个硬核追问
+                </div>
+                <ol className="space-y-2 list-decimal list-inside text-xs sm:text-[13.5px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                  {current.selfCheck.map((q, qi) => (
+                    <li key={qi}>{q}</li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {/* 个人研读心得笔记（本地持久保存 + 一键随备份导出） */}
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#080D18] p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <StickyNote className="w-3.5 h-3.5 text-amber-500" />
+                  我的本篇研读笔记与市场联想（自动保存，可随顶部「备份导出」生成 Markdown）
+                </label>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {(chapterNotes[current.id] || '').length} 字
+                </span>
+              </div>
+              <textarea
+                rows={4}
+                value={chapterNotes[current.id] || ''}
+                onChange={(e) => onSetChapterNote(current.id, e.target.value)}
+                placeholder="写下你读完本篇后的核心启发、联想到的大盘/行业现象，或准备进一步深挖的问题..."
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 leading-relaxed"
+              />
+            </section>
+          </div>
+
+          {/* 底部翻页与精读完成栏 */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#090F1D]">
+            {prevChapter ? (
+              <button
+                onClick={() => selectChapter(prevChapter.id)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition max-w-[44%]"
+              >
+                <ChevronLeft className="w-4 h-4 shrink-0" />
+                <span className="truncate">上一篇：{prevChapter.title}</span>
+              </button>
+            ) : (
+              <div />
+            )}
+
+            <button
+              onClick={() => onToggleChapterRead(current.id)}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                isRead
+                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                  : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow'
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              {isRead ? '本篇已精读' : '读完打卡 · 标记已精读'}
+            </button>
+
+            {nextChapter ? (
+              <button
+                onClick={() => selectChapter(nextChapter.id)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow transition max-w-[44%]"
+              >
+                <span className="truncate">下一篇：{nextChapter.title}</span>
+                <ChevronRight className="w-4 h-4 shrink-0" />
+              </button>
+            ) : (
+              <div />
+            )}
+          </div>
+        </article>
+      </div>
+    </div>
+  );
+};

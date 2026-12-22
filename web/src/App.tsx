@@ -1,0 +1,411 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  LayoutDashboard,
+  BookOpen,
+  Globe2,
+  Database,
+  GitCompare,
+  Compass,
+  Calculator,
+  GraduationCap,
+  Search,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  Terminal,
+  HardDriveDownload,
+  RotateCcw,
+} from 'lucide-react';
+import { db } from './data/db';
+import { useStudyStore } from './store/useStudyStore';
+import type { DataItem, NavTab } from './types';
+import { Dashboard } from './pages/Dashboard';
+import { Academy } from './pages/Academy';
+import { GlobalAtlas } from './pages/GlobalAtlas';
+import { Explorer } from './pages/Explorer';
+import { Comparator } from './pages/Comparator';
+import { MacroSandbox } from './pages/MacroSandbox';
+import { QuantLab } from './pages/QuantLab';
+import { DrillCamp } from './pages/DrillCamp';
+import { DetailDrawer } from './components/DetailDrawer';
+import { CommandSearchModal } from './components/CommandSearchModal';
+import { MarketPulseBar } from './components/MarketPulseBar';
+import { BackupModal } from './components/BackupModal';
+
+const NAV_ITEMS: { id: NavTab; label: string; sub: string; icon: React.ElementType }[] = [
+  { id: 'dashboard', label: '全景驾驶舱', sub: '24h交易钟 · 进度', icon: LayoutDashboard },
+  { id: 'academy', label: '深度学院大典', sub: `4卷 ${db.academyChapters?.length || 16}篇专著`, icon: BookOpen },
+  { id: 'atlas', label: '全球作战地图', sub: '5大图层 · 20经济体', icon: Globe2 },
+  { id: 'explorer', label: '全市场数据百科', sub: `${db.meta.totalModules}模块 ${db.meta.totalItems}条`, icon: Database },
+  { id: 'comparator', label: '横向对比台', sub: '同屏破除混淆', icon: GitCompare },
+  { id: 'sandbox', label: '宏观与星系图', sub: '沙盘 · 链 · 星系', icon: Compass },
+  { id: 'lab', label: '量化计算实验室', sub: '期权/期货/相关性', icon: Calculator },
+  { id: 'drill', label: 'SM-2闪卡与百题', sub: '100题 + 间隔复习', icon: GraduationCap },
+];
+
+export function App() {
+  const {
+    state,
+    dueReviewUids,
+    toggleTheme,
+    setItemStatus,
+    reviewSm2Card,
+    toggleBookmark,
+    setItemNote,
+    toggleCompareUid,
+    setCompareUids,
+    recordQuizResult,
+    toggleChapterRead,
+    setChapterNote,
+    exportBackupJson,
+    importBackupJson,
+    exportMarkdownHandbook,
+    resetProgress,
+  } = useStudyStore();
+
+  const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
+  const [selectedModule, setSelectedModule] = useState<string>('all');
+  const [levelFilter, setLevelFilter] = useState<string>('all');
+  const [detailItem, setDetailItem] = useState<DataItem | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [backupOpen, setBackupOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [activeTab]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false);
+        setBackupOpen(false);
+        setDetailItem(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const masteredCount = useMemo(
+    () => Object.values(state.statuses).filter((s) => s === 'mastered').length,
+    [state.statuses]
+  );
+
+  const handleNavigateModule = (modId: string, lv = 'all') => {
+    setSelectedModule(modId);
+    setLevelFilter(lv);
+    setActiveTab('explorer');
+    setMobileMenuOpen(false);
+  };
+
+  const renderSidebarContent = () => (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center gap-2.5 px-4 py-4 border-b border-slate-200 dark:border-slate-800/90">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md shrink-0">
+          <Terminal className="w-5 h-5" />
+        </div>
+        <div className="min-w-0">
+          <div className="font-bold text-sm tracking-tight text-slate-900 dark:text-white truncate">
+            FinData Terminal
+          </div>
+          <div className="font-mono text-[10px] text-emerald-500 font-semibold">
+            终极机构版 v{db.meta.version}
+          </div>
+        </div>
+      </div>
+
+      <nav className="p-3 space-y-1">
+        {NAV_ITEMS.map((nav) => {
+          const active = activeTab === nav.id;
+          return (
+            <button
+              key={nav.id}
+              onClick={() => {
+                setActiveTab(nav.id);
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                active
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+              }`}
+            >
+              <nav.icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`} />
+              <div className="min-w-0 flex-1">
+                <div className="text-xs font-bold leading-tight">{nav.label}</div>
+                <div className={`text-[10px] mt-0.5 ${active ? 'text-blue-100' : 'text-slate-400'}`}>
+                  {nav.sub}
+                </div>
+              </div>
+              {nav.id === 'academy' && (
+                <span
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                    active ? 'bg-white/20 text-white' : 'bg-purple-500/15 text-purple-500'
+                  }`}
+                >
+                  {state.readChapters.length}/{db.academyChapters?.length || 16}
+                </span>
+              )}
+              {nav.id === 'comparator' && state.compareUids.length > 0 && (
+                <span
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                    active ? 'bg-white/20 text-white' : 'bg-blue-500/15 text-blue-500'
+                  }`}
+                >
+                  {state.compareUids.length}
+                </span>
+              )}
+              {nav.id === 'drill' && dueReviewUids.length > 0 && (
+                <span className="rounded-full bg-amber-500 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                  {dueReviewUids.length}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* 全专题快捷直达 */}
+      <div className="flex-1 overflow-y-auto px-3 py-2 border-t border-slate-200/80 dark:border-slate-800/70">
+        <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          {db.meta.totalModules} 专题快捷直达
+        </div>
+        <div className="space-y-0.5">
+          {db.modules.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => handleNavigateModule(m.id)}
+              className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition ${
+                activeTab === 'explorer' && selectedModule === m.id
+                  ? 'bg-slate-200/80 dark:bg-slate-800 font-semibold text-slate-900 dark:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+              }`}
+            >
+              <span className="flex items-center gap-2 truncate">
+                <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: m.color }} />
+                <span className="truncate">{m.shortName}</span>
+              </span>
+              <span className="font-mono text-[10px] text-slate-400 tabular-nums">{m.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50/70 dark:bg-[#090E1A]">
+        <div className="flex items-center justify-between text-[11px] mb-1.5">
+          <span className="font-semibold text-slate-600 dark:text-slate-300">全库已掌握</span>
+          <span className="font-mono font-bold text-emerald-500 tabular-nums">
+            {masteredCount} / {db.meta.totalItems}
+          </span>
+        </div>
+        <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-emerald-500 transition-all"
+            style={{ width: `${Math.round((masteredCount / db.meta.totalItems) * 100)}%` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100 terminal-grid-bg">
+      <aside className="hidden lg:block w-60 shrink-0 border-r border-slate-200 dark:border-slate-800/90 bg-white/95 dark:bg-[#0B111E]/95 sticky top-0 h-screen">
+        {renderSidebarContent()}
+      </aside>
+
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div className="fixed inset-0 bg-slate-950/70" onClick={() => setMobileMenuOpen(false)} />
+          <div className="relative z-10 w-64 bg-white dark:bg-[#0B111E] h-full shadow-2xl">
+            <button onClick={() => setMobileMenuOpen(false)} className="absolute right-3 top-4 p-1 text-slate-400">
+              <X className="w-5 h-5" />
+            </button>
+            {renderSidebarContent()}
+          </div>
+        </div>
+      )}
+
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* 顶部金融终端状态栏 */}
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#0B111E]/85 backdrop-blur-md px-4 sm:px-6 py-2.5">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="flex items-center justify-between gap-3 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-[#070B14] px-3.5 py-2 text-xs text-slate-500 hover:border-blue-500/60 transition"
+            >
+              <span className="flex items-center gap-2 truncate">
+                <Search className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                <span className="truncate">
+                  全局秒搜 {db.meta.totalItems} 条代码 / 20经济体 / 行业KPI / 危机史...
+                </span>
+              </span>
+              <kbd className="hidden sm:inline-block rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 shrink-0">
+                Ctrl K
+              </kbd>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => setBackupOpen(true)}
+              title="导入/导出进度备份或Markdown复习手册"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
+            >
+              <HardDriveDownload className="w-3.5 h-3.5 text-emerald-500" />
+              <span className="hidden sm:inline">备份导出</span>
+            </button>
+            <button
+              onClick={() => {
+                if (window.confirm('确定清空本地学习掌握进度、SM-2复习排期、收藏和错题本吗？')) {
+                  resetProgress();
+                }
+              }}
+              title="重置本地学习进度"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-500 hover:text-rose-500 hover:border-rose-500/40 transition"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+            <button
+              onClick={toggleTheme}
+              title={state.theme === 'dark' ? '切换为浅色研报主题' : '切换为深色终端主题'}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
+            >
+              {state.theme === 'dark' ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">研报白</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-blue-500" />
+                  <span className="hidden sm:inline">终端黑</span>
+                </>
+              )}
+            </button>
+          </div>
+        </header>
+
+        {/* v3.0 全球核心宏观锚点脉搏条（16个实时快照直达详情抽屉） */}
+        <MarketPulseBar onSelectItem={(it) => setDetailItem(it)} />
+
+        {/* 主视图内容区 */}
+        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+          {activeTab === 'dashboard' && (
+            <Dashboard
+              theme={state.theme}
+              statuses={state.statuses}
+              bookmarks={state.bookmarks}
+              solvedQuizIds={state.solvedQuizIds}
+              readChaptersCount={state.readChapters.length}
+              dueReviewCount={dueReviewUids.length}
+              onNavigateModule={handleNavigateModule}
+              onNavigateTab={(t) => setActiveTab(t)}
+            />
+          )}
+
+          {activeTab === 'academy' && (
+            <Academy
+              readChapters={state.readChapters}
+              chapterNotes={state.chapterNotes}
+              onToggleChapterRead={toggleChapterRead}
+              onSetChapterNote={setChapterNote}
+              onSelectItem={(it) => setDetailItem(it)}
+              onNavigateTab={(t) => setActiveTab(t)}
+            />
+          )}
+
+          {activeTab === 'atlas' && (
+            <GlobalAtlas theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
+          )}
+
+          {activeTab === 'explorer' && (
+            <Explorer
+              selectedModule={selectedModule}
+              onSelectModule={setSelectedModule}
+              levelFilter={levelFilter}
+              onLevelFilterChange={setLevelFilter}
+              statuses={state.statuses}
+              bookmarks={state.bookmarks}
+              compareUids={state.compareUids}
+              onSelectItem={(it) => setDetailItem(it)}
+              onSetStatus={setItemStatus}
+              onToggleBookmark={toggleBookmark}
+              onToggleCompare={toggleCompareUid}
+            />
+          )}
+
+          {activeTab === 'comparator' && (
+            <Comparator
+              compareUids={state.compareUids}
+              onSetCompareUids={setCompareUids}
+              onToggleCompare={toggleCompareUid}
+              onSelectItem={(it) => setDetailItem(it)}
+            />
+          )}
+
+          {activeTab === 'sandbox' && (
+            <MacroSandbox theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
+          )}
+
+          {activeTab === 'lab' && <QuantLab theme={state.theme} />}
+
+          {activeTab === 'drill' && (
+            <DrillCamp
+              statuses={state.statuses}
+              sm2={state.sm2}
+              dueReviewUids={dueReviewUids}
+              onReviewSm2={reviewSm2Card}
+              wrongQuizIds={state.wrongQuizIds}
+              solvedQuizIds={state.solvedQuizIds}
+              onRecordQuiz={recordQuizResult}
+            />
+          )}
+        </main>
+      </div>
+
+      {/* 全局命令面板、备份导出中心 & 右侧详情抽屉 */}
+      <CommandSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectItem={(it) => setDetailItem(it)}
+      />
+
+      <BackupModal
+        open={backupOpen}
+        onClose={() => setBackupOpen(false)}
+        onExportJson={exportBackupJson}
+        onImportJson={importBackupJson}
+        onExportMarkdown={exportMarkdownHandbook}
+      />
+
+      <DetailDrawer
+        item={detailItem}
+        onClose={() => setDetailItem(null)}
+        onSelectItem={(it) => setDetailItem(it)}
+        status={detailItem ? state.statuses[detailItem.uid] || 'unlearned' : 'unlearned'}
+        onSetStatus={setItemStatus}
+        isBookmarked={detailItem ? state.bookmarks.includes(detailItem.uid) : false}
+        onToggleBookmark={toggleBookmark}
+        isCompared={detailItem ? state.compareUids.includes(detailItem.uid) : false}
+        onToggleCompare={toggleCompareUid}
+        note={detailItem ? state.notes[detailItem.uid] || '' : ''}
+        onSetNote={setItemNote}
+      />
+    </div>
+  );
+}
+
+export default App;

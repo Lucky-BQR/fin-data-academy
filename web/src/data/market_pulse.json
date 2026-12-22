@@ -1,0 +1,169 @@
+{
+  "mode": "live_snapshot",
+  "updatedAt": "2026-12-22 14:17:07",
+  "sourceNote": "东方财富公开行情快照（成功同步 16/16 个核心锚点）",
+  "liveCount": 16,
+  "totalCount": 16,
+  "items": [
+    {
+      "name": "上证指数",
+      "code": "000001.SH",
+      "lookupCode": "000001.SH",
+      "group": "中国权益",
+      "price": 3604.17,
+      "changePct": -0.55,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "沪深300",
+      "code": "000300.SH",
+      "lookupCode": "000300.SH",
+      "group": "中国权益",
+      "price": 3958.19,
+      "changePct": -0.73,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "中证A500",
+      "code": "000510.SH",
+      "lookupCode": "000510.SH",
+      "group": "中国权益",
+      "price": 4772.63,
+      "changePct": -0.92,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "科创50",
+      "code": "000688.SH",
+      "lookupCode": "000688.SH",
+      "group": "中国权益",
+      "price": 1294.43,
+      "changePct": -2.67,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "创业板指",
+      "code": "399006.SZ",
+      "lookupCode": "399006.SZ",
+      "group": "中国权益",
+      "price": 2298.63,
+      "changePct": -2.82,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "恒生指数",
+      "code": "HSI.HK",
+      "lookupCode": "HSI.HK",
+      "group": "离岸港股",
+      "price": 22264.62,
+      "changePct": 0.22,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "恒生科技",
+      "code": "HSTECH.HK",
+      "lookupCode": "HSTECH.HK",
+      "group": "离岸港股",
+      "price": 3569.56,
+      "changePct": -2.01,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "标普500",
+      "code": "SPX.GI",
+      "lookupCode": "SPX.GI",
+      "group": "海外股指",
+      "price": 7349.16,
+      "changePct": 0.66,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "纳指100",
+      "code": "NDX.GI",
+      "lookupCode": "NDX.GI",
+      "group": "海外股指",
+      "price": 25017.28,
+      "changePct": 0.52,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "美元指数",
+      "code": "DXY",
+      "lookupCode": "DXY",
+      "group": "全球水龙头",
+      "price": 106.26,
+      "changePct": 0.08,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "离岸人民币",
+      "code": "USDCNH",
+      "lookupCode": "USDCNH",
+      "group": "全球水龙头",
+      "price": 6.7116,
+      "changePct": 0.04,
+      "decimals": 4,
+      "isLive": true
+    },
+    {
+      "name": "30年国债ETF",
+      "code": "511090.SH",
+      "lookupCode": "511090.SH",
+      "group": "利率债券",
+      "price": 124.364,
+      "changePct": 0.47,
+      "decimals": 3,
+      "isLive": true
+    },
+    {
+      "name": "黄金ETF",
+      "code": "518880.SH",
+      "lookupCode": "518880.SH",
+      "group": "贵金属",
+      "price": 7.397,
+      "changePct": -1.28,
+      "decimals": 3,
+      "isLive": true
+    },
+    {
+      "name": "COMEX黄金",
+      "code": "GC",
+      "lookupCode": "GC",
+      "group": "大宗商品",
+      "price": 3623.4,
+      "changePct": -0.34,
+      "decimals": 1,
+      "isLive": true
+    },
+    {
+      "name": "WTI原油",
+      "code": "CL",
+      "lookupCode": "CL",
+      "group": "大宗商品",
+      "price": 81.38,
+      "changePct": -0.36,
+      "decimals": 2,
+      "isLive": true
+    },
+    {
+      "name": "沪铜主连",
+      "code": "cu",
+      "lookupCode": "cu",
+      "group": "大宗商品",
+      "price": 91790.0,
+      "changePct": 0.03,
+      "decimals": 0,
+      "isLive": true
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import type { StudyStatus, Sm2CardState, Sm2Rating } from '../types';
+import { db, itemByUid } from '../data/db';
+
+const STORAGE_KEY = 'fin_data_academy_v3_state';
+const LEGACY_V2_KEY = 'fin_data_academy_v2_state';
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export interface PersistedStudyState {
+  theme: 'dark' | 'light';
+  statuses: Record<string, StudyStatus>;
+  sm2: Record<string, Sm2CardState>;
+  bookmarks: string[];
+  notes: Record<string, string>;
+  compareUids: string[];
+  wrongQuizIds: string[];
+  solvedQuizIds: string[];
+  readChapters: string[];
+  chapterNotes: Record<string, string>;
+}
+
+const DEFAULT_STATE: PersistedStudyState = {
+  theme: 'dark',
+  statuses: {},
+  sm2: {},
+  bookmarks: [],
+  notes: {},
+  compareUids: ['cn_equity_012', 'cn_equity_022', 'cn_equity_003'],
+  wrongQuizIds: [],
+  solvedQuizIds: [],
+  readChapters: [],
+  chapterNotes: {},
+};
+
+function loadInitial(): PersistedStudyState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_V2_KEY);
+    if (!raw) return DEFAULT_STATE;
+    const parsed = JSON.parse(raw);
+    return { ...DEFAULT_STATE, ...parsed };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+/**
+ * 标准 Anki SM-2 间隔重复调度算法计算下一复习时间
+ */
+export function computeNextSm2(prev: Sm2CardState | undefined, rating: Sm2Rating): Sm2CardState {
+  const now = Date.now();
+  const base: Sm2CardState = prev ?? {
+    repetitions: 0,
+    intervalDays: 0,
+    easeFactor: 2.5,
+    nextReviewAt: now,
+    lastReviewedAt: now,
+  };
+
+  const qualityMap: Record<Sm2Rating, number> = {
+    again: 1,
+    hard: 3,
+    good: 4,
+    easy: 5,
+  };
+  const q = qualityMap[rating];
+
+  let ef = base.easeFactor + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+  ef = Math.max(1.3, Number(ef.toFixed(2)));
+
+  let repetitions = base.repetitions;
+  let intervalDays = base.intervalDays;
+
+  if (rating === 'again') {
+    repetitions = 0;
+    intervalDays = 0.01; // 约15分钟后即可立即再次巩固
+  } else if (rating === 'hard') {
+    repetitions = Math.max(1, repetitions);
+    intervalDays = repetitions <= 1 ? 1 : Math.max(1, Math.round(intervalDays * 1.2));
+  } else if (rating === 'good') {
+    repetitions += 1;
+    if (repetitions === 1) intervalDays = 1;
+    else if (repetitions === 2) intervalDays = 6;
+    else intervalDays = Math.round(intervalDays * ef);
+  } else {
+    // easy
+    repetitions += 1;
+    if (repetitions === 1) intervalDays = 4;
+    else if (repetitions === 2) intervalDays = 10;
+    else intervalDays = Math.round(intervalDays * ef * 1.3);
+  }
+
+  return {
+    repetitions,
+    intervalDays,
+    easeFactor: ef,
+    lastReviewedAt: now,
+    nextReviewAt: now + intervalDays * DAY_MS,
+  };
+}
+
+export function useStudyStore() {
+  const [state, setState] = useState<PersistedStudyState>(loadInitial);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // 忽略隐私模式配额错误
+    }
+  }, [state]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (state.theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [state.theme]);
+
+  const toggleTheme = useCallback(() => {
+    setState((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }));
+  }, []);
+
+  const setItemStatus = useCallback((uid: string, status: StudyStatus) => {
+    setState((prev) => {
+      const next = { ...prev.statuses };
+      if (status === 'unlearned') {
+        delete next[uid];
+      } else {
+        next[uid] = status;
+      }
+      return { ...prev, statuses: next };
+    });
+  }, []);
+
+  // SM-2 闪卡复习评分，并联动更新熟练状态
+  const reviewSm2Card = useCallback((uid: string, rating: Sm2Rating) => {
+    setState((prev) => {
+      const nextCard = computeNextSm2(prev.sm2[uid], rating);
+      const nextStatuses = { ...prev.statuses };
+      if (rating === 'again') {
+        nextStatuses[uid] = 'unlearned';
+      } else if (rating === 'hard') {
+        nextStatuses[uid] = 'familiar';
+      } else {
+        nextStatuses[uid] = nextCard.repetitions >= 2 || rating === 'easy' ? 'mastered' : 'familiar';
+      }
+      return {
+        ...prev,
+        sm2: { ...prev.sm2, [uid]: nextCard },
+        statuses: nextStatuses,
+      };
+    });
+  }, []);
+
+  const dueReviewUids = useMemo(() => {
+    const now = Date.now();
+    return Object.entries(state.sm2)
+      .filter(([, card]) => card.nextReviewAt <= now)
+      .sort((a, b) => a[1].nextReviewAt - b[1].nextReviewAt)
+      .map(([uid]) => uid);
+  }, [state.sm2]);
+
+  const toggleBookmark = useCallback((uid: string) => {
+    setState((prev) => {
+      const exists = prev.bookmarks.includes(uid);
+      return {
+        ...prev,
+        bookmarks: exists ? prev.bookmarks.filter((id) => id !== uid) : [uid, ...prev.bookmarks],
+      };
+    });
+  }, []);
+
+  const setItemNote = useCallback((uid: string, text: string) => {
+    setState((prev) => {
+      const next = { ...prev.notes };
+      if (!text.trim()) {
+        delete next[uid];
+      } else {
+        next[uid] = text;
+      }
+      return { ...prev, notes: next };
+    });
+  }, []);
+
+  const toggleCompareUid = useCallback((uid: string) => {
+    setState((prev) => {
+      if (prev.compareUids.includes(uid)) {
+        return { ...prev, compareUids: prev.compareUids.filter((id) => id !== uid) };
+      }
+      const next = [...prev.compareUids, uid].slice(-4);
+      return { ...prev, compareUids: next };
+    });
+  }, []);
+
+  const setCompareUids = useCallback((uids: string[]) => {
+    setState((prev) => ({ ...prev, compareUids: uids.slice(0, 4) }));
+  }, []);
+
+  const recordQuizResult = useCallback((quizId: string, isCorrect: boolean) => {
+    setState((prev) => {
+      const solved = prev.solvedQuizIds.includes(quizId)
+        ? prev.solvedQuizIds
+        : [...prev.solvedQuizIds, quizId];
+      const wrong = isCorrect
+        ? prev.wrongQuizIds.filter((id) => id !== quizId)
+        : prev.wrongQuizIds.includes(quizId)
+          ? prev.wrongQuizIds
+          : [...prev.wrongQuizIds, quizId];
+      return { ...prev, solvedQuizIds: solved, wrongQuizIds: wrong };
+    });
+  }, []);
+
+  const toggleChapterRead = useCallback((chapterId: string) => {
+    setState((prev) => {
+      const exists = prev.readChapters.includes(chapterId);
+      return {
+        ...prev,
+        readChapters: exists
+          ? prev.readChapters.filter((id) => id !== chapterId)
+          : [...prev.readChapters, chapterId],
+      };
+    });
+  }, []);
+
+  const setChapterNote = useCallback((chapterId: string, text: string) => {
+    setState((prev) => {
+      const next = { ...prev.chapterNotes };
+      if (!text.trim()) {
+        delete next[chapterId];
+      } else {
+        next[chapterId] = text;
+      }
+      return { ...prev, chapterNotes: next };
+    });
+  }, []);
+
+  const exportBackupJson = useCallback(() => {
+    return JSON.stringify(
+      {
+        app: `FinData Terminal v${db.meta.version}`,
+        exportedAt: new Date().toISOString(),
+        data: state,
+      },
+      null,
+      2
+    );
+  }, [state]);
+
+  const importBackupJson = useCallback((rawText: string): { ok: boolean; msg: string } => {
+    try {
+      const parsed = JSON.parse(rawText);
+      const payload = parsed?.data ?? parsed;
+      if (!payload || typeof payload !== 'object') {
+        return { ok: false, msg: 'JSON 格式不符合备份结构' };
+      }
+      setState((prev) => ({
+        ...DEFAULT_STATE,
+        ...payload,
+        theme: payload.theme === 'light' ? 'light' : prev.theme,
+      }));
+      return { ok: true, msg: '学习进度、SM-2复习排期、收藏与个人笔记已完整恢复！' };
+    } catch {
+      return { ok: false, msg: '无法解析 JSON 文件，请确认上传的是有效的备份文件。' };
+    }
+  }, []);
+
+  const exportMarkdownHandbook = useCallback(() => {
+    const lines: string[] = [
+      '# 全球与中国金融市场数据端 · 个人重点复习手册',
+      `> 导出时间：${new Date().toLocaleString('zh-CN')} | 基于 FinData Terminal v${db.meta.version}`,
+      '',
+    ];
+
+    lines.push(`## 一、我的收藏条目 (${state.bookmarks.length} 条)`);
+    if (state.bookmarks.length === 0) {
+      lines.push('_暂未收藏条目，在百科中点击星标即可加入。_', '');
+    } else {
+      for (const uid of state.bookmarks) {
+        const it = itemByUid[uid];
+        if (!it) continue;
+        lines.push(`### ${it.name} (\`${it.code}\`) · ${it.moduleName}`);
+        lines.push(`- **核心机制/摘要**：${it.summary}`);
+        lines.push(`- **排雷铁律**：${it.pitfall}`);
+        if (state.notes[uid]) {
+          lines.push(`- **我的笔记**：${state.notes[uid]}`);
+        }
+        lines.push('');
+      }
+    }
+
+    const noteUids = Object.keys(state.notes).filter((uid) => !state.bookmarks.includes(uid));
+    if (noteUids.length > 0) {
+      lines.push(`## 二、其他个人笔记 (${noteUids.length} 条)`);
+      for (const uid of noteUids) {
+        const it = itemByUid[uid];
+        if (!it) continue;
+        lines.push(`- **${it.name} (\`${it.code}\`)**：${state.notes[uid]}`);
+      }
+      lines.push('');
+    }
+
+    lines.push(`## 三、盲测错题本 (${state.wrongQuizIds.length} 题)`);
+    if (state.wrongQuizIds.length === 0) {
+      lines.push('_目前错题本为空，继续保持！_', '');
+    } else {
+      for (const qid of state.wrongQuizIds) {
+        const q = db.quizBank.find((x) => x.id === qid);
+        if (!q) continue;
+        lines.push(`- **[${q.id.toUpperCase()}] ${q.question}**`);
+        lines.push(`  - 正确答案：${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`);
+        lines.push(`  - 原理解析：${q.explanation}`);
+      }
+      lines.push('');
+    }
+    const chNoteIds = Object.keys(state.chapterNotes || {});
+    if (chNoteIds.length > 0) {
+      lines.push(`## 四、深度学院个人研读心得 (${chNoteIds.length} 篇)`);
+      for (const chId of chNoteIds) {
+        const ch = db.academyChapters?.find((c) => c.id === chId);
+        if (!ch) continue;
+        lines.push(`### 第 ${ch.chapterNum} 篇：${ch.title}`);
+        lines.push(state.chapterNotes[chId]);
+        lines.push('');
+      }
+    }
+    return lines.join('\n');
+  }, [state]);
+
+  const resetProgress = useCallback(() => {
+    setState((prev) => ({
+      ...DEFAULT_STATE,
+      theme: prev.theme,
+    }));
+  }, []);
+
+  return {
+    state,
+    dueReviewUids,
+    toggleTheme,
+    setItemStatus,
+    reviewSm2Card,
+    toggleBookmark,
+    setItemNote,
+    toggleCompareUid,
+    setCompareUids,
+    recordQuizResult,
+    toggleChapterRead,
+    setChapterNote,
+    exportBackupJson,
+    importBackupJson,
+    exportMarkdownHandbook,
+    resetProgress,
+  };
+}
