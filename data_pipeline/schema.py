@@ -6,7 +6,7 @@
 
 from typing import List, Dict, Any
 
-# 18 大核心模块定义（按学习逻辑与跨资产自上而下顺序排列）
+# 20 大核心模块定义（按学习逻辑与跨资产自上而下顺序排列）
 MODULES: List[Dict[str, Any]] = [
     {
         "id": "macro",
@@ -398,6 +398,48 @@ MODULES: List[Dict[str, Any]] = [
             ("trading_meaning", "对估值定价与决策的直接含义", 34),
             ("boundary_cond", "适用边界与失效前置条件", 30),
             ("pitfall", "常见误用陷阱与机构排雷铁律", 42),
+            ("level", "难度", 9),
+        ],
+    },
+    {
+        "id": "quant_pricing_fi",
+        "sheet_name": "19_金融工程衍生品与固收精算",
+        "short_name": "金工与固收精算",
+        "title": "顶级交易台金融工程、固收收益率曲线精算、二阶Greeks与量化组合数学库",
+        "subtitle": "突破通识天花板：系统精解零息曲线拔靴、DV01/KRD/凸性、CTD/IRR、Vanna/Charm/离散度交易、Grinold基本定律、Barra去噪、CVaR极值理论与最优拆单",
+        "group": "实战进阶底座",
+        "color": "#EC4899",
+        "columns": [
+            ("id_num", "序号", 7),
+            ("category", "深潜领域", 18),
+            ("name", "模型/指标/策略名称", 26),
+            ("code", "英文术语/公式简称", 24),
+            ("formula", "核心数学表达式与推导机理", 36),
+            ("desk_usage", "机构交易台真实实战用途", 34),
+            ("key_params", "核心参数与关键阈值刻度", 30),
+            ("market_case", "真实历史与二级市场映射", 32),
+            ("pitfall", "模型假设崩塌与致命排雷", 42),
+            ("level", "难度", 9),
+        ],
+    },
+    {
+        "id": "macro_plumbing_cycles",
+        "sheet_name": "20_货币管道大宗季节与背离",
+        "short_name": "货币管道与季节",
+        "title": "全球美元与人民币货币地下管道、1~12月大宗商品硬核季节性日历与跨市场背离雷达",
+        "subtitle": "买方宏观对冲核心实战手册：覆盖美债QRA财政阀门、ON RRP/SOFR/交叉货币基差、DR007-R007分层、10大商品季节性规律与8大顶底背离领先预警指标",
+        "group": "实战进阶底座",
+        "color": "#06B6D4",
+        "columns": [
+            ("id_num", "序号", 7),
+            ("category", "观测维度", 18),
+            ("name", "管道/季节/背离名称", 26),
+            ("code", "核心监控代码/利差", 24),
+            ("mechanism", "底层地下管道机理或季节规律", 36),
+            ("calendar_window", "关键时间窗口或警戒阈值", 30),
+            ("signal_meaning", "领先信号与跨资产定价传导", 34),
+            ("data_source", "权威免费一手追踪渠道", 26),
+            ("pitfall", "指标失效钝化与误判排雷", 42),
             ("level", "难度", 9),
         ],
     },

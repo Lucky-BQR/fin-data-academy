@@ -519,7 +519,7 @@ export const Academy: React.FC<AcademyProps> = ({
                       className="inline-block h-4 w-1 rounded-full shrink-0"
                       style={{ backgroundColor: current.volumeColor }}
                     />
-                    <span>{sec.heading}</span>
+                    <span>{renderInlineRichText(sec.heading)}</span>
                   </h3>
 
                   {sec.lead && (

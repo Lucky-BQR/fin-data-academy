@@ -8,6 +8,7 @@ import {
   Grid,
   Plus,
   Trash2,
+  Gauge,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
@@ -27,7 +28,7 @@ interface QuantLabProps {
   theme: 'dark' | 'light';
 }
 
-type LabTab = 'options' | 'futures' | 'basis_parity' | 'bond_erp' | 'corr_kelly';
+type LabTab = 'options' | 'futures' | 'basis_parity' | 'bond_erp' | 'corr_kelly' | 'fi_quant_v7';
 
 export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
   const isDark = theme === 'dark';
@@ -341,6 +342,95 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
     };
   }, [isDark]);
 
+  // ==================== 6. v7.0 固收 DV01/骑乘正凸性 & Grinold IR/肥尾 CVaR 交易台引擎 ====================
+  const [fiNotionalWan, setFiNotionalWan] = useState(1000); // 持仓市值(万元)
+  const [fiModDur, setFiModDur] = useState(18.5); // 修正久期(如30Y国债)
+  const [fiConvexity, setFiConvexity] = useState(460); // 债券凸性
+  const [fiCarryPct, setFiCarryPct] = useState(0.6); // 静态息差 Carry (%)
+  const [fiRollBp, setFiRollBp] = useState(15); // 沿陡峭曲线骑乘下行 (bp)
+  const [fiShockBp, setFiShockBp] = useState(50); // 利率平移冲击 (bp)
+
+  const fiDv01Yuan = fiNotionalWan * 10000 * fiModDur * 0.0001;
+  const fiRollReturnPct = fiModDur * (fiRollBp / 10000) * 100;
+  const fiStaticAnnualPct = fiCarryPct + fiRollReturnPct;
+  const fiDy = fiShockBp / 10000;
+  const fiLinearShockPct = -fiModDur * fiDy * 100;
+  const fiConvexBoostPct = 0.5 * fiConvexity * fiDy * fiDy * 100;
+  const fiExactShockPct = fiLinearShockPct + fiConvexBoostPct;
+  const fiExactPnlWan = (fiNotionalWan * fiExactShockPct) / 100;
+
+  const fiConvexChartOption = useMemo(() => {
+    const bps = Array.from({ length: 25 }, (_, i) => -120 + i * 10);
+    const linearData = bps.map((b) => Number((-fiModDur * (b / 10000) * 100).toFixed(2)));
+    const exactData = bps.map((b) => {
+      const d = b / 10000;
+      return Number(((-fiModDur * d + 0.5 * fiConvexity * d * d) * 100).toFixed(2));
+    });
+    const textColor = isDark ? '#94A3B8' : '#475569';
+    const gridLine = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+    return {
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+        borderColor: isDark ? '#334155' : '#CBD5E1',
+        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
+        valueFormatter: (v: number) => `${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}%`,
+      },
+      legend: { top: 0, textStyle: { color: textColor, fontSize: 11 } },
+      grid: { left: 50, right: 18, top: 48, bottom: 34 },
+      xAxis: {
+        type: 'category',
+        name: '利率变动 (bp)',
+        nameLocation: 'middle',
+        nameGap: 22,
+        nameTextStyle: { color: textColor, fontSize: 10.5 },
+        data: bps.map((b) => `${b >= 0 ? '+' : ''}${b}`),
+        axisLabel: { color: textColor, fontSize: 10 },
+      },
+      yAxis: {
+        type: 'value',
+        name: '债价变动%',
+        nameTextStyle: { color: textColor, fontSize: 10.5 },
+        splitLine: { lineStyle: { color: gridLine } },
+        axisLabel: { color: textColor, fontSize: 10, formatter: '{value}%' },
+      },
+      series: [
+        {
+          name: '线性久期估算',
+          type: 'line',
+          data: linearData,
+          showSymbol: false,
+          lineStyle: { width: 2, color: '#94A3B8', type: 'dashed' },
+        },
+        {
+          name: '含正凸性精确曲线',
+          type: 'line',
+          data: exactData,
+          smooth: true,
+          showSymbol: false,
+          lineStyle: { width: 2.8, color: '#EC4899' },
+        },
+      ],
+    };
+  }, [isDark, fiModDur, fiConvexity]);
+
+  // Grinold 基本定律 & 肥尾 Student-t CVaR 状态
+  const [qIc, setQIc] = useState(0.04);
+  const [qTc, setQTc] = useState(0.85);
+  const [qBr, setQBr] = useState(1600);
+  const [qTePct, setQTePct] = useState(6.0);
+  const qIr = qTc * qIc * Math.sqrt(Math.max(qBr, 1));
+  const qAlphaPct = qIr * qTePct;
+
+  const [tailAnnVolPct, setTailAnnVolPct] = useState(20);
+  const [tailDf, setTailDf] = useState(3.2); // Student-t 自由度 ν (真实股市约 3~4)
+  const monthlyVolPct = tailAnnVolPct / Math.sqrt(12);
+  const normalVar99Pct = 2.326 * monthlyVolPct;
+  const normalCvar99Pct = 2.665 * monthlyVolPct;
+  const fatTailMult = Math.sqrt((tailDf - 2) / tailDf) * (1 + 2.6 / Math.max(tailDf - 1.9, 0.35));
+  const fatTailCvar99Pct = normalCvar99Pct * Math.max(fatTailMult, 1.05);
+  const tailShockRatio = fatTailCvar99Pct / Math.max(normalVar99Pct, 0.01);
+
   return (
     <div className="space-y-5">
       {/* 顶部实验室切换导航 */}
@@ -351,7 +441,7 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
             金融数据量化与机制计算实验室
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            五大核心引擎：自定义多腿期权+IV Crush 沙盘、52期货风控、基差内外盘、债券久期ERP、跨资产相关性与复利凯利实验室。
+            六大核心引擎：多腿期权+IV Crush、52期货风控、基差内外盘、久期ERP、相关性与凯利、以及固收DV01凸性与Grinold IR/肥尾CVaR精算台。
           </p>
         </div>
 
@@ -362,7 +452,8 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
               ['futures', '52期货杠杆风控', ShieldAlert],
               ['basis_parity', '基差 & 内外盘', Scale],
               ['bond_erp', '久期 & ERP', TrendingUp],
-              ['corr_kelly', '相关性 · 费率 · 凯利 (v3)', Grid],
+              ['corr_kelly', '相关性 · 费率 · 凯利', Grid],
+              ['fi_quant_v7', '固收DV01 · IR · 肥尾CVaR (v7)', Gauge],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -1036,6 +1127,286 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== TAB 6: v7.0 固收 DV01/骑乘凸性 & Grinold IR/肥尾 CVaR ==================== */}
+      {activeTab === 'fi_quant_v7' && (
+        <div className="space-y-5">
+          {/* 上半部：固收交易台 DV01 + 骑乘 Roll-Down + 正凸性精确曲线 */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 space-y-3.5">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  固收交易台：DV01 · 骑乘 Roll-Down · 正凸性精算
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  拆解国债/长债 ETF (如 30Y 511090 / TLT) 的基点风险、静态骑乘与二阶凸性红利
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div>
+                  <label className="text-slate-500 block mb-1">持仓市值 (万元)</label>
+                  <input
+                    type="number"
+                    step={100}
+                    min={10}
+                    value={fiNotionalWan}
+                    onChange={(e) => setFiNotionalWan(Math.max(10, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1.5 font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-500 block mb-1">修正久期 (ModDur)</label>
+                  <input
+                    type="number"
+                    step={0.5}
+                    min={0.5}
+                    max={30}
+                    value={fiModDur}
+                    onChange={(e) => setFiModDur(Math.max(0.5, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1.5 font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-500 block mb-1">债券凸性 (Convexity)</label>
+                  <input
+                    type="number"
+                    step={20}
+                    min={0}
+                    max={800}
+                    value={fiConvexity}
+                    onChange={(e) => setFiConvexity(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1.5 font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-500 block mb-1">静态 Carry 息差 (%)</label>
+                  <input
+                    type="number"
+                    step={0.1}
+                    value={fiCarryPct}
+                    onChange={(e) => setFiCarryPct(Number(e.target.value))}
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1.5 font-mono"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span>陡峭曲线年化骑乘下滑 (Roll-Down Δy)</span>
+                  <span className="font-mono font-bold text-emerald-500">-{fiRollBp} bp</span>
+                </div>
+                <input
+                  type="range"
+                  min={-20}
+                  max={50}
+                  step={1}
+                  value={fiRollBp}
+                  onChange={(e) => setFiRollBp(Number(e.target.value))}
+                  className="w-full accent-emerald-500"
+                />
+              </div>
+
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span>利率平行冲击情景 (Δy)</span>
+                  <span className="font-mono font-bold text-pink-500">
+                    {fiShockBp >= 0 ? '+' : ''}
+                    {fiShockBp} bp
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={-100}
+                  max={100}
+                  step={5}
+                  value={fiShockBp}
+                  onChange={(e) => setFiShockBp(Number(e.target.value))}
+                  className="w-full accent-pink-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#080D18] p-2.5">
+                  <div className="text-[10.5px] text-slate-500">美元久期 DV01 (每1bp)</div>
+                  <div className="font-mono text-base font-bold text-blue-500 mt-0.5">
+                    ¥{Math.round(fiDv01Yuan).toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5">
+                  <div className="text-[10.5px] text-emerald-600 dark:text-emerald-400">横盘静态 Carry+骑乘</div>
+                  <div className="font-mono text-base font-bold text-emerald-500 mt-0.5">
+                    {fiStaticAnnualPct >= 0 ? '+' : ''}
+                    {fiStaticAnnualPct.toFixed(2)}%
+                  </div>
+                </div>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#080D18] p-2.5">
+                  <div className="text-[10.5px] text-slate-500">线性估算 vs 含凸性精确</div>
+                  <div className="font-mono text-xs font-bold text-slate-700 dark:text-slate-200 mt-1">
+                    {fiLinearShockPct >= 0 ? '+' : ''}
+                    {fiLinearShockPct.toFixed(2)}% →{' '}
+                    <span className={fiExactShockPct >= 0 ? 'text-emerald-500' : 'text-rose-500'}>
+                      {fiExactShockPct >= 0 ? '+' : ''}
+                      {fiExactShockPct.toFixed(2)}%
+                    </span>
+                  </div>
+                </div>
+                <div className="rounded-lg border border-pink-500/30 bg-pink-500/10 p-2.5">
+                  <div className="text-[10.5px] text-pink-600 dark:text-pink-400">
+                    正凸性二阶红利 (+{fiConvexBoostPct.toFixed(2)}%)
+                  </div>
+                  <div className="font-mono text-base font-bold text-pink-500 mt-0.5">
+                    {fiExactPnlWan >= 0 ? '+' : ''}
+                    {fiExactPnlWan.toFixed(1)} 万元
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  正凸性“涨多跌少”非线性价格曲面 vs 线性久期切线 (-120bp ~ +120bp)
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  二阶项 +0.5×Convexity×(Δy)² 恒为正：利率越剧烈波动，正凸性曲线向上偏离直线的免费红利越显著！
+                </p>
+              </div>
+              <div className="mt-3">
+                <EChartBox option={fiConvexChartOption} height={310} />
+              </div>
+            </div>
+          </div>
+
+          {/* 下半部：Grinold 量化基本定律 + 肥尾 Student-t CVaR 黑天鹅对比器 */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 space-y-3.5">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  Grinold 主动管理基本定律 (IR = TC × IC × √BR)
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  量化核心宪法：直观对比“巴菲特高IC深度集中”与“文艺复兴/指增高广度高频”的数学等价性
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { label: '巴菲特高IC集中', ic: 0.22, tc: 0.95, br: 16, te: 10 },
+                  { label: '高频宽广度量化', ic: 0.04, tc: 0.82, br: 2500, te: 6 },
+                  { label: '伪分散微盘陷阱(BR=2)', ic: 0.04, tc: 0.8, br: 2, te: 8 },
+                ].map((p) => (
+                  <button
+                    key={p.label}
+                    onClick={() => {
+                      setQIc(p.ic);
+                      setQTc(p.tc);
+                      setQBr(p.br);
+                      setQTePct(p.te);
+                    }}
+                    className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] hover:border-purple-500/60 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition"
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="space-y-2.5 text-xs">
+                <div>
+                  <div className="flex justify-between mb-0.5">
+                    <span>预测信息系数 (IC，选股准确率相关度)</span>
+                    <span className="font-mono font-bold text-purple-500">{qIc.toFixed(3)}</span>
+                  </div>
+                  <input type="range" min={0.01} max={0.25} step={0.005} value={qIc} onChange={(e) => setQIc(Number(e.target.value))} className="w-full accent-purple-500" />
+                </div>
+                <div>
+                  <div className="flex justify-between mb-0.5">
+                    <span>年化有效独立押注广度 (BR)</span>
+                    <span className="font-mono font-bold text-blue-500">{qBr} 次/年 (√BR = {Math.sqrt(qBr).toFixed(1)})</span>
+                  </div>
+                  <input type="range" min={2} max={4000} step={2} value={qBr} onChange={(e) => setQBr(Number(e.target.value))} className="w-full accent-blue-500" />
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="text-slate-500 block mb-0.5">执行转化率 (TC: 0.5~1)</label>
+                    <input type="number" step={0.05} min={0.2} max={1} value={qTc} onChange={(e) => setQTc(Math.min(1, Math.max(0.2, Number(e.target.value))))} className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1 font-mono" />
+                  </div>
+                  <div>
+                    <label className="text-slate-500 block mb-0.5">主动跟踪误差 TE (%)</label>
+                    <input type="number" step={0.5} min={1} max={20} value={qTePct} onChange={(e) => setQTePct(Math.max(1, Number(e.target.value)))} className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2.5 py-1 font-mono" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <div className="rounded-lg bg-purple-500/10 border border-purple-500/30 p-3">
+                  <div className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold">理论信息比率 (IR)</div>
+                  <div className="font-mono text-2xl font-bold text-purple-500 mt-0.5">{qIr.toFixed(2)}</div>
+                </div>
+                <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 p-3">
+                  <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">预期年化超额 Alpha</div>
+                  <div className="font-mono text-2xl font-bold text-emerald-500 mt-0.5">+{qAlphaPct.toFixed(1)}%</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 space-y-3.5">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  黑天鹅数学：高斯正态 99% VaR vs 金融真实肥尾 CVaR
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  揭示 1998 LTCM 与 2008 雷曼破产根源：在幂律肥尾分布(自由度 ν≈3)下，最惨 1% 尾部的平均单月毁灭远超正态幻觉！
+                </p>
+              </div>
+
+              <div className="space-y-2.5 text-xs">
+                <div>
+                  <div className="flex justify-between mb-0.5">
+                    <span>组合年化波动率 (σ)</span>
+                    <span className="font-mono font-bold text-amber-500">{tailAnnVolPct}% (月波动 {monthlyVolPct.toFixed(2)}%)</span>
+                  </div>
+                  <input type="range" min={5} max={45} step={1} value={tailAnnVolPct} onChange={(e) => setTailAnnVolPct(Number(e.target.value))} className="w-full accent-amber-500" />
+                </div>
+                <div>
+                  <div className="flex justify-between mb-0.5">
+                    <span>肥尾自由度 ν（越小黑天鹅尾巴越肥：股市≈3.0~3.5）</span>
+                    <span className="font-mono font-bold text-rose-500">ν = {tailDf.toFixed(1)}</span>
+                  </div>
+                  <input type="range" min={2.5} max={12} step={0.1} value={tailDf} onChange={(e) => setTailDf(Number(e.target.value))} className="w-full accent-rose-500" />
+                </div>
+              </div>
+
+              <div className="space-y-2.5 pt-1">
+                {[
+                  { label: '高斯正态 99% VaR (单月传统模型)', val: normalVar99Pct, color: 'bg-sky-500', text: 'text-sky-500' },
+                  { label: '高斯正态 99% CVaR (正态尾部均值)', val: normalCvar99Pct, color: 'bg-amber-500', text: 'text-amber-500' },
+                  { label: `金融真实肥尾 99% CVaR (Student-t ν=${tailDf.toFixed(1)})`, val: fatTailCvar99Pct, color: 'bg-rose-500', text: 'text-rose-500' },
+                ].map((bar) => (
+                  <div key={bar.label} className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-slate-600 dark:text-slate-300">{bar.label}</span>
+                      <span className={`font-mono font-bold ${bar.text}`}>-{bar.val.toFixed(1)}%</span>
+                    </div>
+                    <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${bar.color} transition-all duration-300`}
+                        style={{ width: `${Math.min(100, (bar.val / Math.max(fatTailCvar99Pct, 1)) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300 leading-relaxed">
+                <strong>真实肥尾警告：</strong>在 ν={tailDf.toFixed(1)} 的金融幂律肥尾下，黑天鹅 1% 极端月平均亏损（
+                <strong className="font-mono">-{fatTailCvar99Pct.toFixed(1)}%</strong>）高达正态 VaR 幻觉的{' '}
+                <strong className="font-mono">{tailShockRatio.toFixed(2)} 倍</strong>！这也是为什么高杠杆策略总在“万年一遇”的暴跌中灰飞烟灭。
               </div>
             </div>
           </div>

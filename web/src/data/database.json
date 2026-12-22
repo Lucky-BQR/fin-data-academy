@@ -1,12 +1,12 @@
 {
   "meta": {
-    "version": "6.0",
-    "generatedAt": "2026-12-22 18:25",
-    "totalItems": 641,
-    "totalModules": 18,
-    "totalQuizzes": 130,
-    "totalChapters": 24,
-    "excelFileName": "全球与中国金融市场全景数据手册_终极机构版v5.xlsx"
+    "version": "7.0",
+    "generatedAt": "2026-12-22 19:00",
+    "totalItems": 701,
+    "totalModules": 20,
+    "totalQuizzes": 160,
+    "totalChapters": 32,
+    "excelFileName": "全球与中国金融市场全景数据手册_终极机构版v6.xlsx"
   },
   "modules": [
     {
@@ -926,6 +926,102 @@
         {
           "key": "pitfall",
           "label": "常见误用陷阱与机构排雷铁律"
+        },
+        {
+          "key": "level",
+          "label": "难度"
+        }
+      ]
+    },
+    {
+      "id": "quant_pricing_fi",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "shortName": "金工与固收精算",
+      "title": "顶级交易台金融工程、固收收益率曲线精算、二阶Greeks与量化组合数学库",
+      "subtitle": "突破通识天花板：系统精解零息曲线拔靴、DV01/KRD/凸性、CTD/IRR、Vanna/Charm/离散度交易、Grinold基本定律、Barra去噪、CVaR极值理论与最优拆单",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "count": 30,
+      "columns": [
+        {
+          "key": "category",
+          "label": "深潜领域"
+        },
+        {
+          "key": "name",
+          "label": "模型/指标/策略名称"
+        },
+        {
+          "key": "code",
+          "label": "英文术语/公式简称"
+        },
+        {
+          "key": "formula",
+          "label": "核心数学表达式与推导机理"
+        },
+        {
+          "key": "desk_usage",
+          "label": "机构交易台真实实战用途"
+        },
+        {
+          "key": "key_params",
+          "label": "核心参数与关键阈值刻度"
+        },
+        {
+          "key": "market_case",
+          "label": "真实历史与二级市场映射"
+        },
+        {
+          "key": "pitfall",
+          "label": "模型假设崩塌与致命排雷"
+        },
+        {
+          "key": "level",
+          "label": "难度"
+        }
+      ]
+    },
+    {
+      "id": "macro_plumbing_cycles",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "shortName": "货币管道与季节",
+      "title": "全球美元与人民币货币地下管道、1~12月大宗商品硬核季节性日历与跨市场背离雷达",
+      "subtitle": "买方宏观对冲核心实战手册：覆盖美债QRA财政阀门、ON RRP/SOFR/交叉货币基差、DR007-R007分层、10大商品季节性规律与8大顶底背离领先预警指标",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "count": 30,
+      "columns": [
+        {
+          "key": "category",
+          "label": "观测维度"
+        },
+        {
+          "key": "name",
+          "label": "管道/季节/背离名称"
+        },
+        {
+          "key": "code",
+          "label": "核心监控代码/利差"
+        },
+        {
+          "key": "mechanism",
+          "label": "底层地下管道机理或季节规律"
+        },
+        {
+          "key": "calendar_window",
+          "label": "关键时间窗口或警戒阈值"
+        },
+        {
+          "key": "signal_meaning",
+          "label": "领先信号与跨资产定价传导"
+        },
+        {
+          "key": "data_source",
+          "label": "权威免费一手追踪渠道"
+        },
+        {
+          "key": "pitfall",
+          "label": "指标失效钝化与误判排雷"
         },
         {
           "key": "level",
@@ -24395,6 +24491,2139 @@
         "pitfall": "买高速/能源类特许经营权REITs把10%分派率当成“纯利息”是最大误区——那里面超过一半其实是在把你自己的本金每年分期退还给你！",
         "level": "L2进阶"
       }
+    },
+    {
+      "uid": "quant_pricing_fi_001",
+      "seq": 1,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "即期零息曲线与拔靴法",
+      "code": "Zero-Coupon Curve & Bootstrapping",
+      "level": "L3机构",
+      "tags": [
+        "零息曲线",
+        "拔靴法",
+        "固收定价"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "CN10Y",
+        "US2Y"
+      ],
+      "summary": "全市场所有债券、利率互换(IRS)和企业DCF折现率的真正底层价格标尺；避免用单一到期收益率(YTM)扭曲不同票息债券的价值比较",
+      "pitfall": "绝对不能拿到期收益率(YTM)直接去折现不同期限的现金流！YTM隐含了“所有期间票息都能按同一个利率再投资”的谬误假设！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "即期零息曲线与拔靴法",
+        "code": "Zero-Coupon Curve & Bootstrapping",
+        "formula": "从短端贴现债起步，逐期限递归解出每期现金流的唯一无套利即期零息利率 z_t：P = Σ CF_t / (1 + z_t)^t",
+        "desk_usage": "全市场所有债券、利率互换(IRS)和企业DCF折现率的真正底层价格标尺；避免用单一到期收益率(YTM)扭曲不同票息债券的价值比较",
+        "key_params": "覆盖 3M / 6M / 1Y / 2Y / 5Y / 10Y / 30Y 关键节点；曲线拟合常用 Nelson-Siegel-Svensson(NSS) 样条模型",
+        "market_case": "两只同为10年到期的国债，高票息老券与低票息新券因现金流时间分布不同，在陡峭曲线下理论合理YTM天生不等，必须用零息曲线统一定价",
+        "pitfall": "绝对不能拿到期收益率(YTM)直接去折现不同期限的现金流！YTM隐含了“所有期间票息都能按同一个利率再投资”的谬误假设！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_002",
+      "seq": 2,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "隐含远期利率与央行路径反算",
+      "code": "Implied Forward Rate (f_{t1,t2})",
+      "level": "L3机构",
+      "tags": [
+        "远期利率",
+        "5y5y",
+        "加息降息预期"
+      ],
+      "relatedCodes": [
+        "US2Y",
+        "US10Y",
+        "FFR",
+        "SOFR"
+      ],
+      "summary": "直接从当下国债收益率曲线或SOFR期货中反算“市场真金白银到底定价了美联储/央行未来2年降息几次”，比听分析师口水预测精准十倍！",
+      "pitfall": "远期利率 = 市场预期未来利率 + 期限溢价(Term Premium)！不能把远期利率机械等同于央行必然走到的政策利率，长端往往包含显著风险补偿。",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "隐含远期利率与央行路径反算",
+        "code": "Implied Forward Rate (f_{t1,t2})",
+        "formula": "(1 + z_2)^2 = (1 + z_1) × (1 + f_{1,2})  ⇒  1年后的1年期远期利率 f_{1,2} ≈ 2×z_2 - z_1",
+        "desk_usage": "直接从当下国债收益率曲线或SOFR期货中反算“市场真金白银到底定价了美联储/央行未来2年降息几次”，比听分析师口水预测精准十倍！",
+        "key_params": "高频盯 1y1y / 2y1y / 5y5y 远期利率（5y5y 远期利率是机构衡量市场对长期中性利率 r* 定价的最核心指标）",
+        "market_case": "当美债 5y5y 远期名义利率突破 4.5% 时，说明债市已经不再相信低利率时代会回来，高估值科技股立刻承受长期分母重压",
+        "pitfall": "远期利率 = 市场预期未来利率 + 期限溢价(Term Premium)！不能把远期利率机械等同于央行必然走到的政策利率，长端往往包含显著风险补偿。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_003",
+      "seq": 3,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "美元久期 (DV01) 与基点价值对冲",
+      "code": "DV01 / PVBP (Dollar Value of 01)",
+      "level": "L2进阶",
+      "tags": [
+        "DV01",
+        "修正久期",
+        "SVB教训"
+      ],
+      "relatedCodes": [
+        "TL",
+        "511090",
+        "TLT / ZN"
+      ],
+      "summary": "固收交易台统一风控与对冲语言！不管买的是2年期、10年期还是30年期国债，先算清总 DV01，再用国债期货 DV01 精准配平对冲手数",
+      "pitfall": "很多个人买 30 年国债 ETF(511090) 只看名称里带“国债”以为无风险，完全不算 DV01——其实它利率涨 1% 就能跌近 20%，波动堪比股票！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "美元久期 (DV01) 与基点价值对冲",
+        "code": "DV01 / PVBP (Dollar Value of 01)",
+        "formula": "DV01 = 修正久期(ModDur) × 债券全价(Dirty Price) × 0.0001；代表收益率每平行变动 1bp(0.01%)，持仓盈亏的精确金额",
+        "desk_usage": "固收交易台统一风控与对冲语言！不管买的是2年期、10年期还是30年期国债，先算清总 DV01，再用国债期货 DV01 精准配平对冲手数",
+        "key_params": "例：1000万元 30年国债(修正久期≈20)，DV01 = 20,000元/bp——利率反弹 50bp 就直接浮亏 100万元(-10%)！",
+        "market_case": "2023年硅谷银行(SVB)破产本质就是没对冲海量长久期国债/MBS的巨额 DV01 敞口，美联储加息 500bp 直接砸穿其全部核心资本金",
+        "pitfall": "很多个人买 30 年国债 ETF(511090) 只看名称里带“国债”以为无风险，完全不算 DV01——其实它利率涨 1% 就能跌近 20%，波动堪比股票！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_004",
+      "seq": 4,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "关键利率久期与蝶式曲线交易",
+      "code": "Key Rate Duration (KRD) & 2s5s10s Butterfly",
+      "level": "L3机构",
+      "tags": [
+        "KRD",
+        "蝶式交易",
+        "做陡曲线"
+      ],
+      "relatedCodes": [
+        "US2Y",
+        "US10Y",
+        "TS",
+        "T"
+      ],
+      "summary": "利率曲线现实中极少平行移动（常出现牛陡/熊平/肚子鼓包），用 KRD 可精确设计「中性久期(总DV01=0)但赌曲线变陡或变平」的纯粹宏观策略",
+      "pitfall": "做曲线套利绝不能按「1手对1手」等名义面值配对！2年期 DV01 只有 10年期的约 1/4，必须按 DV01 严格配平否则其实是在裸赌单边利率方向！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "关键利率久期与蝶式曲线交易",
+        "code": "Key Rate Duration (KRD) & 2s5s10s Butterfly",
+        "formula": "将整体久期拆解为对 2Y/5Y/10Y/30Y 各自单点利率变动的局部敏感度；蝶式利差 = 2×5Y - (2Y + 10Y) 捕捉曲线“肚子”凹凸度变化",
+        "desk_usage": "利率曲线现实中极少平行移动（常出现牛陡/熊平/肚子鼓包），用 KRD 可精确设计「中性久期(总DV01=0)但赌曲线变陡或变平」的纯粹宏观策略",
+        "key_params": "做陡策略(Steepener)：按 DV01 中性做多 2Y 国债期货 + 做空 10Y 国债期货（通常需约 4~5 手 2Y 配 1 手 10Y！）",
+        "market_case": "2024年下半年美联储降息周期开启，经典 DV01 中性做陡 2s10s 曲线成为华尔街宏观基金最稳健的赚钱大交易之一",
+        "pitfall": "做曲线套利绝不能按「1手对1手」等名义面值配对！2年期 DV01 只有 10年期的约 1/4，必须按 DV01 严格配平否则其实是在裸赌单边利率方向！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_005",
+      "seq": 5,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "债券凸性与 MBS 负凸性对冲风暴",
+      "code": "Convexity & MBS Negative Convexity",
+      "level": "L3机构",
+      "tags": [
+        "正凸性",
+        "负凸性",
+        "MBS踩踏"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "TLT / ZN",
+        "MOVE.INDEX"
+      ],
+      "summary": "① 买高凸性超长国债享受利率剧烈波动下的天然正伽马红利；② 警惕美国利率骤升时，房贷MBS持有人因负凸性久期暴增被迫狂卖10Y美债对冲引发抛售踩踏！",
+      "pitfall": "凸性不是免费的午餐！市场早已给高凸性30年超长债赋予较低的收益率溢价——如果利率长期横盘不动，为买凸性付出的低票息会持续磨损收益。",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "债券凸性与 MBS 负凸性对冲风暴",
+        "code": "Convexity & MBS Negative Convexity",
+        "formula": "价格精准变动 %ΔP ≈ -ModDur×Δy + 0.5×Convexity×(Δy)²；普通国债凸性>0（跌得比线性少、涨得比线性多）；含提前赎回权的房贷MBS凸性<0！",
+        "desk_usage": "① 买高凸性超长国债享受利率剧烈波动下的天然正伽马红利；② 警惕美国利率骤升时，房贷MBS持有人因负凸性久期暴增被迫狂卖10Y美债对冲引发抛售踩踏！",
+        "key_params": "30年期零息/低息国债凸性高达 400~600+；利率大幅波动 ±100bp 时，凸性项能额外贡献 +2%~+3% 的纯正数学暴击收益",
+        "market_case": "2003年夏与2023年秋美债收益率飙升阶段，全美数万亿 MBS 负凸性对冲卖盘不断追空美债期货，制造了著名的“债市闪崩负凸性螺旋”",
+        "pitfall": "凸性不是免费的午餐！市场早已给高凸性30年超长债赋予较低的收益率溢价——如果利率长期横盘不动，为买凸性付出的低票息会持续磨损收益。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_006",
+      "seq": 6,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "骑乘收益率曲线与静态 Carry 收益",
+      "code": "Roll-Down Return & Carry Trade",
+      "level": "L2进阶",
+      "tags": [
+        "骑乘收益",
+        "Carry",
+        "债基盈利秘密"
+      ],
+      "relatedCodes": [
+        "CN10Y",
+        "T",
+        "DR007"
+      ],
+      "summary": "中国和欧美固收老兵最核心的赚钱秘籍！在向上倾斜的陡峭收益率曲线上买入5年期国债，放满1年变成4年期，哪怕市场利率纹丝不动，照样白赚可观资本利得！",
+      "pitfall": "骑乘收益成立的前提是「收益率曲线形状保持不变」；若宏观通胀爆发导致整条曲线向上平移 50bp，价格暴跌会瞬间吞掉一整年的 Carry 与骑乘！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "骑乘收益率曲线与静态 Carry 收益",
+        "code": "Roll-Down Return & Carry Trade",
+        "formula": "持有债券1年静态总收益 = 票息收益(Carry = y - 回购融资成本) + 骑乘收益(Roll-Down = -ModDur × 沿陡峭曲线滑落1年的收益率降幅)",
+        "desk_usage": "中国和欧美固收老兵最核心的赚钱秘籍！在向上倾斜的陡峭收益率曲线上买入5年期国债，放满1年变成4年期，哪怕市场利率纹丝不动，照样白赚可观资本利得！",
+        "key_params": "当收益率曲线在 3Y~5Y 或 5Y~7Y 区间斜率最陡时，骑乘收益最高；当曲线倒挂时 Carry 与 Roll-Down 双双为负！",
+        "market_case": "国内银行自营与纯债基金在资金面宽松、曲线陡峭的年份，靠「短融借钱(DR007=1.8%) + 买5年政金债滚骑乘」能做出极其丝滑的 4%~6% 年化低回撤曲线",
+        "pitfall": "骑乘收益成立的前提是「收益率曲线形状保持不变」；若宏观通胀爆发导致整条曲线向上平移 50bp，价格暴跌会瞬间吞掉一整年的 Carry 与骑乘！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_007",
+      "seq": 7,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "国债期货 CTD、转换因子与隐含回购利率",
+      "code": "CTD (最便宜可交割券) / CF / IRR",
+      "level": "L3机构",
+      "tags": [
+        "CTD",
+        "IRR套利",
+        "国债期货定价"
+      ],
+      "relatedCodes": [
+        "T",
+        "TL",
+        "TS",
+        "ZN"
+      ],
+      "summary": "中金所 T/TL 与 CME ZN/ZB 国债期货定价总开关！空头永远交割 IRR 最高（即最便宜）的 CTD 券，因此国债期货的真实久期其实等于 CTD 券的久期！",
+      "pitfall": "国债期货净基差(BNOC = 基差 - 持有收益)恒大于等于0，其本质正是空头手里的交割品质转换期权价值；忽略 CTD 切换会算错期货真实久期！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "国债期货 CTD、转换因子与隐含回购利率",
+        "code": "CTD (最便宜可交割券) / CF / IRR",
+        "formula": "① 期货发票价 = 期货价 × 转换因子(CF) + 应计利息；② 基差 = 现货净价 - 期货价×CF；③ IRR = [(发票价 - 现货全价)/现货全价] × (365/剩余天数)",
+        "desk_usage": "中金所 T/TL 与 CME ZN/ZB 国债期货定价总开关！空头永远交割 IRR 最高（即最便宜）的 CTD 券，因此国债期货的真实久期其实等于 CTD 券的久期！",
+        "key_params": "当市场收益率低于名义票息(中国3%、美国6%)时，短久期券成 CTD；当收益率高于名义票息时，长久期券成 CTD——CTD 切换构成隐含的「空头转换期权」！",
+        "market_case": "当某活跃现券的 IRR 显著高于银行间回购融资成本(如 GC001/DR007)时，机构立刻【买现券 + 空期货】做正向期现套利，几周锁定无风险超额收益",
+        "pitfall": "国债期货净基差(BNOC = 基差 - 持有收益)恒大于等于0，其本质正是空头手里的交割品质转换期权价值；忽略 CTD 切换会算错期货真实久期！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_008",
+      "seq": 8,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "利率互换 (IRS) 与资产互换利差 (ASW)",
+      "code": "Interest Rate Swap (IRS) & Asset Swap Spread",
+      "level": "L3机构",
+      "tags": [
+        "IRS",
+        "互换利差",
+        "FR007"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "SOFR",
+        "CN10Y"
+      ],
+      "summary": "全球银行、保险和企业管理利率风险的万亿美元级核心工具；国内机构紧盯 1Y/5Y FR007 利率互换走势，它往往比现券更灵敏反映货币政策预期",
+      "pitfall": "千万别把负 Swap Spread 误解为“银行信用比美国政府还安全”！它纯粹是巴塞尔协议 SLR 资本占用约束叠加国债天量供给制造的流动性折价！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "利率互换 (IRS) 与资产互换利差 (ASW)",
+        "code": "Interest Rate Swap (IRS) & Asset Swap Spread",
+        "formula": "双方按名义本金交换「固定利率」与「浮动利率(SOFR / FR007)」现金流，不交换本金；Swap Spread = 互换固定利率 - 同期限国债收益率",
+        "desk_usage": "全球银行、保险和企业管理利率风险的万亿美元级核心工具；国内机构紧盯 1Y/5Y FR007 利率互换走势，它往往比现券更灵敏反映货币政策预期",
+        "key_params": "正常市场下 Swap Spread 为正；但当美国政府发债天量供给压垮银行资产负债表时，30Y 美债互换利差竟长期深度倒挂为负(-80bp)！",
+        "market_case": "2023-2025年美国30Y Swap Spread 深度为负，成为华尔街判断“美债天量供给已超过交易商承接极限”的最硬核结构指标",
+        "pitfall": "千万别把负 Swap Spread 误解为“银行信用比美国政府还安全”！它纯粹是巴塞尔协议 SLR 资本占用约束叠加国债天量供给制造的流动性折价！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_009",
+      "seq": 9,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "信用违约互换 (CDS) 与违约概率反算",
+      "code": "Credit Default Swap (CDS) & Hazard Rate",
+      "level": "L3机构",
+      "tags": [
+        "CDS",
+        "违约概率",
+        "信用危机"
+      ],
+      "relatedCodes": [
+        "HY OAS",
+        "MOVE.INDEX"
+      ],
+      "summary": "购买主权国家或企业违约保险的纯净信用衍生品；流动性远高于冷门现券，是宏观与信用基金做空危机、衡量系统性银行违约风险的最快温度计",
+      "pitfall": "警惕「CDS 基差 (CDS-Bond Basis)」：危机中现券流动性枯竭砸盘更惨，而高收益违约触发条款(ISDA裁定)存在法律博弈，2023年瑞信 AT1 债清零就曾引发市场巨震！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "信用违约互换 (CDS) 与违约概率反算",
+        "code": "Credit Default Swap (CDS) & Hazard Rate",
+        "formula": "近似违约强度(年化违约概率) λ ≈ CDS利差(Spread) ÷ (1 - 违约回收率 R)；通常无抵押债回收率 R≈40%，故 600bp CDS 约隐含年化 10% 违约概率！",
+        "desk_usage": "购买主权国家或企业违约保险的纯净信用衍生品；流动性远高于冷门现券，是宏观与信用基金做空危机、衡量系统性银行违约风险的最快温度计",
+        "key_params": "欧洲/北美投资级 CDS 指数(CDX IG / iTraxx Main)、高收益级(CDX HY)；银行5Y CDS 冲破 200-300bp 往往亮起挤兑红灯",
+        "market_case": "2023年3月瑞信(Credit Suisse)倒闭前一周，其 5年期 CDS 飙破 1000bp（1年期更飙破 3000bp），比股价和评级机构早得多发出了死亡判决书",
+        "pitfall": "警惕「CDS 基差 (CDS-Bond Basis)」：危机中现券流动性枯竭砸盘更惨，而高收益违约触发条款(ISDA裁定)存在法律博弈，2023年瑞信 AT1 债清零就曾引发市场巨震！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_010",
+      "seq": 10,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "固收曲线精算",
+      "name": "高收益债违约回收率与债转股期权模型",
+      "code": "Merton Structural Credit Model (莫顿违约模型)",
+      "level": "L3机构",
+      "tags": [
+        "莫顿模型",
+        "信用定价",
+        "股债统一"
+      ],
+      "relatedCodes": [
+        "HY OAS",
+        "Bankruptcy Priority Waterfall (Chapter 11 / 破产重整)"
+      ],
+      "summary": "打通股票定价与债券信用定价的桥梁！解释为什么高负债濒危公司的股票即便净资产为负也仍有价格（看涨期权时间价值），而其债券越跌越像股票",
+      "pitfall": "正因为公司债本质上是“无风险债 + 卖出看跌期权”，信用债天然具有「上行封顶、下行暴亏」的左偏肥尾，买垃圾债必须分散并严控经济衰退期暴露！",
+      "fields": {
+        "category": "固收曲线精算",
+        "name": "高收益债违约回收率与债转股期权模型",
+        "code": "Merton Structural Credit Model (莫顿违约模型)",
+        "formula": "莫顿革命性洞察：公司股权 = 买一份以公司总资产为标的、负债面值为行权价的【看涨期权】；公司债券 = 无风险国债 - 卖出一份【看跌期权】！",
+        "desk_usage": "打通股票定价与债券信用定价的桥梁！解释为什么高负债濒危公司的股票即便净资产为负也仍有价格（看涨期权时间价值），而其债券越跌越像股票",
+        "key_params": "核心变量：企业资产波动率(σ_V) 与 违约距离(Distance to Default, DD)；资产波动率飙升利好高杠杆股东（赌赢归自己、赌输债权人买单）而重创债权人！",
+        "market_case": "理解为什么困境房企/垃圾债发行人总爱在生死边缘冒险跨界豪赌——莫顿模型揭示了高杠杆下股东天然倾向于放大波动率的「资产替代道德风险」",
+        "pitfall": "正因为公司债本质上是“无风险债 + 卖出看跌期权”，信用债天然具有「上行封顶、下行暴亏」的左偏肥尾，买垃圾债必须分散并严控经济衰退期暴露！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_011",
+      "seq": 11,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "BSM 偏微分方程与动态复制对冲原理",
+      "code": "Black-Scholes-Merton PDE (1973)",
+      "level": "L3机构",
+      "tags": [
+        "BSM方程",
+        "RVvsIV",
+        "动态复制"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "510300.SH / 159919.SZ"
+      ],
+      "summary": "彻底颠覆直觉的金融工程皇冠定理：期权价格竟然【不包含标的预期收益率 μ】！无论你觉得苹果明年涨 50% 还是跌 50%，只要波动率 σ 相同，期权公允价就完全一样！",
+      "pitfall": "BSM 假设标的连续无跳空、波动率恒定、无摩擦成本——现实中突发熔断跳空(Gap Risk)会让动态 Delta 对冲瞬间失效并引发巨额穿仓亏损！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "BSM 偏微分方程与动态复制对冲原理",
+        "code": "Black-Scholes-Merton PDE (1973)",
+        "formula": "∂V/∂t + 0.5·σ²·S²·(∂²V/∂S²) + r·S·(∂V/∂S) - r·V = 0  ⇒  Theta + 0.5·σ²·S²·Gamma ≈ 0（无套利动态复制平衡！）",
+        "desk_usage": "彻底颠覆直觉的金融工程皇冠定理：期权价格竟然【不包含标的预期收益率 μ】！无论你觉得苹果明年涨 50% 还是跌 50%，只要波动率 σ 相同，期权公允价就完全一样！",
+        "key_params": "核心交易等式：做多 Gamma 赚大波动，代价是每天支付 Theta 租金；最终盈亏取决于【已实现波动率 RV vs 建仓隐含波动率 IV】的差值！",
+        "market_case": "所有机构期权做市商的赚钱公式：PnL ≈ 0.5 × Gamma × S² × (RV² - IV²) × Δt —— 买便宜波动率(IV < RV)赚大钱，卖贵波动率(IV > RV)收租金！",
+        "pitfall": "BSM 假设标的连续无跳空、波动率恒定、无摩擦成本——现实中突发熔断跳空(Gap Risk)会让动态 Delta 对冲瞬间失效并引发巨额穿仓亏损！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_012",
+      "seq": 12,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "波动率偏斜与 25-Delta 风险逆转",
+      "code": "Volatility Skew / Smirk & 25D Risk Reversal",
+      "level": "L3机构",
+      "tags": [
+        "波动率偏斜",
+        "Skew",
+        "RiskReversal"
+      ],
+      "relatedCodes": [
+        "SKEW",
+        "VIX"
+      ],
+      "summary": "衡量全市场机构买暴跌保险的恐慌溢价或散户追买看涨彩票的狂热程度！25D Skew 处于历史高位时，用卖贵 Put 买便宜 Call 做领口(Collar)极其划算",
+      "pitfall": "不要只看平值 ATM 的波动率！买虚值 Put 防暴跌之所以常年赔钱，核心就是左偏 Skew 让保险费被机构炒得极贵（必须结合价差 Spread 降低成本）。",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "波动率偏斜与 25-Delta 风险逆转",
+        "code": "Volatility Skew / Smirk & 25D Risk Reversal",
+        "formula": "25D Skew = IV(25-Delta 虚值Put) - IV(25-Delta 虚值Call)；美股股指长期呈显著左偏(Put 远贵于 Call)，而商品/A股暴涨牛市常现右偏(Call 贵于 Put)！",
+        "desk_usage": "衡量全市场机构买暴跌保险的恐慌溢价或散户追买看涨彩票的狂热程度！25D Skew 处于历史高位时，用卖贵 Put 买便宜 Call 做领口(Collar)极其划算",
+        "key_params": "标普 500 正常 25D Skew 约 +4%~+6% 波动率点；当美股大涨但 SKEW 飙破 145+ 时说明聪明钱正悄悄抢购便宜尾部虚值 Put！",
+        "market_case": "2024年9月底 A 股暴力拉升与黄金急涨期间，认购期权 IV 飙升反超认沽期权，出现罕见“右偏狂热微笑 (Call Skew)”——随后短线暴涨往往剧烈震荡消化",
+        "pitfall": "不要只看平值 ATM 的波动率！买虚值 Put 防暴跌之所以常年赔钱，核心就是左偏 Skew 让保险费被机构炒得极贵（必须结合价差 Spread 降低成本）。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_013",
+      "seq": 13,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "二阶希腊字母：Vanna (斑马/压路机效应)",
+      "code": "Vanna = ∂Delta / ∂IV = ∂Vega / ∂Spot",
+      "level": "L3机构",
+      "tags": [
+        "Vanna",
+        "二阶Greeks",
+        "OPEX行情"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "Options Dealers / Market Makers (Citadel Sec / Jane Street / SIG)"
+      ],
+      "summary": "揭秘美股「温和慢牛越涨越稳」与「下跌叠加升波瞬间闪崩」的终极微观引擎！当市场下跌导致 VIX(IV) 飙升，客户手里的虚值 Put 的 Delta 因 Vanna 剧增 → 做市商被迫狂卖更多股指期货放大暴跌！",
+      "pitfall": "Vanna 流高度依赖做市商的真实净仓位方向（客户净买 Put vs 净卖 Put）；若客户结构改变，Vanna 助推方向会完全反转！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "二阶希腊字母：Vanna (斑马/压路机效应)",
+        "code": "Vanna = ∂Delta / ∂IV = ∂Vega / ∂Spot",
+        "formula": "衡量当隐含波动率(IV)变动 1% 时，期权 Delta 的变化幅度（虚值期权的 Vanna 绝对值最大）",
+        "desk_usage": "揭秘美股「温和慢牛越涨越稳」与「下跌叠加升波瞬间闪崩」的终极微观引擎！当市场下跌导致 VIX(IV) 飙升，客户手里的虚值 Put 的 Delta 因 Vanna 剧增 → 做市商被迫狂卖更多股指期货放大暴跌！",
+        "key_params": "反之，重大事件(CPI/FOMC)靴子落地后 IV 暴跌(IV Crush) → 虚值 Put 的 Delta 快速衰减归零 → 做市商机械买回海量空头期货对冲，触发【Vanna 助推反弹】！",
+        "market_case": "华尔街交易台每天盯紧每月期权到期日(OPEX)前后的 Vanna/Charm 流动预测——大量 FOMC 会议后看似无厘头的尾盘直线拉升，幕后推手就是 Vanna 买盘！",
+        "pitfall": "Vanna 流高度依赖做市商的真实净仓位方向（客户净买 Put vs 净卖 Put）；若客户结构改变，Vanna 助推方向会完全反转！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_014",
+      "seq": 14,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "二阶希腊字母：Charm (时间流逝驱动 Delta 漂移)",
+      "code": "Charm (Delta Decay) = -∂Delta / ∂t",
+      "level": "L3机构",
+      "tags": [
+        "Charm",
+        "PinRisk",
+        "时间漂移"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "Options Dealers / Market Makers (Citadel Sec / Jane Street / SIG)"
+      ],
+      "summary": "解释为什么期权到期周(OPEX Week)和周五下午经常出现诡异的「温和慢涨钉住行权价(Pin Risk)」！临近到期虚值 Put 的 Delta 自动滑向 0，逼迫空 Put 的做市商机械买回期货对冲！",
+      "pitfall": "一旦盘中突发黑天鹅把大盘砸穿关键支撑，实值化引发的负 Gamma 与 Vanna 抛压会瞬间碾碎温和的 Charm 托盘！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "二阶希腊字母：Charm (时间流逝驱动 Delta 漂移)",
+        "code": "Charm (Delta Decay) = -∂Delta / ∂t",
+        "formula": "衡量在其他条件完全不变时，仅仅因为时间又过去一天（临近到期），期权 Delta 的自动衰减速率",
+        "desk_usage": "解释为什么期权到期周(OPEX Week)和周五下午经常出现诡异的「温和慢涨钉住行权价(Pin Risk)」！临近到期虚值 Put 的 Delta 自动滑向 0，逼迫空 Put 的做市商机械买回期货对冲！",
+        "key_params": "距离到期最后 1~7 天内 Charm 效应呈指数级放大；周末假期跨越（周五收盘到周一开盘）往往提前在周五尾盘被交易台计价消化",
+        "market_case": "在缺乏重大宏观催化且做市商处于正 Gamma 的平静期权到期周，Charm 买盘像隐形传送带一样把标普 500 缓缓推向最大未平仓 Call 墙",
+        "pitfall": "一旦盘中突发黑天鹅把大盘砸穿关键支撑，实值化引发的负 Gamma 与 Vanna 抛压会瞬间碾碎温和的 Charm 托盘！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_015",
+      "seq": 15,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "二阶希腊字母：Volga / Vomma (波动率的凸性)",
+      "code": "Volga / Vomma = ∂Vega / ∂IV = ∂²V / ∂IV²",
+      "level": "L3机构",
+      "tags": [
+        "Volga",
+        "尾部对冲",
+        "塔勒布"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "SKEW"
+      ],
+      "summary": "塔勒布(Universa 尾部对冲基金)用极低成本买深度虚值 Put 抵御黑天鹅的数学灵魂！同时也是交易「波动率微笑两翼曲率(Butterfly / 25D Fly)」的定价核心",
+      "pitfall": "做空铁鹰/双卖虚值期权(Short Strangle)的人天生背负巨额负 Volga：平时稳收时间价值，一旦升波危机爆发，亏损速度会呈二次方失控爆仓！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "二阶希腊字母：Volga / Vomma (波动率的凸性)",
+        "code": "Volga / Vomma = ∂Vega / ∂IV = ∂²V / ∂IV²",
+        "formula": "衡量隐含波动率本身剧烈波动时，Vega 的二阶加速变化；深度虚值期权具备极高的正 Volga（波动率翻倍时权利金不是涨 2 倍而是暴涨 10 倍！）",
+        "desk_usage": "塔勒布(Universa 尾部对冲基金)用极低成本买深度虚值 Put 抵御黑天鹅的数学灵魂！同时也是交易「波动率微笑两翼曲率(Butterfly / 25D Fly)」的定价核心",
+        "key_params": "平值 ATM 期权 Vega 最大但 Volga 几乎为 0；虚值 10~20 Delta 期权 Vega 小但 Volga 极高，是爆发升波危机时的非线性核弹！",
+        "market_case": "2020年3月与2024年8月5日 VIX 单日飙升翻倍时，深度虚值认沽期权在标的小跌同时因极高正 Volga 暴涨数十倍，兑现惊人尾部保险收益",
+        "pitfall": "做空铁鹰/双卖虚值期权(Short Strangle)的人天生背负巨额负 Volga：平时稳收时间价值，一旦升波危机爆发，亏损速度会呈二次方失控爆仓！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_016",
+      "seq": 16,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "VIX 波动率期限结构与 VRP 风险溢价",
+      "code": "VIX Term Structure (Contango vs Backwardation) & VRP",
+      "level": "L2进阶",
+      "tags": [
+        "VIX期限结构",
+        "VRP",
+        "Volmageddon"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "SKEW"
+      ],
+      "summary": "华尔街最经典的择时与风控开关之一：当 VIX / VIX3M 从超过 1.15 的极端倒挂重新回落跌破 1.0 时，历史上多次精准标定股市恐慌踩踏结束的大底！",
+      "pitfall": "千万别长期持有 VIX 多头 ETF(UVXY) 当长线避险工具！Contango 移仓损耗像碎纸机一样每年吞掉本金；也绝不要无保护裸空 VIX！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "VIX 波动率期限结构与 VRP 风险溢价",
+        "code": "VIX Term Structure (Contango vs Backwardation) & VRP",
+        "formula": "结构比率 = VIX(30天) ÷ VIX3M(3个月)；常态下 < 1.0 呈远月升水(Contango)，危机恐慌时 > 1.0 倒挂(Backwardation)！VRP = IV - 后续RV 长期平均为正(+2%~4%)",
+        "desk_usage": "华尔街最经典的择时与风控开关之一：当 VIX / VIX3M 从超过 1.15 的极端倒挂重新回落跌破 1.0 时，历史上多次精准标定股市恐慌踩踏结束的大底！",
+        "key_params": "VIX/VIX3M < 0.85 警惕极度自满；> 1.05 进入急性恐慌倒挂区；做多 VIX ETF(VXX/UVXY) 长期因 Contango 展期移仓损耗每年归零式阴跌 -50%以上！",
+        "market_case": "2018年2月“Volmageddon(波动率末日)”：XIV 反向做空 VIX 产品因 VIX 单日翻倍倒挂一天暴跌 -96% 清盘退市！",
+        "pitfall": "千万别长期持有 VIX 多头 ETF(UVXY) 当长线避险工具！Contango 移仓损耗像碎纸机一样每年吞掉本金；也绝不要无保护裸空 VIX！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_017",
+      "seq": 17,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "方差互换与 VIX 无模型精确积分公式",
+      "code": "Variance Swap & Model-Free Implied Variance",
+      "level": "L3机构",
+      "tags": [
+        "方差互换",
+        "VIX公式",
+        "无模型定价"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "SPX / ^GSPC / SPXT"
+      ],
+      "summary": "VIX 根本不是随便算的平值期权隐含波动率，而是用全条标普500虚值期权按 1/K² 精确复制出来的「30天无模型方差互换执行价」——行权价越低权重越大！",
+      "pitfall": "方差互换按「方差(σ²)」而非「波动率(σ)」线性结算——波动率从 20 飙到 60 翻 3 倍，方差可是从 400 飙到 3600 暴涨 9 倍，空头可能一战破产！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "方差互换与 VIX 无模型精确积分公式",
+        "code": "Variance Swap & Model-Free Implied Variance",
+        "formula": "σ²_VIX = (2/T) × Σ (ΔK_i / K_i²) × e^(rT) × Q(K_i) - (1/T)×(F/K₀ - 1)²；按行权价平方倒数加权整条虚值期权链，无需假设 BSM！",
+        "desk_usage": "VIX 根本不是随便算的平值期权隐含波动率，而是用全条标普500虚值期权按 1/K² 精确复制出来的「30天无模型方差互换执行价」——行权价越低权重越大！",
+        "key_params": "因为按 1/K² 加权，深度虚值 Put(低K)对 VIX 的拉升权重远超虚值 Call，这就是为什么股市下跌瞬间 VIX 暴涨、暴涨时 VIX 反应小得多",
+        "market_case": "机构用方差互换纯粹押注实际波动率高低而不受标的涨跌路径影响（克服普通期权 Gamma 随股价偏离行权价迅速衰减的痛点）",
+        "pitfall": "方差互换按「方差(σ²)」而非「波动率(σ)」线性结算——波动率从 20 飙到 60 翻 3 倍，方差可是从 400 飙到 3600 暴涨 9 倍，空头可能一战破产！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_018",
+      "seq": 18,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "隐含相关性与机构离散度交易",
+      "code": "Implied Correlation & Dispersion Trade",
+      "level": "L3机构",
+      "tags": [
+        "离散度交易",
+        "隐含相关性",
+        "Dispersion"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "SPX / ^GSPC / SPXT",
+        "NDX / ^NDX"
+      ],
+      "summary": "华尔街对冲基金与投行自营最赚钱的王牌波动率套利之一：【卖出昂贵的指数波动率(空 SPX 期权) + 同时买入便宜的成分股波动率(多苹果/英伟达等单股期权)】！",
+      "pitfall": "极度拥挤的离散度空指期权仓位会人为压低大盘 VIX 制造虚假平静，一旦宏观危机引爆相关性骤升回 1.0，平仓潮会瞬间引爆大盘波动率暴涨！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "隐含相关性与机构离散度交易",
+        "code": "Implied Correlation & Dispersion Trade",
+        "formula": "指数方差 σ²_index = Σ w_i² σ_i² + ΣΣ w_i w_j ρ_ij σ_i σ_j  ⇒  隐含相关性 ρ_imp ≈ σ²_index ÷ (Σ w_i σ_i)²",
+        "desk_usage": "华尔街对冲基金与投行自营最赚钱的王牌波动率套利之一：【卖出昂贵的指数波动率(空 SPX 期权) + 同时买入便宜的成分股波动率(多苹果/英伟达等单股期权)】！",
+        "key_params": "本质是做空「股票之间的相关性」！在板块剧烈轮动但指数横盘的分化行情中大赚；但若爆发系统性股灾导致所有股票同跌(相关性趋近 1.0)则遭遇剧痛！",
+        "market_case": "2023-2024年美股科技与传统板块剧烈轮动、指数 VIX 极低而个股波动率极高，成为华尔街离散度交易策略(Dispersion)创纪录的狂欢大年",
+        "pitfall": "极度拥挤的离散度空指期权仓位会人为压低大盘 VIX 制造虚假平静，一旦宏观危机引爆相关性骤升回 1.0，平仓潮会瞬间引爆大盘波动率暴涨！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_019",
+      "seq": 19,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "局部波动率与随机波动率模型 (SABR / Heston)",
+      "code": "Local Vol (Dupire) vs Stochastic Vol (Heston / SABR)",
+      "level": "L3机构",
+      "tags": [
+        "SABR",
+        "Heston",
+        "奇异期权定价"
+      ],
+      "relatedCodes": [
+        "Snowball (自动敲入敲出期权) / 券商OTC衍生品台",
+        "VIX"
+      ],
+      "summary": "利率期权交易台几乎清一色采用 SABR 模型精准拟合利率微笑并计算对冲比；雪球等路径依赖奇异期权定价则必须结合局部+随机混合波动率(LSV)模型",
+      "pitfall": "所有高阶数学模型都只是对历史市场行为的参数拟合——参数校准过拟合在平静期完美贴合，但在结构性危机切换日照样可能全面漂移失效！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "局部波动率与随机波动率模型 (SABR / Heston)",
+        "code": "Local Vol (Dupire) vs Stochastic Vol (Heston / SABR)",
+        "formula": "Dupire 模型用曲面反推确定性函数 σ(S,t)；Heston 与 SABR 赋予波动率自身随机演化方程(含均值回归、波动率的波动率 ν 与 spot-vol 相关性 ρ < 0)",
+        "desk_usage": "利率期权交易台几乎清一色采用 SABR 模型精准拟合利率微笑并计算对冲比；雪球等路径依赖奇异期权定价则必须结合局部+随机混合波动率(LSV)模型",
+        "key_params": "SABR 四参数：α(当前波动率)、β(杠杆骨架)、ρ(偏斜相关性)、ν(Vol-of-Vol 微笑曲率)",
+        "market_case": "如果券商用简单 BSM 给雪球或百慕大奇异期权定价对冲，只要波动率曲面一扭曲就会漏算海量 Vega/Vanna 风险导致自营台巨额穿仓",
+        "pitfall": "所有高阶数学模型都只是对历史市场行为的参数拟合——参数校准过拟合在平静期完美贴合，但在结构性危机切换日照样可能全面漂移失效！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_020",
+      "seq": 20,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "波动率与二阶Greeks",
+      "name": "奇异期权路径依赖与雪球敲入定价机理",
+      "code": "Exotic Barrier Options (Up-and-Out Put / Autocallable)",
+      "level": "L3机构",
+      "tags": [
+        "障碍期权",
+        "雪球定价",
+        "结构化拆解"
+      ],
+      "relatedCodes": [
+        "Snowball (自动敲入敲出期权) / 券商OTC衍生品台",
+        "IC",
+        "IM"
+      ],
+      "summary": "看透所有场外高票息结构化理财(雪球/FCN/凤凰/鲨鱼鳍)的积木拆解术！凡是给你承诺远超无风险利率的“稳健高票息”，背后100%藏着你卖出的暴跌期权！",
+      "pitfall": "在低波动牛市末期买高票息雪球是典型“逆向选择”：一旦遭遇单边熊市跌破敲入线且永不反弹，客户承担的是 100% 股市下跌本金亏损而上涨封顶！",
+      "fields": {
+        "category": "波动率与二阶Greeks",
+        "name": "奇异期权路径依赖与雪球敲入定价机理",
+        "code": "Exotic Barrier Options (Up-and-Out Put / Autocallable)",
+        "formula": "雪球结构 ≈ 买国债吃利息 + 卖出一份「向上敲出、向下敲入的障碍看跌期权(Down-and-In, Up-and-Out Put)」",
+        "desk_usage": "看透所有场外高票息结构化理财(雪球/FCN/凤凰/鲨鱼鳍)的积木拆解术！凡是给你承诺远超无风险利率的“稳健高票息”，背后100%藏着你卖出的暴跌期权！",
+        "key_params": "雪球定价对「指数期货贴水深度」极敏感——贴水越深(如IC/IM年化贴水8%)，券商拿期货对冲吃到的基差红利越多，就能给客户开出越高的诱人票息！",
+        "market_case": "2021-2023年国内千亿级中证500/1000雪球票息一度高达15%-20%，本质一半来自卖出暴跌保险，一半来自 IC/IM 期货深贴水补贴",
+        "pitfall": "在低波动牛市末期买高票息雪球是典型“逆向选择”：一旦遭遇单边熊市跌破敲入线且永不反弹，客户承担的是 100% 股市下跌本金亏损而上涨封顶！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_021",
+      "seq": 21,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "主动管理基本定律 (Grinold-Kahn)",
+      "code": "Fundamental Law of Active Management (IR = IC × √BR)",
+      "level": "L2进阶",
+      "tags": [
+        "Grinold定律",
+        "IC与BR",
+        "量化核心"
+      ],
+      "relatedCodes": [
+        "量化指增 (幻方 / 九坤 / 灵均 / 明汯 / 衍复等)",
+        "000852.SH"
+      ],
+      "summary": "量化金融学第一宪法！完美解释两条顶级赚钱路径：① 巴菲特路径：极低广度(BR=10)但极高洞察深度(IC=0.40)；② 文艺复兴/量化指增路径：微弱胜率(IC=0.04) × 极高独立广度(BR=4000次/年) ⇒ IR 高达 2.5+！",
+      "pitfall": "最常见数学误区：以为买了 500 只同涨同跌的股票就是 BR=500！如果这 500 只股全是同一小微盘因子暴露，它们的「有效独立押注数 BR」其实接近 1，一出踩踏全军覆没！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "主动管理基本定律 (Grinold-Kahn)",
+        "code": "Fundamental Law of Active Management (IR = IC × √BR)",
+        "formula": "信息比率 IR = TC(转化系数) × IC(预测准确率相关性) × √BR(每年独立押注次数)；超额收益 Alpha = IR × 主动跟踪误差 TE",
+        "desk_usage": "量化金融学第一宪法！完美解释两条顶级赚钱路径：① 巴菲特路径：极低广度(BR=10)但极高洞察深度(IC=0.40)；② 文艺复兴/量化指增路径：微弱胜率(IC=0.04) × 极高独立广度(BR=4000次/年) ⇒ IR 高达 2.5+！",
+        "key_params": "实盘有效单因子月度 Rank IC 能稳定在 0.03~0.05 且 IC_IR > 0.5 就已是顶级金矿！千万别追求纸面 0.30 的过拟合虚假 IC",
+        "market_case": "A股中证1000量化指增之所以长期比沪深300指增超额高得多，核心就是股票池更大、截面离散度更高、有效独立广度 BR 更大！",
+        "pitfall": "最常见数学误区：以为买了 500 只同涨同跌的股票就是 BR=500！如果这 500 只股全是同一小微盘因子暴露，它们的「有效独立押注数 BR」其实接近 1，一出踩踏全军覆没！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_022",
+      "seq": 22,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "Barra 多因子风险拆解矩阵",
+      "code": "Barra Risk Model (CNE5 / CNE6 / USE4)",
+      "level": "L2进阶",
+      "tags": [
+        "Barra模型",
+        "风格中性",
+        "Alpha归因"
+      ],
+      "relatedCodes": [
+        "量化指增 (幻方 / 九坤 / 灵均 / 明汯 / 衍复等)"
+      ],
+      "summary": "全球公私募与量化基金做「风险归因与风格中性约束」的绝对工业标准！十大风格包括：市值(Size)、非线性市值、Beta、动量、波动率、估值、成长、盈利、流动性、杠杆",
+      "pitfall": "散户评判主动基金经理也该学会 Barra 思维：很多明星基金经理某年暴赚 80% 根本不是选股 Alpha，纯粹是满仓押中单一风格/行业 Beta，风格一换立刻垫底！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "Barra 多因子风险拆解矩阵",
+        "code": "Barra Risk Model (CNE5 / CNE6 / USE4)",
+        "formula": "股票收益 r_i = Σ(行业暴露 × 行业收益) + Σ(十大风格暴露 × 风格收益) + 特质纯净 Alpha (ε_i)",
+        "desk_usage": "全球公私募与量化基金做「风险归因与风格中性约束」的绝对工业标准！十大风格包括：市值(Size)、非线性市值、Beta、动量、波动率、估值、成长、盈利、流动性、杠杆",
+        "key_params": "严格量化指增组合通常要求相对基准的行业偏离 < ±2%、市值风格暴露 < ±0.3 倍标准差，确保赚的是纯净特质选股 Alpha 而非偷押小盘风格！",
+        "market_case": "2024年2月 A 股微盘股灾中，严格执行 Barra 市值中性风控的头部量化安然度过，而偷偷放开市值敞口押注微盘的机构单周超额暴亏 -15%！",
+        "pitfall": "散户评判主动基金经理也该学会 Barra 思维：很多明星基金经理某年暴赚 80% 根本不是选股 Alpha，纯粹是满仓押中单一风格/行业 Beta，风格一换立刻垫底！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_023",
+      "seq": 23,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "协方差矩阵去噪与 Ledoit-Wolf 压缩",
+      "code": "Covariance Shrinkage & Random Matrix Theory (RMT)",
+      "level": "L3机构",
+      "tags": [
+        "协方差压缩",
+        "马科维茨优化",
+        "去噪"
+      ],
+      "relatedCodes": [
+        "Risk Parity (Bridgewater All Weather / AQR)"
+      ],
+      "summary": "直接把原始历史相关性矩阵塞进马科维茨优化器会算出极其荒谬的极端权重（重仓单只奇葩资产），必须用 Ledoit-Wolf 压缩或随机矩阵特征值裁剪去噪后才能实盘使用！",
+      "pitfall": "永远不要在实盘中对历史收益率与相关性做过度精确的“小数点后四位优化”——输入端微小的估计误差会被矩阵求逆放大几十倍！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "协方差矩阵去噪与 Ledoit-Wolf 压缩",
+        "code": "Covariance Shrinkage & Random Matrix Theory (RMT)",
+        "formula": "Σ_shrunk = δ·F(结构化先验矩阵) + (1 - δ)·S(样本协方差矩阵)；消除马科维茨均值方差优化器里因估计误差导致的“误差最大化效应”！",
+        "desk_usage": "直接把原始历史相关性矩阵塞进马科维茨优化器会算出极其荒谬的极端权重（重仓单只奇葩资产），必须用 Ledoit-Wolf 压缩或随机矩阵特征值裁剪去噪后才能实盘使用！",
+        "key_params": "当资产数量 N 接近样本期数 T 时，样本协方差矩阵包含海量虚假伪相关性噪音；指数加权(EWMA，λ=0.94)则能更快捕捉危机时波动率突变",
+        "market_case": "在缺乏去噪处理的情况下，实证研究发现最傻瓜的「1/N 等权组合」在样本外常常打败盲目套用马科维茨理论最优权重的复杂模型！",
+        "pitfall": "永远不要在实盘中对历史收益率与相关性做过度精确的“小数点后四位优化”——输入端微小的估计误差会被矩阵求逆放大几十倍！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_024",
+      "seq": 24,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "Black-Litterman 贝叶斯资产配置模型",
+      "code": "Black-Litterman Model (Goldman Sachs, 1990)",
+      "level": "L3机构",
+      "tags": [
+        "BlackLitterman",
+        "贝叶斯配置",
+        "资产配置"
+      ],
+      "relatedCodes": [
+        "VT / ACWI",
+        "Risk Parity (Bridgewater All Weather / AQR)"
+      ],
+      "summary": "高盛发明并风靡全球主权基金/养老金的顶级资产配置框架！完美解决了传统马科维茨对预期收益假设极度敏感的顽疾，让“无观点时回归市值基准、有强信心时适度超配”！",
+      "pitfall": "如果你给错误的主观观点赋予了 99% 极高置信度，再高级的贝叶斯数学也救不了垃圾进垃圾出(Garbage In, Garbage Out)！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "Black-Litterman 贝叶斯资产配置模型",
+        "code": "Black-Litterman Model (Goldman Sachs, 1990)",
+        "formula": "先从全球市场市值权重反推出「隐含均衡预期收益 Π = λΣw_mkt」，再用贝叶斯公式将投资者的「主观相对观点 + 置信度 Ω」平滑融合得出稳健后验配置权重",
+        "desk_usage": "高盛发明并风靡全球主权基金/养老金的顶级资产配置框架！完美解决了传统马科维茨对预期收益假设极度敏感的顽疾，让“无观点时回归市值基准、有强信心时适度超配”！",
+        "key_params": "核心参数：风险厌恶系数 λ(约2.5)、不确定性缩放 τ(约0.025~0.05) 以及每个主观观点的置信度矩阵 Ω",
+        "market_case": "比如你基准是全球股债，但对“中国红利跑赢纯债 3%（置信度70%）”与“黄金跑赢现金 4%（置信度60%）”有判断，BL 模型能输出平滑、不极端的机构配置解",
+        "pitfall": "如果你给错误的主观观点赋予了 99% 极高置信度，再高级的贝叶斯数学也救不了垃圾进垃圾出(Garbage In, Garbage Out)！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_025",
+      "seq": 25,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "条件风险价值 CVaR 与极值理论 (EVT)",
+      "code": "CVaR (Expected Shortfall) & Extreme Value Theory",
+      "level": "L3机构",
+      "tags": [
+        "CVaR",
+        "极值理论",
+        "LTCM崩盘"
+      ],
+      "relatedCodes": [
+        "VIX",
+        "Minsky Moment (Hyman Minsky)"
+      ],
+      "summary": "2008 危机后巴塞尔协议 III 正式用 Expected Shortfall(CVaR) 取代传统 VaR！配合极值理论(广义帕累托分布 GPD)拟合肥尾，彻底切除高斯正态分布幻想",
+      "pitfall": "VaR 具有致命的“次可加性缺失”——把两个极易同时暴雷的尾部空头打包，传统 VaR 竟然显示风险变小了，诱骗银行不断堆积核弹级尾部风险！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "条件风险价值 CVaR 与极值理论 (EVT)",
+        "code": "CVaR (Expected Shortfall) & Extreme Value Theory",
+        "formula": "VaR_99% 只回答“正常 99% 日子最多亏多少”；CVaR_99% 回答最要命的问题：“一旦落入最惨的那 1% 黑天鹅尾部，平均到底会亏多惨！”",
+        "desk_usage": "2008 危机后巴塞尔协议 III 正式用 Expected Shortfall(CVaR) 取代传统 VaR！配合极值理论(广义帕累托分布 GPD)拟合肥尾，彻底切除高斯正态分布幻想",
+        "key_params": "正态分布下 5 倍标准差事件需 13,900 年才出现一次；而在金融真实幂律肥尾分布(尾部指数 α≈3)下，每 3~5 年就会实打实砸你脸上一次！",
+        "market_case": "1998年长期资本管理公司(LTCM)两位诺奖得主全套风控建立在正态 VaR 之上，俄罗斯违约引爆的肥尾流动性黑洞短短4个月将其从47亿美元净值清零！",
+        "pitfall": "VaR 具有致命的“次可加性缺失”——把两个极易同时暴雷的尾部空头打包，传统 VaR 竟然显示风险变小了，诱骗银行不断堆积核弹级尾部风险！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_026",
+      "seq": 26,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "赫斯特指数与卡尔曼滤波动态配对",
+      "code": "Hurst Exponent (H) & Kalman Filter Pairs Trading",
+      "level": "L3机构",
+      "tags": [
+        "Hurst指数",
+        "卡尔曼滤波",
+        "统计套利"
+      ],
+      "relatedCodes": [
+        "Systematic CTA / Managed Futures (AHL / Winton / Dunn)"
+      ],
+      "summary": "量化交易台判断当前资产该用「均值回归统计套利」还是「顺势突破 CTA」的数学探测器；卡尔曼滤波则替代静态 OLS 回归，防止配对套利因协整漂移而爆亏",
+      "pitfall": "统计套利最大墓碑是「结构性基本面断裂」——两只股票历史上协整10年，突然其中一家技术颠覆或财务造假，价差永不回归，越补仓亏得越惨！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "赫斯特指数与卡尔曼滤波动态配对",
+        "code": "Hurst Exponent (H) & Kalman Filter Pairs Trading",
+        "formula": "① Hurst 指数：H < 0.5 均值回归(适合做反转/网格)、H = 0.5 随机游走、H > 0.5 趋势持续(适合 CTA 追趋势)；② 卡尔曼滤波实时递推更新两资产动态对冲比率 β_t",
+        "desk_usage": "量化交易台判断当前资产该用「均值回归统计套利」还是「顺势突破 CTA」的数学探测器；卡尔曼滤波则替代静态 OLS 回归，防止配对套利因协整漂移而爆亏",
+        "key_params": "经典均值回归配对需通过 ADF 单位根平稳性检验(p < 0.05)并计算「半衰期 Half-Life = -ln(2)/λ」（半衰期太长资金效率极低）",
+        "market_case": "如可口可乐 vs 百事、沪金 vs COMEX金、招商银行 vs 兴业银行，或上下游加工利润价差(螺矿比、油粕比)的统计套利建模",
+        "pitfall": "统计套利最大墓碑是「结构性基本面断裂」——两只股票历史上协整10年，突然其中一家技术颠覆或财务造假，价差永不回归，越补仓亏得越惨！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_027",
+      "seq": 27,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "因子拥挤度检测与 Alpha 衰减周期",
+      "code": "Factor Crowding & Alpha Decay",
+      "level": "L3机构",
+      "tags": [
+        "因子拥挤",
+        "Alpha衰减",
+        "量化地震"
+      ],
+      "relatedCodes": [
+        "量化指增 (幻方 / 九坤 / 灵均 / 明汯 / 衍复等)",
+        "Goodhart's Law (Charles Goodhart, 1975)"
+      ],
+      "summary": "量化私募防踩踏的顶级风控雷达！当一个量价或小盘因子被全市场几千亿资金同质化挖掘，其预期收益持续衰减，而一旦资金撤离就会引发剧烈踩踏(Quant Quake)",
+      "pitfall": "回测里夏普 5.0 的完美高换手策略放到实盘却亏钱，90% 原因不是代码写错，而是该因子早已进入全市场拥挤衰减尾声叠加真实冲击滑点！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "因子拥挤度检测与 Alpha 衰减周期",
+        "code": "Factor Crowding & Alpha Decay",
+        "formula": "通过因子多空组估值价差(Value Spread)、卖空兴趣占比、尾部相关性骤升与换手率比率，监测某一赚钱因子是否已被全市场量化挤爆",
+        "desk_usage": "量化私募防踩踏的顶级风控雷达！当一个量价或小盘因子被全市场几千亿资金同质化挖掘，其预期收益持续衰减，而一旦资金撤离就会引发剧烈踩踏(Quant Quake)",
+        "key_params": "历史经典教训：2007年8月美国量化大地震(Quant Quake)与 2024年2月中国小微盘量化地震，皆因同质化多空因子过度拥挤叠加高杠杆引发！",
+        "market_case": "高换手微观量价因子半衰期往往只有数天到数月（不断衰减需迭代），而基于人性弱点/制度约束的基本面与宏观风险溢价因子半衰期可达数十年！",
+        "pitfall": "回测里夏普 5.0 的完美高换手策略放到实盘却亏钱，90% 原因不是代码写错，而是该因子早已进入全市场拥挤衰减尾声叠加真实冲击滑点！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_028",
+      "seq": 28,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "限价订单簿失衡 (OBI) 与 VPIN 毒流量",
+      "code": "Order Book Imbalance & VPIN (Toxic Order Flow)",
+      "level": "L3机构",
+      "tags": [
+        "订单簿",
+        "VPIN",
+        "高频微观结构"
+      ],
+      "relatedCodes": [
+        "Options Dealers / Market Makers (Citadel Sec / Jane Street / SIG)"
+      ],
+      "summary": "高频做市商与日内 T0 算法的核心微观盘口信号！当 VPIN 飙升至历史极值时，做市商立刻拉宽买卖点差或直接撤单躲避单边血洗",
+      "pitfall": "散户盯着 Level-2 盘口大单挂单(买一卖一托单/压单)极易中计——大量挂单是程序化毫秒级“幌骗撤单(Spoofing)”，唯有真正成交的主动吃单流量才诚实！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "限价订单簿失衡 (OBI) 与 VPIN 毒流量",
+        "code": "Order Book Imbalance & VPIN (Toxic Order Flow)",
+        "formula": "① OBI = (买一量 - 卖一量) ÷ (买一量 + 卖一量)；② VPIN 按成交量桶切分买卖主动单失衡度，衡量市场里是否混入了掌握内幕或单边强压的「知情毒流量」",
+        "desk_usage": "高频做市商与日内 T0 算法的核心微观盘口信号！当 VPIN 飙升至历史极值时，做市商立刻拉宽买卖点差或直接撤单躲避单边血洗",
+        "key_params": "高频微结构预测窗口仅在毫秒至几分钟级别；一旦 VPIN 突破 0.8~0.9 极端分位，流动性枯竭与日内闪崩(Flash Crash)概率剧增！",
+        "market_case": "学术复盘证实，2010年5月6日美股“闪电崩盘(道指5分钟狂泻1000点)”爆发前近一小时，E-mini 标普期货的 VPIN 毒流量指标就已经提前拉响最高警报！",
+        "pitfall": "散户盯着 Level-2 盘口大单挂单(买一卖一托单/压单)极易中计——大量挂单是程序化毫秒级“幌骗撤单(Spoofing)”，唯有真正成交的主动吃单流量才诚实！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_029",
+      "seq": 29,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "最优算法拆单与市场冲击平方根定律",
+      "code": "Almgren-Chriss & Square-Root Market Impact Law",
+      "level": "L3机构",
+      "tags": [
+        "冲击成本",
+        "VWAP/TWAP",
+        "容量瓶颈"
+      ],
+      "relatedCodes": [
+        "Big Three (BlackRock / Vanguard / State Street)"
+      ],
+      "summary": "机构交易部(Execution Desk)每年省下数亿元滑点的核心工程！在「慢拆单承受价格漂移风险」与「快吃单砸出巨额市场冲击」之间求解 Almgren-Chriss 最优执行轨迹",
+      "pitfall": "中小投资者买低流动性小盘股、冷门 ETF 或深度虚值期权时，切忌直接下「市价单」一把扫货，务必看盘口深度挂限价单分批成交避免白丢 1%~3% 滑点！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "最优算法拆单与市场冲击平方根定律",
+        "code": "Almgren-Chriss & Square-Root Market Impact Law",
+        "formula": "大单市场冲击成本 ΔP/P ≈ Y × σ_日 × √(下单量 Q ÷ 日均成交量 ADV)；注意是【平方根】而非线性——买占日均量 4% 时的冲击成本约是买 1% 时的 2 倍！",
+        "desk_usage": "机构交易部(Execution Desk)每年省下数亿元滑点的核心工程！在「慢拆单承受价格漂移风险」与「快吃单砸出巨额市场冲击」之间求解 Almgren-Chriss 最优执行轨迹",
+        "key_params": "常见算法：TWAP(时间均匀)、VWAP(贴合日内U型成交量分布)、POV(按实时成交占比跟单)、IS(执行落差最小化)",
+        "market_case": "这就是为什么公募与量化规模破千亿后超额收益必然下降——容量瓶颈的数学本质正是【平方根冲击成本定律】吃掉了所有短期微薄 Alpha！",
+        "pitfall": "中小投资者买低流动性小盘股、冷门 ETF 或深度虚值期权时，切忌直接下「市价单」一把扫货，务必看盘口深度挂限价单分批成交避免白丢 1%~3% 滑点！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "quant_pricing_fi_030",
+      "seq": 30,
+      "moduleId": "quant_pricing_fi",
+      "moduleName": "金工与固收精算",
+      "sheetName": "19_金融工程衍生品与固收精算",
+      "group": "实战进阶底座",
+      "color": "#EC4899",
+      "category": "量化工程与风控数学",
+      "name": "过拟合防线：组合对称交叉验证与多重检验校正",
+      "code": "Deflated Sharpe Ratio (DSR) & CPCV (Bailey & López de Prado)",
+      "level": "L3机构",
+      "tags": [
+        "DSR",
+        "防过拟合",
+        "CPCV"
+      ],
+      "relatedCodes": [
+        "Goodhart's Law (Charles Goodhart, 1975)"
+      ],
+      "summary": "现代金融机器学习教父 Marcos López de Prado 确立的量化回测防自欺铁律：用带清理间隙的组合交叉验证(Purged CPCV)彻底杜绝时间序列信息泄露！",
+      "pitfall": "永远记住量化研究第一戒律：先有严谨的经济学/行为/制度逻辑假设，再用数据验证证伪；绝不要倒过来用电脑暴力穷举历史K线凑出一个“碰巧拟合”的幻觉！",
+      "fields": {
+        "category": "量化工程与风控数学",
+        "name": "过拟合防线：组合对称交叉验证与多重检验校正",
+        "code": "Deflated Sharpe Ratio (DSR) & CPCV (Bailey & López de Prado)",
+        "formula": "当你暴力测试了 N=1000 组参数挑出最好的一条回测曲线，即便全是纯随机噪音，其表面最高夏普也能高达 2.5！DSR 强制按试错次数 N 与偏度/峰度对夏普打折校正！",
+        "desk_usage": "现代金融机器学习教父 Marcos López de Prado 确立的量化回测防自欺铁律：用带清理间隙的组合交叉验证(Purged CPCV)彻底杜绝时间序列信息泄露！",
+        "key_params": "判断策略是否过拟合的黄金指标：PBO(回测过拟合概率) < 20%；且任何只靠复杂参数调优才赚钱、微调参数 10% 就腰斩的策略一律扔进垃圾桶！",
+        "market_case": "全市场 90% 卖给散户的“历史10年年化40%完美回测选股公式/EA指标”，放进 DSR 多重检验和样本外测试里几乎全军覆没！",
+        "pitfall": "永远记住量化研究第一戒律：先有严谨的经济学/行为/制度逻辑假设，再用数据验证证伪；绝不要倒过来用电脑暴力穷举历史K线凑出一个“碰巧拟合”的幻觉！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_001",
+      "seq": 1,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "美联储利率走廊四件套 (IORB / ON RRP / SRF / SOFR)",
+      "code": "Fed Corridor (IORB / ON RRP / SRF / SOFR)",
+      "level": "L3机构",
+      "tags": [
+        "利率走廊",
+        "SOFR",
+        "ONRRP",
+        "缩表终点"
+      ],
+      "relatedCodes": [
+        "SOFR",
+        "WALCL",
+        "FFR"
+      ],
+      "summary": "美联储不再靠旧式调准备金控利率，而是建起上下双墙：银行超额准备金利率(IORB)稳住银行底价、隔夜逆回购(ON RRP)兜住货币基金地板、常备回购便利(SRF)封死飙升天花板，把真实抵押融资利率 SOFR 锁在走廊内！",
+      "pitfall": "2019年9月美国回购市场突发钱荒(SOFR 一夜飙破 5%-10%)正是因为准备金被抽干至临界线以下！看懂走廊利差就能提前数周预判美联储被迫停 QT 转扩表！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "美联储利率走廊四件套 (IORB / ON RRP / SRF / SOFR)",
+        "code": "Fed Corridor (IORB / ON RRP / SRF / SOFR)",
+        "mechanism": "美联储不再靠旧式调准备金控利率，而是建起上下双墙：银行超额准备金利率(IORB)稳住银行底价、隔夜逆回购(ON RRP)兜住货币基金地板、常备回购便利(SRF)封死飙升天花板，把真实抵押融资利率 SOFR 锁在走廊内！",
+        "calendar_window": "每日美东 08:00 纽约联储公布 SOFR；美东 13:15 公布 ON RRP 每日用量；季末/年末重点监控 SOFR 是否刺穿 IORB！",
+        "signal_meaning": "当 ON RRP 余额从 2.5 万亿美元耗尽归零后，美联储继续缩表(QT)就开始直接抽取商业银行核心准备金——一旦 SOFR 频频向上刺穿 IORB，意味着银行间「准备金充裕红线」告急，美联储被迫放缓或停止缩表！",
+        "data_source": "纽约联储官网 (newyorkfed.org) & FRED (SOFR / RRPONTSYD / IORB)",
+        "pitfall": "2019年9月美国回购市场突发钱荒(SOFR 一夜飙破 5%-10%)正是因为准备金被抽干至临界线以下！看懂走廊利差就能提前数周预判美联储被迫停 QT 转扩表！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_002",
+      "seq": 2,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "美国财政部季度再融资公告 (QRA) 隐形放水阀",
+      "code": "US Treasury QRA (T-Bills vs Coupons 久期供给)",
+      "level": "L3机构",
+      "tags": [
+        "QRA",
+        "财政部发债",
+        "隐形放水"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "WALCL",
+        "SOFR"
+      ],
+      "summary": "每季度美国财政部公布发债结构：若多发 1 年内超短债(T-Bills)，货币基金直接从美联储 ON RRP 账户掏闲钱买单（等同于释放市场净流动性、利好美股与黄金！）；若多发 10Y/30Y 长债(Coupons)，则直接抽走市场稀缺久期承接力推高美债收益率！",
+      "pitfall": "只盯美联储(Fed)不盯财政部(Treasury)已经是过时的宏观看法！在「财政主导」时代，财政部发债久期结构与 TGA 账户吞吐现金的威力完全不亚于一次降息！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "美国财政部季度再融资公告 (QRA) 隐形放水阀",
+        "code": "US Treasury QRA (T-Bills vs Coupons 久期供给)",
+        "mechanism": "每季度美国财政部公布发债结构：若多发 1 年内超短债(T-Bills)，货币基金直接从美联储 ON RRP 账户掏闲钱买单（等同于释放市场净流动性、利好美股与黄金！）；若多发 10Y/30Y 长债(Coupons)，则直接抽走市场稀缺久期承接力推高美债收益率！",
+        "calendar_window": "每年 2月 / 5月 / 8月 / 11月第一个周三（华尔街如今盯 QRA 紧张程度几乎堪比美联储议息会！）",
+        "signal_meaning": "2023年10月底美债收益率飙破 5% 引发美股暴跌，正是财政部在 11 月 QRA 意外削减长债发行、猛增短债供给，瞬间引爆美股与美债史诗级跨年大反弹！",
+        "data_source": "美国财政部官网 (home.treasury.gov Quarterly Refunding) & TGA 余额(WTREGEN)",
+        "pitfall": "只盯美联储(Fed)不盯财政部(Treasury)已经是过时的宏观看法！在「财政主导」时代，财政部发债久期结构与 TGA 账户吞吐现金的威力完全不亚于一次降息！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_003",
+      "seq": 3,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "离岸美元交叉货币基差互换 (美元荒体温计)",
+      "code": "Cross-Currency Basis Swap (EURUSD / USDJPY 3M Basis)",
+      "level": "L3机构",
+      "tags": [
+        "交叉货币基差",
+        "美元荒",
+        "欧洲美元"
+      ],
+      "relatedCodes": [
+        "DXY",
+        "USDJPY",
+        "SOFR"
+      ],
+      "summary": "理论上抛补利率平价(CIP)要求互换基差为 0；现实中当全球离岸银行极度缺美元时，欧日银行为了拿欧元/日元换到美元，必须忍痛支付额外的负基差罚息(如 -30bp ~ -100bp)！",
+      "pitfall": "每逢年末 12 月中下旬，因欧美银行应付巴塞尔协议 G-SIB 监管考核收紧表内余额，3M 基差常出现季节性短线走阔，切勿把常规年末粉饰误判成雷曼级崩盘！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "离岸美元交叉货币基差互换 (美元荒体温计)",
+        "code": "Cross-Currency Basis Swap (EURUSD / USDJPY 3M Basis)",
+        "mechanism": "理论上抛补利率平价(CIP)要求互换基差为 0；现实中当全球离岸银行极度缺美元时，欧日银行为了拿欧元/日元换到美元，必须忍痛支付额外的负基差罚息(如 -30bp ~ -100bp)！",
+        "calendar_window": "平时温和在 0 ~ -15bp；一旦欧美日 3M 交叉货币基差暴跌突破 -40bp ~ -80bp，拉响全球离岸美元荒红灯！",
+        "signal_meaning": "比 VIX 和股市更早反映全球影子银行美元抵押链条紧绷程度！当基差剧烈走负扩大，美联储几乎必然出手调降央行美元互换额度(Swap Lines)利率救火！",
+        "data_source": "国际清算银行 BIS (data.bis.org) / 彭博 / 投行流动性周报",
+        "pitfall": "每逢年末 12 月中下旬，因欧美银行应付巴塞尔协议 G-SIB 监管考核收紧表内余额，3M 基差常出现季节性短线走阔，切勿把常规年末粉饰误判成雷曼级崩盘！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_004",
+      "seq": 4,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "美联储净流动性合成公式 (Net Liquidity)",
+      "code": "Fed Net Liquidity = WALCL - TGA - ON RRP",
+      "level": "L2进阶",
+      "tags": [
+        "美元净流动性",
+        "H41周报",
+        "TGA抽水"
+      ],
+      "relatedCodes": [
+        "WALCL",
+        "SOFR",
+        "SPX / ^GSPC / SPXT"
+      ],
+      "summary": "资产负债表总资产(WALCL)减去锁在财政部金库里的现金(TGA)再减去锁在美联储隔夜逆回购的闲钱(ON RRP)，粗略等于真正流淌在商业银行体系内的美元准备金活水！",
+      "pitfall": "当 ON RRP 耗尽逼近零后，这根“隐形减震弹簧”就消失了——此后 TGA 增减与 QT 缩表将 1:1 赤裸裸撞击银行准备金，风险资产对财政发债将变得更敏感！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "美联储净流动性合成公式 (Net Liquidity)",
+        "code": "Fed Net Liquidity = WALCL - TGA - ON RRP",
+        "mechanism": "资产负债表总资产(WALCL)减去锁在财政部金库里的现金(TGA)再减去锁在美联储隔夜逆回购的闲钱(ON RRP)，粗略等于真正流淌在商业银行体系内的美元准备金活水！",
+        "calendar_window": "每周四美东 16:30 随美联储 H.4.1 周报实时更新；每年 4月15日美国交税大日 TGA 激增往往短暂抽干净流动性！",
+        "signal_meaning": "2022~2024 年该指标与标普 500、纳指 100 及比特币中短期流动性节奏呈现出惊人的高相关性，帮你一眼看穿“美联储明明在缩表，为什么股市还能继续涨”的真相（因为 ON RRP 流出完美对冲了缩表！）",
+        "data_source": "FRED 免费公式合成：WALCL - WTREGEN - RRPONTSYD",
+        "pitfall": "当 ON RRP 耗尽逼近零后，这根“隐形减震弹簧”就消失了——此后 TGA 增减与 QT 缩表将 1:1 赤裸裸撞击银行准备金，风险资产对财政发债将变得更敏感！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_005",
+      "seq": 5,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "巴塞尔协议 III 补充杠杆率 (SLR) 与季末窗口粉饰",
+      "code": "SLR (Supplementary Leverage Ratio) & G-SIB",
+      "level": "L3机构",
+      "tags": [
+        "SLR",
+        "一级交易商",
+        "美债深度"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "MOVE.INDEX"
+      ],
+      "summary": "2008年后监管要求大型系统性银行按【不区分风险权重的总资产】计提资本金(SLR)，连最安全的美国国债和准备金都要占宝贵的表内额度！",
+      "pitfall": "若未来美联储宣布永久将美国国债与准备金豁免于 SLR 分母计算(SLR 改革)，将是美债长端与银行业资产负债表的核弹级结构利好！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "巴塞尔协议 III 补充杠杆率 (SLR) 与季末窗口粉饰",
+        "code": "SLR (Supplementary Leverage Ratio) & G-SIB",
+        "mechanism": "2008年后监管要求大型系统性银行按【不区分风险权重的总资产】计提资本金(SLR)，连最安全的美国国债和准备金都要占宝贵的表内额度！",
+        "calendar_window": "每季末(3/6/9/12月末最后3天)，尤其是年末12月31日欧美银行强行压缩资产负债表(Window Dressing)压低 G-SIB 附加资本档位",
+        "signal_meaning": "这就是为什么现代美债市场深度(Market Depth)远不如20年前——银行做市商被 SLR 锁死手脚，无法在美债暴跌时无限接盘，一旦遭遇抛售潮波动瞬间放大！",
+        "data_source": "美联储监管公告 & 纽约联储一级交易商(Primary Dealers)国债库存周报",
+        "pitfall": "若未来美联储宣布永久将美国国债与准备金豁免于 SLR 分母计算(SLR 改革)，将是美债长端与银行业资产负债表的核弹级结构利好！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_006",
+      "seq": 6,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "中国货币市场地下管道",
+      "name": "中国银行间资金分层：DR007 vs R007 与 GC001",
+      "code": "DR007 vs R007 利差 & 上交所 GC001",
+      "level": "L2进阶",
+      "tags": [
+        "DR007",
+        "R007分层",
+        "GC001"
+      ],
+      "relatedCodes": [
+        "CN OMO 7D",
+        "CN10Y",
+        "T"
+      ],
+      "summary": "DR007 是商业银行之间用利率债抵押借7天钱的官方核心锚；R007 包含券商/基金/理财等全部非银机构且可用信用债质押；GC001 是交易所散户也能买到的国债逆回购！",
+      "pitfall": "不要只看央行宣布降准就觉得明天资金一定松！如果央行同时大额回笼 OMO 或发债缴款叠加税期，R007 与 GC001 照样可以冲上 3%-5% 引发短线抽水！",
+      "fields": {
+        "category": "中国货币市场地下管道",
+        "name": "中国银行间资金分层：DR007 vs R007 与 GC001",
+        "code": "DR007 vs R007 利差 & 上交所 GC001",
+        "mechanism": "DR007 是商业银行之间用利率债抵押借7天钱的官方核心锚；R007 包含券商/基金/理财等全部非银机构且可用信用债质押；GC001 是交易所散户也能买到的国债逆回购！",
+        "calendar_window": "每月中下旬交税期(15-20日)、月末、季末(MPA考核)以及春节前夕最易爆发资金分层飙升",
+        "signal_meaning": "【R007 - DR007 利差】是观测中国非银金融机构(公私募/券商/理财)资金紧松的终极温度计！利差 < 10bp 代表全市场流动性极度充裕；突然飙破 40-80bp 说明银行惜贷、非银借钱极难，债市与小盘股短线承压！",
+        "data_source": "全国银行间同业拆借中心 (chinamoney.com.cn) / 东方财富 / 同花顺每日行情",
+        "pitfall": "不要只看央行宣布降准就觉得明天资金一定松！如果央行同时大额回笼 OMO 或发债缴款叠加税期，R007 与 GC001 照样可以冲上 3%-5% 引发短线抽水！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_007",
+      "seq": 7,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "中国货币市场地下管道",
+      "name": "1年期同业存单 (NCD) 利率：市场化政策真锚",
+      "code": "1Y AAA 同业存单收益率 (NCD)",
+      "level": "L2进阶",
+      "tags": [
+        "同业存单",
+        "NCD",
+        "中国利率框架"
+      ],
+      "relatedCodes": [
+        "CN OMO 7D",
+        "CN10Y"
+      ],
+      "summary": "商业银行在银行间市场主动发行的 1 年期大额融资凭证，反映全中国银行体系真实的中长期负债缺口与流动性饥渴程度",
+      "pitfall": "2024年起央行明确淡化 MLF 政策利率色彩、确立 7天 OMO 为唯一主政策利率，1Y NCD 随之完全回归市场供求定价，是预判银行降息与存款利率下调的绝佳风向标！",
+      "fields": {
+        "category": "中国货币市场地下管道",
+        "name": "1年期同业存单 (NCD) 利率：市场化政策真锚",
+        "code": "1Y AAA 同业存单收益率 (NCD)",
+        "mechanism": "商业银行在银行间市场主动发行的 1 年期大额融资凭证，反映全中国银行体系真实的中长期负债缺口与流动性饥渴程度",
+        "calendar_window": "每日交易；与 7天 OMO 利率及 10年期国债(CN10Y) 构筑中国债市最核心的「短-中-长三点利率框架」",
+        "signal_meaning": "当 1Y AAA NCD 收益率持续大幅下行并显著低于历史政策锚时，说明银行手头极度缺优质资产(资产荒)、资金充沛，往往预示长端国债与低波红利进入顺风期；反之若 NCD 急升代表银行缺长钱、压制债牛！",
+        "data_source": "中债信息网 (chinabond.com.cn) 每日 AAA 同业存单到期收益率曲线",
+        "pitfall": "2024年起央行明确淡化 MLF 政策利率色彩、确立 7天 OMO 为唯一主政策利率，1Y NCD 随之完全回归市场供求定价，是预判银行降息与存款利率下调的绝佳风向标！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_008",
+      "seq": 8,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "中国货币市场地下管道",
+      "name": "中国央行新工具箱：买断式逆回购、国债买卖与 SFISF",
+      "code": "PBOC 买断式逆回购 / 二级市场买卖国债 / SFISF 互换便利",
+      "level": "L2进阶",
+      "tags": [
+        "央行新工具",
+        "国债买卖",
+        "SFISF"
+      ],
+      "relatedCodes": [
+        "CN OMO 7D",
+        "CN10Y",
+        "TL"
+      ],
+      "summary": "2024年起中国央行完成历史性工具大换代：① 买断式逆回购(3M/6M)替代传统 MLF 补充中期限流动；② 二级市场买卖国债直接精细调控收益率曲线形态(买短卖长防单边债市风险)；③ SFISF(互换便利)允许券商/险资拿股票ETF向央行换国债融资买股！",
+      "pitfall": "看懂“央行卖长债”的真正意图：不是要搞加息货币紧缩，而是防范农商行等中小机构盲目加杠杆抱团 30 年长债演变成中国版“硅谷银行利率风险”！",
+      "fields": {
+        "category": "中国货币市场地下管道",
+        "name": "中国央行新工具箱：买断式逆回购、国债买卖与 SFISF",
+        "code": "PBOC 买断式逆回购 / 二级市场买卖国债 / SFISF 互换便利",
+        "mechanism": "2024年起中国央行完成历史性工具大换代：① 买断式逆回购(3M/6M)替代传统 MLF 补充中期限流动；② 二级市场买卖国债直接精细调控收益率曲线形态(买短卖长防单边债市风险)；③ SFISF(互换便利)允许券商/险资拿股票ETF向央行换国债融资买股！",
+        "calendar_window": "每月月末央行官网公告当月国债净买入/净卖出及买断式逆回购操作总规模",
+        "signal_meaning": "中国央行正式拥有了直达权益市场底部的流动性兜底工具(SFISF + 股票回购增持再贷款)与直控国债曲线斜率的现代化工具箱！",
+        "data_source": "中国人民银行官网「公开市场业务交易公告」栏目 (pbc.gov.cn)",
+        "pitfall": "看懂“央行卖长债”的真正意图：不是要搞加息货币紧缩，而是防范农商行等中小机构盲目加杠杆抱团 30 年长债演变成中国版“硅谷银行利率风险”！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_009",
+      "seq": 9,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "中国货币市场地下管道",
+      "name": "商业银行净息差 (NIM) 与居民存款定期化传导",
+      "code": "商业银行净息差 (NIM < 1.6% 红线) & M1-M2 剪刀差",
+      "level": "L1入门",
+      "tags": [
+        "银行净息差",
+        "存款搬家",
+        "M1M2剪刀差"
+      ],
+      "relatedCodes": [
+        "CN M1 / M2",
+        "CN10Y",
+        "512890"
+      ],
+      "summary": "银行靠【贷款利率 - 存款利率】吃息差生存；当 LPR 连续下调同时居民把活期存款全转成 3 年定期(存款定期化)时，银行净息差逼近 1.5% 警戒线，直接制约 LPR 继续大幅降息空间！",
+      "pitfall": "在银行净息差承压、高息存款全面绝迹的大背景下，国有大行股息率依然稳居 4.5%-5.5% 以上且分红率稳定，这正是它们逆势走牛的底层宏观逻辑！",
+      "fields": {
+        "category": "中国货币市场地下管道",
+        "name": "商业银行净息差 (NIM) 与居民存款定期化传导",
+        "code": "商业银行净息差 (NIM < 1.6% 红线) & M1-M2 剪刀差",
+        "mechanism": "银行靠【贷款利率 - 存款利率】吃息差生存；当 LPR 连续下调同时居民把活期存款全转成 3 年定期(存款定期化)时，银行净息差逼近 1.5% 警戒线，直接制约 LPR 继续大幅降息空间！",
+        "calendar_window": "每季度国家金融监管总局公布商业银行主要监管指标(NIM / 不良率)；每月关注国有大行挂牌存款利率下调轮次",
+        "signal_meaning": "「先降存款挂牌利率 → 稳住银行净息差 → 再降 LPR 贷款利率 + 倒逼百万亿定期存款搬家寻找高息红利/固收+替代」——这是贯穿近年中国低利率周期的核心资金管道！",
+        "data_source": "国家金融监管总局季报 & 中国人民银行月度金融统计报告",
+        "pitfall": "在银行净息差承压、高息存款全面绝迹的大背景下，国有大行股息率依然稳居 4.5%-5.5% 以上且分红率稳定，这正是它们逆势走牛的底层宏观逻辑！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_010",
+      "seq": 10,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "中国货币市场地下管道",
+      "name": "财政存款吞吐与政府债发行节奏 (社融含金量拆解)",
+      "code": "中国财政存款季节性 & 政府债 vs 企业中长贷",
+      "level": "L2进阶",
+      "tags": [
+        "财政存款",
+        "社融拆解",
+        "宽信用成色"
+      ],
+      "relatedCodes": [
+        "CN TSF",
+        "CN M1 / M2"
+      ],
+      "summary": "地方政府发专项债/超长期特别国债把钱收进国库(财政存款增加 = 暂时抽水)，随后拨付给基建/化债/以旧换新落地花出去(财政存款减少 = 真正放水变企业活期 M1)！",
+      "pitfall": "发政府债本身只是把私人部门储蓄转移到政府账户，唯有看「财政资金拨付落地 + 实物工作量(沥青/水泥/挖掘机/用电量)」回升，才是真正的广义财政扩张！",
+      "fields": {
+        "category": "中国货币市场地下管道",
+        "name": "财政存款吞吐与政府债发行节奏 (社融含金量拆解)",
+        "code": "中国财政存款季节性 & 政府债 vs 企业中长贷",
+        "mechanism": "地方政府发专项债/超长期特别国债把钱收进国库(财政存款增加 = 暂时抽水)，随后拨付给基建/化债/以旧换新落地花出去(财政存款减少 = 真正放水变企业活期 M1)！",
+        "calendar_window": "季初月(1/4/7/10月)交大税财政存款暴增抽水；季末月(3/6/9/12月)尤其是12月财政集中突击花钱放水！",
+        "signal_meaning": "拆解每月社融(TSF)绝不能只看总增量！若全是「政府债支撑 + 票据冲量」、而「居民中长贷(房贷)与企业中长贷(扩产)」依然偏弱，说明宽信用尚停留在政府托底阶段，私人部门内生循环尚未启动！",
+        "data_source": "中国人民银行每月10-15日《社会融资规模增量统计表》与《金融统计数据报告》",
+        "pitfall": "发政府债本身只是把私人部门储蓄转移到政府账户，唯有看「财政资金拨付落地 + 实物工作量(沥青/水泥/挖掘机/用电量)」回升，才是真正的广义财政扩张！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_011",
+      "seq": 11,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "日本寿险与养老金 (GPIF) 海外美债锁汇回流机制",
+      "code": "日本资金回流 (FX-Hedged US10Y vs JGB10Y)",
+      "level": "L3机构",
+      "tags": [
+        "日本资金回流",
+        "JGB",
+        "美债买盘"
+      ],
+      "relatedCodes": [
+        "USDJPY",
+        "US10Y",
+        "BOJ Rate"
+      ],
+      "summary": "日本是全球最大海外净债权国(超3万亿美元)！日本寿险买美债必须计算「扣除 3M 美元/日元锁汇成本后的净收益率」——当美日短端利差太大导致锁汇成本高达 5% 时，买 4.5% 美债反而倒贴亏钱！",
+      "pitfall": "别以为日本央行加息 25bp 是小事！日本资金是全球债市与套息交易的底座，一旦本国无风险长债够香，全球长债收益率中枢都会被系统性往上拽！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "日本寿险与养老金 (GPIF) 海外美债锁汇回流机制",
+        "code": "日本资金回流 (FX-Hedged US10Y vs JGB10Y)",
+        "mechanism": "日本是全球最大海外净债权国(超3万亿美元)！日本寿险买美债必须计算「扣除 3M 美元/日元锁汇成本后的净收益率」——当美日短端利差太大导致锁汇成本高达 5% 时，买 4.5% 美债反而倒贴亏钱！",
+        "calendar_window": "每年 4 月（日本新财年开始）与 10 月（下半财年），日本各大寿险巨头集中发布半年度投资计划书！",
+        "signal_meaning": "随着日本央行退出负利率、10Y/30Y 日债(JGB)收益率升至 1.0%~2.5%+，日本本土资金开始持续抛售海外欧美债、把万亿日元资金汇回国内买日债——对美债和欧债长端形成持续结构性抽水压力！",
+        "data_source": "日本财务省(MOF)每周四公布跨境证券买卖流向周报",
+        "pitfall": "别以为日本央行加息 25bp 是小事！日本资金是全球债市与套息交易的底座，一旦本国无风险长债够香，全球长债收益率中枢都会被系统性往上拽！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_012",
+      "seq": 12,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "美元流动性地下管道",
+      "name": "中国企业未结汇美元池与人民币季节性结汇潮",
+      "code": "银行代客结售汇顺差 & 年末春节结汇潮",
+      "level": "L2进阶",
+      "tags": [
+        "结售汇",
+        "待结汇美元",
+        "人民币季节性"
+      ],
+      "relatedCodes": [
+        "USDCNH",
+        "DXY",
+        "HSI"
+      ],
+      "summary": "中美利差倒挂期间，中国出口商赚到数千亿美元顺差后倾向于把美元留在海外账户吃 5% 美元存款高息（延迟结汇）；一旦美联储降息或人民币出现明显升值预期，海量待结汇美元集中涌回国内换成人民币，引发汇率踩踏式急升！",
+      "pitfall": "每年 6~8 月则是香港中资上市公司集中派发巨额年度股息购汇旺季，往往给离岸人民币 USDCNH 带来阶段性季节贬值压力，别把季节购汇误读成资本外逃！",
+      "fields": {
+        "category": "美元流动性地下管道",
+        "name": "中国企业未结汇美元池与人民币季节性结汇潮",
+        "code": "银行代客结售汇顺差 & 年末春节结汇潮",
+        "mechanism": "中美利差倒挂期间，中国出口商赚到数千亿美元顺差后倾向于把美元留在海外账户吃 5% 美元存款高息（延迟结汇）；一旦美联储降息或人民币出现明显升值预期，海量待结汇美元集中涌回国内换成人民币，引发汇率踩踏式急升！",
+        "calendar_window": "每年 12 月至次年 1 月春节前（出口企业集中结汇发年终奖与结算货款），人民币历来具备极强季节性走强规律",
+        "signal_meaning": "监测外管局月度「结汇率(结汇÷涉外外汇收入)」与「远期结售汇签约」，一旦结汇率从低位跳升，往往触发人民币快速升值并带动 A/港外资回流共振！",
+        "data_source": "国家外汇管理局官网 (safe.gov.cn) 月度银行结售汇数据",
+        "pitfall": "每年 6~8 月则是香港中资上市公司集中派发巨额年度股息购汇旺季，往往给离岸人民币 USDCNH 带来阶段性季节贬值压力，别把季节购汇误读成资本外逃！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_013",
+      "seq": 13,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "原油：北美夏季驾车出行季与炼厂春秋检修周期",
+      "code": "Oil Seasonality (Driving Season & Refinery Turnaround)",
+      "level": "L2进阶",
+      "tags": [
+        "原油季节性",
+        "炼厂检修",
+        "EIA"
+      ],
+      "relatedCodes": [
+        "BRN",
+        "CL",
+        "sc"
+      ],
+      "summary": "炼厂每年 2-4 月(春检)与 9-10 月(秋检)停工检修，原油消耗下降容易累库承压；5 月底阵亡将士纪念日至 9 月初劳工节为北美驾车旺季，汽油消费与炼厂开工率冲顶拉动去库！",
+      "pitfall": "若在 6~7 月最旺的驾车出行季里，原油库存竟然反常持续累库且汽油裂解价差塌陷，说明全球真实经济需求已经出现严重衰退信号！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "原油：北美夏季驾车出行季与炼厂春秋检修周期",
+        "code": "Oil Seasonality (Driving Season & Refinery Turnaround)",
+        "mechanism": "炼厂每年 2-4 月(春检)与 9-10 月(秋检)停工检修，原油消耗下降容易累库承压；5 月底阵亡将士纪念日至 9 月初劳工节为北美驾车旺季，汽油消费与炼厂开工率冲顶拉动去库！",
+        "calendar_window": "看多窗口：3-6月提前交易旺季去库与汽油裂解走强；承压窗口：9-11月秋检叠加工业淡季",
+        "signal_meaning": "叠加每周三晚 EIA 商业原油库存、库欣(Cushing)库存与美国炼厂开工率验证，比纯猜中东消息面靠谱得多！",
+        "data_source": "美国能源信息署 EIA 周报 (eia.gov) 每周三晚 22:30(夏令)/23:30(冬令)",
+        "pitfall": "若在 6~7 月最旺的驾车出行季里，原油库存竟然反常持续累库且汽油裂解价差塌陷，说明全球真实经济需求已经出现严重衰退信号！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_014",
+      "seq": 14,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "天然气：「寡妇制造者」注入季与寒潮期权暴击",
+      "code": "Natural Gas (Henry Hub NG / 欧洲 TTF 注入与提取季)",
+      "level": "L3机构",
+      "tags": [
+        "天然气",
+        "寡妇制造者",
+        "寒潮季节性"
+      ],
+      "relatedCodes": [
+        "BRN",
+        "EURUSD"
+      ],
+      "summary": "4~10 月为欧美地下储气库「注入季」，11~次年 3 月为「冬季采暖提取季」；冬季一旦遭遇极地涡旋寒潮预报，短短一周期货与看涨期权可暴涨 50%~200%，但暖冬又会暴跌腰斩！",
+      "pitfall": "著名对冲基金 Amaranth 曾因押注天然气跨月价差(3月/4月冬春换季价差)单月巨亏 65 亿美元清盘——绝不要高杠杆赌气象预报！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "天然气：「寡妇制造者」注入季与寒潮期权暴击",
+        "code": "Natural Gas (Henry Hub NG / 欧洲 TTF 注入与提取季)",
+        "mechanism": "4~10 月为欧美地下储气库「注入季」，11~次年 3 月为「冬季采暖提取季」；冬季一旦遭遇极地涡旋寒潮预报，短短一周期货与看涨期权可暴涨 50%~200%，但暖冬又会暴跌腰斩！",
+        "calendar_window": "10月底冬季入库率达标检验（欧洲库存 > 90% 为安全线）；11月~次年1月盯紧 ECMWF 欧洲中期气象寒潮预报！",
+        "signal_meaning": "欧洲 TTF 气价直接牵动欧洲化工/化肥/发电成本、欧元汇率以及全球 LNG 船运价；因波动极端残暴被华尔街称为「Widow Maker (寡妇制造者)」！",
+        "data_source": "EIA 周四晚天然气库存周报 & 欧洲天然气储气库联盟 AGSI (agsi.gie.eu)",
+        "pitfall": "著名对冲基金 Amaranth 曾因押注天然气跨月价差(3月/4月冬春换季价差)单月巨亏 65 亿美元清盘——绝不要高杠杆赌气象预报！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_015",
+      "seq": 15,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "大豆与豆粕：南北半球双季种植与天气炒作窗口",
+      "code": "Soybean Dual-Hemisphere Calendar (美豆 CBOT ZS / 豆粕 m)",
+      "level": "L2进阶",
+      "tags": [
+        "大豆天气市",
+        "USDA",
+        "豆粕季节性"
+      ],
+      "relatedCodes": [
+        "m",
+        "y",
+        "159985"
+      ],
+      "summary": "全球大豆供应完美切分两半：1~4 月巴西大豆集中收割上市压制价格；4~5 月美豆播种 → 【7~8 月美豆开花结荚关键天气炒作窗口(最易暴涨！)】 → 9~10 月美豆收割上市季节性承压！",
+      "pitfall": "农业天气炒作永远遵循“买干旱预期、卖降雨现实”——只要 8 月中旬北美中西部迎来一场及时雨，暴涨的天气升水会在三天内回吐殆尽！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "大豆与豆粕：南北半球双季种植与天气炒作窗口",
+        "code": "Soybean Dual-Hemisphere Calendar (美豆 CBOT ZS / 豆粕 m)",
+        "mechanism": "全球大豆供应完美切分两半：1~4 月巴西大豆集中收割上市压制价格；4~5 月美豆播种 → 【7~8 月美豆开花结荚关键天气炒作窗口(最易暴涨！)】 → 9~10 月美豆收割上市季节性承压！",
+        "calendar_window": "3月底 USDA 种植意向报告、6月底实播面积报告、7~8月美豆优良率周报 + 毎月10日前后 USDA 供需月报(WASDE)",
+        "signal_meaning": "豆粕 ETF(159985) 与股市相关性近乎为 0，在 6~8 月北美干旱天气炒作期或中美贸易摩擦期常爆发独立暴涨，是绝佳跨资产分散因子！",
+        "data_source": "美国农业部 USDA (usda.gov) WASDE 月报 & 周度作物生长报告",
+        "pitfall": "农业天气炒作永远遵循“买干旱预期、卖降雨现实”——只要 8 月中旬北美中西部迎来一场及时雨，暴涨的天气升水会在三天内回吐殆尽！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_016",
+      "seq": 16,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "黑色建材：中国「金三银四 / 银十」与钢厂冬储周期",
+      "code": "Ferrous Seasonality (螺纹钢 rb / 铁矿石 i / 双焦)",
+      "level": "L1入门",
+      "tags": [
+        "金三银四",
+        "日均铁水",
+        "黑色季节性"
+      ],
+      "relatedCodes": [
+        "rb",
+        "hc",
+        "i",
+        "jm"
+      ],
+      "summary": "中国北方冬季严寒停工(12~2月螺纹累库、钢贸商博弈冬储价) → 3~5月工地复工旺季去库(金三银四) → 6~8月南方梅雨高温淡季 → 9~10月施工旺季(金九银十)！",
+      "pitfall": "随着中国地产新开工占比下降、制造业出口占比上升，热卷(hc)需求比螺纹(rb)更具韧性，传统“金三银四”单靠地产拉动螺纹的强度已显著减弱！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "黑色建材：中国「金三银四 / 银十」与钢厂冬储周期",
+        "code": "Ferrous Seasonality (螺纹钢 rb / 铁矿石 i / 双焦)",
+        "mechanism": "中国北方冬季严寒停工(12~2月螺纹累库、钢贸商博弈冬储价) → 3~5月工地复工旺季去库(金三银四) → 6~8月南方梅雨高温淡季 → 9~10月施工旺季(金九银十)！",
+        "calendar_window": "每周四下午 Mysteel(我的钢铁网)公布五大钢材表观消费、厂库/社库与 247 家钢厂日均铁水产量！",
+        "signal_meaning": "铁水产量是铁矿石和焦煤需求的直接命门！若 3~4 月传统旺季里螺纹表需迟迟起不来、社库去化极慢，直接坐实国内地产/基建需求疲软！",
+        "data_source": "Mysteel 我的钢铁网周度产存报告 & 45 港铁矿石库存数据",
+        "pitfall": "随着中国地产新开工占比下降、制造业出口占比上升，热卷(hc)需求比螺纹(rb)更具韧性，传统“金三银四”单靠地产拉动螺纹的强度已显著减弱！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_017",
+      "seq": 17,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "铁矿石发运：一季度澳洲飓风与巴西雨季供给低谷",
+      "code": "Iron Ore Q1 Supply Dip (澳巴四大矿山发运)",
+      "level": "L2进阶",
+      "tags": [
+        "澳洲飓风",
+        "铁矿季节性",
+        "澳元"
+      ],
+      "relatedCodes": [
+        "i",
+        "AUDUSD"
+      ],
+      "summary": "全球 70% 海运铁矿依赖澳洲西澳皮尔巴拉与巴西淡水河谷；每年 1~3 月正值南半球夏季，西澳频发热带飓风封港、巴西北部遭遇暴雨洪涝，形成年度必然供给低谷！",
+      "pitfall": "一季度发运低谷市场早已形成共识预期，唯有实际飓风级别超预期导致港口长期瘫痪，叠加中国铁水高位，才会引爆真正大行情！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "铁矿石发运：一季度澳洲飓风与巴西雨季供给低谷",
+        "code": "Iron Ore Q1 Supply Dip (澳巴四大矿山发运)",
+        "mechanism": "全球 70% 海运铁矿依赖澳洲西澳皮尔巴拉与巴西淡水河谷；每年 1~3 月正值南半球夏季，西澳频发热带飓风封港、巴西北部遭遇暴雨洪涝，形成年度必然供给低谷！",
+        "calendar_window": "每年 1~3 月澳巴发运量季节性谷底；6 月底与 12 月底澳洲矿山财年/年末冲量发运高峰！",
+        "signal_meaning": "1~3 月供给偏紧叠加中国钢厂春节前补库，历来是铁矿石期货(i)与澳元(AUDUSD)最易出现季节性强势博弈的窗口",
+        "data_source": "澳巴每周发运跟踪 & 澳大利亚黑德兰港(Port Hedland)月度出口数据",
+        "pitfall": "一季度发运低谷市场早已形成共识预期，唯有实际飓风级别超预期导致港口长期瘫痪，叠加中国铁水高位，才会引爆真正大行情！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_018",
+      "seq": 18,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "工业硅与电解铝：云南丰枯水期电价季节性规律",
+      "code": "Hydro Power Seasonality (工业硅 si / 沪铝 al)",
+      "level": "L2进阶",
+      "tags": [
+        "丰枯水期",
+        "工业硅",
+        "电解铝"
+      ],
+      "relatedCodes": [
+        "si",
+        "al",
+        "lc"
+      ],
+      "summary": "中国云南、四川聚集海量水电工业硅与电解铝产能；每年 6~10 月丰水期电价骤降、企业满产扩供压价；11~次年 4 月枯水期电价飙涨甚至拉闸限电减产抬升成本底！",
+      "pitfall": "若新疆低成本煤电产能大幅扩张，会显著稀释云南枯水期减产的涨价弹性——必须同时看全行业库存与仓单总压力！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "工业硅与电解铝：云南丰枯水期电价季节性规律",
+        "code": "Hydro Power Seasonality (工业硅 si / 沪铝 al)",
+        "mechanism": "中国云南、四川聚集海量水电工业硅与电解铝产能；每年 6~10 月丰水期电价骤降、企业满产扩供压价；11~次年 4 月枯水期电价飙涨甚至拉闸限电减产抬升成本底！",
+        "calendar_window": "5月底西南入汛丰水期成本下移；11月枯水期电价上调与高耗能减产博弈",
+        "signal_meaning": "深刻理解中国高耗能有色/新能源材料的「电价即核心成本锚」：期货价格跌破枯水期边际现金电价成本线时，往往触发西南停炉减产筑底！",
+        "data_source": "SMM 上海有色网周度开工率、电价与广期所工业硅仓单日报",
+        "pitfall": "若新疆低成本煤电产能大幅扩张，会显著稀释云南枯水期减产的涨价弹性——必须同时看全行业库存与仓单总压力！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_019",
+      "seq": 19,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "棕榈油：东南亚油棕果增产周期与斋月备货",
+      "code": "Palm Oil Seasonality (MPOB 月报 / 棕榈油 p)",
+      "level": "L2进阶",
+      "tags": [
+        "MPOB",
+        "棕榈油",
+        "生物柴油"
+      ],
+      "relatedCodes": [
+        "p",
+        "y",
+        "BRN"
+      ],
+      "summary": "印尼与马来西亚垄断全球 85% 棕榈油供给：每年 11~次年 2 月受季风强降雨影响为减产季(易涨)；3~10 月进入季节性增产累库周期；此外穆斯林斋月前 1~2 个月与印度排灯节前触发刚性采购潮！",
+      "pitfall": "棕榈油盘中对 MPOB 月报与印尼出口税/禁令政策极其敏感，经常出现连续大幅跳空，严禁在 MPOB 公布前重仓裸赌单边方向！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "棕榈油：东南亚油棕果增产周期与斋月备货",
+        "code": "Palm Oil Seasonality (MPOB 月报 / 棕榈油 p)",
+        "mechanism": "印尼与马来西亚垄断全球 85% 棕榈油供给：每年 11~次年 2 月受季风强降雨影响为减产季(易涨)；3~10 月进入季节性增产累库周期；此外穆斯林斋月前 1~2 个月与印度排灯节前触发刚性采购潮！",
+        "calendar_window": "每月 10 日中午 12:30 马来西亚棕榈油局(MPOB)官方月报（产量/出口/期末库存，盘面瞬间剧烈跳空！）",
+        "signal_meaning": "棕榈油同时绑定「食用油替代 + 印尼 B35/B40 生物柴油能源政策」，是连接农产品与原油市场的关键跨界枢纽",
+        "data_source": "马来西亚棕榈油局 MPOB 月报 & 船运机构 ITS/AmSpec 旬度出口高频数据",
+        "pitfall": "棕榈油盘中对 MPOB 月报与印尼出口税/禁令政策极其敏感，经常出现连续大幅跳空，严禁在 MPOB 公布前重仓裸赌单边方向！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_020",
+      "seq": 20,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "生猪周期：能繁母猪滞后 10 个月与节前腌腊规律",
+      "code": "Hog Cycle (能繁母猪存栏 → 10个月后出栏 / 生猪 lh)",
+      "level": "L2进阶",
+      "tags": [
+        "猪周期",
+        "能繁母猪",
+        "二次育肥"
+      ],
+      "relatedCodes": [
+        "lh",
+        "m",
+        "CN CPI / PPI"
+      ],
+      "summary": "硬核生物学传导：能繁母猪配种(4个月怀孕) + 仔猪育肥出栏(6个月) = 【严格滞后 10 个月决定未来生猪供给！】需求端则呈现 11~12 月南方腌腊/春节备货最旺、2~4 月春节后断崖淡季！",
+      "pitfall": "近年大量「二次育肥(压栏赌涨价)」严重扭曲了单月短期供给节奏——明明母猪降了但猪价先压后暴涨暴跌，盯紧「生猪出栏均重(超过125-130kg警惕集中踩踏抛售)」是必修排雷课！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "生猪周期：能繁母猪滞后 10 个月与节前腌腊规律",
+        "code": "Hog Cycle (能繁母猪存栏 → 10个月后出栏 / 生猪 lh)",
+        "mechanism": "硬核生物学传导：能繁母猪配种(4个月怀孕) + 仔猪育肥出栏(6个月) = 【严格滞后 10 个月决定未来生猪供给！】需求端则呈现 11~12 月南方腌腊/春节备货最旺、2~4 月春节后断崖淡季！",
+        "calendar_window": "每月农业农村部公布的全国「能繁母猪存栏量」（绿色正常保有量锚为 3900 万头）与猪粮比(5:1/6:1发改委收储预警)",
+        "signal_meaning": "大商所生猪期货(lh)的近远月价差直接定价未来不同季节的出栏节奏；同时生猪价格直接占据中国 CPI 篮子核心权重！",
+        "data_source": "农业农村部官网月度能繁母猪数据 & 涌益咨询出栏均重/二育数据",
+        "pitfall": "近年大量「二次育肥(压栏赌涨价)」严重扭曲了单月短期供给节奏——明明母猪降了但猪价先压后暴涨暴跌，盯紧「生猪出栏均重(超过125-130kg警惕集中踩踏抛售)」是必修排雷课！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_021",
+      "seq": 21,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "黄金实物消费：印度排灯节与中国春节传统旺季",
+      "code": "Gold Physical Seasonality (11-2月实物买盘)",
+      "level": "L1入门",
+      "tags": [
+        "黄金季节性",
+        "上海金溢价",
+        "中印消费"
+      ],
+      "relatedCodes": [
+        "XAU",
+        "au",
+        "518880.SH / 159934.SZ"
+      ],
+      "summary": "虽然黄金金融定价锚在央行购金与美债实际利率，但中印两国占全球实物金饰消费 50%+：10~11 月印度排灯节(Diwali)婚庆季 + 12~次年 1 月中国春节备货，构成黄金历史上胜率极高的跨年季节性强势期",
+      "pitfall": "实物季节性只是锦上添花的顺风微调，绝不能逆着美联储暴力加息或美元流动性危机去硬扛单边季节性！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "黄金实物消费：印度排灯节与中国春节传统旺季",
+        "code": "Gold Physical Seasonality (11-2月实物买盘)",
+        "mechanism": "虽然黄金金融定价锚在央行购金与美债实际利率，但中印两国占全球实物金饰消费 50%+：10~11 月印度排灯节(Diwali)婚庆季 + 12~次年 1 月中国春节备货，构成黄金历史上胜率极高的跨年季节性强势期",
+        "calendar_window": "11月下旬至次年1月底传统实物补库旺季；3~6月印度婚季退潮实物需求相对淡季",
+        "signal_meaning": "配合观测「上海黄金交易所 Au99.99 相对伦敦金的境内外溢价(Shanghai Gold Premium)」——境内溢价飙升至 +30~+60 美元/盎司说明中国民间与机构实物买盘极度饥渴！",
+        "data_source": "世界黄金协会 WGC (gold.org) & 上海黄金交易所每日行情",
+        "pitfall": "实物季节性只是锦上添花的顺风微调，绝不能逆着美联储暴力加息或美元流动性危机去硬扛单边季节性！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_022",
+      "seq": 22,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "大宗商品季节性日历",
+      "name": "全球集装箱航运：欧美圣诞备货旺季与运价周期",
+      "code": "Container Shipping Seasonality (SCFI / 欧线集运 EC)",
+      "level": "L2进阶",
+      "tags": [
+        "集运季节性",
+        "SCFI",
+        "欧线EC"
+      ],
+      "relatedCodes": [
+        "SCFI",
+        "EC"
+      ],
+      "summary": "欧美零售商 7~9 月集中为黑五和圣诞节备货(海运旺季，船司高频宣涨 GRI)、12~1 月中国春节前工厂抢运出货；2~3 月春节后工厂停工为航运年度冰点淡季！",
+      "pitfall": "集运期货 EC 属于现金交割且波动极度狂暴（单周可涨跌 30%），同时受中东停火预期突袭影响极大，严禁拿常规商品心态重仓隔夜！",
+      "fields": {
+        "category": "大宗商品季节性日历",
+        "name": "全球集装箱航运：欧美圣诞备货旺季与运价周期",
+        "code": "Container Shipping Seasonality (SCFI / 欧线集运 EC)",
+        "mechanism": "欧美零售商 7~9 月集中为黑五和圣诞节备货(海运旺季，船司高频宣涨 GRI)、12~1 月中国春节前工厂抢运出货；2~3 月春节后工厂停工为航运年度冰点淡季！",
+        "calendar_window": "每周五 15:00 上海航运交易所发布 SCFI 集装箱运价指数；每周一发布 SCFIS 欧线结算指数(EC 期货现金交割基准！)",
+        "signal_meaning": "上期能源「集运指数欧线期货(EC)」将地缘政治(红海绕行好望角) + 季节性淡旺季 + 欧美补库周期浓缩在一张高弹性合约上",
+        "data_source": "上海航运交易所官网 (sse.net.cn) & 全球船司(马士基/MSC)提涨报价动态",
+        "pitfall": "集运期货 EC 属于现金交割且波动极度狂暴（单周可涨跌 30%），同时受中东停火预期突袭影响极大，严禁拿常规商品心态重仓隔夜！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_023",
+      "seq": 23,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "信用债 vs 股市背离：HY OAS 提前预警大顶",
+      "code": "Credit-Equity Divergence (HY OAS vs SPX)",
+      "level": "L2进阶",
+      "tags": [
+        "信用背离",
+        "HYOAS",
+        "顶底雷达"
+      ],
+      "relatedCodes": [
+        "HY OAS",
+        "SPX / ^GSPC / SPXT"
+      ],
+      "summary": "华尔街铁律「债市永远比股市聪明」：债券持有人上行收益封顶、下行怕违约，对企业现金流恶化极其敏锐！历史历次大衰退前，股市往往还在创新高，但美国高收益债利差(HY OAS)已经悄悄持续走阔 3~6 个月！",
+      "pitfall": "反之在恐慌崩盘底部，若股市还在二次探底创新低，但 HY OAS 已经拒绝再创新高（信用止血），往往是最扎实的中长期抄底左侧确认！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "信用债 vs 股市背离：HY OAS 提前预警大顶",
+        "code": "Credit-Equity Divergence (HY OAS vs SPX)",
+        "mechanism": "华尔街铁律「债市永远比股市聪明」：债券持有人上行收益封顶、下行怕违约，对企业现金流恶化极其敏锐！历史历次大衰退前，股市往往还在创新高，但美国高收益债利差(HY OAS)已经悄悄持续走阔 3~6 个月！",
+        "calendar_window": "当标普500创新高，但 HY OAS 从 3.0% 悄悄攀升突破 4.5%~5.0% 且拒不回落时，拉响一级大顶警报！",
+        "signal_meaning": "2000年科网顶、2007年次贷顶、2015年工业衰退前、2022年加息熊市初，信用利差都早于股市主跌浪给出了清晰背离信号",
+        "data_source": "FRED 每日免费序列 BAMLH0A0HYM2 (ICE BofA US High Yield OAS)",
+        "pitfall": "反之在恐慌崩盘底部，若股市还在二次探底创新低，但 HY OAS 已经拒绝再创新高（信用止血），往往是最扎实的中长期抄底左侧确认！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_024",
+      "seq": 24,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "美债曲线「解倒挂牛陡」才是衰退真正发令枪",
+      "code": "Yield Curve Un-Inversion (2s10s Bull Steepening)",
+      "level": "L2进阶",
+      "tags": [
+        "解倒挂",
+        "牛陡衰退",
+        "2s10s"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "US2Y",
+        "NFP"
+      ],
+      "summary": "散户最大误解：以为美债 2s10s 倒挂(-0.5%)的当天就会衰退！历史铁律恰恰相反：倒挂期股市往往继续狂涨 1~2 年；直到经济真撑不住逼迫美联储急降息、2Y 暴跌导致曲线迅速由负转正(牛陡解倒挂)时，真正杀盈利的硬着陆衰退才刚刚打响！",
+      "pitfall": "必须严格区分「牛陡解倒挂(衰退迫近，2Y暴跌)」与「熊陡解倒挂(财政发债通胀，10Y暴涨)」——两者背后宏观剧本截然相反！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "美债曲线「解倒挂牛陡」才是衰退真正发令枪",
+        "code": "Yield Curve Un-Inversion (2s10s Bull Steepening)",
+        "mechanism": "散户最大误解：以为美债 2s10s 倒挂(-0.5%)的当天就会衰退！历史铁律恰恰相反：倒挂期股市往往继续狂涨 1~2 年；直到经济真撑不住逼迫美联储急降息、2Y 暴跌导致曲线迅速由负转正(牛陡解倒挂)时，真正杀盈利的硬着陆衰退才刚刚打响！",
+        "calendar_window": "追踪 FRED T10Y2Y 从深度倒挂重返 0 以上并加速陡峭化(且由 2Y 收益率暴跌驱动，而非 10Y 暴涨驱动)",
+        "signal_meaning": "2001年1月、2007年6月、2019年9月美债解倒挂后数月内均触发了衰退风险；唯一例外是成功实现“预防式软着陆”且失业率不失控的 1995 年",
+        "data_source": "FRED 免费序列 T10Y2Y (10Y-2Y) 与 T10Y3M (10Y-3M)",
+        "pitfall": "必须严格区分「牛陡解倒挂(衰退迫近，2Y暴跌)」与「熊陡解倒挂(财政发债通胀，10Y暴涨)」——两者背后宏观剧本截然相反！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_025",
+      "seq": 25,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "铜金比 vs 10Y 美债收益率宏观背离",
+      "code": "Copper/Gold Ratio vs US10Y Divergence",
+      "level": "L2进阶",
+      "tags": [
+        "铜金比",
+        "宏观背离",
+        "US10Y锚"
+      ],
+      "relatedCodes": [
+        "cu",
+        "XAU",
+        "US10Y"
+      ],
+      "summary": "铜博士代表全球制造业与实体增长景气，黄金代表避险与货币信用对冲——两者比值(铜÷金)本应与 10Y 美债名义利率高度同步！",
+      "pitfall": "2022年后因全球央行大举购金抬高了分母金价中枢，铜金比整体中枢下移，应用时应看「同周期方向斜率与拐点」而非死卡 2010 年代绝对数值！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "铜金比 vs 10Y 美债收益率宏观背离",
+        "code": "Copper/Gold Ratio vs US10Y Divergence",
+        "mechanism": "铜博士代表全球制造业与实体增长景气，黄金代表避险与货币信用对冲——两者比值(铜÷金)本应与 10Y 美债名义利率高度同步！",
+        "calendar_window": "每周跟踪 COMEX 铜价 ÷ 黄金价，并与 US10Y 叠加同屏对比",
+        "signal_meaning": "若铜金比大幅下行(实体经济降温+避险升温)，但 US10Y 因财政发债或通胀滞后依然高企不下，说明债市存在极大「滞后修正空间」，长债逢低配置赔率飙升！",
+        "data_source": "TradingView 输入公式 HG1!/GC1! 叠加 US10Y 一秒看清！",
+        "pitfall": "2022年后因全球央行大举购金抬高了分母金价中枢，铜金比整体中枢下移，应用时应看「同周期方向斜率与拐点」而非死卡 2010 年代绝对数值！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_026",
+      "seq": 26,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "金银比极值均值回归与衰退/通胀脉冲",
+      "code": "Gold/Silver Ratio (XAU ÷ XAG 历史中枢 60~80)",
+      "level": "L1入门",
+      "tags": [
+        "金银比",
+        "白银补涨",
+        "贵金属周期"
+      ],
+      "relatedCodes": [
+        "XAU",
+        "au",
+        "ag"
+      ],
+      "summary": "黄金偏金融主权避险，白银 55%+ 需求来自光伏银浆/电子焊料偏工业顺周期——衰退恐慌时工业属性砸死白银把金银比推上 90~120；宽松复苏或通胀狂热末期白银暴力补涨把比值砸回 50~65！",
+      "pitfall": "切忌因金银比飙到 90 就在衰退刚开始时抄底白银期货！白银高波动且工业属性强，必须在央行宽松确认或金价稳步突破后顺势切入！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "金银比极值均值回归与衰退/通胀脉冲",
+        "code": "Gold/Silver Ratio (XAU ÷ XAG 历史中枢 60~80)",
+        "mechanism": "黄金偏金融主权避险，白银 55%+ 需求来自光伏银浆/电子焊料偏工业顺周期——衰退恐慌时工业属性砸死白银把金银比推上 90~120；宽松复苏或通胀狂热末期白银暴力补涨把比值砸回 50~65！",
+        "calendar_window": "金银比突破 88~95 进入极高警戒/机会区；跌破 55~60 警惕贵金属牛市进入过热尾声",
+        "signal_meaning": "① 金银比急剧飙升往往伴随全球衰退恐慌(2020.3曾冲破120)；② 在黄金确立大牛市且金银比仍处于 85+ 高位时，白银常爆发滞后但远超黄金的补涨弹性！",
+        "data_source": "TradingView 输入 XAUUSD/XAGUSD 或上期所 沪金(au)÷沪银(ag)",
+        "pitfall": "切忌因金银比飙到 90 就在衰退刚开始时抄底白银期货！白银高波动且工业属性强，必须在央行宽松确认或金价稳步突破后顺势切入！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_027",
+      "seq": 27,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "市场宽度背离：市值加权 vs 等权指数",
+      "code": "Market Breadth (SPY vs RSP / 沪深300 vs 中证全指涨跌家数)",
+      "level": "L2进阶",
+      "tags": [
+        "市场宽度",
+        "等权指数",
+        "顶部信号"
+      ],
+      "relatedCodes": [
+        "SPX / ^GSPC / SPXT",
+        "000300.SH / H00300.CSI"
+      ],
+      "summary": "当大盘指数仅靠前 5~7 只超级权重巨头硬撑着不断创新高，但全市场超过 60%~70% 的中小个股早已跌破 200 日均线、等权指数(RSP)掉头向下时，构成极其脆弱的「头重脚轻宽度背离」！",
+      "pitfall": "在真正具备划时代盈利垄断的 AI 科技浪潮中，市场狭窄集中可以持续 1~2 年（如2023-2024美股七巨头），宽度背离是「风险警示灯」而非立刻裸空的单一按钮！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "市场宽度背离：市值加权 vs 等权指数",
+        "code": "Market Breadth (SPY vs RSP / 沪深300 vs 中证全指涨跌家数)",
+        "mechanism": "当大盘指数仅靠前 5~7 只超级权重巨头硬撑着不断创新高，但全市场超过 60%~70% 的中小个股早已跌破 200 日均线、等权指数(RSP)掉头向下时，构成极其脆弱的「头重脚轻宽度背离」！",
+        "calendar_window": "盯紧「全市场股价高于 200 日均线的股票占比」以及「RSP/SPY 比值趋势」",
+        "signal_meaning": "① 顶部极度狭窄集中（如1972漂亮50、2000科网、2021年初茅指数）后，一旦头部权重增速稍缓即触发剧烈风格洗牌；② 底部宽基暴跌但涨跌停/高于200日线占比跌破 10%~15% 冰点时，往往孕育暴力全市场大反弹！",
+        "data_source": "TradingView (RSP/SPY, MMTH 高于200日线占比) / A股全市场涨跌家数与中位数涨跌幅",
+        "pitfall": "在真正具备划时代盈利垄断的 AI 科技浪潮中，市场狭窄集中可以持续 1~2 年（如2023-2024美股七巨头），宽度背离是「风险警示灯」而非立刻裸空的单一按钮！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_028",
+      "seq": 28,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "大宗商品期限结构：Backwardation 逼仓 vs Contango 过剩",
+      "code": "Commodity Curve (近月 - 远月价差 / Roll Yield)",
+      "level": "L2进阶",
+      "tags": [
+        "期限结构",
+        "Backwardation",
+        "展期收益"
+      ],
+      "relatedCodes": [
+        "BRN",
+        "CL",
+        "cu",
+        "rb"
+      ],
+      "summary": "商品期货价格本身容易受宏观情绪炒作，但【近月合约价格 - 远月合约价格】绝不撒谎！只有当现实仓库真的现货紧缺到急着提货，近月才会大幅贵于远月形成深度贴水结构(Backwardation)；若现货堆满仓库没人要，近月就深度便宜于远月(Contango)！",
+      "pitfall": "若商品现货表面暴涨，但期货近远月却呈现深度 Contango（现货根本没人买，全靠金融资金在远月炒预期），这种纯情绪驱动的商品牛市往往极其短命！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "大宗商品期限结构：Backwardation 逼仓 vs Contango 过剩",
+        "code": "Commodity Curve (近月 - 远月价差 / Roll Yield)",
+        "mechanism": "商品期货价格本身容易受宏观情绪炒作，但【近月合约价格 - 远月合约价格】绝不撒谎！只有当现实仓库真的现货紧缺到急着提货，近月才会大幅贵于远月形成深度贴水结构(Backwardation)；若现货堆满仓库没人要，近月就深度便宜于远月(Contango)！",
+        "calendar_window": "每日观测原油(CL1-CL6)、沪铜、螺纹、黄金近远月月差曲线结构",
+        "signal_meaning": "全球顶尖 CTA 与商品基金公认：在深度 Backwardation 结构里做多商品，不仅顺应现货真实短缺，每次到期展期还能白赚正展期收益(Positive Roll Yield)！",
+        "data_source": "CME / 上期所 / 大商所全月份合约报价曲线（TradingView 输入 CL1!-CL2!）",
+        "pitfall": "若商品现货表面暴涨，但期货近远月却呈现深度 Contango（现货根本没人买，全靠金融资金在远月炒预期），这种纯情绪驱动的商品牛市往往极其短命！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_029",
+      "seq": 29,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "AH 股溢价指数极值均值回归边界",
+      "code": "恒生沪深港通 AH 股溢价指数 (HSAHP)",
+      "level": "L1入门",
+      "tags": [
+        "AH溢价",
+        "两地套利",
+        "港股性价比"
+      ],
+      "relatedCodes": [
+        "HSAHP",
+        "HSI",
+        "HSHYLV.HK"
+      ],
+      "summary": "追踪同时在 A 股和港股两地上市的同股同权公司价格比值（100=同价，150=A股比港股贵50%）；受离岸外资流动性、汇率预期与港股通红利税差三重驱动",
+      "pitfall": "不要指望 AH 溢价立刻归零到 100！由于红利税差(20% vs 持股1年免税)与两地无风险利率/投资者结构差异，港股长期合理折价中枢约在 115~125 附近。",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "AH 股溢价指数极值均值回归边界",
+        "code": "恒生沪深港通 AH 股溢价指数 (HSAHP)",
+        "mechanism": "追踪同时在 A 股和港股两地上市的同股同权公司价格比值（100=同价，150=A股比港股贵50%）；受离岸外资流动性、汇率预期与港股通红利税差三重驱动",
+        "calendar_window": "历史常态运行箱体：120~155；一旦飙破 150~155 说明离岸港股遭遇外资极端抛售折价见底，跌近 120~125 说明港股相对 A 股性价比优势收敛",
+        "signal_meaning": "同一家央企/银行/保险，利润和资产完全一致！当 AH 溢价冲上 150+ 时，即便扣完 20% 港股通红利税，港股端真实股息率依然大幅碾压 A 股，吸引险资与南向疯狂扫货触发均值回归！",
+        "data_source": "恒生指数官网 (hsi.com.hk) / 集思录实时 AH 股溢价表",
+        "pitfall": "不要指望 AH 溢价立刻归零到 100！由于红利税差(20% vs 持股1年免税)与两地无风险利率/投资者结构差异，港股长期合理折价中枢约在 115~125 附近。",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "macro_plumbing_cycles_030",
+      "seq": 30,
+      "moduleId": "macro_plumbing_cycles",
+      "moduleName": "货币管道与季节",
+      "sheetName": "20_货币管道大宗季节与背离",
+      "group": "实战进阶底座",
+      "color": "#06B6D4",
+      "category": "跨市场顶底背离雷达",
+      "name": "CFTC COT 持仓极端拥挤度反向指标",
+      "code": "CFTC COT Report (商业头寸 vs 投机基金极端净仓)",
+      "level": "L2进阶",
+      "tags": [
+        "COT报告",
+        "仓位拥挤度",
+        "逆向指标"
+      ],
+      "relatedCodes": [
+        "XAU",
+        "BRN",
+        "USDJPY",
+        "Commercial Hedgers (嘉能可 / 托克 / 邦吉 / 矿企与炼厂)"
+      ],
+      "summary": "每周五美东 15:30 公布截至周二的全球期货大户真实持仓！分为「商业套保商(矿山/炼厂/实业聪明钱)」与「管理基金/杠杆对冲基金(趋势追涨杀跌盘)」",
+      "pitfall": "COT 报告有 3 天发布滞后，且在超级单边基本面大牛市中，极端高净多可以钝化维持好几个月——必须配合「价格跌破关键趋势线或技术背离」确认启动再动手！",
+      "fields": {
+        "category": "跨市场顶底背离雷达",
+        "name": "CFTC COT 持仓极端拥挤度反向指标",
+        "code": "CFTC COT Report (商业头寸 vs 投机基金极端净仓)",
+        "mechanism": "每周五美东 15:30 公布截至周二的全球期货大户真实持仓！分为「商业套保商(矿山/炼厂/实业聪明钱)」与「管理基金/杠杆对冲基金(趋势追涨杀跌盘)」",
+        "calendar_window": "看 3 年历史分位：当投机基金净多头飙至 95%~100% 极端拥挤（全市场想买的人全都满仓了，没有新接盘侠），同时商业巨头疯狂卖出套保锁价时，见顶回调风险骤升！",
+        "signal_meaning": "在黄金、原油、铜、美债、日元(6J)和大豆市场中，COT 极端仓位分位(0% 极空冰点 vs 100% 极多沸点)是宏观交易员抓中期大拐点的王牌辅助器！",
+        "data_source": "美国 CFTC 官网免费周报 (cftc.gov) / Barchart / TradingView COT 指标",
+        "pitfall": "COT 报告有 3 天发布滞后，且在超级单边基本面大牛市中，极端高净多可以钝化维持好几个月——必须配合「价格跌破关键趋势线或技术背离」确认启动再动手！",
+        "level": "L2进阶"
+      }
     }
   ],
   "futuresContracts": [
@@ -25945,6 +28174,28 @@
         "Minsky Moment (Hyman Minsky)",
         "Game Theory / Nash Equilibrium & Prisoner's Dilemma",
         "Wright's Law (累计产量每翻倍，单位成本恒定下降 X%)"
+      ]
+    },
+    {
+      "id": "preset_second_order_greeks",
+      "title": "期权二阶 Greeks 与波动率曲面四天王",
+      "desc": "Vanna vs Charm vs Volga vs 离散度交易 — 看透华尔街期权做市商如何悄然操纵大盘日内波动",
+      "codes": [
+        "Vanna = ∂Delta / ∂IV = ∂Vega / ∂Spot",
+        "Charm (Delta Decay) = -∂Delta / ∂t",
+        "Volga / Vomma = ∂Vega / ∂IV = ∂²V / ∂IV²",
+        "Implied Correlation & Dispersion Trade"
+      ]
+    },
+    {
+      "id": "preset_macro_plumbing",
+      "title": "中美货币市场四大核心地下水管对比",
+      "desc": "美联储走廊 vs 美国财政QRA vs 美元净流动性 vs 中国DR007/R007分层 — 宏观看水顶级手册",
+      "codes": [
+        "Fed Corridor (IORB / ON RRP / SRF / SOFR)",
+        "US Treasury QRA (T-Bills vs Coupons 久期供给)",
+        "Fed Net Liquidity = WALCL - TGA - ON RRP",
+        "DR007 vs R007 利差 & 上交所 GC001"
       ]
     }
   ],
@@ -27768,6 +30019,426 @@
       ],
       "answer": 1,
       "explanation": "回撤是非对称的：亏 50% 要涨 100% 才能回本，亏 80% 要涨 400%！投资工程的第一法则永远是先彻底切除可导致本金不可逆毁灭的“左偏肥尾陷阱”。"
+    },
+    {
+      "id": "q131",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】某债券专户持有市值 2,000 万元的 30 年期超长国债（修正久期 ModDur = 20.5，凸性 Convexity = 500）。请问该头寸的美元久期 DV01 约为多少？若收益率意外急升 +50bp，考虑正凸性后的精确浮亏最接近哪项？",
+      "options": [
+        "DV01 ≈ 4,100元/bp；精确浮亏约 -20.5 万元",
+        "DV01 ≈ 41,000元/bp；线性估算亏 -205万(-10.25%)，但正凸性缓冲 +0.5×500×(0.005)² = +0.625%(+12.5万)，最终精确浮亏约 -192.5 万元(-9.625%)！",
+        "DV01 ≈ 410元/bp；因为是国债所以不会产生浮亏",
+        "DV01 ≈ 41,000元/bp；凸性会让亏损加倍变成 -410 万元"
+      ],
+      "answer": 1,
+      "explanation": "精确精算：DV01 = 2000万 × 20.5 × 0.0001 = 41,000元/bp！线性亏损 = -20.5×0.5% = -10.25%(-205万)；正凸性二阶项 = +0.5×500×(0.005)² = +0.625%(+12.5万)，完美展现正凸性“跌少涨多”的数学缓冲力！"
+    },
+    {
+      "id": "q132",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】本周四晚美联储发布 H.4.1 周报：总资产 WALCL 本月缩表减少了 600 亿美元，但同期财政部 TGA 减少(花钱) 400 亿，且货币基金从美联储 ON RRP 账户疯狂掏出 1,100 亿美元去买财政部新发的超短债(T-Bills)。请问本月美元金融体系的「净流动性」到底变化了多少？",
+      "options": [
+        "净抽水 -600 亿美元，美股必崩",
+        "净放水 +900 亿美元！公式：ΔNetLiquidity = ΔWALCL(-600) - ΔTGA(-400) - ΔON_RRP(-1100) = +900 亿美元，完美解释了“边缩表边走牛”的流动性真相！",
+        "净抽水 -2,100 亿美元",
+        "完全没有变化，等于 0"
+      ],
+      "answer": 1,
+      "explanation": "套用美元净流动性方程：Net Liquidity = WALCL - TGA - ON RRP。TGA 和 ON RRP 下降都意味着死水重新流回银行与金融市场！-600 - (-400) - (-1100) = +900 亿美元净投放！"
+    },
+    {
+      "id": "q133",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】某月缴税期观察到中国银行间货币市场数据：DR007 报 1.82%（贴近央行7天OMO），但全市场质押回购 R007 突然跳涨至 2.65%，上交所 GC001 尾盘一度冲上 4.20%。请问【R007 - DR007 = +83bp】释放了什么最直接的微观信号？",
+      "options": [
+        "央行已正式宣布大幅加息 83bp",
+        "明显的「资金分层收紧」信号：国有大行间资金仍算充裕，但大行惜贷导致券商/公私募/理财等非银金融机构借钱难度骤增，短线极易触发信用债与中小盘承压！",
+        "说明所有非银机构现金多到花不完",
+        "说明中国国债即将违约"
+      ],
+      "answer": 1,
+      "explanation": "DR007 仅代表存款类银行以利率债质押的成本，R007 包含全部非银与信用债质押。两者利差突然飙破 50~80bp 是国内非银流动性紧绷的一级预警雷达！"
+    },
+    {
+      "id": "q134",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】美联储议息会议前，美股大盘期权 IV 居高不下、客户大量买进虚值 Put 避险；会议落地鲍威尔讲话中规中矩、大盘没出利好也没出利空，VIX 瞬间从 19 暴跌至 14 (IV Crush)。为什么此时标普 500 尾盘往往出现强劲的“莫名其妙直线拉升”？",
+      "options": [
+        "因为华尔街电脑集体中病毒",
+        "典型的【Vanna 买盘助推 (Vanna Rally)】：IV 骤降导致虚值 Put 的 Delta 迅速向 0 塌缩，此前做空这些 Put 并卖空股指期货对冲的做市商，被迫在市场上机械买回海量股指期货平空！",
+        "因为标普 500 成分股临时减少了 100 家",
+        "因为美联储盘中直接买了 SPY ETF"
+      ],
+      "answer": 1,
+      "explanation": "Vanna = ∂Delta / ∂IV！事件落地后的 IV Crush 会让做市商空头 Put 敞口快速缩水，逼迫做市商机械回补空头期货对冲，构成华尔街最经典的「Vanna 反弹」微观机制！"
+    },
+    {
+      "id": "q135",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某日观察到跨市场五维背离仪表盘出现罕见共振：标普 500 靠 5 只权重股再创历史新高，但① 美国高收益债利差 HY OAS 从 3.1% 持续走阔至 4.9%；② 美债 2s10s 刚结束倒挂加速「牛陡(2Y暴跌)」；③ 标普等权(RSP)已连续两月下跌且低于200日线个股超 65%；④ 铜金比持续创半年新低。此时最理性的机构应对策略是？",
+      "options": [
+        "把股票仓位加杠杆到 200% 全仓追进前 5 只权重股",
+        "高度警觉信用、利率曲线、实体铜金比与市场宽度四维同步背离红灯，按纪律主动削减高弹性权益仓位，增配短中债、实物黄金与防御现金流资产做好衰退防御！",
+        "因为标普还在创新高，所以债市和商品信号全是假象无需理会",
+        "立刻满仓裸卖标普 500 虚值看跌期权收租金"
+      ],
+      "answer": 1,
+      "explanation": "华尔街百年铁律：“股票靠少数权重故事可以最后狂欢，但信用利差、2Y曲线牛陡、铜金比和市场宽度四大底层雷达同步拉响警报时，必须果断调降风险暴露！”"
+    },
+    {
+      "id": "q136",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】某量化研究团队开发了一个横截面选股策略，测得真实样本外平均预测相关性 IC = 0.04，执行转化率 TC = 0.8，每年有效独立押注次数 BR = 2,500 次。根据 Grinold 主动管理基本定律，该策略的理论年化信息比率 (IR) 大约是多少？",
+      "options": [
+        "IR ≈ 0.04（几乎没用）",
+        "IR ≈ 1.60！（计算：0.8 × 0.04 × √2500 = 0.032 × 50 = 1.60，属于极其优秀的机构级超额稳定水平！）",
+        "IR ≈ 80.0（直接变成世界首富）",
+        "IR ≈ 0.32"
+      ],
+      "answer": 1,
+      "explanation": "套用量化宪法 IR = TC × IC × √BR = 0.8 × 0.04 × 50 = 1.60！这正是顶级量化巨头不靠高胜率神话、而是靠微弱正边际(IC=0.04)乘以海量独立广度(√2500=50)印钱的数学奥秘！"
+    },
+    {
+      "id": "q137",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【盘面实战诊断】某年 7 月中旬，国内某铜期货投机资金看到新闻大涨，打开交易软件却发现：上海铜(cu)近月合约报 76,500元/吨，而 6 个月后的远月合约高达 78,200元/吨（深度 Contango 升水结构），且上期所铜库存连续 8 周飙升至 5 年新高。这释放了什么客观现货真相？",
+      "options": [
+        "现实冶炼厂和下游电缆厂正疯狂抢货严重缺铜",
+        "现实现货极其过剩堆满仓库（深度 Contango + 高库存），盘面价格上涨纯属宏观情绪或金融资金炒预期，缺乏现货逼仓支撑且多头展期持续流血，随时警惕大幅回吐！",
+        "说明多头每次展期移仓能白赚 +1,700元/吨正展期收益",
+        "说明交易所即将停止铜期货交割"
+      ],
+      "answer": 1,
+      "explanation": "近远月月差曲线绝不撒谎！真正现货短缺一定是近月贵于远月(Backwardation)；深度 Contango 叠加高显性库存，说明现货端无人承接，纯情绪溢价极易崩塌！"
+    },
+    {
+      "id": "q138",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】某宏观基金经理判断未来半年美联储将急降息而长期财政发债压力仍大，想做一笔纯粹的【美债 2s10s 做陡曲线交易 (Steepener)】，即做多 2Y 美债期货(ZT，每手DV01≈$42)同时做空 10Y 美债期货(ZN，每手DV01≈$75)，并要求组合保持「整体久期中性(总DV01=0)」。请问每做空 10 手 10Y 期货(ZN)，大约应该做多多少手 2Y 期货(ZT)？",
+      "options": [
+        "同样做多 10 手 ZT（1:1 面值对冲）",
+        "约做多 18 手 ZT（计算：10手 × $75 ÷ $42 ≈ 17.9 手，确保两边每变动 1bp 的美元盈亏完全对消，剥离平行平移风险！）",
+        "只做多 2 手 ZT",
+        "做多 100 手 ZT"
+      ],
+      "answer": 1,
+      "explanation": "DV01 中性配比是固收曲线套利铁律！10 手 ZN 的总 DV01 = $750/bp，必须用 750 ÷ 42 ≈ 18 手 ZT 才能精准配平，避免变成裸赌利率单边方向！"
+    },
+    {
+      "id": "q139",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【盘面实战诊断】某年 7 月下旬北美中西部主产区持续 3 周高温少雨，USDA 周度报告显示美豆优良率连续暴跌至 10 年新低，CBOT 大豆与国内豆粕 ETF(159985) 飙涨。请问此时正处于大豆全年季节性日历的哪一个最敏感窗口？后续最大的反转触发点是什么？",
+      "options": [
+        "巴西收割季；反转点是巴西下雪",
+        "美豆全年最关键的【7~8月开花结荚天气炒作窗口】；最大反转点是 8 月中旬北美主产区迎来及时有效降雨预报，天气升水往往在数日内暴力回吐！",
+        "美豆冬季冬储季；反转点是美国加息",
+        "美豆完全没有季节性，纯属随机波动"
+      ],
+      "answer": 1,
+      "explanation": "农产品天气市铁律“买干旱预期、卖降雨现实”：7-8月是决定美豆最终单产的灌浆生死窗口，一旦关键降雨落地，短期暴涨的情绪天气升水会迅速蒸发！"
+    },
+    {
+      "id": "q140",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【风控实战诊断】一只主打“稳健绝对收益”的私募策略过去 3 年每天稳稳赚 +0.05%，99% 的交易日都没有亏损，所以传统高斯正态 99% VaR 模型评估其“几乎零风险”。但在第 4 年一次宏观闪崩中，该策略 2 天内直接爆亏 -65% 清盘。它最可能隐藏了哪类结构，且哪项风控指标能提前揭示这种毁灭风险？",
+      "options": [
+        "买了太多货币基金；用市盈率 PE 可以揭示",
+        "典型的【左偏肥尾 / 负凸性】结构（如裸卖虚值期权、高杠杆信用套利或高息垃圾债）；应使用【CVaR (预期尾部损失) + 极值理论 EVT 压力测试】衡量跌破 99% 阈值后的真实毁灭深度！",
+        "买了太多 1 年期国债；用换手率揭示",
+        "纯属倒霉，没有任何数学概念能描述此类风险"
+      ],
+      "answer": 1,
+      "explanation": "传统 VaR 对 99% 阈值之外的“尾巴有多深”彻底失明，极易把左偏肥尾的“压路机前捡硬币”策略伪装成稳健低波！CVaR 专门计算最惨 1% 尾部的平均毁灭损失。"
+    },
+    {
+      "id": "q141",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "在陡峭向上倾斜的国债收益率曲线上（例如 4 年期国债收益率 1.7%，5 年期国债收益率 1.9%），纯债基金买入 5 年期国债并持有满 1 年。如果市场整条收益率曲线 1 年内纹丝不动，基金除了赚 1.9% 票息外，还能额外白赚哪一块收益？",
+      "options": [
+        "违约回收收益",
+        "【骑乘收益 (Roll-Down Return)】：1 年后该债变成 4 年期债，收益率自动从 1.9% 滑落到 1.7%（下行 20bp），乘以约 4 年久期额外贡献约 +0.8% 资本利得！",
+        "外汇锁汇收益",
+        "股票分红收益"
+      ],
+      "answer": 1,
+      "explanation": "静态 Carry + 骑乘 Roll-Down 是固收交易台在利率横盘年份稳定做出超额收益的两大基石！注意曲线倒挂时骑乘收益会翻负。"
+    },
+    {
+      "id": "q142",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "为什么美国 30 年期房贷抵押债券 (MBS) 具有令华尔街闻风丧胆的【负凸性 (Negative Convexity)】，并在美债利率暴涨时常常引发债市闪崩踩踏？",
+      "options": [
+        "因为美国房贷不允许提前还款",
+        "房主手里隐含了免费提前还贷期权：利率大跌时房主提前再融资封死债价涨幅；利率暴涨时房主死守低息不还贷导致 MBS 久期暴增，逼迫机构在暴跌中狂卖 10Y 美债期货对冲形成负反馈砸盘！",
+        "因为 MBS 收益率永远为负",
+        "因为 MBS 不能在二级市场交易"
+      ],
+      "answer": 1,
+      "explanation": "普通国债正凸性“涨多跌少”，含提前赎回权的房贷 MBS 负凸性“涨少跌多且久期随利率上升而拉长”，其动态对冲卖盘是 2003/2023 美债闪崩加速器！"
+    },
+    {
+      "id": "q143",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "关于中金所 10 年国债期货 (T) 与 30 年国债期货 (TL) 的定价核心【最便宜可交割券 (CTD)】，以下表述正确的是？",
+      "options": [
+        "CTD 券永远固定是当年新发行的第一只国债，永不切换",
+        "空头永远优先交割「隐含回购利率 (IRR) 最高」的那只合标国债，国债期货真实久期等于 CTD 券久期；当市场利率跨过名义票息 3% 时，CTD 会在短久期与长久期券之间发生切换！",
+        "多头有权挑最贵的国债强制要求空头交割",
+        "国债期货只能现金交割，没有现券交割"
+      ],
+      "answer": 1,
+      "explanation": "IRR 最高的现券对空头最划算（即 CTD），中金所与 CME 国债期货均为实物券交割，CTD 切换构成空头手里的隐含交割转换期权。"
+    },
+    {
+      "id": "q144",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "根据莫顿结构化信用模型 (Merton Structural Model)，如何用期权思维彻底打通一家高负债上市公司的股票与公司债定价？",
+      "options": [
+        "公司股票等同于无风险国债，公司债等同于看涨期权",
+        "公司股权 = 买入一份以公司总资产为标的、负债面值为行权价的【看涨期权】；公司债券 = 无风险国债 - 卖出一份【看跌期权】！",
+        "股票与债券的定价在数学上完全割裂毫无联系",
+        "资产波动率飙升对公司债券持有人是天大利好"
+      ],
+      "answer": 1,
+      "explanation": "莫顿模型一举揭示了两个本质：① 濒危高负债公司股票因看涨期权时间价值不会立刻归零；② 债券持有人相当于卖 Put，上行封顶、下行承担违约暴亏！"
+    },
+    {
+      "id": "q145",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "在著名期权定价公式 BSM (Black-Scholes-Merton) 中，一个最反直觉却奠定现代衍生品工程基石的结论是？",
+      "options": [
+        "股票预期年化收益率越高，看涨期权理论价格就越高",
+        "由于可以通过动态 Delta 对冲构造无风险复制组合，期权无套利理论价格公式里【完全不包含标的股票的预期收益率 μ】，核心决定变量是波动率 σ！",
+        "隐含波动率越低，所有期权价格都越贵",
+        "剩余到期时间越长，期权时间价值越小"
+      ],
+      "answer": 1,
+      "explanation": "BSM 无套利复制思想彻底改变了金融世界：只要能连续动态对冲，期权价格只由波动率、现价、行权价、时间与无风险利率决定，与你主观猜涨跌方向(μ)无关！"
+    },
+    {
+      "id": "q146",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "华尔街顶级期权基金热衷的王牌策略【离散度交易 (Dispersion Trade)】具体操作是什么？它在哪一种市场环境下会惨遭滑铁卢？",
+      "options": [
+        "做多指数波动率 + 做空成分股波动率；害怕板块轮动",
+        "【卖出昂贵的指数波动率 + 同时买入便宜的成分股波动率】（本质做空股票间相关性）；一旦爆发系统性股灾导致所有股票相关性瞬间飙升至 1.0 同步暴跌，便会惨亏！",
+        "同时买入标普500和纳斯达克100现货；害怕牛市",
+        "每天收盘前只买 0DTE 末日认购期权；害怕波动率上升"
+      ],
+      "answer": 1,
+      "explanation": "因为机构抢买指数 Put 避险导致指数隐含相关性长期虚高，离散度交易在轮动分化市里稳定印钞，但最怕黑天鹅危机让全市场相关性瞬间坍塌向 1.0！"
+    },
+    {
+      "id": "q147",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "二阶希腊字母【Volga / Vomma (∂Vega / ∂IV)】为何是反脆弱大师塔勒布用极低成本防黑天鹅核爆的数学核心？",
+      "options": [
+        "因为平值期权的 Volga 最高",
+        "深度虚值认沽期权具备极高的【正 Volga】：平时权利金极其便宜，一旦黑天鹅引发波动率翻倍飙升，Vega 本身再加速膨胀，令深度虚值 Put 价格呈二次方暴涨十倍至数十倍！",
+        "因为 Volga 可以让时间价值每天增加",
+        "因为卖裸 Put 拥有无限正 Volga"
+      ],
+      "answer": 1,
+      "explanation": "Volga 是波动率的凸性：买深度虚值 Put 拥有极高正 Volga 享受黑天鹅非对称暴击；反之裸卖宽跨/铁鹰背负巨额负 Volga，遇升波危机瞬间穿仓！"
+    },
+    {
+      "id": "q148",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "关于【Black-Litterman 贝叶斯资产配置模型】与【Ledoit-Wolf 协方差压缩】，它们共同是为了解决经典马科维茨均值方差优化器的什么致命实操顽疾？",
+      "options": [
+        "马科维茨优化器只能处理 2 只股票",
+        "直接输入历史样本收益与协方差矩阵会引发“误差最大化效应”，算出极端荒谬的单一重仓权重；压缩去噪叠加贝叶斯均衡先验才能输出稳定、抗样本外崩盘的机构权重！",
+        "马科维茨模型禁止配置国债和黄金",
+        "它们可以把股票年化波动率降为 0%"
+      ],
+      "answer": 1,
+      "explanation": "传统马科维茨对输入参数的微小估计误差极度过敏，高盛 Black-Litterman 先用全球市值反推均衡先验再平滑融入主观观点，成为主权基金标准配置利器。"
+    },
+    {
+      "id": "q149",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "现代金融机器学习提出的【紧缩夏普比率 (Deflated Sharpe Ratio, DSR)】旨在戳穿量化回测中的哪一种最常见造假/自欺陷阱？",
+      "options": [
+        "忘记计算券商万分之二的印花税",
+        "【多重检验过拟合陷阱】：用电脑暴力试错 1,000 组参数挑出历史最好的一条曲线，哪怕底层全是纯随机噪音，表面夏普也能高达 2.5；DSR 强制按试错次数与肥尾峰度对夏普打折校正！",
+        "没有使用最贵的 GPU 显卡",
+        "回测时间超过 20 年太长了"
+      ],
+      "answer": 1,
+      "explanation": "如果你反复折磨历史数据直到它“招供”，它一定会给你画出一条完美的虚假直线！DSR 与带清洗间隙的 CPCV 交叉验证是专业量化防过拟合的终极安检门。"
+    },
+    {
+      "id": "q150",
+      "module": "quant_pricing_fi",
+      "level": "L3机构",
+      "question": "根据【市场冲击平方根定律 (ΔP/P ≈ Y·σ·√(Q/ADV))】，当一只千亿公募或高频量化基金下单量从占日均成交额 1% 暴增至 9% 时，其单位市场冲击滑点成本大致会变成原来的几倍？",
+      "options": [
+        "9 倍（线性增长）",
+        "约 3 倍（平方根关系 √9 = 3）；这正是高频与小盘超额策略普遍存在严格资金容量天花板的底层微观数学原因！",
+        "0.1 倍（规模越大冲击越小）",
+        "保持完全不变"
+      ],
+      "answer": 1,
+      "explanation": "全球跨市场实证惊人一致：大单市场冲击与下单占比呈平方根定律而非线性，这决定了 Almgren-Chriss 算法拆单与策略容量上限的边界。"
+    },
+    {
+      "id": "q151",
+      "module": "macro_plumbing_cycles",
+      "level": "L3机构",
+      "question": "在美联储现代利率走廊中，当隔夜逆回购蓄水池 (ON RRP) 余额几乎耗尽归零后，华尔街紧盯哪一个微观信号来判断“商业银行准备金已逼近紧缺红线、美联储将被迫停止缩表(QT)”？",
+      "options": [
+        "标普 500 成分股数量变化",
+        "真实隔夜抵押融资利率【SOFR 频频向上刺穿准备金利率 IORB】且常备回购便利(SRF)用量异动抬头！",
+        "黄金价格突破整数关口",
+        "美国 CPI 同比低于 3%"
+      ],
+      "answer": 1,
+      "explanation": "ON RRP 是缩表的缓冲垫；缓冲垫耗尽后，SOFR 相对 IORB 的利差走阔乃至向上刺穿，直接暴露商业银行准备金从“过剩”跌向“紧缺”（2019.9 回购危机前夜正是如此）。"
+    },
+    {
+      "id": "q152",
+      "module": "macro_plumbing_cycles",
+      "level": "L3机构",
+      "question": "为什么华尔街现在对美国财政部每季度（2/5/8/11月初）发布的【季度再融资公告 (QRA)】紧张程度几乎堪比美联储议息会？",
+      "options": [
+        "因为 QRA 会公布美国总统选举结果",
+        "QRA 决定财政部多发【1年内短债 T-Bills】还是多发【10Y/30Y 长债 Coupons】：多发短债可吸引货币基金从 ON RRP 掏闲钱接盘（等同释放净流动性利好股债）；狂发长债则推升期限溢价抽干风险资产！",
+        "因为 QRA 决定美联储是否停用美元",
+        "因为 QRA 只影响美股科技股财报"
+      ],
+      "answer": 1,
+      "explanation": "2023 年 11 月 QRA 财政部超预期削减长债发行、增发短债，直接扭转了美债破 5% 的崩溃趋势并引爆美股大涨，标志着“财政久期供给管理”成为全球宏观新阀门！"
+    },
+    {
+      "id": "q153",
+      "module": "macro_plumbing_cycles",
+      "level": "L3机构",
+      "question": "在离岸欧洲美元市场中，当欧元/日元兑美元的 3 个月【交叉货币基差互换 (Cross-Currency Basis Swap)】从 -10bp 突然暴跌走阔至 -70bp，这说明了什么极端状况？",
+      "options": [
+        "欧洲和日本银行手里美元多到没地方放",
+        "全球离岸美元极度紧缺爆发【美元荒】：非美银行为了拿到美元救急，被迫在理论利率平价之外额外支付高达 70bp 的惩罚性加价，往往预示美联储将动用央行美元互换额度救火！",
+        "说明欧元和日元即将大幅暴涨",
+        "说明美国财政部暂停发债"
+      ],
+      "answer": 1,
+      "explanation": "交叉货币基差互换是离岸美元融资紧绷度最敏锐的地下压力表（注意剔除 12 月底欧美银行应付 G-SIB 监管考核的常规年末窗口粉饰噪音）。"
+    },
+    {
+      "id": "q154",
+      "module": "macro_plumbing_cycles",
+      "level": "L2进阶",
+      "question": "2024 年起中国人民银行启用「二级市场买卖国债（买短卖长）」操作。市场如果看到央行在二级市场阶段性卖出长端国债，其最核心的政策意图是什么？",
+      "options": [
+        "中国进入恶性通胀周期，央行准备连续暴力加息",
+        "防范部分中小银行（如农商行）在资产荒下盲目加杠杆抱团长债导致收益率曲线过度扁平倒挂、重演“硅谷银行利率久期风险”，并非转向货币紧缩！",
+        "央行准备停止发行人民币",
+        "央行要把中国 10 年国债利率人为推高到 5%"
+      ],
+      "answer": 1,
+      "explanation": "读懂央行「买短卖长」的底牌：在保持短端资金宽松支持经济的同时，维持向上倾斜的正常收益率曲线，保护银行金融稳定而非收紧货币！"
+    },
+    {
+      "id": "q155",
+      "module": "macro_plumbing_cycles",
+      "level": "L2进阶",
+      "question": "为什么 2024 年以来日本央行退出负利率、10Y/30Y 日债(JGB)收益率升破 1%~2%+，会对远在大洋彼岸的美国国债与欧洲国债长端形成持续结构性抽水压力？",
+      "options": [
+        "因为日本政府禁止公民购买美国商品",
+        "日本是全球最大海外净债权国！算完高昂的美元/日元 3M 锁汇成本后，日本寿险与养老金发现买美债竟不如把钱汇回本土买高息长端日债划算，从而触发万亿级海外债市资金回流！",
+        "因为日债收益率已经超过 10%",
+        "因为日本央行直接做空了 30 年美债"
+      ],
+      "answer": 1,
+      "explanation": "日本寿险巨头每年 4 月和 10 月的新财年配置计划是全球债市必读风向标——本土无风险日债重现吸引力，改变了过去 20 年日本资金源源不断补贴欧美债市的格局。"
+    },
+    {
+      "id": "q156",
+      "module": "macro_plumbing_cycles",
+      "level": "L2进阶",
+      "question": "在观察中国大宗商品【工业硅 (si)】与【电解铝 (al)】的年度成本底线时，为什么必须紧盯中国云南、四川地区的「丰水期(6~10月) vs 枯水期(11~4月)」日历？",
+      "options": [
+        "因为丰水期公路被淹无法运输",
+        "云南/四川集聚大量高耗能水电冶炼产能：丰水期水电电价骤降令满产成本下移压价；11月枯水期电价飙涨甚至限电减产直接抬升全行业边际现金成本底！",
+        "因为工业硅只能在冬天生产",
+        "因为丰水期全球光伏电站全部停止发电"
+      ],
+      "answer": 1,
+      "explanation": "能源电价是高耗能有色与多晶硅/工业硅的核心定价成本锚，掌握西南水电丰枯季节性叠加新疆煤电增量，就能看清商品成本支撑何时抬升与下移。"
+    },
+    {
+      "id": "q157",
+      "module": "macro_plumbing_cycles",
+      "level": "L2进阶",
+      "question": "生猪期货 (lh) 遵循严格的生物学周期，其中「全国能繁母猪存栏量」变化严格领先未来商品生猪出栏供给大约几个月？此外近年哪一种行为最常造成短期猪价剧烈扭曲踩踏？",
+      "options": [
+        "领先 1 个月；进口牛肉造成扭曲",
+        "严格滞后约【10 个月】（4个月怀孕 + 6个月育肥出栏）；近年【二次育肥(压栏赌涨价)】常造成出栏均重飙升(>125-130kg)后集中踩踏抛售扭曲短期节奏！",
+        "领先 36 个月；玉米丰收造成扭曲",
+        "完全同步，没有任何滞后"
+      ],
+      "answer": 1,
+      "explanation": "生猪周期看“能繁母猪存栏(10个月长周期)” + “出栏均重与二育情绪(1-2个月短周期)” + “11-12月腌腊旺季 / 春节后淡季(季节性)”三轴联动！"
+    },
+    {
+      "id": "q158",
+      "module": "macro_plumbing_cycles",
+      "level": "L2进阶",
+      "question": "在跨市场顶底雷达中，为什么【铜金比 (COMEX铜 ÷ 黄金)】与【10年期美债收益率 (US10Y)】历来高度同步？若铜金比连续 3 个月大跌但 US10Y 依然高居高位不跌，暗示了什么交易机会？",
+      "options": [
+        "暗示应该追空 10 年美债并满仓买铜",
+        "铜反映实体增长景气、黄金反映避险与通胀/信用；铜金比大跌代表实体动能降温而避险升温，若 US10Y 滞后维持高位，往往意味着【长端美债出现显著补涨(收益率回落)赔率机会】！",
+        "暗示铜矿已经被黄金矿取代",
+        "暗示标普 500 必然暴涨 50%"
+      ],
+      "answer": 1,
+      "explanation": "传奇债王冈拉克(Gundlach)最爱用的宏观先行指标之一就是铜金比 vs 10Y 美债！注意 2022 后因央行购金抬高金价中枢，更应重点看两者「方向斜率背离」。"
+    },
+    {
+      "id": "q159",
+      "module": "macro_plumbing_cycles",
+      "level": "L2进阶",
+      "question": "在每周五 CFTC 发布的【COT 持仓报告】中，哪一类持仓主体的极端头寸常被老练的商品与宏观交易员视为“站在矿山与炼厂一线的聪明钱逆向锚”？",
+      "options": [
+        "小额散户非报告头寸 (Non-Reportables)",
+        "【商业套保商 (Commercials / Producer-Merchant)】：实体巨头在价格远超边际成本的狂热顶端大规模卖出套保锁价，同时往往伴随投机基金(Managed Money)净多头飙至 95%+ 极端拥挤！",
+        "高频做市商毫秒级挂单",
+        "交易所官方结算部门"
+      ],
+      "answer": 1,
+      "explanation": "商业巨头不是赌涨跌，而是握着真实订单与现货成本做套保；当投机基金满仓到 98% 历史沸点而商业巨头疯狂卖空锁价时，往往预示中期情绪透支！"
+    },
+    {
+      "id": "q160",
+      "module": "corp_econ_models",
+      "level": "L2进阶",
+      "question": "在百年全球七大顶级投资宗师的思想坐标系中，如果把约翰·博格(指数革命)、达利欧(全天候)、塔勒布(杠铃反脆弱)与德鲁肯米勒(宏观流动性)融合成普通人的「五层终极操作系统」，最适合充当 70%~80% 核心压舱石地基的是哪两位的基因？",
+      "options": [
+        "高杠杆宏观单边重仓 + 高频日内抢帽子",
+        "【博格低费率跨市场宽基指数 + 达利欧跨宏观象限全天候分散配置】（再叠加上塔勒布严控左偏肥尾的防火墙，绝不碰追保杠杆！）",
+        "100% 满仓单一退市边缘重组概念股",
+        "全仓买入高票息违约边缘垃圾债"
+      ],
+      "answer": 1,
+      "explanation": "真正能陪伴普通人穿越 30 年周期的终极操作系统：以博格低费率宽基 + 达利欧全天候为稳固底座，以塔勒布防肥尾为防火墙，以宏观五维雷达与微观护城河作理性卫星增强！"
     }
   ],
   "knowledgeGraph": {
@@ -27831,7 +30502,7 @@
         "code": "000300.SH / H00300.CSI",
         "moduleName": "中国A股指数",
         "category": 1,
-        "degree": 37,
+        "degree": 38,
         "symbolSize": 42
       },
       {
@@ -27851,7 +30522,7 @@
         "code": "000852.SH",
         "moduleName": "中国A股指数",
         "category": 1,
-        "degree": 19,
+        "degree": 20,
         "symbolSize": 42
       },
       {
@@ -27965,23 +30636,13 @@
         "symbolSize": 31.6
       },
       {
-        "id": "commodities_004",
-        "name": "伦敦金属交易所LME",
-        "fullName": "伦敦金属交易所LMEX指数",
-        "code": "LME Index (LMEX)",
-        "moduleName": "大宗商品",
-        "category": 2,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
-      },
-      {
         "id": "commodities_010",
         "name": "布伦特原油 ",
         "fullName": "布伦特原油 (Brent Crude)",
         "code": "ICE Brent (BRN / B)",
         "moduleName": "大宗商品",
         "category": 2,
-        "degree": 27,
+        "degree": 32,
         "symbolSize": 42
       },
       {
@@ -27991,7 +30652,7 @@
         "code": "CME NYMEX WTI (CL)",
         "moduleName": "大宗商品",
         "category": 2,
-        "degree": 17,
+        "degree": 19,
         "symbolSize": 42
       },
       {
@@ -28071,28 +30732,8 @@
         "code": "518880.SH / 159934.SZ",
         "moduleName": "ETF实盘工具",
         "category": 3,
-        "degree": 11,
-        "symbolSize": 38.2
-      },
-      {
-        "id": "etf_vehicles_043",
-        "name": "华夏豆粕期货ETF",
-        "fullName": "华夏豆粕期货ETF",
-        "code": "159985.SZ",
-        "moduleName": "ETF实盘工具",
-        "category": 3,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
-      },
-      {
-        "id": "etf_vehicles_045",
-        "name": "建信能源化工期货ET",
-        "fullName": "建信能源化工期货ETF",
-        "code": "159981.SZ",
-        "moduleName": "ETF实盘工具",
-        "category": 3,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 12,
+        "symbolSize": 40.400000000000006
       },
       {
         "id": "etf_vehicles_047",
@@ -28101,8 +30742,8 @@
         "code": "511090.SH / 511130.SH",
         "moduleName": "ETF实盘工具",
         "category": 3,
-        "degree": 9,
-        "symbolSize": 33.8
+        "degree": 10,
+        "symbolSize": 36.0
       },
       {
         "id": "etf_vehicles_048",
@@ -28131,7 +30772,7 @@
         "code": "IC",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 16,
+        "degree": 17,
         "symbolSize": 42
       },
       {
@@ -28141,7 +30782,7 @@
         "code": "IM",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 14,
+        "degree": 15,
         "symbolSize": 42
       },
       {
@@ -28151,7 +30792,7 @@
         "code": "T",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 17,
+        "degree": 21,
         "symbolSize": 42
       },
       {
@@ -28161,8 +30802,8 @@
         "code": "TL",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 11,
-        "symbolSize": 38.2
+        "degree": 14,
+        "symbolSize": 42
       },
       {
         "id": "futures_009",
@@ -28171,7 +30812,7 @@
         "code": "au",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 20,
+        "degree": 22,
         "symbolSize": 42
       },
       {
@@ -28181,7 +30822,7 @@
         "code": "cu",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 30,
+        "degree": 32,
         "symbolSize": 42
       },
       {
@@ -28191,8 +30832,8 @@
         "code": "al",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 8,
+        "symbolSize": 31.6
       },
       {
         "id": "futures_015",
@@ -28211,7 +30852,7 @@
         "code": "rb",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 27,
+        "degree": 29,
         "symbolSize": 42
       },
       {
@@ -28221,7 +30862,7 @@
         "code": "sc",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 19,
+        "degree": 20,
         "symbolSize": 42
       },
       {
@@ -28231,8 +30872,8 @@
         "code": "ec",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 9,
-        "symbolSize": 33.8
+        "degree": 10,
+        "symbolSize": 36.0
       },
       {
         "id": "futures_024",
@@ -28241,7 +30882,7 @@
         "code": "i",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 20,
+        "degree": 22,
         "symbolSize": 42
       },
       {
@@ -28251,7 +30892,7 @@
         "code": "m",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 18,
+        "degree": 20,
         "symbolSize": 42
       },
       {
@@ -28259,6 +30900,16 @@
         "name": "豆油期货",
         "fullName": "豆油期货",
         "code": "y",
+        "moduleName": "期货参数矩阵",
+        "category": 2,
+        "degree": 9,
+        "symbolSize": 33.8
+      },
+      {
+        "id": "futures_029",
+        "name": "棕榈油期货",
+        "fullName": "棕榈油期货",
+        "code": "p",
         "moduleName": "期货参数矩阵",
         "category": 2,
         "degree": 7,
@@ -28271,8 +30922,8 @@
         "code": "lh",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 10,
-        "symbolSize": 36.0
+        "degree": 11,
+        "symbolSize": 38.2
       },
       {
         "id": "futures_034",
@@ -28283,16 +30934,6 @@
         "category": 2,
         "degree": 9,
         "symbolSize": 33.8
-      },
-      {
-        "id": "futures_036",
-        "name": "纯碱期货",
-        "fullName": "纯碱期货",
-        "code": "SA",
-        "moduleName": "期货参数矩阵",
-        "category": 2,
-        "degree": 6,
-        "symbolSize": 27.200000000000003
       },
       {
         "id": "futures_037",
@@ -28311,8 +30952,18 @@
         "code": "lc",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 14,
+        "degree": 15,
         "symbolSize": 42
+      },
+      {
+        "id": "futures_041",
+        "name": "工业硅期货",
+        "fullName": "工业硅期货",
+        "code": "si",
+        "moduleName": "期货参数矩阵",
+        "category": 2,
+        "degree": 7,
+        "symbolSize": 29.400000000000002
       },
       {
         "id": "futures_043",
@@ -28325,14 +30976,14 @@
         "symbolSize": 36.0
       },
       {
-        "id": "futures_049",
-        "name": "新交所富时中国A50",
-        "fullName": "新交所富时中国A50期货",
-        "code": "CN",
+        "id": "futures_045",
+        "name": "CBOT 10年期美",
+        "fullName": "CBOT 10年期美国国债期货",
+        "code": "ZN",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 6,
-        "symbolSize": 27.200000000000003
+        "degree": 7,
+        "symbolSize": 29.400000000000002
       },
       {
         "id": "futures_050",
@@ -28341,8 +30992,8 @@
         "code": "HSI / MHI",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 8,
-        "symbolSize": 31.6
+        "degree": 10,
+        "symbolSize": 36.0
       },
       {
         "id": "fx_rates_001",
@@ -28351,7 +31002,7 @@
         "code": "DXY / DX",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 25,
+        "degree": 27,
         "symbolSize": 42
       },
       {
@@ -28361,8 +31012,8 @@
         "code": "USDCNH / USDCNY",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 11,
-        "symbolSize": 38.2
+        "degree": 12,
+        "symbolSize": 40.400000000000006
       },
       {
         "id": "fx_rates_005",
@@ -28371,8 +31022,18 @@
         "code": "USDJPY",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 8,
-        "symbolSize": 31.6
+        "degree": 11,
+        "symbolSize": 38.2
+      },
+      {
+        "id": "fx_rates_007",
+        "name": "澳元兑美元",
+        "fullName": "澳元兑美元(商品货币锚)",
+        "code": "AUDUSD",
+        "moduleName": "外汇利率债",
+        "category": 0,
+        "degree": 7,
+        "symbolSize": 29.400000000000002
       },
       {
         "id": "fx_rates_011",
@@ -28381,8 +31042,8 @@
         "code": "US2Y / DGS2",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 12,
-        "symbolSize": 40.400000000000006
+        "degree": 16,
+        "symbolSize": 42
       },
       {
         "id": "fx_rates_012",
@@ -28391,7 +31052,7 @@
         "code": "US10Y / ^TNX / DGS10",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 42,
+        "degree": 52,
         "symbolSize": 42
       },
       {
@@ -28411,7 +31072,7 @@
         "code": "CN10Y",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 26,
+        "degree": 33,
         "symbolSize": 42
       },
       {
@@ -28441,7 +31102,7 @@
         "code": "GDM / XAU",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 29,
+        "degree": 33,
         "symbolSize": 42
       },
       {
@@ -28451,7 +31112,7 @@
         "code": "SPX / ^GSPC / SPXT",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 57,
+        "degree": 62,
         "symbolSize": 42
       },
       {
@@ -28461,18 +31122,8 @@
         "code": "NDX / ^NDX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 30,
+        "degree": 31,
         "symbolSize": 42
-      },
-      {
-        "id": "global_equity_011",
-        "name": "罗素2000指数",
-        "fullName": "罗素2000指数",
-        "code": "RUT / ^RUT",
-        "moduleName": "全球股指",
-        "category": 1,
-        "degree": 6,
-        "symbolSize": 27.200000000000003
       },
       {
         "id": "global_equity_013",
@@ -28511,8 +31162,18 @@
         "code": "VIX / ^VIX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 29,
+        "degree": 39,
         "symbolSize": 42
+      },
+      {
+        "id": "global_equity_036",
+        "name": "CBOE波动率的波动",
+        "fullName": "CBOE波动率的波动率(VVIX)与黑天鹅偏度(SKEW)",
+        "code": "VVIX / SKEW",
+        "moduleName": "全球股指",
+        "category": 1,
+        "degree": 9,
+        "symbolSize": 33.8
       },
       {
         "id": "global_equity_037",
@@ -28521,8 +31182,8 @@
         "code": "MOVE.INDEX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 11,
-        "symbolSize": 38.2
+        "degree": 14,
+        "symbolSize": 42
       },
       {
         "id": "global_equity_039",
@@ -28561,8 +31222,8 @@
         "code": "HSHYLV.HK",
         "moduleName": "港台与中概",
         "category": 1,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 8,
+        "symbolSize": 31.6
       },
       {
         "id": "hk_overseas_cn_020",
@@ -28581,8 +31242,8 @@
         "code": "NFP / UNRATE",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 10,
-        "symbolSize": 36.0
+        "degree": 11,
+        "symbolSize": 38.2
       },
       {
         "id": "macro_013",
@@ -28591,18 +31252,8 @@
         "code": "CN TSF",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 9,
-        "symbolSize": 33.8
-      },
-      {
-        "id": "macro_019",
-        "name": "社会消费品零售总额",
-        "fullName": "社会消费品零售总额(社零)",
-        "code": "CN RETAIL",
-        "moduleName": "宏观与央行",
-        "category": 0,
-        "degree": 6,
-        "symbolSize": 27.200000000000003
+        "degree": 10,
+        "symbolSize": 36.0
       },
       {
         "id": "macro_021",
@@ -28631,7 +31282,7 @@
         "code": "FFR / FOMC",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 14,
+        "degree": 16,
         "symbolSize": 42
       },
       {
@@ -28641,8 +31292,28 @@
         "code": "SOFR",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 6,
-        "symbolSize": 27.200000000000003
+        "degree": 12,
+        "symbolSize": 40.400000000000006
+      },
+      {
+        "id": "macro_027",
+        "name": "美联储资产负债表",
+        "fullName": "美联储资产负债表(QE/QT)、TGA与ON RRP",
+        "code": "WALCL / WTREGEN / RRPONTSYD",
+        "moduleName": "宏观与央行",
+        "category": 0,
+        "degree": 7,
+        "symbolSize": 29.400000000000002
+      },
+      {
+        "id": "macro_028",
+        "name": "中国央行7天OMO逆",
+        "fullName": "中国央行7天OMO逆回购利率",
+        "code": "CN OMO 7D",
+        "moduleName": "宏观与央行",
+        "category": 0,
+        "degree": 7,
+        "symbolSize": 29.400000000000002
       },
       {
         "id": "macro_029",
@@ -28651,8 +31322,8 @@
         "code": "DR007",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 8,
+        "symbolSize": 31.6
       },
       {
         "id": "macro_033",
@@ -28661,8 +31332,8 @@
         "code": "BOJ RATE",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 8,
-        "symbolSize": 31.6
+        "degree": 9,
+        "symbolSize": 33.8
       },
       {
         "id": "options_004",
@@ -28713,10 +31384,6 @@
       {
         "source": "cn_equity_012",
         "target": "futures_001"
-      },
-      {
-        "source": "cn_equity_012",
-        "target": "futures_049"
       },
       {
         "source": "cn_equity_012",
@@ -28803,14 +31470,6 @@
         "target": "global_equity_039"
       },
       {
-        "source": "commodities_004",
-        "target": "futures_011"
-      },
-      {
-        "source": "commodities_004",
-        "target": "futures_012"
-      },
-      {
         "source": "commodities_010",
         "target": "commodities_011"
       },
@@ -28824,15 +31483,15 @@
       },
       {
         "source": "commodities_022",
-        "target": "etf_vehicles_043"
-      },
-      {
-        "source": "commodities_022",
         "target": "futures_015"
       },
       {
         "source": "commodities_022",
         "target": "futures_027"
+      },
+      {
+        "source": "commodities_022",
+        "target": "futures_045"
       },
       {
         "source": "etf_vehicles_001",
@@ -28871,18 +31530,6 @@
         "target": "global_equity_006"
       },
       {
-        "source": "etf_vehicles_043",
-        "target": "futures_027"
-      },
-      {
-        "source": "etf_vehicles_045",
-        "target": "futures_034"
-      },
-      {
-        "source": "etf_vehicles_045",
-        "target": "futures_036"
-      },
-      {
         "source": "etf_vehicles_047",
         "target": "etf_vehicles_048"
       },
@@ -28904,10 +31551,6 @@
       },
       {
         "source": "futures_001",
-        "target": "futures_049"
-      },
-      {
-        "source": "futures_001",
         "target": "options_006"
       },
       {
@@ -28920,11 +31563,19 @@
       },
       {
         "source": "futures_007",
+        "target": "futures_045"
+      },
+      {
+        "source": "futures_007",
         "target": "fx_rates_018"
       },
       {
         "source": "futures_007",
         "target": "macro_013"
+      },
+      {
+        "source": "futures_007",
+        "target": "macro_028"
       },
       {
         "source": "futures_009",
@@ -28941,6 +31592,10 @@
       {
         "source": "futures_011",
         "target": "futures_015"
+      },
+      {
+        "source": "futures_011",
+        "target": "fx_rates_007"
       },
       {
         "source": "futures_011",
@@ -28980,6 +31635,10 @@
       },
       {
         "source": "futures_024",
+        "target": "fx_rates_007"
+      },
+      {
+        "source": "futures_024",
         "target": "global_equity_039"
       },
       {
@@ -28991,16 +31650,16 @@
         "target": "futures_028"
       },
       {
-        "source": "futures_036",
-        "target": "futures_037"
-      },
-      {
-        "source": "futures_036",
-        "target": "macro_021"
+        "source": "futures_028",
+        "target": "futures_029"
       },
       {
         "source": "futures_037",
         "target": "macro_021"
+      },
+      {
+        "source": "futures_040",
+        "target": "futures_041"
       },
       {
         "source": "futures_043",
@@ -29009,6 +31668,10 @@
       {
         "source": "futures_043",
         "target": "global_equity_035"
+      },
+      {
+        "source": "futures_045",
+        "target": "fx_rates_012"
       },
       {
         "source": "futures_050",
@@ -29057,10 +31720,6 @@
       {
         "source": "fx_rates_011",
         "target": "fx_rates_012"
-      },
-      {
-        "source": "fx_rates_011",
-        "target": "global_equity_011"
       },
       {
         "source": "fx_rates_011",
@@ -29120,15 +31779,19 @@
       },
       {
         "source": "global_equity_007",
-        "target": "global_equity_011"
-      },
-      {
-        "source": "global_equity_007",
         "target": "global_equity_035"
       },
       {
         "source": "global_equity_007",
+        "target": "global_equity_036"
+      },
+      {
+        "source": "global_equity_007",
         "target": "macro_001"
+      },
+      {
+        "source": "global_equity_007",
+        "target": "macro_027"
       },
       {
         "source": "global_equity_008",
@@ -29137,6 +31800,10 @@
       {
         "source": "global_equity_008",
         "target": "hk_overseas_cn_020"
+      },
+      {
+        "source": "global_equity_008",
+        "target": "macro_027"
       },
       {
         "source": "global_equity_008",
@@ -29160,15 +31827,19 @@
       },
       {
         "source": "global_equity_035",
-        "target": "global_equity_037"
+        "target": "global_equity_036"
       },
       {
-        "source": "hk_overseas_cn_003",
-        "target": "macro_019"
+        "source": "global_equity_035",
+        "target": "global_equity_037"
       },
       {
         "source": "macro_025",
         "target": "macro_026"
+      },
+      {
+        "source": "macro_028",
+        "target": "macro_029"
       }
     ]
   },
@@ -32249,7 +34920,7 @@
           "hint": "速查 16 大宏观/微观经济学定律的公式、案例与排雷红线"
         },
         {
-          "tab": "lab",
+          "tab": "sandbox",
           "label": "去产业链与宏观推演沙盘",
           "hint": "查看 AI 半导体、光伏锂电、原油与黑色等 9 条实体产业链博弈结构"
         }
@@ -32362,7 +35033,7 @@
       ],
       "linkedTools": [
         {
-          "tab": "lab",
+          "tab": "sandbox",
           "label": "去宏观情景推演沙盘",
           "hint": "对比 12 种凯恩斯宽财政、紧缩抽水、滞胀与债务危机情景下的跨资产定价映射"
         },
@@ -32721,7 +35392,7 @@
       ],
       "linkedTools": [
         {
-          "tab": "quant",
+          "tab": "lab",
           "label": "去量化实验室 · 实测 8×8 跨资产相关性矩阵",
           "hint": "亲手调节沪深300/红利/标普/30年国债/黄金/豆粕权重，秒算组合波动率与分散化比率"
         },
@@ -33079,7 +35750,7 @@
       ],
       "linkedTools": [
         {
-          "tab": "quant",
+          "tab": "lab",
           "label": "去量化实验室 · 实测费率复利与凯利最优仓位",
           "hint": "用半凯利数学算清每次押注上限，看清 1.3% 年费差 20 年如何吞噬巨额复利"
         },
@@ -33093,6 +35764,849 @@
         "假设你的总资产心理最大承受回撤是 -18%，你计划配置一个历史上极端熊市最大可能回撤 -45% 的权益篮子，在不加杠杆的前提下，你的权益上限大致应设在多少？",
         "为什么说一名在互联网科技大厂或券商上班的 32 岁员工，最危险的操作恰恰是把全部积蓄买成自家公司股票或重仓同行业主题基金？",
         "什么是退休前后的「收益率顺序风险 (Sequence of Returns Risk)」？为什么同样平均年化 8%，前三年先大跌后大涨的退休者，资产耗尽风险远高于先大涨后大跌？"
+      ]
+    },
+    {
+      "id": "ch25",
+      "volume": "卷七 · 金融工程、衍生品曲面与固收精算",
+      "volumeCode": "V7",
+      "volumeColor": "#EC4899",
+      "chapterNum": 25,
+      "title": "固定收益精算深水区：零息曲线拔靴、DV01、关键利率久期、凸性、骑乘收益与国债期货 CTD/IRR",
+      "subtitle": "推开华尔街与国内大行固收交易台的玻璃门：看懂为什么机构从不用单一 YTM 估值，以及如何在利率一动不动时靠骑乘与正凸性稳稳赚钱",
+      "level": "L3机构",
+      "readMinutes": 18,
+      "coreQuestion": "同样买国债，为什么顶级纯债基金在利率横盘年份还能做出 4%~5% 收益？为什么硅谷银行没对冲 DV01 一夜破产？中金所国债期货 T/TL 背后真正的定价之锚是谁？",
+      "keyEquations": [
+        {
+          "label": "固收交易台全收益精确分解方程",
+          "formula": "总收益 ≈ 静态票息 Carry(y - r_融资) + 骑乘 Roll-Down(-ModDur × 沿曲线下滑Δy) - ModDur×Δy_平移 + 0.5×Convexity×(Δy)²",
+          "note": "这是全宇宙固收交易员赚钱的四驾马车：吃息差、滑曲线、赌平移、赚正凸性！"
+        },
+        {
+          "label": "美元久期 (DV01) 与期货对冲手数方程",
+          "formula": "DV01 = 修正久期 × 债券全价 × 0.0001   ⇒   对冲国债期货手数 = (组合总 DV01) ÷ (CTD 现券 DV01 ÷ 转换因子 CF)",
+          "note": "任何债券组合风控第一件事都是把所有期限折算成统一的 DV01——每跳 1 个基点(0.01%)到底赚亏多少钱！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、超越到期收益率 YTM：零息曲线拔靴法与远期利率路径反算",
+          "lead": "初学债市只看新闻里报的「10 年国债到期收益率 2.0%」，但真正交易台从不用单一 YTM 给跨期限现金流定价：",
+          "bullets": [
+            "**YTM 的隐藏谬误**：YTM 假设你未来 10 年收到的每一笔利息，都能神奇地按同样的收益率再投资。真实世界中 1 年期、3 年期、10 年期利率完全不同！",
+            "**零息曲线拔靴法 (`Bootstrapping`)**：从 3 个月/6 个月/1 年期贴现短债起步，像系鞋带一样逐段递归剥离出每一个时间点唯一无套利的**即期零息利率 (`Spot Rate z_t`)**，再按 `P = Σ CF_t / (1+z_t)^t` 给全市场债券、利率互换 (`IRS`) 和企业自由现金流统一定价！",
+            "**从曲线里偷看央行底牌 (`Implied Forward Rate`)**：利用 `(1+z₂)² = (1+z₁)(1+f₁,₂)`，可瞬间反推出 `1y1y`、`2y1y` 与 `5y5y` 远期利率——尤其是 **`5y5y` 远期名义利率**，代表全球债券巨鲸用真金白银押注的“5 年后美国长期中性利率 `r*` + 长期通胀”的终极锚！"
+          ]
+        },
+        {
+          "heading": "二、骑乘收益 (`Roll-Down`)、正凸性红利与 MBS 负凸性踩踏",
+          "lead": "债券不只是拿票息，收益率曲线的**斜率**和**弯曲度**本身就是两座金矿（以及一座火山）：",
+          "table": {
+            "headers": [
+              "精算维度",
+              "核心数学直觉",
+              "交易台赚钱打法",
+              "致命暗坑与爆雷案例"
+            ],
+            "rows": [
+              [
+                "静态 Carry + 骑乘 Roll-Down",
+                "在陡峭曲线上买 5Y 债放满 1 年变 4Y 债，收益率自动从 5Y 点滑落到更低的 4Y 点白赚价差",
+                "资金松+曲线陡时，借低息 `DR007` 买入斜率最陡段(3Y-5Y)滚动吃双份收益",
+                "若通胀抬头整条曲线向上平移 50bp，瞬间亏光全年 Carry+骑乘！"
+              ],
+              [
+                "关键利率久期 (`KRD`) 与曲线套利",
+                "把久期拆到 2Y/5Y/10Y/30Y 节点；做陡(Steepener)必须按 **DV01 中性**配比（约 4~5 手 2Y 对 1 手 10Y！）",
+                "不赌利率涨跌方向，纯押注“央行降息短端暴跌 + 财政发债长端坚挺”的曲线变陡",
+                "菜鸟按 1 手对 1 手名义面值配对，结果 80% 风险仍是裸空长端单边赌博！"
+              ],
+              [
+                "正凸性 (`Convexity > 0`)",
+                "二阶项 `+0.5×C×(Δy)²` 永远为正！利率跌 100bp 涨得比线性多，利率涨 100bp 跌得比线性少",
+                "在宏观高波动大变盘前夕，用「杠铃型(短债+30Y超长债)」替代同久期「子弹型(10Y)」，白赚更高凸性",
+                "高凸性 30Y 债往往收益率偏低，若利率横盘一年不动，低票息会持续磨损"
+              ],
+              [
+                "房贷 MBS 负凸性 (`Convexity < 0`)",
+                "利率大跌时房主提前还房贷再融资封死债价涨幅；利率暴涨时房主赖着低息不还拉长久期加剧暴跌！",
+                "机构对冲：警惕美国利率冲关时 MBS 持有人被迫狂卖 10Y 美债期货引发加速砸盘",
+                "2003 夏与 2023 秋美债闪崩皆有数万亿 MBS 负凸性追空对冲推波助澜！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "三、国债期货定价核心 (`CTD / CF / IRR`) 与信用衍生品 (`CDS`)",
+          "lead": "中金所 10 年国债期货 (`T`) 与 30 年国债期货 (`TL`) 并非锚定某一只固定国债，而是允许空头从一篮子合标国债里挑**最便宜可交割券 (`CTD`)** 交货：",
+          "bullets": [
+            "**谁是 CTD 券？**：算清每只现券的**隐含回购利率 (`IRR`)** —— 即“今日买现券 + 空国债期货并持有到期交割”的等效年化无风险收益率。**IRR 最高的那只券就是 CTD 券**！当 `IRR > 回购资金成本(DR007/GC001)` 时，机构立刻狂做正向期现套利把价差吃干抹净！",
+            "**CTD 转换期权陷阱**：中国国债期货名义票息为 3%（美国为 6%）。当市场利率低于 3% 时，短久期低票息券成 CTD；一旦未来利率涨破 3%，长久期券会接棒成 CTD——国债期货的真实久期会跟着 CTD 发生跳变！",
+            "**信用违约互换 (`CDS`) 与莫顿模型**：用 `年化违约概率 λ ≈ CDS利差 ÷ (1 - 回收率40%)` 可一秒反算市场定价的主权/银行违约概率（如 2023 年瑞信倒闭前 5Y CDS 冲破 1000bp 早已宣判死刑）；而莫顿模型更一语道破：**公司债 = 无风险国债 - 卖出一份看跌期权**，天生上行封顶、下行暴亏！"
+          ],
+          "callout": {
+            "type": "insight",
+            "title": "立刻去本站第 6 大交互实验室亲手演练！",
+            "text": "我们已在「量化计算实验室 → 固收 DV01 / 凸性 & 量化 IR 引擎」内置了实时 `DV01`、`Carry + Roll-Down` 收益拆解与「线性久期 vs 正凸性精确曲线」互动图，马上拖动滑杆就能亲眼见证正凸性“涨多跌少”的数学魔力！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Zero-Coupon Curve & Bootstrapping",
+        "DV01 / PVBP (Dollar Value of 01)",
+        "Key Rate Duration (KRD) & 2s5s10s Butterfly",
+        "Convexity & MBS Negative Convexity",
+        "Roll-Down Return & Carry Trade",
+        "CTD (最便宜可交割券) / CF / IRR",
+        "Credit Default Swap (CDS) & Hazard Rate"
+      ],
+      "linkedTools": [
+        {
+          "tab": "lab",
+          "label": "去量化实验室 · 实测 DV01 / 骑乘与凸性曲线",
+          "hint": "切换至第 6 标签「固收精算 & 量化 IR (v7)」，直观模拟利率冲击 ±100bp 下的正凸性收益！"
+        },
+        {
+          "tab": "explorer",
+          "label": "去第19表 · 固收与金工精算完整库",
+          "hint": "系统查阅全部 10 条固收曲线、IRS、CDS 与莫顿结构模型细节"
+        }
+      ],
+      "selfCheck": [
+        "假设你手握 1000 万元修正久期为 20 的 30 年期国债，请心算它的 `DV01` 是多少元？如果收益率意外上行 40bp，你的账面大致亏损多少钱？",
+        "为什么在陡峭的收益率曲线上，做「做陡曲线交易 (2s10s Steepener)」不能买 1 手 2Y 配空 1 手 10Y，而必须按 `DV01` 中性配约 4~5 手 2Y 配空 1 手 10Y？",
+        "如果当前中国 10 年国债期货对应 CTD 现券的隐含回购利率 (`IRR`) 飙升至 3.5%，而银行间 7 天回购利率 `DR007` 只有 1.8%，套利机构会立刻执行哪两笔操作？"
+      ]
+    },
+    {
+      "id": "ch26",
+      "volume": "卷七 · 金融工程、衍生品曲面与固收精算",
+      "volumeCode": "V7",
+      "volumeColor": "#EC4899",
+      "chapterNum": 26,
+      "title": "期权波动率曲面与高阶 Greeks 实战：Vanna、Charm、偏斜 Skew、方差互换与离散度交易",
+      "subtitle": "超越入门级 Delta/Theta，潜入华尔街期权做市商与多策略波动率交易台的核心机房，看透二阶希腊字母如何悄无声息地操纵大盘日内涨跌",
+      "level": "L3机构",
+      "readMinutes": 18,
+      "coreQuestion": "为什么 BSM 公式里居然完全不包含股票预期涨跌幅？为什么 FOMC 会议落地后大盘常常在没利好的情况下直线拉升？华尔街最赚钱的「离散度交易」到底在赚谁的钱？",
+      "keyEquations": [
+        {
+          "label": "期权做市商动态对冲核心盈亏公式 (Gamma-Theta 平衡)",
+          "formula": "做市商对冲后真实 PnL ≈ 0.5 × Gamma × S² × (已实现方差 RV² - 建仓隐含方差 IV²) × Δt",
+          "note": "这一公式揭示了期权交易的终极哲学：只要做好 Delta 对冲，你赌的根本不是涨跌方向，而是未来真实波动率(RV)能不能打败当下市场定价的隐含波动率(IV)！"
+        },
+        {
+          "label": "二阶希腊字母核心三剑客",
+          "formula": "Vanna = ∂Delta/∂IV   |   Charm = -∂Delta/∂t   |   Volga = ∂Vega/∂IV = ∂²V/∂IV²",
+          "note": "一阶 Greeks 只看静态瞬间，而真实大行情里标的价格、波动率与时间同时剧烈变动，真正引爆做市商百亿机械买盘/砸盘的是这三把二阶武器！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、波动率曲面三维真相：偏斜 (`Skew`) 与期限结构 (`Term Structure`)",
+          "lead": "教科书假设全市场所有期权共用一个波动率 `σ`，但打开真实交易所期权链，你会看到一张立体的三维起伏曲面：",
+          "bullets": [
+            "**维度 1 · 行权价方向（波动率偏斜 `25D Skew`）**：美股标普 500 深度虚值 Put 的 IV 长期比同距离虚值 Call 贵出 5~10 个波动率点（经典左偏 `Smirk`），因为全球养老金都在抢买暴跌保险同时卖出虚值 Call 备兑收租；但在 A 股 2024.9.24 暴涨或黄金狂热急拉时，散户疯抢虚值 Call 会把曲面掰成罕见的**右偏狂热微笑 (`Call Skew`)**！",
+            "**维度 2 · 到期日方向（`VIX / VIX3M` 期限结构）**：正常日子近月平静、远月不确定性高，呈远月升水 (`Contango`, `VIX/VIX3M < 1.0`)；一旦危机爆发恐慌蔓延，近月 30 天 VIX 飙破远月形成倒挂 (`Backwardation > 1.05`)。**历史黄金左侧信号**：当 `VIX/VIX3M` 从 >1.15 的极端倒挂掉头跌回 1.0 以下，往往精准标志着流动性恐慌踩踏结束！",
+            "**VIX 无模型精确公式的隐藏秘密**：VIX 并非单算平值期权，而是按 **`1 / K²`** 权重对整条虚值期权链做离散积分（本质是一份 30 天方差互换 `Variance Swap`）——行权价越低的深度虚值 Put 权重呈平方倍放大！"
+          ]
+        },
+        {
+          "heading": "二、二阶 Greeks 实战：`Vanna`、`Charm` 与 `Volga` 的盘面魔力",
+          "lead": "如果你经常困惑“为什么 CPI 刚公布数据平平无奇，美股却在下午单边缓慢拉涨 1.5%？”答案就在做市商的 `Vanna` 与 `Charm` 账本里：",
+          "table": {
+            "headers": [
+              "二阶希腊字母",
+              "物理意义",
+              "对大盘产生的机械资金流",
+              "顶级交易台实战用法"
+            ],
+            "rows": [
+              [
+                "`Vanna`\n(Delta 对 IV 敏感)",
+                "IV 下跌时，虚值 Put 的 Delta 迅速向 0 塌缩；IV 暴涨时虚值 Put 的 Delta 迅速向 -1 飙升",
+                "事件靴子落地触发 `IV Crush` → 做市商空 Put 敞口锐减 → **被迫海量买回空头期货拉涨大盘 (Vanna Rally)**；反之暴跌升波触发 Vanna 连环砸盘！",
+                "紧盯 FOMC/CPI/财报落地与月度 OPEX 到期前后的 Vanna 买盘顺风窗"
+              ],
+              [
+                "`Charm`\n(Delta 随时间漂移)",
+                "哪怕价格和 IV 一动不动，每过一天临近到期，虚值期权 Delta 自动滑向 0",
+                "在平静正 Gamma 期权到期周，做市商每天机械回补空头期货，形成把大盘缓缓钉死在高位行权价(`Pin Risk`)的隐形传送带！",
+                "理解到期周周五下午为何常现低波动“磨蹭慢涨”，切忌逆着正 Gamma+Charm 裸空"
+              ],
+              [
+                "`Volga / Vomma`\n(Vega 的二阶凸性)",
+                "波动率剧烈上升时，深度虚值期权 Vega 自身再加速膨胀，权利金呈二次方暴涨！",
+                "黑天鹅爆发日，买方持有 10-Delta 虚值 Put 赚出 10~50 倍惊天暴利；而裸卖双翼铁鹰的卖方因巨额负 Volga 瞬间穿仓！",
+                "塔勒布尾部对冲基金(Universa)低成本防核爆的数学核心引擎！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "三、机构王牌波动率套利：`Dispersion Trade`（离散度交易）",
+          "lead": "过去几年华尔街大型对冲基金与投行自营台最稳定印钞的波动率策略之一，就是利用指数方差公式收割「隐含相关性溢价」：",
+          "bullets": [
+            "**数学本质**：标普 500 指数的波动率等于成分股波动率乘以股票两两之间的**相关性 (`ρ`)**。由于机构蜂拥买指数 Put 避险，把**指数期权隐含相关性**长期推高到远高于历史真实相关性！",
+            "**交易搭建**：**做空昂贵的指数波动率（卖出 SPX 跨式/方差互换） + 同时做多一篮子便宜的头部成分股波动率（买入苹果/微软/英伟达/亚马逊等单股跨式）**。",
+            "**盈亏特征**：只要市场处于“英伟达涨、苹果跌、银行涨、消费跌”的剧烈板块轮动行情（低相关性），个股腿大赚、指数横盘不动指数空腿也白收租金，两边通吃！唯一天敌是爆发 2020.3 式系统性股灾——**危机来临时所有资产相关性瞬间跳向 `1.0`**，指数波动率爆炸引发惨烈亏损！"
+          ],
+          "callout": {
+            "type": "warning",
+            "title": "散户参与期权交易的 3 条铁血生存法则",
+            "text": "① **绝不长期持有 VIX 多头 ETF (`UVXY`/`VXX`)**——`Contango` 展期损耗像碎纸机一样每年抹掉 50%+ 本金；② **卖方永远用价差 (`Credit Spread` / `Iron Condor`) 封死尾部风险**，绝不背负无限负 Gamma 与负 Volga；③ **买方尽量用借方价差 (`Debit Spread`) 抵消一部分高昂的 Skew 与 Theta 磨损**！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Black-Scholes-Merton PDE (1973)",
+        "Volatility Skew / Smirk & 25D Risk Reversal",
+        "Vanna = ∂Delta / ∂IV = ∂Vega / ∂Spot",
+        "Charm (Delta Decay) = -∂Delta / ∂t",
+        "Volga / Vomma = ∂Vega / ∂IV = ∂²V / ∂IV²",
+        "VIX Term Structure (Contango vs Backwardation) & VRP",
+        "Implied Correlation & Dispersion Trade"
+      ],
+      "linkedTools": [
+        {
+          "tab": "lab",
+          "label": "去量化实验室 · 期权多腿 & IV Crush 沙盘",
+          "hint": "亲手拼装铁鹰、跨式与自定义多腿，测试 ΔIV 升波/降波杀下的实时盈亏曲线！"
+        },
+        {
+          "tab": "explorer",
+          "label": "去第19表 · 波动率曲面与二阶 Greeks 词典",
+          "hint": "完整速查 BSM PDE、SABR/Heston 随机波动率、方差互换与雪球障碍期权定价"
+        }
+      ],
+      "selfCheck": [
+        "根据期权做市商动态对冲公式 `PnL ≈ 0.5×Gamma×S²×(RV² - IV²)×Δt`，为什么你买对了大盘方向，却依然可能在财报/议息日后亏钱？",
+        "请解释 `Vanna` 是如何在重大宏观事件落地后 `IV Crush` 时，反向迫使期权做市商买回股指期货从而助推股市上涨的？",
+        "为什么华尔街机构热爱做「离散度交易 (卖指数波动率 + 买成分股波动率)」，它最害怕哪一种极端宏观场景？"
+      ]
+    },
+    {
+      "id": "ch27",
+      "volume": "卷七 · 金融工程、衍生品曲面与固收精算",
+      "volumeCode": "V7",
+      "volumeColor": "#EC4899",
+      "chapterNum": 27,
+      "title": "现代量化工程实战：Grinold 基本定律、Barra 风险拆解、协方差去噪、Black-Litterman 与最优拆单冲击模型",
+      "subtitle": "揭开千亿量化私募与顶级多资产配置团队的工业级流水线黑盒：从因子挖掘、风格约束、组合优化到算法拆单控制滑点的全流程数学真相",
+      "level": "L3机构",
+      "readMinutes": 17,
+      "coreQuestion": "同样是赚超额收益，为什么文艺复兴/幻方靠几千只股票高频轮动也能跑出 2.5+ 夏普，而巴菲特只买 10 只股票也能封神？千亿公私募为什么普遍面临“规模魔咒”？",
+      "keyEquations": [
+        {
+          "label": "主动管理基本定律 (Grinold-Kahn 量化宪法)",
+          "formula": "信息比率 IR = TC (执行转化率) × IC (预测准确相关性) × √BR (年化独立押注广度)",
+          "note": "两条通往罗马的数学高速路：提高单次深度研究胜率 (IC)，或者在保持正 IC 下成百上千倍扩大独立押注次数 (BR)！"
+        },
+        {
+          "label": "市场冲击平方根定律 (规模魔咒的数学根源)",
+          "formula": "大单滑点冲击成本 ΔP/P ≈ Y × σ_日波动率 × √(下单金额 Q ÷ 个股日均成交额 ADV)",
+          "note": "因为冲击成本随资金体量平方根上升，当策略管理规模从 10 亿膨胀到 1000 亿，短期高频 Alpha 会被自己的买卖滑点彻底吃光！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、工业级量化流水线五步法（每一步都有铁血数学防线）",
+          "lead": "真实世界的千亿量化基金根本不是“找一个神奇均线指标跑回测”，而是极其严密的五级工业流水线：",
+          "table": {
+            "headers": [
+              "流水线环节",
+              "核心数学工具",
+              "解决什么致命痛点？",
+              "翻车血泪警示"
+            ],
+            "rows": [
+              [
+                "① Alpha 因子研究",
+                "横截面 Rank IC / IC_IR + 多重检验校正 **`DSR`** + 清洗交叉验证 **`CPCV`**",
+                "区分“真规律”与“暴力试错 1000 次碰巧拟合出来的历史噪音”",
+                "90% 民间高夏普选股公式在样本外立刻归零，根源全是多重检验过拟合！"
+              ],
+              [
+                "② 风险模型与中性化",
+                "**Barra 多因子矩阵**（剥离行业 + 十大风格：市值/动量/估值/波动率/流动性等）",
+                "把“偷押小微盘风格 Beta”与“真正纯净的选股 Alpha”剥离干净",
+                "2024.2 A股微盘股灾中放开 Barra 市值约束的量化单周超额暴亏 -15%！"
+              ],
+              [
+                "③ 协方差去噪与组合优化",
+                "**Ledoit-Wolf 矩阵压缩** / 随机矩阵去噪 / **Black-Litterman** 贝叶斯融合",
+                "克服传统马科维茨均值方差优化器把估计误差放大几十倍的荒谬极端权重",
+                "直接用历史原始协方差跑马科维茨优化，样本外往往跑输最傻瓜的 `1/N` 等权！"
+              ],
+              [
+                "④ 因子拥挤度与衰减监控",
+                "多空估值价差 + 换手衰减半衰期 + 有效独立广度 `BR` 核查",
+                "预警全市场几千亿资金挤进同一个量价因子引发的 `Quant Quake` 踩踏",
+                "同时买 500 只高度同质化的微盘股，有效独立广度 `BR` 其实接近 1！"
+              ],
+              [
+                "⑤ 算法拆单执行",
+                "**Almgren-Chriss 最优轨迹** + `TWAP / VWAP` + 订单簿失衡 `OBI` / `VPIN` 躲毒流量",
+                "在“快买砸高冲击成本”与“慢买踏空价格漂移”之间精确求解最小滑点",
+                "高频做市商一见 `VPIN` 毒流量飙破 0.85 立刻撤单躲避闪崩！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、普通人如何借用顶级量化工程的 3 个降维思想？",
+          "lead": "就算你一行代码都不写、只用手机买 ETF 和蓝筹股，把下面 3 条顶级量化思想刻进脑子也能立刻拉开层次：",
+          "bullets": [
+            "**思想 1 · 用 `Black-Litterman` 思维构建个人组合**：先承认全球/中国主流市值基准（如沪深300/标普500/国债/黄金）是市场集体智慧的**先验均衡**；只有当你对某资产拥有极强数据把握（如估值跌到历史 10% 分位且盈利企稳）时，才在基准之上做**有限度、平滑的超配偏移**，绝不拍脑袋孤注一掷全仓单押！",
+            "**思想 2 · 用 `Barra 风险归因` 给自己和基金经理“卸妆”**：买主动基金或复盘自己去年的暴赚前，先问一句：去年赚的 40% 里，有多少是靠大盘 β、有多少是靠押中小盘/科技/红利单一风格、真正属于你选股择时的纯净特质 Alpha 到底是正还是负？",
+            "**思想 3 · 用 `Grinold 基本定律` 找准自己的能力圈**：如果你是业余上班族，没精力跟踪 500 只股票（`BR` 天然很小），那就不要跟全职机器拼高频短线换手；你的最优数学解是**拉长持有周期降低噪声 + 聚焦少数高确定性大类资产与宽基，用耐心、低费率与跨资产分散拿稳高夏普！**"
+          ],
+          "callout": {
+            "type": "insight",
+            "title": "立刻去本站第 6 实验室体验 `Grinold IR = IC × √BR` 计算器！",
+            "text": "打开「量化计算实验室 → 固收精算 & 量化 IR 引擎」，把 `IC` 设为 0.04、把 `BR` 从 25 拉到 2500，你会直观震撼于大数定律如何把微弱到肉眼看不见的 52% 胜率，锻造成年化夏普 2.0+ 的超级印钞机！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Fundamental Law of Active Management (IR = IC × √BR)",
+        "Barra Risk Model (CNE5 / CNE6 / USE4)",
+        "Covariance Shrinkage & Random Matrix Theory (RMT)",
+        "Black-Litterman Model (Goldman Sachs, 1990)",
+        "Almgren-Chriss & Square-Root Market Impact Law",
+        "Deflated Sharpe Ratio (DSR) & CPCV (Bailey & López de Prado)"
+      ],
+      "linkedTools": [
+        {
+          "tab": "lab",
+          "label": "去量化实验室 · 实测 Grinold IR 与肥尾 CVaR",
+          "hint": "切换至第 6 标签实时调节 IC、广度 BR 与自由度 ν，感受量化大数定律与肥尾冲击"
+        },
+        {
+          "tab": "explorer",
+          "label": "去第19表 · 量化因子与微结构工程完整库",
+          "hint": "查阅赫斯特指数、卡尔曼滤波、VPIN 毒流量、因子拥挤度与 DSR 过拟合防线"
+        }
+      ],
+      "selfCheck": [
+        "某量化策略声称买了 500 只股票分散风险，但全部集中在市值最小的微盘股上。请问按照 Grinold 基本定律，它的「有效独立押注广度 BR」真的等于 500 吗？为什么？",
+        "为什么把历史 5 年收益率和相关性直接输入传统马科维茨均值方差优化器，样本外表现常常惨败给最简单的「等权组合」？机构用什么模型解决？",
+        "根据市场冲击平方根定律，为什么百亿级以上高频量化私募和千亿公募主动基金普遍面临难以逾越的「规模天花板」？"
+      ]
+    },
+    {
+      "id": "ch28",
+      "volume": "卷七 · 金融工程、衍生品曲面与固收精算",
+      "volumeCode": "V7",
+      "volumeColor": "#EC4899",
+      "chapterNum": 28,
+      "title": "尾部风险计量与极端黑天鹅数学：VaR 的致命盲区、CVaR、极值理论 EVT、肥尾分布与危机相关性坍塌",
+      "subtitle": "两位诺贝尔经济学奖得主为何 4 个月就把长期资本管理公司 (LTCM) 亏到清零？掀开高斯正态分布的温情面纱，直面金融市场残酷的幂律肥尾法则",
+      "level": "L3机构",
+      "readMinutes": 16,
+      "coreQuestion": "如果高斯正态分布说“5 倍标准差暴跌要一万三千年才出现一次”，为什么美股和全球市场每隔三五年就会冒出一次“百万年一遇”的史诗级暴跌？",
+      "keyEquations": [
+        {
+          "label": "正态分布幻想 vs 真实金融幂律肥尾 (Student-t / Pareto)",
+          "formula": "高斯尾概率 ~ e^(-x²/2) (指数级光速归零)   vs   金融真实幂律尾 ~ x^(-α) (α ≈ 3，极端暴跌高频爆发！)",
+          "note": "这是理解全部金融史崩盘的第一数学公理：身高体重服从正态分布（绝不会出现身高 10 米的人），但股市涨跌幅和财富分布服从幂律肥尾！"
+        },
+        {
+          "label": "条件风险价值 CVaR (Expected Shortfall)",
+          "formula": "CVaR_99% = E[ 损失 L  |  L ≥ VaR_99% ]   ⇒   一旦击穿 99% 阈值，最惨那 1% 尾巴里的平均真实损失！",
+          "note": "VaR 像一个只管测量“堤坝平时多高”的糊涂官，根本不管溃坝后洪水到底淹 1 米还是淹 50 米；CVaR 才真正衡量溃坝后的毁灭深度！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、高斯正态 VaR 的三大原罪（1998 LTCM 与 2008 雷曼墓志铭）",
+          "lead": "上世纪 90 年代华尔街全员迷信 `99% VaR` 风险值，最终酿成了两次差点毁灭全球金融体系的核爆：",
+          "bullets": [
+            "**原罪 1 · 对“尾巴后面有多深”彻底失明**：假设一个策略 99% 的日子每天赚 1 万元，但有 0.5% 的概率（每年生效一次）一夜爆亏 5000 万元！它的 `99% VaR` 居然显示为“零风险”！卖裸 Put、高息垃圾债和 2008 次贷 CDO 恰恰就是利用 VaR 盲区疯狂通过风控审核！",
+            "**原罪 2 · 危机中「相关性坍塌向 1.0」**：平时俄国国债、欧洲利率利差、美股合并套利彼此毫无关系（相关性 0.1），于是 LTCM 自信地上 25~50 倍杠杆！但当 1998 年 8 月俄罗斯违约触发全球追保潮，所有持有相同头寸的对冲基金被迫一起变卖全部资产换现金——**原本不相关的 20 个策略一夜之间相关性飙升到 0.95 同步崩盘！**",
+            "**原罪 3 · 顺周期自我毁灭循环**：市场越平稳 → 过去 1 年波动率越低 → VaR 显示风险极低 → 全行业加杠杆 → 突发黑天鹅波动率飙升 → VaR 爆表逼迫全行业同时平仓砸盘 → 制造更恐怖的肥尾！"
+          ]
+        },
+        {
+          "heading": "二、正确衡量黑天鹅的四大机构级武器",
+          "lead": "2008 危机后，巴塞尔协议 III 与顶级宏观基金彻底重构了尾部风险工程：",
+          "table": {
+            "headers": [
+              "风控工程武器",
+              "核心思想与做法",
+              "个人投资者如何低成本直接套用？"
+            ],
+            "rows": [
+              [
+                "① `CVaR` (预期尾部损失)",
+                "不仅算 99% 分位点，更算突破 99% 后的**肥尾平均毁灭幅度**（自由度 ν=3~4 的 t 分布估算）",
+                "在本站「量化实验室 → 肥尾 CVaR 对比器」亲眼看清：同样年化波动 20%，肥尾真实极端暴跌是正态幻觉的 1.6~2.2 倍！"
+              ],
+              [
+                "② 极值理论 (`EVT`)",
+                "不强行用一个分布拟合平静日子和危机日子，而是单独把历史上最惨的 5% 极端样本切出来，用**广义帕累托分布 (GPD)** 专门拟合尾巴！",
+                "评估资产最大风险时，不要看过去 3 年温和牛市的波动率，直接去翻本站「第 14 表 金融史 20 次极端危机快照」查极限跌幅！"
+              ],
+              [
+                "③ 危机相关性矩阵压力测试",
+                "在做资产分散压力测试时，强制把所有风险资产（美股/A股/港股/原油/高收益债）的相关性手动调高到 **+0.85** 再测算总回撤！",
+                "永远记住“危机中唯一不会跌的，是你的真金白银应急现金、低杠杆主权国债与实物黄金（度过首周流动性黑洞后）”！"
+              ],
+              [
+                "④ 物理级切除负凸性杠杆",
+                "承认黑天鹅无法精准预测发生日期，但可以 100% 确定它未来 10 年必然到来——所以绝不碰追保杠杆与裸卖尾部保险！",
+                "坚决执行第 24 篇四道风控铁闸 + 杠铃策略，让自己永远站在“可从容加仓收割黑天鹅”的一侧！"
+              ]
+            ]
+          }
+        }
+      ],
+      "relatedCodes": [
+        "CVaR (Expected Shortfall) & Extreme Value Theory",
+        "Minsky Moment (Hyman Minsky)",
+        "Volga / Vomma = ∂Vega / ∂IV = ∂²V / ∂IV²",
+        "Treasury Basis Trade (Cash-Futures Arbitrage)"
+      ],
+      "linkedTools": [
+        {
+          "tab": "lab",
+          "label": "去量化实验室 · 实测正态 VaR vs 肥尾 CVaR 差距",
+          "hint": "拖动 Student-t 自由度 ν 观察金融真实肥尾如何让极端亏损远超正态教科书预估"
+        },
+        {
+          "tab": "explorer",
+          "label": "去第14表 · 金融史 20 次极端黑天鹅极值库",
+          "hint": "逐一复盘 1987、1998 LTCM、2008 雷曼、2020 负油价与 2024 日元套息踩踏"
+        }
+      ],
+      "selfCheck": [
+        "为什么巴塞尔协议 III 在 2008 年全球金融危机后，正式用 `CVaR (Expected Shortfall)` 取代传统的 `VaR` 作为核心银行风控标准？",
+        "1998 年长期资本管理公司 (LTCM) 持有分散在欧美日俄几十个原本低相关市场的套利头寸，为什么一场俄罗斯国债违约竟然把所有头寸一起打爆？",
+        "高斯正态分布与金融真实幂律肥尾分布在对待“5 倍标准差单日暴跌”上的核心差异是什么？"
+      ]
+    },
+    {
+      "id": "ch29",
+      "volume": "卷八 · 货币地下管道、大宗季节与大师思想合流",
+      "volumeCode": "V8",
+      "volumeColor": "#06B6D4",
+      "chapterNum": 29,
+      "title": "全球美元与人民币货币市场地下管道：美债 QRA 财政阀门、ON RRP/SOFR/基差互换与 DR007/R007 分层解剖",
+      "subtitle": "真正顶级宏观对冲基金每周四晚盯的不是新闻联播，而是美元与人民币的货币市场地下管道——看清一滴水如何从财政部与央行流进商业银行、非银与股市",
+      "level": "L3机构",
+      "readMinutes": 18,
+      "coreQuestion": "为什么 2023 年美联储全程在缩表(QT)且加息到 5.5%，美股反而大涨 24%？为什么中国央行宣布降准的次日银行间非银融资利率照样可能飙升？",
+      "keyEquations": [
+        {
+          "label": "美元体系净流动性实战追踪方程 (每周四 H.4.1 更新)",
+          "formula": "Fed Net Liquidity = 美联储总资产 (WALCL) - 美国财政部现金账户 (TGA) - 隔夜逆回购 (ON RRP)",
+          "note": "2023~2024 年美联储缩表抽水被货币基金从 ON RRP 账户疯狂掏出 2 万亿美元买美债短票完美对冲，解释了“边缩表边牛市”的全部秘密！"
+        },
+        {
+          "label": "中国银行间非银流动性松紧刻度",
+          "formula": "非银资金分层利差 = R007 (全市场含非银质押回购) - DR007 (存款类银行间官方政策锚)",
+          "note": "利差 < 10bp = 漫灌极度宽松；利差突破 40~80bp = 银行捂紧钱袋、券商公私募非银闹钱荒，短线压制债市与中小盘风险偏好！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、美元地下管道三层解剖：利率走廊、财政部 `QRA` 与离岸基差",
+          "lead": "今天只盯美联储加息/降息新闻已经远远落后于机构一线！华尔街宏观交易台每周必查三根地下大水管：",
+          "bullets": [
+            "**水管 1 · 美联储利率走廊四件套 (`IORB / ON RRP / SRF / SOFR`)**：美联储通过 `ON RRP` 托住货币基金底价、用 `IORB` 托住银行准备金底价、用 `SRF` 压住回购飙升天花板。**终极警戒信号**：当 `ON RRP` 余额见底归零后，继续缩表会直接抽干商业银行准备金——一旦隔夜真实利率 **`SOFR` 频频向上刺穿 `IORB`**，说明银行准备金跌破充裕红线（类似 2019 年 9 月回购钱荒前夜），美联储必须立刻停止缩表！",
+            "**水管 2 · 美国财政部季度再融资公告 (`QRA`，每年 2/5/8/11 月初)**：如果财政部长多发 1 年以内超短债 (`T-Bills`)、少发 10Y/30Y 长债 (`Coupons`)，货币基金直接从 `ON RRP` 拿死钱买单，等于变相向金融市场注入海量净流动性（直接引爆 2023 年 11 月美股美债史诗反转！）；反之狂发长债就会推升期限溢价抽干风险资产。",
+            "**水管 3 · 离岸美元交叉货币基差 (`Cross-Currency Basis Swap`) + 日本寿险锁汇回流**：欧美日银行缺离岸美元时基差急剧走负(-50bp~-100bp)是全球美元荒最早体温计；同时随着日本国债(`JGB`)利率回升，全球最大债权国日本寿险资金计算完昂贵美元锁汇成本后开始持续撤离美债回流本土，正悄然抬高欧美长端利率中枢！"
+          ]
+        },
+        {
+          "heading": "二、中国货币地下管道全图：新央行工具箱、银行净息差与财政存款节奏",
+          "lead": "2024 年起中国央行进行了十年来最深刻的一次货币框架升级，彻底读懂这四根本土水管，就能看穿一切中国股债大拐点：",
+          "table": {
+            "headers": [
+              "中国地下管道核心锚",
+              "最新运作机制真相",
+              "看多信号 / 警报信号"
+            ],
+            "rows": [
+              [
+                "`7D OMO` + `DR007` vs `R007`",
+                "央行淡化 MLF，确立 **7天 OMO** 为唯一主政策利率，用每日公开市场操作把 `DR007` 稳在附近；`R007-DR007` 测量非银钱荒",
+                "税期/季末若 `R007-DR007` 飙破 50bp 需防债市和微盘短线波动；节后回落至 <10bp 资金重回宽裕"
+              ],
+              [
+                "`1Y AAA 同业存单 (NCD)`",
+                "银行主动发行的 1 年期市场化负债锚，真实反映银行“缺不缺长钱”与资产荒程度",
+                "1Y NCD 持续向下远离政策锚 = 银行资产荒极度缺资产 → 利好长债与高息红利"
+              ],
+              [
+                "央行新工具箱\n(买断式逆回购 / 国债买卖 / `SFISF`)",
+                "用 3M/6M 买断式逆回购补中期流动；二级市场**买短卖长国债**防曲线过度倒挂扁平；`SFISF` 互换便利直通权益底部兜底",
+                "央行卖长债不是加息紧缩，而是防中小农商行重演“硅谷银行利率久期爆雷”！"
+              ],
+              [
+                "银行净息差 (`NIM`) & 财政存款",
+                "净息差逼近 1.5% 红线倒逼「先降存款挂牌利率 → 再降 LPR + 驱动百万亿定期存款搬家」；季初交税抽水、季末财政突击拨款放水",
+                "结合每月社融拆解：区分“纯政府债托底” vs “企业/居民中长贷内生复苏”！"
+              ]
+            ]
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Fed Corridor (IORB / ON RRP / SRF / SOFR)",
+        "US Treasury QRA (T-Bills vs Coupons 久期供给)",
+        "Fed Net Liquidity = WALCL - TGA - ON RRP",
+        "Cross-Currency Basis Swap (EURUSD / USDJPY 3M Basis)",
+        "DR007 vs R007 利差 & 上交所 GC001",
+        "1Y AAA 同业存单收益率 (NCD)",
+        "PBOC 买断式逆回购 / 二级市场买卖国债 / SFISF 互换便利"
+      ],
+      "linkedTools": [
+        {
+          "tab": "explorer",
+          "label": "去第20表 · 全球货币管道12大核心指标",
+          "hint": "查看每根管道的官方免费直查链接（FRED / 纽约联储 / 央行 / 中债网 / 外管局）"
+        },
+        {
+          "tab": "atlas",
+          "label": "去全球作战地图 · 图层2央行与跨境光流",
+          "hint": "结合地理空间视角俯瞰纽约、伦敦、东京、上海与香港的货币传导链"
+        }
+      ],
+      "selfCheck": [
+        "请用公式解释：为什么 2023 年美联储一直在缩表 (`WALCL` 下降)，但美国市场里的美元净流动性并没有同等收紧？哪一个蓄水池起到了缓冲垫作用？",
+        "为什么现在华尔街宏观交易员对美国财政部每季度发布的 `QRA (发短债还是发长债)` 公告盯得几乎和美联储议息会议一样紧？",
+        "为什么观测中国资金面不能只看央行是否降准，而必须每天瞄一眼 `R007 - DR007` 利差与 `1年期 AAA 同业存单` 利率？"
+      ]
+    },
+    {
+      "id": "ch30",
+      "volume": "卷八 · 货币地下管道、大宗季节与大师思想合流",
+      "volumeCode": "V8",
+      "volumeColor": "#06B6D4",
+      "chapterNum": 30,
+      "title": "全球大宗商品硬核季节性、库存周期与期限结构套利：从“逼仓贴水”到 1~12 月全年作战日历",
+      "subtitle": "大宗商品不像股票可以讲十年远期梦想，它受地球公转季节、矿山雨季、农作物生长周期与仓库容积的物理铁律支配——掌握这份全年日历，一眼识破伪涨跌",
+      "level": "L2进阶",
+      "readMinutes": 17,
+      "coreQuestion": "为什么顶级商品交易员看盘第一眼从不看价格涨了多少，而是先看「近月减远月月差曲线」与「当下处于一年中的哪个月份」？",
+      "keyEquations": [
+        {
+          "label": "商品期货期限结构铁律 (比价格本身更诚实的供需真相)",
+          "formula": "近月价格 > 远月价格 = Backwardation (现货真短缺逼仓 + 多头白赚正展期收益!)   |   近月 < 远月 = Contango (仓库爆满过剩 + 多头展期流血!)",
+          "note": "如果一个商品价格表面暴涨，但期货结构却是深度 Contango，说明现实工厂根本没人抢货，纯属金融投机盘在炒远期预期，随时剧烈回吐！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、全球十大核心大宗商品「1~12 月全年硬核季节性作战月历」",
+          "lead": "地球北半球和南半球的气候、农时与工业开工节律，每年都在商品市场上周期性地制造可预测的供需错配窗口：",
+          "table": {
+            "headers": [
+              "时间窗口",
+              "核心品种与驱动事件",
+              "底层物理与季节逻辑",
+              "必盯一手高频验证锚"
+            ],
+            "rows": [
+              [
+                "1 ~ 3 月",
+                "**铁矿石 (`i`) / 澳元** & **黄金 (`au`)** & **人民币结汇**",
+                "西澳飓风+巴西雨季导致铁矿年度供给谷底；中国春节实物金饰旺季+出口商集中结汇潮；2~3月春节后航运/生猪进入冰点淡季",
+                "澳巴每周发运量、上海金溢价、外管局月度结汇率"
+              ],
+              [
+                "3 ~ 5 月",
+                "**螺纹钢 (`rb`) / 双焦** & **原油 (`BRN`)** & **美豆播种**",
+                "中国工地复工「金三银四」去库检验；原油走出春季炼厂检修提前交易北美驾车旺季；3月底 USDA 美豆种植意向报告定调",
+                "Mysteel 五大钢材表需与 247 家钢厂日均铁水、EIA 炼厂开工率"
+              ],
+              [
+                "6 ~ 8 月",
+                "**美豆/豆粕 (`m`)** & **工业硅/铝 (`si`/`al`)** & **原油/航运 (`EC`)**",
+                "**全年最强农产品天气市**（7~8月美豆开花灌浆怕北美干旱！）；云南进入丰水期电价大降压低硅铝成本；欧美黑五/圣诞海运备货旺季推升运价",
+                "USDA 每周一美豆优良率、云南水电电价、每周五 SCFI 集运指数"
+              ],
+              [
+                "9 ~ 10 月",
+                "**原油秋检** & **螺纹银十** & **美豆收割** & **印度排灯节**",
+                "北美驾车旺季结束+炼厂秋检原油承压；美豆集中收割上市承压；10月底欧洲天然气入库率达标检验 + 印度排灯节购金启动",
+                "EIA 原油库存、欧洲 AGSI 储气率 (>90% 安全线)、WASDE 月报"
+              ],
+              [
+                "11 ~ 12 月",
+                "**天然气 (`NG/TTF`)** & **生猪 (`lh`)** & **云南枯水期** & **棕榈油 (`p`)**",
+                "欧美极地涡旋寒潮引爆“寡妇制造者”天然气；中国南方腌腊/春节备货拉动猪价；西南枯水期电价飙升抬高硅铝成本底；东南亚季风雨季棕榈油减产",
+                "ECMWF 气象模型、农业农村部能繁母猪(滞后10月)与均重、每月10日 MPOB 月报"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、商品研究“四维金字塔”：库存 × 利润 × 基差月差 × 持仓",
+          "lead": "切忌把商品当股票炒！全球顶尖 CTA 与商品对冲基金（如嘉能可/托克/凯雷商品台）下单前必须走完这四层核检：",
+          "bullets": [
+            "**第 1 层 · 显性库存分位 + 去库斜率**：库存处于 5 年极低分位时，商品弹性呈指数级向上不对称（任何一点罢工或航道封锁就能把价格打上天）；库存堆成山时，任何利好反弹都是商业巨头套保做空的送钱机会！",
+            "**第 2 层 · 边际现金成本线与产业链利润**：牢记「价格跌破全行业 90% 分位现金成本线 → 矿山/高炉/硅厂实质性停产减产 → 构筑铁底」；而上游暴利、下游深度亏损（如炼油裂解价差塌陷或钢厂巨亏）必然倒逼下游停产负反馈砸回上游原料！",
+            "**第 3 层 · 基差与期限结构 (`Backwardation / Contango`)**：多头最好站在「现货升水期货 + 近月贵于远月 (`Backwardation`)」的顺风船上，同时收割现货短缺与正展期收益；严防逆着高仓单+深 Contango 硬扛多单！",
+            "**第 4 层 · CFTC `COT` 商业巨头头寸验证**：商业套保商站在矿山和炼厂一线掌握最真实的一手订单——当投机基金净多头飙到 3 年 98% 极值而商业巨头疯狂卖空锁价时，切勿去当击鼓传花最后一棒！"
+          ],
+          "callout": {
+            "type": "warning",
+            "title": "大宗商品个人实战铁律：用“低相关 ETF”配置，慎用高杠杆期货隔夜",
+            "text": "原油、天然气、集运 EC 和农产品极其容易因为周末地缘突袭、气象预报突变或农业部月报出现开盘直接 10%~20% 跳空缺口！对非专业期货交易员，利用国内无杠杆场内商品 ETF（黄金 `518880`、豆粕 `159985`、有色 `159980`、能源化工 `159981`）吃跨资产低相关性与大周期红利，胜率远高于高杠杆短线搏杀！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Oil Seasonality (Driving Season & Refinery Turnaround)",
+        "Natural Gas (Henry Hub NG / 欧洲 TTF 注入与提取季)",
+        "Soybean Dual-Hemisphere Calendar (美豆 CBOT ZS / 豆粕 m)",
+        "Ferrous Seasonality (螺纹钢 rb / 铁矿石 i / 双焦)",
+        "Hog Cycle (能繁母猪存栏 → 10个月后出栏 / 生猪 lh)",
+        "Commodity Curve (近月 - 远月价差 / Roll Yield)"
+      ],
+      "linkedTools": [
+        {
+          "tab": "explorer",
+          "label": "去第20表 · 10大商品硬核季节性全表",
+          "hint": "逐一查阅原油、天然气、大豆、黑色、铁矿、工业硅、棕榈油、生猪、黄金与集运细节"
+        },
+        {
+          "tab": "sandbox",
+          "label": "去产业链图谱 · 9条全产业链利润公式",
+          "hint": "一键对照铜/黑色/锂电光伏/原油化工/豆粕猪周期/黄金与AI电网全链路"
+        }
+      ],
+      "selfCheck": [
+        "为什么商品交易老兵常说「看商品供需真伪，看近月减远月月差（Backwardation vs Contango）比看K线价格本身诚实十倍」？",
+        "为什么 7~8 月是美豆与国内豆粕 ETF (`159985`) 一年中最容易爆发剧烈行情的窗口？生猪供给又为什么严格滞后于「能繁母猪存栏」约 10 个月？",
+        "为什么云南的“丰水期(6-10月)”与“枯水期(11-4月)”会周期性地改写工业硅和电解铝的边际生产成本底线？"
+      ]
+    },
+    {
+      "id": "ch31",
+      "volume": "卷八 · 货币地下管道、大宗季节与大师思想合流",
+      "volumeCode": "V8",
+      "volumeColor": "#06B6D4",
+      "chapterNum": 31,
+      "title": "跨市场先行背离与信用周期侦测系统：用债市、曲线、铜金比、市场宽度与 COT 仓位提前 3~6 个月发现大拐点",
+      "subtitle": "华尔街百年箴言「股市最爱讲故事骗人，但信用债、利率曲线和商品月差从不撒谎」——亲手搭建属于你的机构级五维顶底交叉验证预警雷达",
+      "level": "L2进阶",
+      "readMinutes": 17,
+      "coreQuestion": "历史大顶（如 2000、2007、2021）与历史大底（如 2009、2020、2024）到来之前，为什么大多数散户总被股市新闻蒙在鼓里，而顶级宏观基金却能提前几个月嗅到味？",
+      "keyEquations": [
+        {
+          "label": "机构跨市场交叉验证核心铁律",
+          "formula": "单一指标永远会钝化骗人   ⇒   唯有【信用利差 + 利率曲线 + 商品比价 + 市场宽度 + 持仓极值】五维共振，才是真正的高胜率周期大拐点！",
+          "note": "永远不要拿一个孤立指标（例如“美债刚倒挂”或“PE略贵”）就去逆势做空牛市——等至少 3 个跨市场先行雷达同步拉响警报再重手调整战略仓位！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、机构级「五维大顶 / 大底跨市场先行侦测仪表盘」",
+          "lead": "把下面这张表打印或收藏进你的月度复盘流程，每月末花 15 分钟在免费网站 (FRED / TradingView / 集思录) 逐项打勾，就能建立起超越 95% 市场参与者的宏观大局观：",
+          "table": {
+            "headers": [
+              "侦测维度与代码",
+              "历史大顶前兆（提前 3~6 月亮红灯）",
+              "历史大底前兆（恐慌绝望中亮绿灯）",
+              "免费直查入口"
+            ],
+            "rows": [
+              [
+                "① 信用债背离\n(`HY OAS` vs `SPX`)",
+                "股市还在创新高，但美国高收益债利差从 3.0% 悄悄走阔突破 **4.5%~5.0%** 且拒不回落！",
+                "股市二次探底创恐慌新低，但 `HY OAS` 已见顶回落不再恶化（信用率先止血！）",
+                "FRED `BAMLH0A0HYM2`"
+              ],
+              [
+                "② 利率曲线形态\n(`2s10s` & `VIX/VIX3M`)",
+                "美债 2s10s 经历深度倒挂后，因经济撑不住引发 2Y 暴跌导致**牛陡解倒挂** + 萨姆规则逼近 0.5%",
+                "央行紧急大幅降息落地，`VIX/VIX3M` 从 >1.15 极端恐慌倒挂掉头跌破 **1.0**",
+                "FRED `T10Y2Y` / TradingView"
+              ],
+              [
+                "③ 商品宏观比价\n(`铜金比` / `金银比`)",
+                "铜金比连续数月下行（实体经济降温）但美债收益率高企 + 股市强行拔估值；金银比飙向 90+",
+                "铜金比企稳拐头向上 + 工业品期货库存极低且由 Contango 转为 **Backwardation**",
+                "TradingView `HG1!/GC1!`"
+              ],
+              [
+                "④ 市场宽度与估值\n(`RSP/SPY` / `ERP` / `AH溢价`)",
+                "仅剩 5~7 只权重巨头撑起指数新高，全市场超 60% 股票跌破 200 日线；`ERP` 跌至历史极低 10% 分位",
+                "高于 200 日线股票占比跌破 **10%~15% 冰点**；A股 `ERP > 6%` + 成交缩至地量 + `AH溢价 > 150`",
+                "TradingView `MMTH` / 集思录"
+              ],
+              [
+                "⑤ 资金与情绪极值\n(`COT` / `新发基金` / `回购`)",
+                "CFTC 投机净多头达 3 年 **95%+ 沸点**、新发爆款公募一日售罄、大股东密集高位减持",
+                "CFTC 投机净仓跌至 5% 冰点、新发偏股基金月度冰点 <200 亿、全市场产业资本集体注销式回购增持",
+                "CFTC 官网 / 巨潮资讯"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、破解“美债倒挂为何不立刻跌”的百年宏观时钟密码",
+          "lead": "很多刚学完宏观数据的投资者在 2022 年底看到美债 2s10s 倒挂就去空美股，结果被 2023~2024 年美股大牛市活活轧爆。核心原因在于没分清衰退周期的**三个精确阶段**：",
+          "bullets": [
+            "**阶段 A（倒挂期 · 往往持续 12~24 个月）**：央行刚刚把短端利率加到高位，但企业和居民手里还有低息锁定的长期旧债和现金，盈利依然强劲——**此时股市照样可以走大牛市！**",
+            "**阶段 B（牛陡解倒挂 · 真正的发令枪！）**：高利率终于把小企业与居民耗到撑不住，初请失业金抬头，市场突然意识到美联储被迫要暴力降息救命 → 2 年期美债收益率垂直砸落 → `10Y - 2Y` 瞬间翻正！**此时市场从“坏消息就是降息好消息”突然翻脸为“坏消息就是盈利崩盘的坏消息”！**",
+            "**阶段 C（信用利差飙升 + 央行核弹救市 · 黄金大底）**：股市杀完盈利、HY OAS 飙破 7%~8% 后，央行降息 + 扩表/财政救市同步落地，长债先涨，随后黄金、成长股与周期股依次见底起飞！"
+          ],
+          "callout": {
+            "type": "insight",
+            "title": "五维雷达的最高境界：调仓位档位，而非非黑即白满仓/清仓",
+            "text": "顶级机构用这套五维背离仪表盘，从来不是用来搞“今天全清仓、明天全满仓加杠杆”的赌博，而是用来做**梯度风险预算调节**：当 4~5 项亮红灯时把组合防御腿（短债/黄金/低波红利）提高 15%~20%；当 4~5 项亮绿灯冰点时把机动现金分批切入优质宽基与高弹性资产！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Credit-Equity Divergence (HY OAS vs SPX)",
+        "Yield Curve Un-Inversion (2s10s Bull Steepening)",
+        "Copper/Gold Ratio vs US10Y Divergence",
+        "Gold/Silver Ratio (XAU ÷ XAG 历史中枢 60~80)",
+        "Market Breadth (SPY vs RSP / 沪深300 vs 中证全指涨跌家数)",
+        "恒生沪深港通 AH 股溢价指数 (HSAHP)",
+        "CFTC COT Report (商业头寸 vs 投机基金极端净仓)"
+      ],
+      "linkedTools": [
+        {
+          "tab": "explorer",
+          "label": "去第20表 · 8大跨市场顶底背离雷达详解",
+          "hint": "速查每项背离指标的警戒阈值、免费数据源与钝化排雷规则"
+        },
+        {
+          "tab": "sandbox",
+          "label": "去宏观沙盘 · 演练 12 大宏大周期剧本",
+          "hint": "对比软着陆、滞胀双杀、衰退踩踏、中国化债与AI算力周期下的资产排序"
+        }
+      ],
+      "selfCheck": [
+        "为什么华尔街老兵常说「美债 2s10s 刚倒挂时不要急着做空，真正危险的发令枪反而是 2Y 暴跌引发的“牛陡解倒挂”」？",
+        "如果某阶段标普 500 在 AI 巨头带领下再创历史新高，但同时出现 `HY OAS` 持续走阔破 4.8% + `RSP/SPY` 宽度连续恶化 + 铜金比下滑，作为组合管理者你应该做什么动作？",
+        "当恒生 AH 股溢价指数 (`HSAHP`) 冲破 150~155 且全 A 成交缩至地量、新发基金跌入冰点时，跨市场五维雷达发出了什么性质的信号？"
+      ]
+    },
+    {
+      "id": "ch32",
+      "volume": "卷八 · 货币地下管道、大宗季节与大师思想合流",
+      "volumeCode": "V8",
+      "volumeColor": "#06B6D4",
+      "chapterNum": 32,
+      "title": "百年全球顶级投资大师思想大合流：格雷厄姆、巴菲特、达利欧、索罗斯、德鲁肯米勒、西蒙斯与塔勒布的底层坐标系",
+      "subtitle": "全 8 卷 32 篇终极殿堂总合章：把百年金融史上七座最耀眼的思想巅峰放进同一张数学与哲学坐标系，帮你在博采众长后锻造出独一无二的个人终极体系",
+      "level": "L2进阶",
+      "readMinutes": 20,
+      "coreQuestion": "巴菲特说“永远别预测宏观，死守好公司”，德鲁肯米勒说“盈利只占一半，央行流动性决定一切”，西蒙斯根本不看财报只跑代码，塔勒布痛骂一切模型——他们到底谁是对的？为什么全都成了百亿传奇？",
+      "keyEquations": [
+        {
+          "label": "全球七大殿堂流派的统一底层数学本质",
+          "formula": "长期复利终极公式 = [ 真实正期望 Alpha/Beta 源 ] × [ 极佳风险赔率不对称性 ] × [ 永不归零的遍历性仓位控制 ] × [ 足够长的时间复利 ]",
+          "note": "七位大师看似观点针锋相对，实则是在用截然不同的工具，分别最大化这个终极复利方程里最契合自己禀赋的乘数项！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、百年七大投资宗师「终极坐标系对照全景图」",
+          "lead": "不要盲目崇拜某一位大师的碎片金句（比如拿着巴菲特的“越跌越买”去炒高杠杆期货，或者拿着索罗斯的“反身性”去频繁追涨杀跌），先看清每一位宗师到底站在坐标系的哪个位置：",
+          "table": {
+            "headers": [
+              "宗师 & 门派",
+              "核心收益来源 (Edge)",
+              "最核心的底层武器",
+              "绝对禁忌 & 普通人能否复制？"
+            ],
+            "rows": [
+              [
+                "① 格雷厄姆\n深度烟蒂价值",
+                "市场情绪砸出的极端净资产清算折价",
+                "【安全边际】+ 极度分散买一篮子低于净流动资产 (`NCAV`) 的便宜货",
+                "禁忌：押单只基本面归零价值陷阱；**普通人可复制度 ★★★★**（对应宽基极低 PE/PB 分位左侧配置）"
+              ],
+              [
+                "② 巴菲特 & 芒格\n质量复利价值",
+                "高 ROIC 护城河巨头跨越 20 年的免税盈利复利 + 保险浮存金低成本长钱",
+                "定价权 + 资本配置能力 + 能力圈边界 + 极端逆向耐心",
+                "禁忌：不懂装懂买看不清 10 年格局的科技泡沫；**普通人可复制度 ★★★★★**（结合优质宽基与龙头长期持有）"
+              ],
+              [
+                "③ 达利欧 (桥水)\n全天候 & 经济机器",
+                "跨宏观象限风险平价 + 百年债务大周期推演",
+                "【增长×通胀四象限均衡】+ 15 个互不相关收益流(“投资圣杯”)",
+                "禁忌：盲目加杠杆赌单边宏观或忽视股债正相关变盘；**普通人可复制度 ★★★★★**（本土改良全天候底座最强！）"
+              ],
+              [
+                "④ 索罗斯 & 德鲁肯米勒\n顶级宏观对冲",
+                "狙击央行政策、汇率与实体经济脱节的史诗级失衡",
+                "【反身性理论】+ 流动性领先洞察 + 看对重仓暴击、看错秒砍认赔的极端不对称赔率！",
+                "禁忌：固执己见死扛错单；**普通人可复制度 ★★**（学习其宏观大局观与仓位纠错纪律，绝不模仿高杠杆重仓豪赌！）"
+              ],
+              [
+                "⑤ 西蒙斯 (文艺复兴)\n工业级统计量化",
+                "用极高广度 (`BR`) 收割海量微弱统计规律与人性微观情绪失衡",
+                "Grinold 基本定律 (`IR = IC × √BR`) + 极致工程算力 + 严酷风控模型",
+                "禁忌：数据窥探过拟合；**普通人可复制度 ★**（但必须学其「一切观点数据化验证、彻底剥离情绪」的科学思维！）"
+              ],
+              [
+                "⑥ 塔勒布 (Universa)\n反脆弱尾部工程",
+                "承认黑天鹅不可预测，但精准构造「有限亏损、无限正凸性暴击」的非线性头寸",
+                "【杠铃策略】+ 切除一切左偏肥尾陷阱 + 深度虚值期权正 Volga 保险",
+                "禁忌：去压路机前捡硬币（裸卖 Put/垃圾债/高息伪固收）；**普通人可复制度 ★★★★★**（防毁灭第一心法！）"
+              ],
+              [
+                "⑦ 约翰·博格 (Vanguard)\n全球低费率指数革命",
+                "零努力拿走全人类经济增长与企业盈利复利的平均数，靠极致低费率碾压 85% 主动基金！",
+                "复利费率侵蚀数学 + 极简宽基长期定投 + 情绪零磨损",
+                "禁忌：频繁追涨杀跌把指数基金炒成短线筹码；**普通人可复制度 ★★★★★+（终极压舱石！）**"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、融会贯通：为个人研究者锻造的「五层终极个人投资操作系统」",
+          "lead": "读完这 8 卷 32 篇金融大典、用熟这 20 大专题 701 条数据底座与 6 大量化实验室后，你可以直接把七位宗师最适合普通人的基因，组装成一套属于你自己的**五层防弹操作系统**：",
+          "bullets": [
+            "**第 1 层 · 地基（博格 + 达利欧）**：用极低费率全球与本国宽基 ETF + 利率债/红利 + 实物黄金 + 应急现金，搭建「跨国别、跨宏观象限、不预测也能穿越周期」的 70%~80% 核心底座。",
+            "**第 2 层 · 防火墙（塔勒布 + 遍历性凯利）**：物理级锁死最大心理回撤上限，绝不借追保短债炒高波资产，绝不碰压路机前捡硬币的左偏肥尾陷阱，将你的职业收入（人力资本）与金融配置做反向风险隔离。",
+            "**第 3 层 · 望远镜（德鲁肯米勒 + 卷八管道背离）**：用「五维跨市场先行雷达（`HY OAS`、`2s10s`、`铜金比`、`市场宽度/ERP`、`COT/资金流`）」和「全球作战地图」，每季度冷静调整一次攻防档位与再平衡，顺应全球货币大潮而绝不逆潮硬顶。",
+            "**第 4 层 · 显微镜（巴菲特 + 卷四/五微观与财报）**：若你有 15%~20% 的卫星进攻仓位精选行业或个股，必须过三关——① 微观结构有真定价权/高 `ROIC > WACC`；② 三张表与资本运作通过排雷照妖镜（看真自由现金流与净回购率）；③ 站在长钱顺风侧或机构流动性踩踏出的高赔率安全边际上！",
+            "**第 5 层 · 纠偏仪（西蒙斯 + 卡尼曼行为金融）**：一切决策用本站的客观数据刻度说话，盘后写下可证伪的验证 KPI 与事前验尸清单，定期用全收益基准做绩效归因，把情绪彻底关在交易室门外！"
+          ],
+          "callout": {
+            "type": "insight",
+            "title": "FinData Terminal v7.0 · 致敬终身学习者",
+            "text": "从 1 张原始表格出发，今天你已拥有涵盖 **8 大书卷 32 篇专著、20 大硬核专题 701 条机构级数据、5 大图层全球作战地图、6 大实时量化精算引擎、12 宏观情景、9 条实体产业链、13 组同屏对比与 160 道真题**的个人金融研究主阵地。市场永无终点，周期周而复始——愿你永远保持敬畏、好奇与理性，在这座属于你的知识堡垒里，慢慢把世界资本运行的底层规律，真正内化成伴随一生的智慧与从容！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "Risk Parity (Bridgewater All Weather / AQR)",
+        "Fundamental Law of Active Management (IR = IC × √BR)",
+        "Black-Litterman Model (Goldman Sachs, 1990)",
+        "CVaR (Expected Shortfall) & Extreme Value Theory",
+        "SPX / ^GSPC / SPXT",
+        "000510.SH / 000510.CSI",
+        "XAU"
+      ],
+      "linkedTools": [
+        {
+          "tab": "dashboard",
+          "label": "回到全景驾驶舱 · 审视你的全局学习进度",
+          "hint": "查看 701 条全库掌握度、32 篇精读打卡与 160 题盲测战绩"
+        },
+        {
+          "tab": "drill",
+          "label": "去 160 题库与 SM-2 闪卡 · 彻底内化全站知识",
+          "hint": "用艾宾浩斯间隔重复算法和 40 道高阶实战诊断题巩固每一条底层逻辑"
+        }
+      ],
+      "selfCheck": [
+        "为什么巴菲特、达利欧、索罗斯、西蒙斯和塔勒布的投资风格截然不同甚至看似矛盾，却都在百年金融史上取得了殿堂级成就？他们共同遵守的底层复利原则是什么？",
+        "结合你自身的年龄、职业稳定性（人力资本属性）、时间精力与心理最大回撤承受力，请试着用本篇的「五层个人投资操作系统」勾勒出你自己的大类资产底座蓝图！",
+        "如果你只能向 5 年前的自己传授全站 8 卷 32 篇里最重要的一条“保命铁律”和一条“复利核心”，你会挑选哪两条？"
       ]
     }
   ],

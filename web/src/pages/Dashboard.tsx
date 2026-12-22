@@ -213,7 +213,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <span className="font-mono text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
               {stats.total}
             </span>
-            <span className="text-xs text-emerald-500 font-medium">+270% vs v1旧版</span>
+            <span className="text-xs text-emerald-500 font-medium">+305% vs v1旧版</span>
           </div>
           <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
             覆盖 {db.meta.totalModules} 大硬核金融专题模块
@@ -291,10 +291,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {db.meta.totalModules} 大核心专题数据规模与个人掌握分布
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              实战进阶底座：行业KPI ({db.modules.find((m) => m.id === 'industry_kpis')?.count ?? 37}) · 金融危机 ({db.modules.find((m) => m.id === 'crisis_history')?.count ?? 20}) · 财报策略 ({db.modules.find((m) => m.id === 'finance_strategies')?.count ?? 36}) · 20经济体 ({db.modules.find((m) => m.id === 'global_economies')?.count ?? 20}) · 机构玩家 ({db.modules.find((m) => m.id === 'institutional_players')?.count ?? 30}) · 经济模型 ({db.modules.find((m) => m.id === 'corp_econ_models')?.count ?? 32})
+              实战深潜底座：行业KPI ({db.modules.find((m) => m.id === 'industry_kpis')?.count ?? 37}) · 金融危机 ({db.modules.find((m) => m.id === 'crisis_history')?.count ?? 20}) · 财报策略 ({db.modules.find((m) => m.id === 'finance_strategies')?.count ?? 36}) · 20经济体 ({db.modules.find((m) => m.id === 'global_economies')?.count ?? 20}) · 机构玩家 ({db.modules.find((m) => m.id === 'institutional_players')?.count ?? 30}) · 经济模型 ({db.modules.find((m) => m.id === 'corp_econ_models')?.count ?? 32}) · 金工精算 ({db.modules.find((m) => m.id === 'quant_pricing_fi')?.count ?? 30}) · 货币管道 ({db.modules.find((m) => m.id === 'macro_plumbing_cycles')?.count ?? 30})
             </p>
           </div>
-          <EChartBox option={moduleBarOption} height={455} />
+          <EChartBox option={moduleBarOption} height={495} />
         </div>
 
         <div className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-5 shadow-sm flex flex-col justify-between">
@@ -329,8 +329,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             tab: 'academy' as NavTab,
             icon: BookOpen,
             color: 'text-purple-500',
-            title: `深度学院 · ${new Set((db.academyChapters || []).map((c) => c.volumeCode)).size}卷 ${db.academyChapters?.length || 24} 篇金融大典`,
-            desc: '涵盖现代货币与国际收支、微观博弈与宏观五大流派、30类机构对手盘、公司金融运作、大类资产配置、跨境税务与风控工程！',
+            title: `深度学院 · ${new Set((db.academyChapters || []).map((c) => c.volumeCode)).size}卷 ${db.academyChapters?.length || 32} 篇金融大典`,
+            desc: '涵盖全球数据底座、货币与国际收支、微观博弈与机构玩家、固收DV01/二阶Greeks/肥尾数学、货币地下管道与百年大师思想大合流！',
           },
           {
             tab: 'atlas' as NavTab,
@@ -357,8 +357,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             tab: 'lab' as NavTab,
             icon: Calculator,
             color: 'text-indigo-500',
-            title: '五大机构量化实验室',
-            desc: '自定义多腿期权+IV Crush 降波沙盘、52期货风控、8×8资产相关性热力图与凯利算盘。',
+            title: '六大机构量化精算实验室',
+            desc: '多腿期权+IV Crush、52期货风控、8×8相关性热力图、凯利算盘，以及新增固收DV01/正凸性曲线与Grinold IR/肥尾CVaR引擎。',
           },
           {
             tab: 'drill' as NavTab,

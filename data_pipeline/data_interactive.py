@@ -369,6 +369,28 @@ COMPARE_PRESETS = [
             "Wright's Law (累计产量每翻倍，单位成本恒定下降 X%)",
         ],
     },
+    {
+        "id": "preset_second_order_greeks",
+        "title": "期权二阶 Greeks 与波动率曲面四天王",
+        "desc": "Vanna vs Charm vs Volga vs 离散度交易 — 看透华尔街期权做市商如何悄然操纵大盘日内波动",
+        "codes": [
+            "Vanna = ∂Delta / ∂IV = ∂Vega / ∂Spot",
+            "Charm (Delta Decay) = -∂Delta / ∂t",
+            "Volga / Vomma = ∂Vega / ∂IV = ∂²V / ∂IV²",
+            "Implied Correlation & Dispersion Trade",
+        ],
+    },
+    {
+        "id": "preset_macro_plumbing",
+        "title": "中美货币市场四大核心地下水管对比",
+        "desc": "美联储走廊 vs 美国财政QRA vs 美元净流动性 vs 中国DR007/R007分层 — 宏观看水顶级手册",
+        "codes": [
+            "Fed Corridor (IORB / ON RRP / SRF / SOFR)",
+            "US Treasury QRA (T-Bills vs Coupons 久期供给)",
+            "Fed Net Liquidity = WALCL - TGA - ON RRP",
+            "DR007 vs R007 利差 & 上交所 GC001",
+        ],
+    },
 ]
 
 # 40 道高密度机构级数据端盲测闯关题库

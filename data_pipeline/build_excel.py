@@ -177,14 +177,14 @@ def build_dashboard_sheet(wb: openpyxl.Workbook, dataset: Dict[str, List[Dict[st
         "16 大硬核专题数据底座：覆盖宏观央行 · 外汇利率债 · 全球/A股/港台指数 · 大宗商品比价 · 52期货硬参数 · 期权策略 · ETF工具 · 估值情绪 · 口径规则 · 行业高频KPI · 20次危机极值 · 财报策略 · 全球20大经济体解剖",
     )
 
-    total_row = 9 + len(MODULES)  # 18模块 -> 行9..26，总计在行27
+    total_row = 9 + len(MODULES)  # 20模块 -> 行9..28，总计在行29
 
     # KPI 卡片区 (Row 4-6)
     kpi_specs = [
         ("A", "B", "全库收录机构级数据条目", f"=C{total_row}", f"覆盖 {len(MODULES)} 大专题表（全动态跨表公式）"),
         ("C", "D", "宏观 · 外汇 · 指数与ETF工具", "=SUM(C9:C13)+C17", "全球水龙头 + 全谱系指数 + 55实盘ETF"),
         ("E", "G", "商品 · 期货参数 · 期权 · 口径规则", "=SUM(C14:C16)+SUM(C18:C20)", "52期货参数 + 16期权策略 + 口径日历"),
-        ("H", "J", "KPI · 危机 · 机构图谱 · 经济模型", f"=SUM(C21:C{total_row - 1})", "行业KPI + 20危机 + 20经济体 + 机构与经济模型"),
+        ("H", "J", "KPI · 危机 · 机构 · 经济 · 金工管道", f"=SUM(C21:C{total_row - 1})", "8大实战深潜底座(含金工精算与货币地下管道)"),
     ]
     ws.row_dimensions[4].height = 24
     ws.row_dimensions[5].height = 36
@@ -306,7 +306,7 @@ def build_dashboard_sheet(wb: openpyxl.Workbook, dataset: Dict[str, List[Dict[st
     chart.set_categories(cats_ref)
     chart.legend = None
     chart.width = 14.5
-    chart.height = 15.2
+    chart.height = 16.8
     ws.add_chart(chart, "H8")
 
     # 下方：权威免费一手数据源导航表

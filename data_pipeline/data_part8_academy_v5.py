@@ -73,7 +73,7 @@ ACADEMY_CHAPTERS_V5 = [
         "relatedCodes": ["Price Elasticity of Demand (Ed = %ΔQ / %ΔP)", "Game Theory / Nash Equilibrium & Prisoner's Dilemma", "Network Effects & Metcalfe's Law (V ∝ n²)", "Wright's Law (累计产量每翻倍，单位成本恒定下降 X%)", "Coase Theorem & Transaction Costs (Ronald Coase)"],
         "linkedTools": [
             {"tab": "explorer", "label": "去第18表 · 经济与公司金融字典", "hint": "速查 16 大宏观/微观经济学定律的公式、案例与排雷红线"},
-            {"tab": "lab", "label": "去产业链与宏观推演沙盘", "hint": "查看 AI 半导体、光伏锂电、原油与黑色等 9 条实体产业链博弈结构"},
+            {"tab": "sandbox", "label": "去产业链与宏观推演沙盘", "hint": "查看 AI 半导体、光伏锂电、原油与黑色等 9 条实体产业链博弈结构"},
         ],
         "selfCheck": [
             "请用博弈论的“囚徒困境”解释：为什么光伏或生猪养殖全行业跌破成本线时，龙头企业前期往往不敢率先大幅减产？",
@@ -145,7 +145,7 @@ ACADEMY_CHAPTERS_V5 = [
         ],
         "relatedCodes": ["Taylor Rule (John Taylor, 1993)", "Natural Rate of Interest (r* / HLW Model)", "Phillips Curve & NAIRU", "Liquidity Trap & Zero Lower Bound (ZLB)", "Fisher Equation & Debt-Deflation Spiral (1933)", "Minsky Moment (Hyman Minsky)"],
         "linkedTools": [
-            {"tab": "lab", "label": "去宏观情景推演沙盘", "hint": "对比 12 种凯恩斯宽财政、紧缩抽水、滞胀与债务危机情景下的跨资产定价映射"},
+            {"tab": "sandbox", "label": "去宏观情景推演沙盘", "hint": "对比 12 种凯恩斯宽财政、紧缩抽水、滞胀与债务危机情景下的跨资产定价映射"},
             {"tab": "explorer", "label": "去第18表 · 经济学核心定律字典", "hint": "精查泰勒规则、r*、菲利普斯曲线、奥肯定律与费雪通缩螺旋"},
         ],
         "selfCheck": [

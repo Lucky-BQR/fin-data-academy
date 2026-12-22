@@ -73,7 +73,7 @@ ACADEMY_CHAPTERS_V6 = [
         ],
         "relatedCodes": ["Risk Parity (Bridgewater All Weather / AQR)", "518880.SH / 159934.SZ", "512890", "511090", "000510.SH / 000510.CSI", "SPX / ^GSPC / SPXT"],
         "linkedTools": [
-            {"tab": "quant", "label": "去量化实验室 · 实测 8×8 跨资产相关性矩阵", "hint": "亲手调节沪深300/红利/标普/30年国债/黄金/豆粕权重，秒算组合波动率与分散化比率"},
+            {"tab": "lab", "label": "去量化实验室 · 实测 8×8 跨资产相关性矩阵", "hint": "亲手调节沪深300/红利/标普/30年国债/黄金/豆粕权重，秒算组合波动率与分散化比率"},
             {"tab": "explorer", "label": "去第9表 · 55只实盘ETF映射库", "hint": "核对跨资产各腿对应的低费率场内ETF代码、T+0规则与QDII溢价排雷"},
         ],
         "selfCheck": [
@@ -301,7 +301,7 @@ ACADEMY_CHAPTERS_V6 = [
         ],
         "relatedCodes": ["Risk Parity (Bridgewater All Weather / AQR)", "518880.SH / 159934.SZ", "512890", "000300.SH / H00300.CSI", "SPX / ^GSPC / SPXT", "CN10Y", "US10Y"],
         "linkedTools": [
-            {"tab": "quant", "label": "去量化实验室 · 实测费率复利与凯利最优仓位", "hint": "用半凯利数学算清每次押注上限，看清 1.3% 年费差 20 年如何吞噬巨额复利"},
+            {"tab": "lab", "label": "去量化实验室 · 实测费率复利与凯利最优仓位", "hint": "用半凯利数学算清每次押注上限，看清 1.3% 年费差 20 年如何吞噬巨额复利"},
             {"tab": "atlas", "label": "去全球作战地图 · 俯瞰全球 20 经济体大局", "hint": "站在全球地理高度审视跨市场资产配置分散化"},
         ],
         "selfCheck": [
