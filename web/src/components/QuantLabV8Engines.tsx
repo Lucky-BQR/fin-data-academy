@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { EChartBox } from './EChartBox';
 import { AlertTriangle, CheckCircle2, ShieldAlert, TrendingUp } from 'lucide-react';
 
 interface EngineProps {
   theme: 'dark' | 'light';
+  initialDcfMode?: 'forward' | 'reverse';
 }
 
 /* ============================================================================
@@ -148,7 +149,73 @@ function computeDcfIntrinsic(
   return { rows, sumPvFcff, pvTerminal, enterpriseVal, equityVal, perShare, terminalSharePct };
 }
 
-export const DcfValuationEngine: React.FC<EngineProps> = () => {
+/**
+ * 逆向 DCF (Reverse DCF) 精确二分求解器：
+ * 给定当前真实股价与商业参数，反推出市场此刻隐含的“未来 5 年营收复合增速 g_implied”
+ */
+function solveImpliedGrowthPct(
+  p: {
+    baseRev: number;
+    ebitMarginPct: number;
+    taxRatePct: number;
+    daPct: number;
+    capexPct: number;
+    nwcPct: number;
+    netCash: number;
+    sharesYi: number;
+  },
+  waccPct: number,
+  termGrowthPct: number,
+  targetPrice: number
+): { impliedGrowthPct: number; clamped: 'low' | 'high' | null; year5Rev: number; year5Fcff: number } {
+  const evalAt = (g: number) =>
+    computeDcfIntrinsic({ ...p, revGrowthPct: g }, waccPct, termGrowthPct);
+
+  const lowBound = -25;
+  const highBound = 65;
+  const lowVal = evalAt(lowBound);
+  if (targetPrice <= lowVal.perShare) {
+    return {
+      impliedGrowthPct: lowBound,
+      clamped: 'low',
+      year5Rev: lowVal.rows[4].rev,
+      year5Fcff: lowVal.rows[4].fcff,
+    };
+  }
+  const highVal = evalAt(highBound);
+  if (targetPrice >= highVal.perShare) {
+    return {
+      impliedGrowthPct: highBound,
+      clamped: 'high',
+      year5Rev: highVal.rows[4].rev,
+      year5Fcff: highVal.rows[4].fcff,
+    };
+  }
+
+  let lo = lowBound;
+  let hi = highBound;
+  for (let i = 0; i < 45; i++) {
+    const mid = (lo + hi) / 2;
+    const val = evalAt(mid).perShare;
+    if (val < targetPrice) lo = mid;
+    else hi = mid;
+  }
+  const finalG = (lo + hi) / 2;
+  const finalRes = evalAt(finalG);
+  return {
+    impliedGrowthPct: finalG,
+    clamped: null,
+    year5Rev: finalRes.rows[4].rev,
+    year5Fcff: finalRes.rows[4].fcff,
+  };
+}
+
+export const DcfValuationEngine: React.FC<EngineProps> = ({ initialDcfMode }) => {
+  const [dcfMode, setDcfMode] = useState<'forward' | 'reverse'>(initialDcfMode || 'forward');
+
+  useEffect(() => {
+    if (initialDcfMode) setDcfMode(initialDcfMode);
+  }, [initialDcfMode]);
   const [baseRev, setBaseRev] = useState(DCF_PRESETS[0].baseRev);
   const [revGrowthPct, setRevGrowthPct] = useState(DCF_PRESETS[0].revGrowthPct);
   const [ebitMarginPct, setEbitMarginPct] = useState(DCF_PRESETS[0].ebitMarginPct);
@@ -187,6 +254,28 @@ export const DcfValuationEngine: React.FC<EngineProps> = () => {
     [baseParams, waccPct, termGrowthPct]
   );
 
+  const reverseRes = useMemo(
+    () => solveImpliedGrowthPct(baseParams, waccPct, termGrowthPct, marketPrice),
+    [baseParams, waccPct, termGrowthPct, marketPrice]
+  );
+
+  const impliedSpread = reverseRes.impliedGrowthPct - revGrowthPct;
+  const expectationBadge =
+    impliedSpread <= -3
+      ? {
+          label: '正向预期差 · 市场隐含预期偏悲观（具备安全边际）',
+          cls: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        }
+      : impliedSpread >= 5
+        ? {
+            label: '负向预期差警示 · 股价已计价极高增速（容错率极低！）',
+            cls: 'border-rose-500/35 bg-rose-500/10 text-rose-600 dark:text-rose-400',
+          }
+        : {
+            label: '中性充分定价 · 市场隐含增速与你的合理基准基本一致',
+            cls: 'border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-300',
+          };
+
   const marginOfSafetyPct = res.perShare > 0 ? ((res.perShare - marketPrice) / res.perShare) * 100 : -100;
 
   // 5×5 WACC × 永续增速 g 敏感性矩阵
@@ -195,6 +284,40 @@ export const DcfValuationEngine: React.FC<EngineProps> = () => {
 
   return (
     <div className="space-y-5">
+      {/* 正向 DCF vs 逆向 DCF (Expectations Investing) 模式切换横幅 */}
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+            双向 DCF 估值引擎：正向测算公允价值 vs 逆向反推市场隐含预期 (Reverse DCF)
+          </div>
+          <div className="text-[11px] text-slate-500 mt-0.5">
+            顶级买方秘籍（莫布森《预期投资》）：不要猜目标价，而是把当前真实股价塞进去反推市场此刻到底押注了多疯狂的增长！
+          </div>
+        </div>
+        <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] gap-1 shrink-0">
+          <button
+            onClick={() => setDcfMode('forward')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              dcfMode === 'forward'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            正向 DCF (算估值)
+          </button>
+          <button
+            onClick={() => setDcfMode('reverse')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              dcfMode === 'reverse'
+                ? 'bg-purple-600 text-white shadow-sm'
+                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            逆向 DCF (测预期差)
+          </button>
+        </div>
+      </div>
+
       {/* 行业原型一键载入 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
         {DCF_PRESETS.map((pr) => (
@@ -294,8 +417,62 @@ export const DcfValuationEngine: React.FC<EngineProps> = () => {
           </div>
         </div>
 
-        {/* 右侧估值结论、5年自由现金流表 & 5×5 敏感性矩阵 */}
+        {/* 右侧估值结论、逆向反推面板、5年自由现金流表 & 5×5 敏感性矩阵 */}
         <div className="lg:col-span-7 space-y-4">
+          {dcfMode === 'reverse' && (
+            <div className="rounded-xl border border-purple-500/35 bg-gradient-to-br from-purple-500/10 via-blue-500/5 to-transparent p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs sm:text-sm font-bold text-purple-600 dark:text-purple-300">
+                  逆向 DCF 反推结论（当前市价 ¥{marketPrice} 隐含的市场预期）
+                </div>
+                <span className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold ${expectationBadge.cls}`}>
+                  {expectationBadge.label}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="rounded-lg bg-white/80 dark:bg-[#0D1321] border border-purple-500/30 p-2.5">
+                  <div className="text-[10.5px] text-slate-500">股价隐含 5 年增速</div>
+                  <div className="font-mono text-xl font-extrabold text-purple-600 dark:text-purple-400 mt-0.5">
+                    {reverseRes.clamped === 'high'
+                      ? '>65%'
+                      : reverseRes.clamped === 'low'
+                        ? '<-25%'
+                        : `${reverseRes.impliedGrowthPct >= 0 ? '+' : ''}${reverseRes.impliedGrowthPct.toFixed(1)}%`}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/80 dark:bg-[#0D1321] border border-slate-200 dark:border-slate-800 p-2.5">
+                  <div className="text-[10.5px] text-slate-500">vs 你估算的合理增速</div>
+                  <div className="font-mono text-lg font-bold text-blue-500 mt-0.5">
+                    {revGrowthPct}%{' '}
+                    <span className={`text-xs ${impliedSpread <= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                      ({impliedSpread >= 0 ? '+' : ''}{impliedSpread.toFixed(1)}%)
+                    </span>
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/80 dark:bg-[#0D1321] border border-slate-200 dark:border-slate-800 p-2.5">
+                  <div className="text-[10.5px] text-slate-500">5 年后隐含年营收</div>
+                  <div className="font-mono text-lg font-bold text-slate-900 dark:text-white mt-0.5">
+                    {Math.round(reverseRes.year5Rev).toLocaleString()} 亿
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/80 dark:bg-[#0D1321] border border-slate-200 dark:border-slate-800 p-2.5">
+                  <div className="text-[10.5px] text-slate-500">5 年后隐含 FCFF</div>
+                  <div className="font-mono text-lg font-bold text-emerald-500 mt-0.5">
+                    {Math.round(reverseRes.year5Fcff).toLocaleString()} 亿
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong>商业常识灵魂拷问：</strong>按当前 ¥{marketPrice} 买入并要求 {waccPct.toFixed(1)}% 年化回报，这家公司必须在未来 5 年把营收从{' '}
+                <strong className="font-mono">{baseRev} 亿</strong> 干到{' '}
+                <strong className="font-mono">{Math.round(reverseRes.year5Rev).toLocaleString()} 亿</strong>（年化{' '}
+                <strong className="font-mono">{reverseRes.impliedGrowthPct.toFixed(1)}%</strong>），且维持 {ebitMarginPct}% 经营利润率——结合行业空间和竞争格局，你觉得这个赔率划算吗？
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3">
               <div className="text-[10.5px] text-blue-600 dark:text-blue-300 font-semibold">每股内在公允价值</div>

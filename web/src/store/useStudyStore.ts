@@ -18,6 +18,7 @@ export interface PersistedStudyState {
   readChapters: string[];
   chapterNotes: Record<string, string>;
   reviewLogs: ReviewLogEntry[];
+  readBooks: string[];
 }
 
 const DEFAULT_STATE: PersistedStudyState = {
@@ -32,6 +33,7 @@ const DEFAULT_STATE: PersistedStudyState = {
   readChapters: [],
   chapterNotes: {},
   reviewLogs: [],
+  readBooks: [],
 };
 
 function loadInitial(): PersistedStudyState {
@@ -266,6 +268,17 @@ export function useStudyStore() {
     }));
   }, []);
 
+  const toggleBookRead = useCallback((bookId: string) => {
+    setState((prev) => {
+      const cur = prev.readBooks || [];
+      const exists = cur.includes(bookId);
+      return {
+        ...prev,
+        readBooks: exists ? cur.filter((id) => id !== bookId) : [...cur, bookId],
+      };
+    });
+  }, []);
+
   const exportBackupJson = useCallback(() => {
     return JSON.stringify(
       {
@@ -390,6 +403,7 @@ export function useStudyStore() {
     if (state.readChapters.length) compact.readChapters = state.readChapters;
     if (Object.keys(state.chapterNotes).length) compact.chapterNotes = state.chapterNotes;
     if ((state.reviewLogs || []).length) compact.reviewLogs = state.reviewLogs;
+    if ((state.readBooks || []).length) compact.readBooks = state.readBooks;
 
     const json = JSON.stringify(compact);
     const bytes = new TextEncoder().encode(json);
@@ -522,6 +536,7 @@ export function useStudyStore() {
     addReviewLog,
     updateReviewRetro,
     deleteReviewLog,
+    toggleBookRead,
     exportBackupJson,
     importBackupJson,
     exportSyncCode,

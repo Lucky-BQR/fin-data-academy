@@ -40,6 +40,7 @@ export type LabTab =
   | 'corr_kelly'
   | 'fi_quant_v7'
   | 'dcf_v8'
+  | 'dcf_reverse_v10'
   | 'yield_curve_v8'
   | 'stress_dca_v8';
 
@@ -50,10 +51,22 @@ interface QuantLabProps {
 
 export const QuantLab: React.FC<QuantLabProps> = ({ theme, initialLabTab }) => {
   const isDark = theme === 'dark';
-  const [activeTab, setActiveTab] = useState<LabTab>(initialLabTab || 'options');
+  const [activeTab, setActiveTab] = useState<LabTab>(
+    initialLabTab === 'dcf_reverse_v10' ? 'dcf_v8' : initialLabTab || 'options'
+  );
+  const [dcfInitialMode, setDcfInitialMode] = useState<'forward' | 'reverse'>(
+    initialLabTab === 'dcf_reverse_v10' ? 'reverse' : 'forward'
+  );
 
   useEffect(() => {
-    if (initialLabTab) setActiveTab(initialLabTab);
+    if (!initialLabTab) return;
+    if (initialLabTab === 'dcf_reverse_v10') {
+      setActiveTab('dcf_v8');
+      setDcfInitialMode('reverse');
+    } else {
+      setActiveTab(initialLabTab);
+      if (initialLabTab === 'dcf_v8') setDcfInitialMode('forward');
+    }
   }, [initialLabTab]);
 
   // ==================== 1. 期权 BSM + 自定义多腿 + IV Crush 沙盘状态 ====================
@@ -1438,8 +1451,10 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme, initialLabTab }) => {
         </div>
       )}
 
-      {/* ==================== TAB 7: v8.0 DCF 三张表自由现金流估值建模台 ==================== */}
-      {activeTab === 'dcf_v8' && <DcfValuationEngine theme={theme} />}
+      {/* ==================== TAB 7: v8.0/v10.0 双向 DCF & 逆向 DCF 估值建模台 ==================== */}
+      {activeTab === 'dcf_v8' && (
+        <DcfValuationEngine theme={theme} initialDcfMode={dcfInitialMode} />
+      )}
 
       {/* ==================== TAB 8: v8.0 中美收益率曲线、倒挂与骑乘推演台 ==================== */}
       {activeTab === 'yield_curve_v8' && <YieldCurveEngine theme={theme} />}

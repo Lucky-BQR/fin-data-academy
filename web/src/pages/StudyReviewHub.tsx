@@ -14,8 +14,10 @@ import {
   StickyNote,
   History,
   Download,
+  FileSearch,
 } from 'lucide-react';
 import { db, itemByUid } from '../data/db';
+import { AnnualReportAndBooks } from '../components/AnnualReportAndBooks';
 import type {
   DataItem,
   NavTab,
@@ -42,6 +44,8 @@ interface StudyReviewHubProps {
   wrongQuizIds: string[];
   solvedQuizIds: string[];
   reviewLogs: ReviewLogEntry[];
+  readBooks: string[];
+  onToggleBookRead: (bookId: string) => void;
   onAddReviewLog: (entry: Omit<ReviewLogEntry, 'id' | 'createdAt'>) => void;
   onUpdateReviewRetro: (id: string, retroVerdict: string) => void;
   onDeleteReviewLog: (id: string) => void;
@@ -158,6 +162,8 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
   wrongQuizIds,
   solvedQuizIds,
   reviewLogs,
+  readBooks,
+  onToggleBookRead,
   onAddReviewLog,
   onUpdateReviewRetro,
   onDeleteReviewLog,
@@ -168,7 +174,7 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
   onSelectItem,
   onOpenBackup,
 }) => {
-  const [subTab, setSubTab] = useState<'roadmap' | 'journal' | 'weakness'>('roadmap');
+  const [subTab, setSubTab] = useState<'roadmap' | 'journal' | 'weakness' | 'annual_books'>('roadmap');
 
   // 周期复盘表单状态
   const defaultPeriod = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')} 月度宏观与学习复盘`;
@@ -310,7 +316,8 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
             [
               ['roadmap', '4阶系统通关路线图', Map],
               ['journal', `个人周期复盘作战台 (${reviewLogs.length})`, ClipboardCheck],
-              ['weakness', `错题 · 笔记 · 收藏复盘 (${wrongQuestions.length + notedChapters.length + bookmarkedItems.length})`, BookMarked],
+              ['annual_books', `年报15问 & 24本原典 (${readBooks.length}/24)`, FileSearch],
+              ['weakness', `错题 · 笔记 · 收藏 (${wrongQuestions.length + notedChapters.length + bookmarkedItems.length})`, BookMarked],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -769,6 +776,24 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
             )}
           </div>
         </div>
+      )}
+
+      {/* ==================== SUBTAB 4: 一手年报精读 15 问体检单 & 24 本跨学科殿堂书单 ==================== */}
+      {subTab === 'annual_books' && (
+        <AnnualReportAndBooks
+          readBooks={readBooks}
+          onToggleBookRead={onToggleBookRead}
+          onNavigateChapter={onNavigateChapter}
+          onNavigateLab={onNavigateLab}
+          onTransferAuditToReview={({ title, summary, kpis }) => {
+            setSubTab('journal');
+            setPeriodLabel(title);
+            setCycleType('事件专题复盘');
+            setCoreThesis(summary);
+            setFalsifiableKpis(kpis);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
       )}
 
       {/* ==================== SUBTAB 3: 错题、学院笔记与重点收藏聚合复盘中心 ==================== */}

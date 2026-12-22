@@ -70,6 +70,7 @@ export function App() {
     addReviewLog,
     updateReviewRetro,
     deleteReviewLog,
+    toggleBookRead,
     exportBackupJson,
     importBackupJson,
     exportSyncCode,
@@ -377,6 +378,8 @@ export function App() {
                 wrongQuizIds={state.wrongQuizIds}
                 solvedQuizIds={state.solvedQuizIds}
                 reviewLogs={state.reviewLogs || []}
+                readBooks={state.readBooks || []}
+                onToggleBookRead={toggleBookRead}
                 onAddReviewLog={addReviewLog}
                 onUpdateReviewRetro={updateReviewRetro}
                 onDeleteReviewLog={deleteReviewLog}

@@ -25,9 +25,9 @@ interface CommandSearchModalProps {
 const LAB_ENGINE_INDEX: { id: LabTab; title: string; keywords: string; desc: string }[] = [
   {
     id: 'dcf_v8',
-    title: 'DCF 三张表自由现金流估值建模台',
-    keywords: 'dcf 估值 自由现金流 fcff wacc 永续 敏感性 矩阵 三张表 安全边际',
-    desc: '4 行业原型 + 5 年 FCFF 折现表 + 5×5 WACC×g 敏感性热力矩阵',
+    title: '双向 DCF & 逆向 DCF (Reverse DCF 预期差反推台)',
+    keywords: 'dcf 逆向 reverse 预期差 预期投资 估值 自由现金流 fcff wacc 永续 敏感性 矩阵 三张表 安全边际 年报',
+    desc: '正向算公允价值 + 逆向二分法反推当前股价隐含 5 年增速 + 5×5 WACC×g 热力矩阵',
   },
   {
     id: 'yield_curve_v8',
