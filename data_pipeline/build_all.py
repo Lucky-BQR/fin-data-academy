@@ -336,7 +336,7 @@ def main():
 
     db_payload = {
         "meta": {
-            "version": "8.0",
+            "version": "9.0",
             "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "totalItems": len(unified),
             "totalModules": len(MODULES),
@@ -359,7 +359,62 @@ def main():
 
     with open(JSON_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(db_payload, f, ensure_ascii=False, indent=2)
-    print(f"[JSON v7.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
+    print(f"[JSON v9.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
+
+    # 4. 同步生成全本 8 卷 32 篇离线精装 Markdown 电子书至项目根目录
+    ebook_path = os.path.join(PROJECT_ROOT, "FinData深度学院全典_8卷32篇完整电子书.md")
+    md_lines = [
+        "# 经济学、现代金融学、二级市场数据端与全球资本运行全典（8 卷 32 篇完整电子书）",
+        f"> FinData Terminal v9.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        "",
+        "## 全书总目录",
+        "",
+    ]
+    cur_v = ""
+    for ch in academy_chapters:
+        if ch["volume"] != cur_v:
+            cur_v = ch["volume"]
+            md_lines.append(f"### {cur_v}")
+        md_lines.append(f"- 第 {ch['chapterNum']:02d} 篇：{ch['title']}（{ch['level']} · 约{ch['readMinutes']}分钟）")
+    md_lines.extend(["", "---", ""])
+    for ch in academy_chapters:
+        md_lines.append(f"## 第 {ch['chapterNum']:02d} 篇 · {ch['title']}")
+        md_lines.append(f"> **所属书卷**：{ch['volume']} | **难度**：{ch['level']} | **预计研读**：{ch['readMinutes']} 分钟")
+        md_lines.append(f"> **本篇终极问题**：{ch['coreQuestion']}")
+        md_lines.append("")
+        if ch.get("keyEquations"):
+            md_lines.append("### 核心底层方程与量化恒等式")
+            for eq in ch["keyEquations"]:
+                md_lines.append(f"- **{eq['label']}**：`{eq['formula']}`")
+                if eq.get("note"):
+                    md_lines.append(f"  - 说明：{eq['note']}")
+            md_lines.append("")
+        for sec in ch["sections"]:
+            md_lines.append(f"### {sec['heading']}")
+            if sec.get("lead"):
+                md_lines.extend([sec["lead"], ""])
+            if sec.get("table"):
+                hs = [h.replace("\n", " ") for h in sec["table"]["headers"]]
+                md_lines.append("| " + " | ".join(hs) + " |")
+                md_lines.append("| " + " | ".join(["---"] * len(hs)) + " |")
+                for row in sec["table"]["rows"]:
+                    md_lines.append("| " + " | ".join(c.replace("\n", "<br/>").replace("|", "\\|") for c in row) + " |")
+                md_lines.append("")
+            if sec.get("bullets"):
+                for b in sec["bullets"]:
+                    md_lines.append(f"- {b}")
+                md_lines.append("")
+            if sec.get("callout"):
+                md_lines.extend([f"> **[{sec['callout']['title']}]** {sec['callout']['text']}", ""])
+        if ch.get("selfCheck"):
+            md_lines.append("### 合上屏幕自检追问")
+            for i_q, q_txt in enumerate(ch["selfCheck"], start=1):
+                md_lines.append(f"{i_q}. {q_txt}")
+            md_lines.append("")
+        md_lines.extend(["---", ""])
+    with open(ebook_path, "w", encoding="utf-8") as ef:
+        ef.write("\n".join(md_lines))
+    print(f"[全本电子书已生成] {ebook_path} ({os.path.getsize(ebook_path) / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ import {
   Layers,
   ListTree,
   X,
+  ClipboardCheck,
 } from 'lucide-react';
 import { db, findItemByRelatedCode } from '../data/db';
 import type { DataItem, NavTab, AcademyChapter } from '../types';
@@ -31,6 +32,7 @@ interface AcademyProps {
   onSetChapterNote: (chapterId: string, text: string) => void;
   onSelectItem: (item: DataItem) => void;
   onNavigateTab: (tab: NavTab) => void;
+  onStartChapterReview?: (chapter: AcademyChapter) => void;
 }
 
 /**
@@ -84,6 +86,7 @@ export const Academy: React.FC<AcademyProps> = ({
   onSetChapterNote,
   onSelectItem,
   onNavigateTab,
+  onStartChapterReview,
 }) => {
   const chapters = db.academyChapters || [];
   const [activeId, setActiveId] = useState<string>(initialChapterId || chapters[0]?.id || 'ch01');
@@ -91,11 +94,27 @@ export const Academy: React.FC<AcademyProps> = ({
   const [volumeFilter, setVolumeFilter] = useState<string>('ALL');
   const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
   const [mobileCatalogOpen, setMobileCatalogOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
   const readerTopRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (initialChapterId) setActiveId(initialChapterId);
   }, [initialChapterId]);
+
+  // 实时追踪文章阅读滚动进度条 (0% ~ 100%)
+  useEffect(() => {
+    const onScroll = () => {
+      const el = readerTopRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = Math.max(el.offsetHeight - window.innerHeight * 0.65, 1);
+      const passed = Math.max(0, -rect.top + 80);
+      setScrollPct(Math.min(100, Math.round((passed / totalScrollable) * 100)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeId]);
 
   const volumes = useMemo(() => {
     const map = new Map<string, { code: string; name: string; color: string; items: AcademyChapter[] }>();
@@ -404,8 +423,18 @@ export const Academy: React.FC<AcademyProps> = ({
           ref={readerTopRef}
           className="xl:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] shadow-sm overflow-hidden scroll-mt-28"
         >
-          {/* 顶部阅读操控条 */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 sm:py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#090F1D]">
+          {/* 顶部阅读操控条 + 实时阅读进度细线 */}
+          <div className="sticky top-[52px] xl:top-[56px] z-10 border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-[#090F1D]/95 backdrop-blur-md">
+            <div className="h-[2.5px] w-full bg-slate-200/70 dark:bg-slate-800 overflow-hidden">
+              <div
+                className="h-full transition-all duration-150"
+                style={{
+                  width: `${scrollPct}%`,
+                  background: `linear-gradient(90deg, ${current.volumeColor}, #38BDF8)`,
+                }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 sm:py-3">
             <div className="flex items-center gap-2">
               <span
                 className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold text-white"
@@ -450,6 +479,7 @@ export const Academy: React.FC<AcademyProps> = ({
                 {isRead ? '已精读打卡' : '标记已精读'}
               </button>
             </div>
+            </div>
           </div>
 
           {/* 文章核心正文内容 */}
@@ -486,6 +516,35 @@ export const Academy: React.FC<AcademyProps> = ({
                   </div>
                 </div>
               </div>
+
+              {/* 本篇文内章节快捷跳锚条 */}
+              <div className="pt-2 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-slate-400 mr-0.5">本篇大纲速跳：</span>
+                {current.sections.map((sec, si) => (
+                  <button
+                    key={si}
+                    onClick={() =>
+                      document
+                        .getElementById(`academy-sec-${si}`)
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }
+                    className="rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/80 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-cyan-300 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 transition max-w-full truncate"
+                  >
+                    {sec.heading.replace(/`+/g, '').slice(0, 20)}
+                    {sec.heading.length > 20 ? '…' : ''}
+                  </button>
+                ))}
+                <button
+                  onClick={() =>
+                    document
+                      .getElementById('academy-note-box')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="rounded-lg border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 transition"
+                >
+                  自检与笔记
+                </button>
+              </div>
             </header>
 
             {/* 本篇必背核心方程卡片组 */}
@@ -517,7 +576,7 @@ export const Academy: React.FC<AcademyProps> = ({
             {/* 正文各章节深度渲染 */}
             <div className="space-y-8">
               {current.sections.map((sec, sIdx) => (
-                <section key={sIdx} className="space-y-3.5">
+                <section key={sIdx} id={`academy-sec-${sIdx}`} className="space-y-3.5 scroll-mt-32">
                   <h3
                     className={`${typo.heading} font-bold text-slate-900 dark:text-white flex items-center gap-2.5 pb-1.5 border-b border-slate-100 dark:border-slate-800/80`}
                   >
@@ -690,8 +749,11 @@ export const Academy: React.FC<AcademyProps> = ({
               </section>
             )}
 
-            {/* 个人研读心得笔记（本地持久保存 + 一键随备份导出） */}
-            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#080D18] p-4 space-y-2">
+            {/* 个人研读心得笔记（本地持久保存 + 一键随备份导出 + 一键发起复盘） */}
+            <section
+              id="academy-note-box"
+              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#080D18] p-4 space-y-2.5 scroll-mt-32"
+            >
               <div className="flex items-start justify-between gap-2">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-start gap-1.5 leading-snug">
                   <StickyNote className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
@@ -708,6 +770,17 @@ export const Academy: React.FC<AcademyProps> = ({
                 placeholder="写下你读完本篇后的核心启发、联想到的大盘/行业现象，或准备进一步深挖的问题..."
                 className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 leading-relaxed"
               />
+              {onStartChapterReview && (
+                <div className="flex justify-end pt-1">
+                  <button
+                    onClick={() => onStartChapterReview(current)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 transition"
+                  >
+                    <ClipboardCheck className="w-3.5 h-3.5" />
+                    基于本篇新建专题复盘档案 →
+                  </button>
+                </div>
+              )}
             </section>
           </div>
 

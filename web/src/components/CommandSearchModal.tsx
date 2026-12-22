@@ -1,36 +1,151 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Search, X, ArrowRight } from 'lucide-react';
+import {
+  Search,
+  X,
+  ArrowRight,
+  BookOpen,
+  Calculator,
+  Compass,
+  Database,
+} from 'lucide-react';
 import { db } from '../data/db';
-import type { DataItem } from '../types';
+import type { DataItem, NavTab } from '../types';
+import type { LabTab } from '../pages/QuantLab';
 import { LEVEL_BADGE } from './DetailDrawer';
 
 interface CommandSearchModalProps {
   open: boolean;
   onClose: () => void;
   onSelectItem: (item: DataItem) => void;
+  onNavigateChapter: (chapterId: string) => void;
+  onNavigateLab: (labTab: LabTab) => void;
+  onNavigateTab: (tab: NavTab) => void;
 }
+
+const LAB_ENGINE_INDEX: { id: LabTab; title: string; keywords: string; desc: string }[] = [
+  {
+    id: 'dcf_v8',
+    title: 'DCF 三张表自由现金流估值建模台',
+    keywords: 'dcf 估值 自由现金流 fcff wacc 永续 敏感性 矩阵 三张表 安全边际',
+    desc: '4 行业原型 + 5 年 FCFF 折现表 + 5×5 WACC×g 敏感性热力矩阵',
+  },
+  {
+    id: 'yield_curve_v8',
+    title: '中美收益率曲线、倒挂与 1 年骑乘推演台',
+    keywords: '收益率曲线 倒挂 2s10s 3m10y 牛陡 熊陡 骑乘 roll-down 远期利率 拔靴 美债 中债',
+    desc: '6 节点自由拖拽 + 拔靴远期利率曲线 + 1 年 Carry 与骑乘排行',
+  },
+  {
+    id: 'stress_dca_v8',
+    title: '全天候定投复利 & 四大历史危机压力测试器',
+    keywords: '全天候 定投 压力测试 2008 2020 2022 股债双杀 60/40 永久组合 杠铃 回撤 红线',
+    desc: '6 大资产腿实测 4 次史诗危机极限回撤 + 5~30 年复利轨迹',
+  },
+  {
+    id: 'fi_quant_v7',
+    title: '固收 DV01 / 正凸性 & Grinold IR / 肥尾 CVaR 精算台',
+    keywords: 'dv01 凸性 convexity 骑乘 grinold ir ic br 量化 肥尾 cvar var 黑天鹅 ltcm',
+    desc: '基点价值 DV01、正凸性涨多跌少曲线、量化大数定律与肥尾倍率',
+  },
+  {
+    id: 'options',
+    title: '期权多腿组合 & IV Crush 降波杀沙盘',
+    keywords: '期权 bsm greeks delta gamma theta vega iv crush 降波 铁鹰 跨式 备兑',
+    desc: '9 大经典策略与自由多腿拼装 + 实时升波/降波损益曲面',
+  },
+  {
+    id: 'futures',
+    title: '52 期货合约杠杆与爆仓风控算盘',
+    keywords: '期货 保证金 爆仓 强平 杠杆 if ih ic im 黄金 原油 螺纹 碳酸锂 乘数',
+    desc: '精准核算名义货值、真实杠杆倍数、每跳盈亏与爆仓点位',
+  },
+  {
+    id: 'corr_kelly',
+    title: '8×8 跨资产相关性热力图 · 费率复利 · 凯利算盘',
+    keywords: '相关性 矩阵 费率 复利 凯利 kelly 仓位 回撤 回本 分散化',
+    desc: '跨资产低相关降波验证、0.2% vs 1.5% 费率复利侵蚀与半凯利仓位',
+  },
+  {
+    id: 'basis_parity',
+    title: '股指期货年化基差 & 商品内外盘比价算盘',
+    keywords: '基差 贴水 升水 年化 内外盘 沪伦比 汇率 黄金 铜',
+    desc: '精确测算 IC/IM 年化贴水与黄金/铜内外盘汇率理论价差',
+  },
+  {
+    id: 'bond_erp',
+    title: '债券久期近似 & 股债性价比 ERP 计算器',
+    keywords: 'erp 股债性价比 盈利收益率 久期 市盈率 pe 国债',
+    desc: '一秒算清指数盈利收益率减 10Y 国债的股权风险溢价 ERP',
+  },
+];
+
+type SearchScope = 'all' | 'academy' | 'lab' | 'sandbox' | 'items';
 
 export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   open,
   onClose,
   onSelectItem,
+  onNavigateChapter,
+  onNavigateLab,
+  onNavigateTab,
 }) => {
   const [query, setQuery] = useState('');
+  const [scope, setScope] = useState<SearchScope>('all');
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open) {
       setQuery('');
+      setScope('all');
       setTimeout(() => inputRef.current?.focus(), 30);
     }
   }, [open]);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) {
-      // 默认展示高频必背热词示例
-      return db.items.filter((it) => it.tags.includes('必背')).slice(0, 12);
-    }
+  const q = query.trim().toLowerCase();
+
+  const matchedChapters = useMemo(() => {
+    if (!q) return (db.academyChapters || []).slice(0, 4);
+    return (db.academyChapters || [])
+      .filter(
+        (ch) =>
+          ch.title.toLowerCase().includes(q) ||
+          ch.subtitle.toLowerCase().includes(q) ||
+          ch.coreQuestion.toLowerCase().includes(q) ||
+          ch.relatedCodes.some((c) => c.toLowerCase().includes(q)) ||
+          ch.sections.some(
+            (s) =>
+              s.heading.toLowerCase().includes(q) ||
+              (s.lead && s.lead.toLowerCase().includes(q)) ||
+              (s.bullets && s.bullets.some((b) => b.toLowerCase().includes(q)))
+          )
+      )
+      .slice(0, 8);
+  }, [q]);
+
+  const matchedLabs = useMemo(() => {
+    if (!q) return LAB_ENGINE_INDEX.slice(0, 3);
+    return LAB_ENGINE_INDEX.filter(
+      (l) =>
+        l.title.toLowerCase().includes(q) ||
+        l.keywords.toLowerCase().includes(q) ||
+        l.desc.toLowerCase().includes(q)
+    ).slice(0, 5);
+  }, [q]);
+
+  const matchedScenarios = useMemo(() => {
+    if (!q) return [];
+    return db.macroScenarios
+      .filter(
+        (sc) =>
+          sc.title.toLowerCase().includes(q) ||
+          sc.trigger.toLowerCase().includes(q) ||
+          sc.summary.toLowerCase().includes(q)
+      )
+      .slice(0, 4);
+  }, [q]);
+
+  const matchedItems = useMemo(() => {
+    if (!q) return db.items.filter((it) => it.tags.includes('必背')).slice(0, 8);
     return db.items
       .filter((it) => {
         if (it.code.toLowerCase().includes(q)) return true;
@@ -41,23 +156,30 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
         if (it.pitfall.toLowerCase().includes(q)) return true;
         return false;
       })
-      .slice(0, 24);
-  }, [query]);
+      .slice(0, 18);
+  }, [q]);
 
   if (!open) return null;
 
+  const showChapters = (scope === 'all' || scope === 'academy') && matchedChapters.length > 0;
+  const showLabs = (scope === 'all' || scope === 'lab') && matchedLabs.length > 0;
+  const showScenarios = (scope === 'all' || scope === 'sandbox') && matchedScenarios.length > 0;
+  const showItems = (scope === 'all' || scope === 'items') && matchedItems.length > 0;
+  const hasAny = showChapters || showLabs || showScenarios || showItems;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[7vh] sm:pt-[10vh] px-3 sm:px-4">
       <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={onClose} />
 
       <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0D1321] shadow-2xl">
+        {/* 搜索输入栏 */}
         <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3.5">
           <Search className="w-5 h-5 text-blue-500 shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`秒搜全库 ${db.meta.totalItems} 条代码或术语：如 000510、IM、VIX、518880、存贷双高、负油价、台积电...`}
+            placeholder="全站聚合秒搜：32篇学院 / 9大精算引擎 / 12宏观情景 / 701条百科（如 DCF、Vanna、QRA、红利税）..."
             className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
           />
           <button
@@ -68,60 +190,186 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70">
-          {!query && (
-            <div className="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50 dark:bg-[#090E1A]">
-              高频必背核心数据条目（输入任意关键词实时过滤）
+        {/* 分区快速过滤胶囊 */}
+        <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5 px-4 py-2 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#090E1A]">
+          {(
+            [
+              ['all', '全站聚合'],
+              ['academy', `深度学院 (${matchedChapters.length})`],
+              ['lab', `精算引擎 (${matchedLabs.length})`],
+              ['sandbox', `宏观情景 (${matchedScenarios.length})`],
+              ['items', `数据百科 (${matchedItems.length})`],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setScope(id)}
+              className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
+                scope === id
+                  ? 'bg-blue-600 text-white'
+                  : 'text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="max-h-[62vh] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70">
+          {!hasAny && (
+            <div className="py-12 text-center text-sm text-slate-500">
+              未找到匹配“{query}”的内容，试试更短的代码或关键词（如 `DCF`、`VIX`、`欧洲美元`、`DV01`）
             </div>
           )}
 
-          {results.length === 0 ? (
-            <div className="py-12 text-center text-sm text-slate-500">
-              未找到匹配“{query}”的数据条目，试试更短的代码或中文关键词
-            </div>
-          ) : (
-            results.map((it) => (
-              <button
-                key={it.uid}
-                onClick={() => {
-                  onSelectItem(it);
-                  onClose();
-                }}
-                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-blue-500/[0.07] transition-colors group"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className="h-2 w-2 rounded-full shrink-0"
-                      style={{ backgroundColor: it.color }}
-                    />
-                    <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
-                      {it.name}
-                    </span>
-                    <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-blue-600 dark:text-blue-400">
-                      {it.code}
-                    </code>
-                    <span
-                      className={`rounded border px-1.5 py-0.2 text-[10px] ${
-                        LEVEL_BADGE[it.level] || ''
-                      }`}
-                    >
-                      {it.level}
-                    </span>
+          {/* 1. 深度学院 32 篇专著命中 */}
+          {showChapters && (
+            <div>
+              <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-500/5 flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5" />
+                深度学院专著（点击直达沉浸正文）
+              </div>
+              {matchedChapters.map((ch) => (
+                <button
+                  key={ch.id}
+                  onClick={() => {
+                    onNavigateChapter(ch.id);
+                    onClose();
+                  }}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-purple-500/[0.07] transition-colors group"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="rounded px-1.5 py-0.2 font-mono text-[10px] font-bold text-white shrink-0"
+                        style={{ backgroundColor: ch.volumeColor }}
+                      >
+                        {ch.volumeCode}·{String(ch.chapterNum).padStart(2, '0')}
+                      </span>
+                      <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                        {ch.title}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                      {ch.coreQuestion}
+                    </p>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
-                    [{it.moduleName} · {it.category}] {it.summary}
-                  </p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
-              </button>
-            ))
+                  <ArrowRight className="w-4 h-4 text-purple-400 opacity-0 group-hover:opacity-100 transition shrink-0" />
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* 2. 九大量化交互精算引擎命中 */}
+          {showLabs && (
+            <div>
+              <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 flex items-center gap-1.5">
+                <Calculator className="w-3.5 h-3.5" />
+                交互量化精算引擎（点击立即实操演练）
+              </div>
+              {matchedLabs.map((lab) => (
+                <button
+                  key={lab.id}
+                  onClick={() => {
+                    onNavigateLab(lab.id);
+                    onClose();
+                  }}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-emerald-500/[0.07] transition-colors group"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                      {lab.title}
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                      {lab.desc}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-emerald-400 opacity-0 group-hover:opacity-100 transition shrink-0" />
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* 3. 宏观推演情景命中 */}
+          {showScenarios && (
+            <div>
+              <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/5 flex items-center gap-1.5">
+                <Compass className="w-3.5 h-3.5" />
+                跨资产宏观冲击推演情景
+              </div>
+              {matchedScenarios.map((sc) => (
+                <button
+                  key={sc.id}
+                  onClick={() => {
+                    onNavigateTab('sandbox');
+                    onClose();
+                  }}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-amber-500/[0.07] transition-colors group"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                      {sc.title}
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                      {sc.summary}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-amber-400 opacity-0 group-hover:opacity-100 transition shrink-0" />
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* 4. 701 条全市场数据百科命中 */}
+          {showItems && (
+            <div>
+              <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-500/5 flex items-center gap-1.5">
+                <Database className="w-3.5 h-3.5" />
+                {q ? `全市场数据百科命中 (${matchedItems.length})` : '高频必背核心数据条目（点击滑出详情抽屉）'}
+              </div>
+              {matchedItems.map((it) => (
+                <button
+                  key={it.uid}
+                  onClick={() => {
+                    onSelectItem(it);
+                    onClose();
+                  }}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-blue-500/[0.07] transition-colors group"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span
+                        className="h-2 w-2 rounded-full shrink-0"
+                        style={{ backgroundColor: it.color }}
+                      />
+                      <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                        {it.name}
+                      </span>
+                      <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-blue-600 dark:text-blue-400">
+                        {it.code}
+                      </code>
+                      <span
+                        className={`rounded border px-1.5 py-0.2 text-[10px] ${
+                          LEVEL_BADGE[it.level] || ''
+                        }`}
+                      >
+                        {it.level}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                      [{it.moduleName} · {it.category}] {it.summary}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 opacity-0 group-hover:opacity-100 transition shrink-0" />
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090E1A] px-4 py-2 text-[11px] text-slate-500">
-          <span>覆盖 {db.meta.totalModules} 大核心金融模块 · v{db.meta.version} 单一数据源同步</span>
-          <span className="font-mono">ESC 关闭</span>
+        <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 px-4 py-2 text-[11px] text-slate-400 bg-slate-50 dark:bg-[#090E1A]">
+          <span>聚合覆盖 32 篇专著 · 9 大引擎 · 12 情景 · {db.meta.totalItems} 条数据</span>
+          <span>ESC 关闭</span>
         </div>
       </div>
     </div>

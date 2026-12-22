@@ -1,0 +1,19 @@
+{
+  "name": "FinData Terminal · 金融数据与全球资本学习终端",
+  "short_name": "FinData终端",
+  "description": "个人经济学、现代金融学、二级市场数据端与全球资本运行深度学习与复盘主阵地（支持离线使用）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

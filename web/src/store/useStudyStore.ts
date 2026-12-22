@@ -377,6 +377,128 @@ export function useStudyStore() {
     return lines.join('\n');
   }, [state]);
 
+  const exportSyncCode = useCallback(() => {
+    // 剔除空对象/空数组字段以极度精简同步码长度，适配微信/备忘录 3 秒电脑↔手机互传
+    const compact: Record<string, unknown> = { theme: state.theme };
+    if (Object.keys(state.statuses).length) compact.statuses = state.statuses;
+    if (Object.keys(state.sm2).length) compact.sm2 = state.sm2;
+    if (state.bookmarks.length) compact.bookmarks = state.bookmarks;
+    if (Object.keys(state.notes).length) compact.notes = state.notes;
+    if (state.compareUids.length) compact.compareUids = state.compareUids;
+    if (state.wrongQuizIds.length) compact.wrongQuizIds = state.wrongQuizIds;
+    if (state.solvedQuizIds.length) compact.solvedQuizIds = state.solvedQuizIds;
+    if (state.readChapters.length) compact.readChapters = state.readChapters;
+    if (Object.keys(state.chapterNotes).length) compact.chapterNotes = state.chapterNotes;
+    if ((state.reviewLogs || []).length) compact.reviewLogs = state.reviewLogs;
+
+    const json = JSON.stringify(compact);
+    const bytes = new TextEncoder().encode(json);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return `FDT9:${btoa(binary)}`;
+  }, [state]);
+
+  const importSyncCode = useCallback(
+    (rawInput: string): { ok: boolean; msg: string } => {
+      const trimmed = rawInput.trim();
+      if (!trimmed) return { ok: false, msg: '请先粘贴从另一台设备复制的同步码。' };
+      try {
+        if (trimmed.startsWith('{')) {
+          return importBackupJson(trimmed);
+        }
+        const body = trimmed.startsWith('FDT9:') ? trimmed.slice(5) : trimmed;
+        const binary = atob(body.replace(/\s+/g, ''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const jsonText = new TextDecoder().decode(bytes);
+        return importBackupJson(jsonText);
+      } catch {
+        return { ok: false, msg: '同步码解析失败，请确认完整复制了以 FDT9: 开头的全部字符。' };
+      }
+    },
+    [importBackupJson]
+  );
+
+  const exportFullAcademyEbook = useCallback(() => {
+    const chapters = db.academyChapters || [];
+    const lines: string[] = [
+      '# 经济学、现代金融学、二级市场数据端与全球资本运行全典',
+      `> FinData Terminal v${db.meta.version} · 共 8 大书卷 ${chapters.length} 篇机构级专著（含个人研读心得）`,
+      `> 导出时间：${new Date().toLocaleString('zh-CN')}`,
+      '',
+      '## 全书总目录',
+      '',
+    ];
+
+    let curVol = '';
+    for (const ch of chapters) {
+      if (ch.volume !== curVol) {
+        curVol = ch.volume;
+        lines.push(`### ${ch.volume}`);
+      }
+      lines.push(`- 第 ${String(ch.chapterNum).padStart(2, '0')} 篇：${ch.title}（${ch.level} · 约${ch.readMinutes}分钟）`);
+    }
+    lines.push('', '---', '');
+
+    for (const ch of chapters) {
+      lines.push(`## 第 ${String(ch.chapterNum).padStart(2, '0')} 篇 · ${ch.title}`);
+      lines.push(`> **所属书卷**：${ch.volume} | **难度**：${ch.level} | **预计研读**：${ch.readMinutes} 分钟`);
+      lines.push(`> **本篇终极问题**：${ch.coreQuestion}`);
+      lines.push('');
+
+      if (ch.keyEquations && ch.keyEquations.length > 0) {
+        lines.push('### 核心底层方程与量化恒等式');
+        for (const eq of ch.keyEquations) {
+          lines.push(`- **${eq.label}**：\`${eq.formula}\``);
+          if (eq.note) lines.push(`  - 说明：${eq.note}`);
+        }
+        lines.push('');
+      }
+
+      for (const sec of ch.sections) {
+        lines.push(`### ${sec.heading}`);
+        if (sec.lead) lines.push(sec.lead, '');
+        if (sec.table) {
+          const headers = sec.table.headers.map((h) => h.replace(/\n/g, ' '));
+          lines.push(`| ${headers.join(' | ')} |`);
+          lines.push(`| ${headers.map(() => '---').join(' | ')} |`);
+          for (const row of sec.table.rows) {
+            lines.push(`| ${row.map((c) => c.replace(/\n/g, '<br/>').replace(/\|/g, '\\|')).join(' | ')} |`);
+          }
+          lines.push('');
+        }
+        if (sec.bullets) {
+          for (const b of sec.bullets) {
+            lines.push(`- ${b}`);
+          }
+          lines.push('');
+        }
+        if (sec.callout) {
+          lines.push(`> **[${sec.callout.title}]** ${sec.callout.text}`, '');
+        }
+      }
+
+      if (ch.selfCheck && ch.selfCheck.length > 0) {
+        lines.push('### 合上屏幕自检追问');
+        ch.selfCheck.forEach((q, idx) => lines.push(`${idx + 1}. ${q}`));
+        lines.push('');
+      }
+
+      const myNote = state.chapterNotes?.[ch.id]?.trim();
+      if (myNote) {
+        lines.push('### 我的本篇个人研读心得');
+        lines.push(myNote, '');
+      }
+      lines.push('---', '');
+    }
+
+    return lines.join('\n');
+  }, [state.chapterNotes]);
+
   const resetProgress = useCallback(() => {
     setState((prev) => ({
       ...DEFAULT_STATE,
@@ -402,7 +524,10 @@ export function useStudyStore() {
     deleteReviewLog,
     exportBackupJson,
     importBackupJson,
+    exportSyncCode,
+    importSyncCode,
     exportMarkdownHandbook,
+    exportFullAcademyEbook,
     resetProgress,
   };
 }

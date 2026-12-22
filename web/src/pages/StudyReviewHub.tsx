@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Map,
   ClipboardCheck,
@@ -25,7 +25,15 @@ import type {
 } from '../types';
 import type { LabTab } from './QuantLab';
 
+export interface ReviewDraftSeed {
+  title: string;
+  cycleType: ReviewLogEntry['cycleType'];
+  thesisHint: string;
+  stamp: number;
+}
+
 interface StudyReviewHubProps {
+  draftSeed?: ReviewDraftSeed;
   statuses: Record<string, StudyStatus>;
   bookmarks: string[];
   notes: Record<string, string>;
@@ -141,6 +149,7 @@ const RADAR_DIMS: { key: keyof ReviewLogEntry['radarSignals']; label: string; hi
 ];
 
 export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
+  draftSeed,
   statuses,
   bookmarks,
   notes,
@@ -179,6 +188,15 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
   const [biasChecked, setBiasChecked] = useState<string[]>([]);
   const [actionPlan, setActionPlan] = useState('');
   const [saveToast, setSaveToast] = useState(false);
+
+  // 从深度学院点击「基于本篇新建复盘」时自动切入复盘表单并预填上下文
+  useEffect(() => {
+    if (!draftSeed) return;
+    setSubTab('journal');
+    setPeriodLabel(draftSeed.title);
+    setCycleType(draftSeed.cycleType);
+    setCoreThesis(draftSeed.thesisHint);
+  }, [draftSeed]);
 
   // 全局进度指标
   const totalChapters = db.academyChapters?.length || 32;

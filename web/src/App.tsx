@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import {
   LayoutDashboard,
   BookOpen,
@@ -20,20 +20,24 @@ import {
 } from 'lucide-react';
 import { db } from './data/db';
 import { useStudyStore } from './store/useStudyStore';
-import type { DataItem, NavTab } from './types';
+import type { DataItem, NavTab, AcademyChapter } from './types';
 import { Dashboard } from './pages/Dashboard';
-import { StudyReviewHub } from './pages/StudyReviewHub';
-import { Academy } from './pages/Academy';
-import { GlobalAtlas } from './pages/GlobalAtlas';
-import { Explorer } from './pages/Explorer';
-import { Comparator } from './pages/Comparator';
-import { MacroSandbox } from './pages/MacroSandbox';
-import { QuantLab, type LabTab } from './pages/QuantLab';
-import { DrillCamp } from './pages/DrillCamp';
+import type { ReviewDraftSeed } from './pages/StudyReviewHub';
+import type { LabTab } from './pages/QuantLab';
 import { DetailDrawer } from './components/DetailDrawer';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { MarketPulseBar } from './components/MarketPulseBar';
 import { BackupModal } from './components/BackupModal';
+
+// 路由级按需懒加载：大幅压缩首屏初始 JS 体积，让手机端与弱网秒开！
+const StudyReviewHub = lazy(() => import('./pages/StudyReviewHub').then((m) => ({ default: m.StudyReviewHub })));
+const Academy = lazy(() => import('./pages/Academy').then((m) => ({ default: m.Academy })));
+const GlobalAtlas = lazy(() => import('./pages/GlobalAtlas').then((m) => ({ default: m.GlobalAtlas })));
+const Explorer = lazy(() => import('./pages/Explorer').then((m) => ({ default: m.Explorer })));
+const Comparator = lazy(() => import('./pages/Comparator').then((m) => ({ default: m.Comparator })));
+const MacroSandbox = lazy(() => import('./pages/MacroSandbox').then((m) => ({ default: m.MacroSandbox })));
+const QuantLab = lazy(() => import('./pages/QuantLab').then((m) => ({ default: m.QuantLab })));
+const DrillCamp = lazy(() => import('./pages/DrillCamp').then((m) => ({ default: m.DrillCamp })));
 
 const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 8;
 
@@ -68,7 +72,10 @@ export function App() {
     deleteReviewLog,
     exportBackupJson,
     importBackupJson,
+    exportSyncCode,
+    importSyncCode,
     exportMarkdownHandbook,
+    exportFullAcademyEbook,
     resetProgress,
   } = useStudyStore();
 
@@ -77,6 +84,7 @@ export function App() {
   const [levelFilter, setLevelFilter] = useState<string>('all');
   const [targetChapterId, setTargetChapterId] = useState<string | undefined>(undefined);
   const [targetLabTab, setTargetLabTab] = useState<LabTab | undefined>(undefined);
+  const [reviewDraftSeed, setReviewDraftSeed] = useState<ReviewDraftSeed | undefined>(undefined);
   const [detailItem, setDetailItem] = useState<DataItem | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -122,6 +130,17 @@ export function App() {
   const handleNavigateLab = (labTab: LabTab) => {
     setTargetLabTab(labTab);
     setActiveTab('lab');
+    setMobileMenuOpen(false);
+  };
+
+  const handleStartChapterReview = (ch: AcademyChapter) => {
+    setReviewDraftSeed({
+      title: `专题精读复盘 · 第${String(ch.chapterNum).padStart(2, '0')}篇《${ch.title.slice(0, 18)}》`,
+      cycleType: '事件专题复盘',
+      thesisHint: `核心问题：${ch.coreQuestion}\n我的核心理解与市场对照：\n`,
+      stamp: Date.now(),
+    });
+    setActiveTab('review');
     setMobileMenuOpen(false);
   };
 
@@ -340,86 +359,96 @@ export function App() {
             />
           )}
 
-          {activeTab === 'review' && (
-            <StudyReviewHub
-              statuses={state.statuses}
-              bookmarks={state.bookmarks}
-              notes={state.notes}
-              readChapters={state.readChapters}
-              chapterNotes={state.chapterNotes}
-              wrongQuizIds={state.wrongQuizIds}
-              solvedQuizIds={state.solvedQuizIds}
-              reviewLogs={state.reviewLogs || []}
-              onAddReviewLog={addReviewLog}
-              onUpdateReviewRetro={updateReviewRetro}
-              onDeleteReviewLog={deleteReviewLog}
-              onNavigateTab={(t) => setActiveTab(t)}
-              onNavigateModule={(mid) => handleNavigateModule(mid)}
-              onNavigateChapter={handleNavigateChapter}
-              onNavigateLab={handleNavigateLab}
-              onSelectItem={(it) => setDetailItem(it)}
-              onOpenBackup={() => setBackupOpen(true)}
-            />
-          )}
+          <Suspense
+            fallback={
+              <div className="py-20 text-center text-xs font-mono text-slate-400">
+                正在加载终端研究模块...
+              </div>
+            }
+          >
+            {activeTab === 'review' && (
+              <StudyReviewHub
+                draftSeed={reviewDraftSeed}
+                statuses={state.statuses}
+                bookmarks={state.bookmarks}
+                notes={state.notes}
+                readChapters={state.readChapters}
+                chapterNotes={state.chapterNotes}
+                wrongQuizIds={state.wrongQuizIds}
+                solvedQuizIds={state.solvedQuizIds}
+                reviewLogs={state.reviewLogs || []}
+                onAddReviewLog={addReviewLog}
+                onUpdateReviewRetro={updateReviewRetro}
+                onDeleteReviewLog={deleteReviewLog}
+                onNavigateTab={(t) => setActiveTab(t)}
+                onNavigateModule={(mid) => handleNavigateModule(mid)}
+                onNavigateChapter={handleNavigateChapter}
+                onNavigateLab={handleNavigateLab}
+                onSelectItem={(it) => setDetailItem(it)}
+                onOpenBackup={() => setBackupOpen(true)}
+              />
+            )}
 
-          {activeTab === 'academy' && (
-            <Academy
-              initialChapterId={targetChapterId}
-              readChapters={state.readChapters}
-              chapterNotes={state.chapterNotes}
-              onToggleChapterRead={toggleChapterRead}
-              onSetChapterNote={setChapterNote}
-              onSelectItem={(it) => setDetailItem(it)}
-              onNavigateTab={(t) => setActiveTab(t)}
-            />
-          )}
+            {activeTab === 'academy' && (
+              <Academy
+                initialChapterId={targetChapterId}
+                readChapters={state.readChapters}
+                chapterNotes={state.chapterNotes}
+                onToggleChapterRead={toggleChapterRead}
+                onSetChapterNote={setChapterNote}
+                onSelectItem={(it) => setDetailItem(it)}
+                onNavigateTab={(t) => setActiveTab(t)}
+                onStartChapterReview={handleStartChapterReview}
+              />
+            )}
 
-          {activeTab === 'atlas' && (
-            <GlobalAtlas theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
-          )}
+            {activeTab === 'atlas' && (
+              <GlobalAtlas theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
+            )}
 
-          {activeTab === 'explorer' && (
-            <Explorer
-              selectedModule={selectedModule}
-              onSelectModule={setSelectedModule}
-              levelFilter={levelFilter}
-              onLevelFilterChange={setLevelFilter}
-              statuses={state.statuses}
-              bookmarks={state.bookmarks}
-              compareUids={state.compareUids}
-              onSelectItem={(it) => setDetailItem(it)}
-              onSetStatus={setItemStatus}
-              onToggleBookmark={toggleBookmark}
-              onToggleCompare={toggleCompareUid}
-            />
-          )}
+            {activeTab === 'explorer' && (
+              <Explorer
+                selectedModule={selectedModule}
+                onSelectModule={setSelectedModule}
+                levelFilter={levelFilter}
+                onLevelFilterChange={setLevelFilter}
+                statuses={state.statuses}
+                bookmarks={state.bookmarks}
+                compareUids={state.compareUids}
+                onSelectItem={(it) => setDetailItem(it)}
+                onSetStatus={setItemStatus}
+                onToggleBookmark={toggleBookmark}
+                onToggleCompare={toggleCompareUid}
+              />
+            )}
 
-          {activeTab === 'comparator' && (
-            <Comparator
-              compareUids={state.compareUids}
-              onSetCompareUids={setCompareUids}
-              onToggleCompare={toggleCompareUid}
-              onSelectItem={(it) => setDetailItem(it)}
-            />
-          )}
+            {activeTab === 'comparator' && (
+              <Comparator
+                compareUids={state.compareUids}
+                onSetCompareUids={setCompareUids}
+                onToggleCompare={toggleCompareUid}
+                onSelectItem={(it) => setDetailItem(it)}
+              />
+            )}
 
-          {activeTab === 'sandbox' && (
-            <MacroSandbox theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
-          )}
+            {activeTab === 'sandbox' && (
+              <MacroSandbox theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
+            )}
 
-          {activeTab === 'lab' && <QuantLab theme={state.theme} initialLabTab={targetLabTab} />}
+            {activeTab === 'lab' && <QuantLab theme={state.theme} initialLabTab={targetLabTab} />}
 
-          {activeTab === 'drill' && (
-            <DrillCamp
-              statuses={state.statuses}
-              sm2={state.sm2}
-              dueReviewUids={dueReviewUids}
-              onReviewSm2={reviewSm2Card}
-              wrongQuizIds={state.wrongQuizIds}
-              solvedQuizIds={state.solvedQuizIds}
-              onRecordQuiz={recordQuizResult}
-            />
-          )}
+            {activeTab === 'drill' && (
+              <DrillCamp
+                statuses={state.statuses}
+                sm2={state.sm2}
+                dueReviewUids={dueReviewUids}
+                onReviewSm2={reviewSm2Card}
+                wrongQuizIds={state.wrongQuizIds}
+                solvedQuizIds={state.solvedQuizIds}
+                onRecordQuiz={recordQuizResult}
+              />
+            )}
+          </Suspense>
         </main>
       </div>
 
@@ -483,11 +512,14 @@ export function App() {
         </div>
       </nav>
 
-      {/* 全局命令面板、备份导出中心 & 右侧详情抽屉 */}
+      {/* 全局四区聚合秒搜、跨端同步导出中心 & 右侧详情抽屉 */}
       <CommandSearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectItem={(it) => setDetailItem(it)}
+        onNavigateChapter={handleNavigateChapter}
+        onNavigateLab={handleNavigateLab}
+        onNavigateTab={(t) => setActiveTab(t)}
       />
 
       <BackupModal
@@ -495,7 +527,10 @@ export function App() {
         onClose={() => setBackupOpen(false)}
         onExportJson={exportBackupJson}
         onImportJson={importBackupJson}
+        onExportSyncCode={exportSyncCode}
+        onImportSyncCode={importSyncCode}
         onExportMarkdown={exportMarkdownHandbook}
+        onExportFullEbook={exportFullAcademyEbook}
       />
 
       <DetailDrawer
