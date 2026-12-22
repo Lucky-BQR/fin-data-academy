@@ -336,7 +336,7 @@ def main():
 
     db_payload = {
         "meta": {
-            "version": "10.0",
+            "version": "11.0",
             "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "totalItems": len(unified),
             "totalModules": len(MODULES),
@@ -359,13 +359,13 @@ def main():
 
     with open(JSON_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(db_payload, f, ensure_ascii=False, indent=2)
-    print(f"[JSON v10.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
+    print(f"[JSON v11.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
 
     # 4. 同步生成全本 8 卷 32 篇离线精装 Markdown 电子书至项目根目录
     ebook_path = os.path.join(PROJECT_ROOT, "FinData深度学院全典_8卷32篇完整电子书.md")
     md_lines = [
         "# 经济学、现代金融学、二级市场数据端与全球资本运行全典（8 卷 32 篇完整电子书）",
-        f"> FinData Terminal v10.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        f"> FinData Terminal v11.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
         "",
         "## 全书总目录",
         "",

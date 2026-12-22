@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   GraduationCap,
   Layers,
@@ -11,13 +11,18 @@ import {
   Shuffle,
   Clock,
   Activity,
+  Flame,
 } from 'lucide-react';
 import { db, moduleById } from '../data/db';
 import { computeNextSm2 } from '../store/useStudyStore';
-import type { StudyStatus, Sm2CardState, Sm2Rating } from '../types';
+import type { StudyStatus, Sm2CardState, Sm2Rating, CrisisDecisionRecord } from '../types';
 import { LEVEL_BADGE } from '../components/DetailDrawer';
+import { CrisisTimeMachine, CRISIS_SCENARIOS } from '../components/CrisisTimeMachine';
+
+export type DrillMode = 'quiz' | 'flashcard' | 'crisis';
 
 interface DrillCampProps {
+  initialMode?: DrillMode;
   statuses: Record<string, StudyStatus>;
   sm2: Record<string, Sm2CardState>;
   dueReviewUids: string[];
@@ -25,9 +30,13 @@ interface DrillCampProps {
   wrongQuizIds: string[];
   solvedQuizIds: string[];
   onRecordQuiz: (quizId: string, isCorrect: boolean) => void;
+  crisisResults: Record<string, CrisisDecisionRecord>;
+  onRecordCrisis: (record: CrisisDecisionRecord) => void;
+  onResetCrisisRun: () => void;
 }
 
 export const DrillCamp: React.FC<DrillCampProps> = ({
+  initialMode,
   statuses,
   sm2,
   dueReviewUids,
@@ -35,8 +44,17 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
   wrongQuizIds,
   solvedQuizIds,
   onRecordQuiz,
+  crisisResults,
+  onRecordCrisis,
+  onResetCrisisRun,
 }) => {
-  const [mode, setMode] = useState<'quiz' | 'flashcard'>('quiz');
+  const [mode, setMode] = useState<DrillMode>(initialMode || 'quiz');
+
+  useEffect(() => {
+    if (initialMode) setMode(initialMode);
+  }, [initialMode]);
+
+  const crisisSolvedCount = Object.keys(crisisResults || {}).length;
 
   // ==================== SM-2 闪卡模式状态 ====================
   const [cardScope, setCardScope] = useState<'all' | 'due' | string>('all');
@@ -127,45 +145,56 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-emerald-500" />
-            Anki SM-2 记忆闪卡 & {db.quizBank.length} 题实战盲测营
+            SM-2 记忆闪卡 · {db.quizBank.length} 题盲测 · 10 场危机穿越营
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            v{db.meta.version} 殿堂题库：内含 {snapshotCount} 道真实盘面与配置诊断题 + 完整 SM-2 艾宾浩斯间隔重复调度引擎 + 全量错题本。
+            v{db.meta.version} 实战练兵场：{snapshotCount} 道盘面诊断题 + SM-2 艾宾浩斯间隔复习 + 10 场遮蔽年份的真实历史危机盲测穿越！
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] shrink-0 gap-1">
+        <div className="grid grid-cols-3 lg:inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] shrink-0 gap-1">
           <button
             onClick={() => setMode('quiz')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
               mode === 'quiz'
                 ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm'
                 : 'text-slate-500'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">真题盲测 ({solvedQuizIds.length}/{db.quizBank.length})</span>
+            <span>真题 ({solvedQuizIds.length}/{db.quizBank.length})</span>
           </button>
           <button
             onClick={() => setMode('flashcard')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
               mode === 'flashcard'
                 ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm'
                 : 'text-slate-500'
             }`}
           >
             <Layers className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">SM-2 闪卡</span>
+            <span>SM-2闪卡</span>
             {dueReviewUids.length > 0 && (
               <span className="rounded-full bg-amber-500 px-1.5 py-0.2 font-mono text-[10px] text-white shrink-0">
                 {dueReviewUids.length}
               </span>
             )}
           </button>
+          <button
+            onClick={() => setMode('crisis')}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
+              mode === 'crisis'
+                ? 'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 shadow-sm'
+                : 'text-slate-500'
+            }`}
+          >
+            <Flame className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+            <span>危机穿越 ({crisisSolvedCount}/{CRISIS_SCENARIOS.length})</span>
+          </button>
         </div>
       </div>
 
-      {/* ==================== 模式 1: 100 题机构级盲测 ==================== */}
+      {/* ==================== 模式 1: 160 题机构级盲测 ==================== */}
       {mode === 'quiz' ? (
         <div className="max-w-4xl mx-auto space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] px-4 py-3">
@@ -350,7 +379,7 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
             </div>
           )}
         </div>
-      ) : (
+      ) : mode === 'flashcard' ? (
         /* ==================== 模式 2: Anki SM-2 3D 记忆闪卡 ==================== */
         <div className="max-w-3xl mx-auto space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] px-4 py-3">
@@ -561,6 +590,13 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
             </>
           )}
         </div>
+      ) : (
+        /* ==================== 模式 3: 10 场历史危机盲测穿越模拟器 ==================== */
+        <CrisisTimeMachine
+          crisisResults={crisisResults}
+          onRecordCrisis={onRecordCrisis}
+          onResetCrisisRun={onResetCrisisRun}
+        />
       )}
     </div>
   );

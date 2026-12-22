@@ -24,6 +24,8 @@ import type { DataItem, NavTab, AcademyChapter } from './types';
 import { Dashboard } from './pages/Dashboard';
 import type { ReviewDraftSeed } from './pages/StudyReviewHub';
 import type { LabTab } from './pages/QuantLab';
+import type { SandboxSubTab } from './pages/MacroSandbox';
+import type { DrillMode } from './pages/DrillCamp';
 import { DetailDrawer } from './components/DetailDrawer';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { MarketPulseBar } from './components/MarketPulseBar';
@@ -48,9 +50,9 @@ const NAV_ITEMS: { id: NavTab; label: string; sub: string; icon: React.ElementTy
   { id: 'atlas', label: '全球作战地图', sub: '5大图层 · 20经济体', icon: Globe2 },
   { id: 'explorer', label: '全市场数据百科', sub: `${db.meta.totalModules}模块 ${db.meta.totalItems}条`, icon: Database },
   { id: 'comparator', label: '横向对比台', sub: `${db.comparePresets.length}组同屏破盲区`, icon: GitCompare },
-  { id: 'sandbox', label: '宏观与星系图', sub: `${db.macroScenarios.length}情景 · ${db.industryChains.length}条链`, icon: Compass },
+  { id: 'sandbox', label: '宏观与作战月历', sub: `${db.macroScenarios.length}情景 · 12月历`, icon: Compass },
   { id: 'lab', label: '量化精算实验室', sub: '9大交互引擎(含DCF)', icon: Calculator },
-  { id: 'drill', label: 'SM-2闪卡与题库', sub: `${db.meta.totalQuizzes}题 + 间隔复习`, icon: GraduationCap },
+  { id: 'drill', label: '闪卡·题库·危机', sub: `${db.meta.totalQuizzes}题 · 10场穿越`, icon: GraduationCap },
 ];
 
 export function App() {
@@ -71,6 +73,8 @@ export function App() {
     updateReviewRetro,
     deleteReviewLog,
     toggleBookRead,
+    recordCrisisResult,
+    resetCrisisRun,
     exportBackupJson,
     importBackupJson,
     exportSyncCode,
@@ -85,6 +89,8 @@ export function App() {
   const [levelFilter, setLevelFilter] = useState<string>('all');
   const [targetChapterId, setTargetChapterId] = useState<string | undefined>(undefined);
   const [targetLabTab, setTargetLabTab] = useState<LabTab | undefined>(undefined);
+  const [targetSandboxTab, setTargetSandboxTab] = useState<SandboxSubTab | undefined>(undefined);
+  const [targetDrillMode, setTargetDrillMode] = useState<DrillMode | undefined>(undefined);
   const [reviewDraftSeed, setReviewDraftSeed] = useState<ReviewDraftSeed | undefined>(undefined);
   const [detailItem, setDetailItem] = useState<DataItem | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -131,6 +137,18 @@ export function App() {
   const handleNavigateLab = (labTab: LabTab) => {
     setTargetLabTab(labTab);
     setActiveTab('lab');
+    setMobileMenuOpen(false);
+  };
+
+  const handleNavigateSandbox = (sub: SandboxSubTab) => {
+    setTargetSandboxTab(sub);
+    setActiveTab('sandbox');
+    setMobileMenuOpen(false);
+  };
+
+  const handleNavigateDrill = (mode: DrillMode) => {
+    setTargetDrillMode(mode);
+    setActiveTab('drill');
     setMobileMenuOpen(false);
   };
 
@@ -353,8 +371,16 @@ export function App() {
               statuses={state.statuses}
               bookmarks={state.bookmarks}
               solvedQuizIds={state.solvedQuizIds}
+              wrongQuizIds={state.wrongQuizIds}
               readChaptersCount={state.readChapters.length}
               dueReviewCount={dueReviewUids.length}
+              studyActivity={state.studyActivity || {}}
+              crisisSolvedCount={Object.keys(state.crisisResults || {}).length}
+              onSelectItem={(it) => setDetailItem(it)}
+              onSetStatus={setItemStatus}
+              onRecordQuiz={recordQuizResult}
+              onOpenCrisis={() => handleNavigateDrill('crisis')}
+              onOpenCalendar={() => handleNavigateSandbox('calendar')}
               onNavigateModule={handleNavigateModule}
               onNavigateTab={(t) => setActiveTab(t)}
             />
@@ -435,13 +461,18 @@ export function App() {
             )}
 
             {activeTab === 'sandbox' && (
-              <MacroSandbox theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
+              <MacroSandbox
+                theme={state.theme}
+                initialSubTab={targetSandboxTab}
+                onSelectItem={(it) => setDetailItem(it)}
+              />
             )}
 
             {activeTab === 'lab' && <QuantLab theme={state.theme} initialLabTab={targetLabTab} />}
 
             {activeTab === 'drill' && (
               <DrillCamp
+                initialMode={targetDrillMode}
                 statuses={state.statuses}
                 sm2={state.sm2}
                 dueReviewUids={dueReviewUids}
@@ -449,6 +480,9 @@ export function App() {
                 wrongQuizIds={state.wrongQuizIds}
                 solvedQuizIds={state.solvedQuizIds}
                 onRecordQuiz={recordQuizResult}
+                crisisResults={state.crisisResults || {}}
+                onRecordCrisis={recordCrisisResult}
+                onResetCrisisRun={resetCrisisRun}
               />
             )}
           </Suspense>
@@ -522,6 +556,8 @@ export function App() {
         onSelectItem={(it) => setDetailItem(it)}
         onNavigateChapter={handleNavigateChapter}
         onNavigateLab={handleNavigateLab}
+        onNavigateSandbox={handleNavigateSandbox}
+        onNavigateDrill={handleNavigateDrill}
         onNavigateTab={(t) => setActiveTab(t)}
       />
 

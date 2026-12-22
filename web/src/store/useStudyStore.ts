@@ -1,10 +1,41 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import type { StudyStatus, Sm2CardState, Sm2Rating, ReviewLogEntry } from '../types';
+import type {
+  StudyStatus,
+  Sm2CardState,
+  Sm2Rating,
+  ReviewLogEntry,
+  CrisisDecisionRecord,
+} from '../types';
 import { db, itemByUid } from '../data/db';
 
 const STORAGE_KEY = 'fin_data_academy_v3_state';
 const LEGACY_V2_KEY = 'fin_data_academy_v2_state';
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** 返回本地时区的 YYYY-MM-DD 日期键，供 16 周热力图与每日微复盘使用 */
+export function getLocalDateKey(d = new Date()): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function bumpTodayActivity(
+  prev: Record<string, number> | undefined,
+  delta = 1
+): Record<string, number> {
+  const today = getLocalDateKey();
+  const next: Record<string, number> = { ...(prev || {}) };
+  next[today] = (next[today] || 0) + delta;
+  // 仅保留最近 200 天的活跃日志，避免 localStorage 无限膨胀
+  const keys = Object.keys(next).sort();
+  if (keys.length > 200) {
+    for (const k of keys.slice(0, keys.length - 200)) {
+      delete next[k];
+    }
+  }
+  return next;
+}
 
 export interface PersistedStudyState {
   theme: 'dark' | 'light';
@@ -19,6 +50,8 @@ export interface PersistedStudyState {
   chapterNotes: Record<string, string>;
   reviewLogs: ReviewLogEntry[];
   readBooks: string[];
+  studyActivity: Record<string, number>;
+  crisisResults: Record<string, CrisisDecisionRecord>;
 }
 
 const DEFAULT_STATE: PersistedStudyState = {
@@ -34,6 +67,8 @@ const DEFAULT_STATE: PersistedStudyState = {
   chapterNotes: {},
   reviewLogs: [],
   readBooks: [],
+  studyActivity: {},
+  crisisResults: {},
 };
 
 function loadInitial(): PersistedStudyState {
@@ -134,11 +169,16 @@ export function useStudyStore() {
       } else {
         next[uid] = status;
       }
-      return { ...prev, statuses: next };
+      return {
+        ...prev,
+        statuses: next,
+        studyActivity:
+          status === 'unlearned' ? prev.studyActivity || {} : bumpTodayActivity(prev.studyActivity, 1),
+      };
     });
   }, []);
 
-  // SM-2 闪卡复习评分，并联动更新熟练状态
+  // SM-2 闪卡复习评分，并联动更新熟练状态与今日活跃度
   const reviewSm2Card = useCallback((uid: string, rating: Sm2Rating) => {
     setState((prev) => {
       const nextCard = computeNextSm2(prev.sm2[uid], rating);
@@ -154,6 +194,7 @@ export function useStudyStore() {
         ...prev,
         sm2: { ...prev.sm2, [uid]: nextCard },
         statuses: nextStatuses,
+        studyActivity: bumpTodayActivity(prev.studyActivity, 1),
       };
     });
   }, []);
@@ -212,7 +253,12 @@ export function useStudyStore() {
         : prev.wrongQuizIds.includes(quizId)
           ? prev.wrongQuizIds
           : [...prev.wrongQuizIds, quizId];
-      return { ...prev, solvedQuizIds: solved, wrongQuizIds: wrong };
+      return {
+        ...prev,
+        solvedQuizIds: solved,
+        wrongQuizIds: wrong,
+        studyActivity: bumpTodayActivity(prev.studyActivity, 1),
+      };
     });
   }, []);
 
@@ -224,6 +270,7 @@ export function useStudyStore() {
         readChapters: exists
           ? prev.readChapters.filter((id) => id !== chapterId)
           : [...prev.readChapters, chapterId],
+        studyActivity: exists ? prev.studyActivity || {} : bumpTodayActivity(prev.studyActivity, 2),
       };
     });
   }, []);
@@ -249,6 +296,7 @@ export function useStudyStore() {
     setState((prev) => ({
       ...prev,
       reviewLogs: [newEntry, ...(prev.reviewLogs || [])],
+      studyActivity: bumpTodayActivity(prev.studyActivity, 3),
     }));
   }, []);
 
@@ -275,8 +323,27 @@ export function useStudyStore() {
       return {
         ...prev,
         readBooks: exists ? cur.filter((id) => id !== bookId) : [...cur, bookId],
+        studyActivity: exists ? prev.studyActivity || {} : bumpTodayActivity(prev.studyActivity, 2),
       };
     });
+  }, []);
+
+  const recordCrisisResult = useCallback((record: CrisisDecisionRecord) => {
+    setState((prev) => ({
+      ...prev,
+      crisisResults: {
+        ...(prev.crisisResults || {}),
+        [record.scenarioId]: record,
+      },
+      studyActivity: bumpTodayActivity(prev.studyActivity, 2),
+    }));
+  }, []);
+
+  const resetCrisisRun = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      crisisResults: {},
+    }));
   }, []);
 
   const exportBackupJson = useCallback(() => {
@@ -387,6 +454,22 @@ export function useStudyStore() {
         lines.push('');
       }
     }
+
+    const crisisList = Object.values(state.crisisResults || {});
+    if (crisisList.length > 0) {
+      let nav = 100;
+      for (const c of crisisList) {
+        nav *= 1 + c.returnPct / 100;
+      }
+      lines.push(
+        `## 六、历史危机盲测穿越战绩 (${crisisList.length}/10 战役 · 模拟净值 ¥${nav.toFixed(1)} 万)`
+      );
+      for (const c of crisisList) {
+        const sign = c.returnPct >= 0 ? '+' : '';
+        lines.push(`- 战役 \`${c.scenarioId}\`：策略 #${c.choiceIndex + 1} · 本场收益 ${sign}${c.returnPct.toFixed(1)}% (${c.playedAt})`);
+      }
+      lines.push('');
+    }
     return lines.join('\n');
   }, [state]);
 
@@ -404,6 +487,8 @@ export function useStudyStore() {
     if (Object.keys(state.chapterNotes).length) compact.chapterNotes = state.chapterNotes;
     if ((state.reviewLogs || []).length) compact.reviewLogs = state.reviewLogs;
     if ((state.readBooks || []).length) compact.readBooks = state.readBooks;
+    if (Object.keys(state.studyActivity || {}).length) compact.studyActivity = state.studyActivity;
+    if (Object.keys(state.crisisResults || {}).length) compact.crisisResults = state.crisisResults;
 
     const json = JSON.stringify(compact);
     const bytes = new TextEncoder().encode(json);
@@ -537,6 +622,8 @@ export function useStudyStore() {
     updateReviewRetro,
     deleteReviewLog,
     toggleBookRead,
+    recordCrisisResult,
+    resetCrisisRun,
     exportBackupJson,
     importBackupJson,
     exportSyncCode,

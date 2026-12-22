@@ -2,6 +2,13 @@ export type StudyStatus = 'unlearned' | 'familiar' | 'mastered';
 export type NavTab = 'dashboard' | 'atlas' | 'academy' | 'explorer' | 'comparator' | 'sandbox' | 'lab' | 'drill' | 'review';
 export type Sm2Rating = 'again' | 'hard' | 'good' | 'easy';
 
+export interface CrisisDecisionRecord {
+  scenarioId: string;
+  choiceIndex: number;
+  returnPct: number;
+  playedAt: string;
+}
+
 export type RadarSignalLevel = 'green' | 'neutral' | 'red';
 
 export interface ReviewLogEntry {

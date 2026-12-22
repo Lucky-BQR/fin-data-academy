@@ -11,6 +11,8 @@ import {
 import { db } from '../data/db';
 import type { DataItem, NavTab } from '../types';
 import type { LabTab } from '../pages/QuantLab';
+import type { SandboxSubTab } from '../pages/MacroSandbox';
+import type { DrillMode } from '../pages/DrillCamp';
 import { LEVEL_BADGE } from './DetailDrawer';
 
 interface CommandSearchModalProps {
@@ -19,60 +21,93 @@ interface CommandSearchModalProps {
   onSelectItem: (item: DataItem) => void;
   onNavigateChapter: (chapterId: string) => void;
   onNavigateLab: (labTab: LabTab) => void;
+  onNavigateSandbox: (sub: SandboxSubTab) => void;
+  onNavigateDrill: (mode: DrillMode) => void;
   onNavigateTab: (tab: NavTab) => void;
 }
 
-const LAB_ENGINE_INDEX: { id: LabTab; title: string; keywords: string; desc: string }[] = [
+type ToolSearchEntry = {
+  key: string;
+  action: { type: 'lab'; id: LabTab } | { type: 'sandbox'; sub: SandboxSubTab } | { type: 'drill'; mode: DrillMode };
+  title: string;
+  keywords: string;
+  desc: string;
+};
+
+const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
   {
-    id: 'dcf_v8',
+    key: 'crisis_time_machine',
+    action: { type: 'drill', mode: 'crisis' },
+    title: '历史危机盲测穿越模拟器 (10 场史诗战役)',
+    keywords: '危机 穿越 盲测 2008 雷曼 2015 杠杆 2020 熔断 2022 股债双杀 理财赎回 qra 雪球 日元套息 924 演练',
+    desc: '遮住年份仅看盘面快照决策：实时复利结算 ¥100万模拟净值 + 大师复盘心法',
+  },
+  {
+    key: 'annual_calendar',
+    action: { type: 'sandbox', sub: 'calendar' },
+    title: '全年 1~12 月全球金融与大宗商品作战日历',
+    keywords: '日历 月历 季节性 1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月 四巫日 回购黑窗 财报 天气市 丰水期 mpa 报税 qra',
+    desc: '一屏四宫格总览每月央行/QRA 窗口、财报回购黑窗、10 大商品季节性与中美资金面暗流',
+  },
+  {
+    key: 'dcf_v8',
+    action: { type: 'lab', id: 'dcf_v8' },
     title: '双向 DCF & 逆向 DCF (Reverse DCF 预期差反推台)',
     keywords: 'dcf 逆向 reverse 预期差 预期投资 估值 自由现金流 fcff wacc 永续 敏感性 矩阵 三张表 安全边际 年报',
     desc: '正向算公允价值 + 逆向二分法反推当前股价隐含 5 年增速 + 5×5 WACC×g 热力矩阵',
   },
   {
-    id: 'yield_curve_v8',
+    key: 'yield_curve_v8',
+    action: { type: 'lab', id: 'yield_curve_v8' },
     title: '中美收益率曲线、倒挂与 1 年骑乘推演台',
     keywords: '收益率曲线 倒挂 2s10s 3m10y 牛陡 熊陡 骑乘 roll-down 远期利率 拔靴 美债 中债',
     desc: '6 节点自由拖拽 + 拔靴远期利率曲线 + 1 年 Carry 与骑乘排行',
   },
   {
-    id: 'stress_dca_v8',
+    key: 'stress_dca_v8',
+    action: { type: 'lab', id: 'stress_dca_v8' },
     title: '全天候定投复利 & 四大历史危机压力测试器',
     keywords: '全天候 定投 压力测试 2008 2020 2022 股债双杀 60/40 永久组合 杠铃 回撤 红线',
     desc: '6 大资产腿实测 4 次史诗危机极限回撤 + 5~30 年复利轨迹',
   },
   {
-    id: 'fi_quant_v7',
+    key: 'fi_quant_v7',
+    action: { type: 'lab', id: 'fi_quant_v7' },
     title: '固收 DV01 / 正凸性 & Grinold IR / 肥尾 CVaR 精算台',
     keywords: 'dv01 凸性 convexity 骑乘 grinold ir ic br 量化 肥尾 cvar var 黑天鹅 ltcm',
     desc: '基点价值 DV01、正凸性涨多跌少曲线、量化大数定律与肥尾倍率',
   },
   {
-    id: 'options',
+    key: 'options',
+    action: { type: 'lab', id: 'options' },
     title: '期权多腿组合 & IV Crush 降波杀沙盘',
     keywords: '期权 bsm greeks delta gamma theta vega iv crush 降波 铁鹰 跨式 备兑',
     desc: '9 大经典策略与自由多腿拼装 + 实时升波/降波损益曲面',
   },
   {
-    id: 'futures',
+    key: 'futures',
+    action: { type: 'lab', id: 'futures' },
     title: '52 期货合约杠杆与爆仓风控算盘',
     keywords: '期货 保证金 爆仓 强平 杠杆 if ih ic im 黄金 原油 螺纹 碳酸锂 乘数',
     desc: '精准核算名义货值、真实杠杆倍数、每跳盈亏与爆仓点位',
   },
   {
-    id: 'corr_kelly',
+    key: 'corr_kelly',
+    action: { type: 'lab', id: 'corr_kelly' },
     title: '8×8 跨资产相关性热力图 · 费率复利 · 凯利算盘',
     keywords: '相关性 矩阵 费率 复利 凯利 kelly 仓位 回撤 回本 分散化',
     desc: '跨资产低相关降波验证、0.2% vs 1.5% 费率复利侵蚀与半凯利仓位',
   },
   {
-    id: 'basis_parity',
+    key: 'basis_parity',
+    action: { type: 'lab', id: 'basis_parity' },
     title: '股指期货年化基差 & 商品内外盘比价算盘',
     keywords: '基差 贴水 升水 年化 内外盘 沪伦比 汇率 黄金 铜',
     desc: '精确测算 IC/IM 年化贴水与黄金/铜内外盘汇率理论价差',
   },
   {
-    id: 'bond_erp',
+    key: 'bond_erp',
+    action: { type: 'lab', id: 'bond_erp' },
     title: '债券久期近似 & 股债性价比 ERP 计算器',
     keywords: 'erp 股债性价比 盈利收益率 久期 市盈率 pe 国债',
     desc: '一秒算清指数盈利收益率减 10Y 国债的股权风险溢价 ERP',
@@ -87,6 +122,8 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   onSelectItem,
   onNavigateChapter,
   onNavigateLab,
+  onNavigateSandbox,
+  onNavigateDrill,
   onNavigateTab,
 }) => {
   const [query, setQuery] = useState('');
@@ -260,18 +297,20 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             </div>
           )}
 
-          {/* 2. 九大量化交互精算引擎命中 */}
+          {/* 2. 实战引擎、危机穿越与作战日历命中 */}
           {showLabs && (
             <div>
               <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 flex items-center gap-1.5">
                 <Calculator className="w-3.5 h-3.5" />
-                交互量化精算引擎（点击立即实操演练）
+                交互实战沙盘与精算引擎（点击立即演练）
               </div>
               {matchedLabs.map((lab) => (
                 <button
-                  key={lab.id}
+                  key={lab.key}
                   onClick={() => {
-                    onNavigateLab(lab.id);
+                    if (lab.action.type === 'lab') onNavigateLab(lab.action.id);
+                    else if (lab.action.type === 'sandbox') onNavigateSandbox(lab.action.sub);
+                    else onNavigateDrill(lab.action.mode);
                     onClose();
                   }}
                   className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-emerald-500/[0.07] transition-colors group"

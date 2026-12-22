@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Compass,
   TrendingUp,
@@ -10,19 +10,32 @@ import {
   ArrowRight,
   Network,
   Search,
+  CalendarDays,
 } from 'lucide-react';
 import { db, itemByUid, findItemByRelatedCode } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
+import { AnnualBattleCalendar } from '../components/AnnualBattleCalendar';
 import type { DataItem } from '../types';
+
+export type SandboxSubTab = 'macro' | 'chains' | 'galaxy' | 'calendar';
 
 interface MacroSandboxProps {
   theme: 'dark' | 'light';
+  initialSubTab?: SandboxSubTab;
   onSelectItem: (item: DataItem) => void;
 }
 
-export const MacroSandbox: React.FC<MacroSandboxProps> = ({ theme, onSelectItem }) => {
+export const MacroSandbox: React.FC<MacroSandboxProps> = ({
+  theme,
+  initialSubTab,
+  onSelectItem,
+}) => {
   const isDark = theme === 'dark';
-  const [subTab, setSubTab] = useState<'macro' | 'chains' | 'galaxy'>('macro');
+  const [subTab, setSubTab] = useState<SandboxSubTab>(initialSubTab || 'macro');
+
+  useEffect(() => {
+    if (initialSubTab) setSubTab(initialSubTab);
+  }, [initialSubTab]);
   const [activeScenarioId, setActiveScenarioId] = useState(db.macroScenarios[0].id);
   const [galaxySearch, setGalaxySearch] = useState('');
   const [galaxyGroup, setGalaxyGroup] = useState<number | 'all'>('all');
@@ -131,45 +144,56 @@ export const MacroSandbox: React.FC<MacroSandboxProps> = ({ theme, onSelectItem 
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Compass className="w-5 h-5 text-amber-500" />
-            跨资产宏观传导沙盘 · 产业链图谱 · 知识星系网络
+            宏观传导沙盘 · 产业链 · 知识星系 · 全年作战月历
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            把孤立的金融标的连成“牵一发而动全身”的客观传导网络：支持场景推演、上下游产业链与 88 枢纽星系交互探索。
+            把孤立的金融标的连成“牵一发而动全身”的客观传导网络，叠加 1~12 月全球金融与商品硬核季节性作战日历。
           </p>
         </div>
-        <div className="inline-flex flex-wrap rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] shrink-0 gap-1">
+        <div className="flex overflow-x-auto no-scrollbar rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] shrink-0 gap-1">
           <button
             onClick={() => setSubTab('macro')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
               subTab === 'macro'
                 ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Activity className="w-3.5 h-3.5" />
-            宏观场景沙盘 ({db.macroScenarios.length})
+            <Activity className="w-3.5 h-3.5 shrink-0" />
+            宏观沙盘 ({db.macroScenarios.length})
           </button>
           <button
             onClick={() => setSubTab('chains')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
               subTab === 'chains'
                 ? 'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <GitBranch className="w-3.5 h-3.5" />
-            产业链→ETF ({db.industryChains.length})
+            <GitBranch className="w-3.5 h-3.5 shrink-0" />
+            产业链 ({db.industryChains.length})
           </button>
           <button
             onClick={() => setSubTab('galaxy')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
               subTab === 'galaxy'
                 ? 'bg-white dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 shadow-sm'
                 : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Network className="w-3.5 h-3.5" />
-            跨资产知识星系图 (v3)
+            <Network className="w-3.5 h-3.5 shrink-0" />
+            知识星系图
+          </button>
+          <button
+            onClick={() => setSubTab('calendar')}
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition ${
+              subTab === 'calendar'
+                ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm'
+                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <CalendarDays className="w-3.5 h-3.5 shrink-0" />
+            全年作战月历 (12月)
           </button>
         </div>
       </div>
@@ -455,6 +479,8 @@ export const MacroSandbox: React.FC<MacroSandboxProps> = ({ theme, onSelectItem 
           </div>
         </div>
       )}
+
+      {subTab === 'calendar' && <AnnualBattleCalendar onSelectItem={onSelectItem} />}
     </div>
   );
 };

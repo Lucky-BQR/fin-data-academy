@@ -1,0 +1,99 @@
+name: Weekly Refresh 16 Macro Pulse Anchors & Deploy
+
+on:
+  schedule:
+    # 每周六 UTC 00:00（北京时间周六 08:00，周五欧美收盘后自动保鲜宏观快照）
+    - cron: "0 0 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  refresh_and_build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.verify.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch latest 16 macro anchors snapshot
+        run: python data_pipeline/fetch_market_pulse.py
+
+      - name: Verify live snapshot freshness & diff
+        id: verify
+        run: |
+          LIVE_COUNT=$(python -c "import json; d=json.load(open('web/src/data/market_pulse.json', encoding='utf-8')); print(d.get('liveCount', 0))")
+          echo "Fetched liveCount=${LIVE_COUNT}"
+          if [ "${LIVE_COUNT}" -lt 6 ]; then
+            echo "Live anchors too low (${LIVE_COUNT} < 6), reverting to preserve previous clean snapshot."
+            git checkout -- web/src/data/market_pulse.json
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --quiet web/src/data/market_pulse.json; then
+            echo "Snapshot unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Snapshot updated with ${LIVE_COUNT} live anchors."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit refreshed market_pulse.json
+        if: steps.verify.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/src/data/market_pulse.json
+          git commit -m "chore(pulse): weekly refresh 16 macro anchors snapshot"
+          git push
+
+      - name: Setup Node.js
+        if: steps.verify.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        if: steps.verify.outputs.changed == 'true'
+        working-directory: ./web
+        run: rm -f package-lock.json && npm install --no-audit --no-fund --registry=https://registry.npmjs.org
+
+      - name: Build production site
+        if: steps.verify.outputs.changed == 'true'
+        working-directory: ./web
+        run: npm run build
+
+      - name: Add .nojekyll
+        if: steps.verify.outputs.changed == 'true'
+        run: touch ./web/dist/.nojekyll
+
+      - name: Upload Pages artifact
+        if: steps.verify.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./web/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: refresh_and_build
+    if: needs.refresh_and_build.outputs.changed == 'true'
+    steps:
+      - name: Deploy refreshed site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

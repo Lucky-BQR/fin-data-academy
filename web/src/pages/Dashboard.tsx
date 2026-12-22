@@ -17,15 +17,24 @@ import {
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
 import { GlobalMarketClock } from '../components/GlobalMarketClock';
-import type { NavTab, StudyStatus } from '../types';
+import { DailyStudyWidget } from '../components/DailyStudyWidget';
+import type { DataItem, NavTab, StudyStatus } from '../types';
 
 interface DashboardProps {
   theme: 'dark' | 'light';
   statuses: Record<string, StudyStatus>;
   bookmarks: string[];
   solvedQuizIds: string[];
+  wrongQuizIds: string[];
   readChaptersCount: number;
   dueReviewCount: number;
+  studyActivity: Record<string, number>;
+  crisisSolvedCount: number;
+  onSelectItem: (item: DataItem) => void;
+  onSetStatus: (uid: string, status: StudyStatus) => void;
+  onRecordQuiz: (quizId: string, isCorrect: boolean) => void;
+  onOpenCrisis: () => void;
+  onOpenCalendar: () => void;
   onNavigateModule: (moduleId: string, levelFilter?: string) => void;
   onNavigateTab: (tab: NavTab) => void;
 }
@@ -35,8 +44,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
   statuses,
   bookmarks,
   solvedQuizIds,
+  wrongQuizIds,
   readChaptersCount,
   dueReviewCount,
+  studyActivity,
+  crisisSolvedCount,
+  onSelectItem,
+  onSetStatus,
+  onRecordQuiz,
+  onOpenCrisis,
+  onOpenCalendar,
   onNavigateModule,
   onNavigateTab,
 }) => {
@@ -287,6 +304,20 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </button>
         </div>
       </div>
+
+      {/* v11.0 重磅新增：16 周连续学习绿格子热力图 + 今日 5 分钟通勤微复盘 */}
+      <DailyStudyWidget
+        studyActivity={studyActivity}
+        statuses={statuses}
+        wrongQuizIds={wrongQuizIds}
+        solvedQuizIds={solvedQuizIds}
+        crisisSolvedCount={crisisSolvedCount}
+        onSelectItem={onSelectItem}
+        onSetStatus={onSetStatus}
+        onRecordQuiz={onRecordQuiz}
+        onOpenCrisis={onOpenCrisis}
+        onOpenCalendar={onOpenCalendar}
+      />
 
       {/* v3.0 重磅新增：全球 24 小时跨市场实时交易时间钟 & 交割日倒计时 */}
       <GlobalMarketClock />
