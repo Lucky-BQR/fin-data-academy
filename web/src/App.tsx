@@ -233,22 +233,24 @@ export function App() {
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* 顶部金融终端状态栏 */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-[#0B111E]/85 backdrop-blur-md px-4 sm:px-6 py-2.5">
-          <div className="flex items-center gap-3 flex-1 min-w-0">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-[#0B111E]/90 backdrop-blur-md px-3 sm:px-6 py-2 sm:py-2.5">
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800"
+              aria-label="打开完整菜单"
+              className="lg:hidden rounded-lg p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center justify-between gap-3 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-[#070B14] px-3.5 py-2 text-xs text-slate-500 hover:border-blue-500/60 transition"
+              className="flex items-center justify-between gap-2 sm:gap-3 w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-[#070B14] px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs text-slate-500 hover:border-blue-500/60 transition min-w-0"
             >
-              <span className="flex items-center gap-2 truncate">
+              <span className="flex items-center gap-1.5 sm:gap-2 truncate">
                 <Search className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                <span className="truncate">
+                <span className="truncate sm:hidden">秒搜 {db.meta.totalItems} 条代码/指标...</span>
+                <span className="truncate hidden sm:inline">
                   全局秒搜 {db.meta.totalItems} 条代码 / 20经济体 / 行业KPI / 危机史...
                 </span>
               </span>
@@ -258,11 +260,11 @@ export function App() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setBackupOpen(true)}
               title="导入/导出进度备份或Markdown复习手册"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
             >
               <HardDriveDownload className="w-3.5 h-3.5 text-emerald-500" />
               <span className="hidden sm:inline">备份导出</span>
@@ -274,14 +276,14 @@ export function App() {
                 }
               }}
               title="重置本地学习进度"
-              className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-500 hover:text-rose-500 hover:border-rose-500/40 transition"
+              className="hidden sm:inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-500 hover:text-rose-500 hover:border-rose-500/40 transition"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
             <button
               onClick={toggleTheme}
               title={state.theme === 'dark' ? '切换为浅色研报主题' : '切换为深色终端主题'}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
             >
               {state.theme === 'dark' ? (
                 <>
@@ -301,8 +303,8 @@ export function App() {
         {/* v3.0 全球核心宏观锚点脉搏条（16个实时快照直达详情抽屉） */}
         <MarketPulseBar onSelectItem={(it) => setDetailItem(it)} />
 
-        {/* 主视图内容区 */}
-        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+        {/* 主视图内容区（移动端底部预留原生 TabBar 空间） */}
+        <main className="flex-1 px-3 py-3.5 pb-24 sm:p-6 sm:pb-24 lg:pb-6 max-w-[1600px] w-full mx-auto">
           {activeTab === 'dashboard' && (
             <Dashboard
               theme={state.theme}
@@ -375,6 +377,66 @@ export function App() {
           )}
         </main>
       </div>
+
+      {/* 移动端原生 App 级底部导航栏 (Bottom TabBar, 仅 < lg 显示) */}
+      <nav
+        aria-label="移动端主导航"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0B111E]/95 backdrop-blur-md safe-bottom"
+      >
+        <div className="grid grid-cols-5 h-14 max-w-lg mx-auto">
+          {(
+            [
+              { id: 'dashboard', label: '驾驶舱', icon: LayoutDashboard },
+              { id: 'academy', label: '学院', icon: BookOpen },
+              { id: 'atlas', label: '地图', icon: Globe2 },
+              { id: 'explorer', label: '百科', icon: Database },
+            ] as const
+          ).map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ${
+                  active
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                {active && (
+                  <span className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-blue-600 dark:bg-blue-400" />
+                )}
+                <item.icon className="w-[18px] h-[18px]" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+
+          {/* 第 5 键：更多工具（对比/沙盘/量化/闪卡百题/全部16专题） */}
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ${
+              ['comparator', 'sandbox', 'lab', 'drill'].includes(activeTab)
+                ? 'text-blue-600 dark:text-blue-400'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            {['comparator', 'sandbox', 'lab', 'drill'].includes(activeTab) && (
+              <span className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-blue-600 dark:bg-blue-400" />
+            )}
+            <div className="relative">
+              <GraduationCap className="w-[18px] h-[18px]" />
+              {dueReviewUids.length > 0 && (
+                <span className="absolute -right-1.5 -top-1 h-2 w-2 rounded-full bg-amber-500" />
+              )}
+            </div>
+            <span>工具/题</span>
+          </button>
+        </div>
+      </nav>
 
       {/* 全局命令面板、备份导出中心 & 右侧详情抽屉 */}
       <CommandSearchModal

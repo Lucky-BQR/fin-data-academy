@@ -159,49 +159,49 @@ export const Dashboard: React.FC<DashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* 顶部终端欢迎横幅 */}
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#0F1E3A] to-[#0B1120] p-6 text-white shadow-lg">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#0F1E3A] to-[#0B1120] p-4 sm:p-6 text-white shadow-lg">
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_70%_30%,#38BDF8,transparent_60%)]" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 border border-blue-400/30 px-3 py-0.5 text-xs font-medium text-blue-300 mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              FinData Terminal v{db.meta.version} 个人金融学院终极版 · 4卷16篇深度专著 + 579条机构数据底座
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 border border-blue-400/30 px-2.5 sm:px-3 py-0.5 text-[11px] sm:text-xs font-medium text-blue-300 mb-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="truncate">FinData Terminal v{db.meta.version} · 4卷16篇 + 579条机构数据</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
               经济学、金融学与全球资本运行 · 个人全景学习主阵地
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-300 leading-relaxed">
+            <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
               集成 4 大书卷 {db.academyChapters?.length || 16} 篇沉浸式深度专著、5 大图层离线世界作战地图、{db.meta.totalModules} 大硬核专题 {db.meta.totalItems} 条机构数据、88 枢纽知识星系图、多腿期权与凯利实验室及 {db.meta.totalQuizzes} 道真题，随时离线慢读深研。
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 shrink-0">
             <button
               onClick={() => onNavigateTab('academy')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 px-4 py-2.5 text-sm font-semibold text-white shadow transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
             >
-              <BookOpen className="w-4 h-4" />
+              <BookOpen className="w-4 h-4 shrink-0" />
               深度学院 ({readChaptersCount}/{db.academyChapters?.length || 16})
             </button>
             <button
               onClick={() => onNavigateTab('atlas')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-400 hover:to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow transition"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-400 hover:to-cyan-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
             >
-              <Globe2 className="w-4 h-4" />
+              <Globe2 className="w-4 h-4 shrink-0" />
               全球作战地图
             </button>
             <button
               onClick={() => onNavigateTab('explorer')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 text-sm font-semibold text-white transition"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
             >
-              <Database className="w-4 h-4 text-cyan-300" />
+              <Database className="w-4 h-4 text-cyan-300 shrink-0" />
               全库百科 ({db.meta.totalItems})
             </button>
           </div>
         </div>
       </div>
 
-      {/* 4 张机构级 KPI 终端数字卡 */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {/* 4 张机构级 KPI 终端数字卡（手机端 2x2 紧凑矩阵） */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>全库结构化数据条目</span>

@@ -279,6 +279,17 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
   }));
   const [economyRegionFilter, setEconomyRegionFilter] = useState<string>('全部');
   const [nowMinuteTick, setNowMinuteTick] = useState(() => new Date());
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+  // 移动端默认关闭地图拖拽防止劫持手指上下滑页，可随时一键解锁双指缩放漫游
+  const [mobileRoamUnlocked, setMobileRoamUnlocked] = useState(false);
+
+  useEffect(() => {
+    const onResize = () => setIsMobileView(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => setNowMinuteTick(new Date()), 60000);
@@ -715,9 +726,9 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
       },
       geo: {
         map: 'world_fin',
-        roam: true,
+        roam: isMobileView ? mobileRoamUnlocked : true,
         center: viewport.center,
-        zoom: viewport.zoom,
+        zoom: isMobileView && viewport.id === 'global' ? 1.08 : viewport.zoom,
         scaleLimit: { min: 1.0, max: 7.5 },
         itemStyle: {
           areaColor: landColor,
@@ -731,7 +742,7 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
       },
       series,
     };
-  }, [isDark, layer, atlas, hubLiveMap, viewport]);
+  }, [isDark, layer, atlas, hubLiveMap, viewport, isMobileView, mobileRoamUnlocked]);
 
   const handleMapClick = (params: any) => {
     const d = params?.data;
@@ -1162,26 +1173,26 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
         </div>
       </div>
 
-      {/* 5 大作战图层战术切换栏 */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+      {/* 5 大作战图层战术切换栏（移动端单行丝滑横滑不占屏，桌面 5 列并排） */}
+      <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
         {LAYER_TABS.map((t) => {
           const active = layer === t.id;
           return (
             <button
               key={t.id}
               onClick={() => handleSwitchLayer(t.id)}
-              className={`group rounded-xl border p-3 text-left transition-all ${
+              className={`shrink-0 w-[148px] sm:w-auto group rounded-xl border p-2.5 sm:p-3 text-left transition-all ${
                 active
                   ? 'border-blue-500 bg-blue-600 text-white shadow-md'
                   : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] hover:border-blue-500/50'
               }`}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <t.icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : t.badgeColor}`} />
                 <span className="text-xs font-bold truncate">{t.label}</span>
               </div>
               <div
-                className={`mt-1 text-[10.5px] leading-snug line-clamp-1 ${
+                className={`mt-1 text-[10px] sm:text-[10.5px] leading-snug line-clamp-1 ${
                   active ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
@@ -1196,7 +1207,7 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
         {/* 左侧 8 列：离线矢量世界作战地图 */}
         <div className="xl:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] overflow-hidden shadow-sm flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0A101D]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0A101D]">
             <div className="flex items-center gap-2 text-xs">
               <Layers className="w-3.5 h-3.5 text-blue-500" />
               <span className="font-bold text-slate-800 dark:text-slate-200">
@@ -1206,12 +1217,24 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
                 · 支持鼠标滚轮缩放、拖拽漫游与点击任意节点/光流穿透详情
               </span>
             </div>
-            <div className="flex items-center gap-1.5 flex-wrap">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
+              {isMobileView && (
+                <button
+                  onClick={() => setMobileRoamUnlocked((v) => !v)}
+                  className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
+                    mobileRoamUnlocked
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-300'
+                  }`}
+                >
+                  {mobileRoamUnlocked ? '手势缩放已开' : '解锁缩放拖拽'}
+                </button>
+              )}
               {VIEWPORTS.map((vp) => (
                 <button
                   key={vp.id}
                   onClick={() => setViewport(vp)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
+                  className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
                     viewport.id === vp.id
                       ? 'bg-blue-600 text-white'
                       : 'bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500/60'
@@ -1224,8 +1247,8 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
             </div>
           </div>
 
-          <div className="relative flex-1 min-h-[500px]">
-            <EChartBox option={mapOption} height={515} onChartClick={handleMapClick} />
+          <div className="relative flex-1 min-h-[310px] md:min-h-[500px]">
+            <EChartBox option={mapOption} height={isMobileView ? 310 : 515} onChartClick={handleMapClick} />
           </div>
 
           <div className="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0A101D] flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -1316,12 +1339,12 @@ export const GlobalAtlas: React.FC<GlobalAtlasProps> = ({ theme, onSelectItem })
               点击任意卡片即可在上方地图即时飞抵定位并载入完整解剖面板；也可点击「完整档案」打开全库详情抽屉进行掌握打卡与对比
             </p>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5">
             {economyCategories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setEconomyRegionFilter(cat)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                   economyRegionFilter === cat
                     ? 'bg-sky-600 text-white'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'

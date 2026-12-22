@@ -346,16 +346,16 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
       {/* 顶部实验室切换导航 */}
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Calculator className="w-5 h-5 text-purple-500" />
-            金融数据量化与机制计算实验室 v3.0
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Calculator className="w-5 h-5 text-purple-500 shrink-0" />
+            金融数据量化与机制计算实验室
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             五大核心引擎：自定义多腿期权+IV Crush 沙盘、52期货风控、基差内外盘、债券久期ERP、跨资产相关性与复利凯利实验室。
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5 -mx-0.5 px-0.5">
           {(
             [
               ['options', '期权多腿 & IV Crush', Sliders],
@@ -368,13 +368,13 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition border ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition border ${
                 activeTab === id
                   ? 'bg-purple-600 text-white border-purple-600 shadow-sm'
                   : 'bg-slate-50 dark:bg-[#080D18] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-purple-500/50'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-3.5 h-3.5 shrink-0" />
               {label}
             </button>
           ))}
@@ -391,14 +391,14 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme }) => {
                 <button
                   key={st.id}
                   onClick={() => setStrategy(st.id)}
-                  className={`text-left rounded-xl border p-2.5 transition ${
+                  className={`flex flex-col justify-between text-left rounded-xl border p-2.5 transition ${
                     active
                       ? 'border-purple-500 bg-purple-500/10 shadow-sm'
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] hover:border-purple-500/40'
                   }`}
                 >
-                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{st.name}</div>
-                  <div className="mt-0.5 text-[10px] font-semibold text-purple-600 dark:text-purple-400 truncate">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white leading-snug">{st.name}</div>
+                  <div className="mt-1 text-[10px] font-semibold text-purple-600 dark:text-purple-400 truncate">
                     {st.tag}
                   </div>
                 </button>

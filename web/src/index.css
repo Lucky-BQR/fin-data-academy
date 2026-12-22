@@ -5,6 +5,12 @@
 @layer base {
   * {
     @apply border-slate-200 dark:border-slate-800/80;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
   }
 
   body {
@@ -14,6 +20,20 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* 移动端横向胶囊隐藏滚动条但保留丝滑手势滑动 */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* iOS / 全面屏底部安全区留白 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* 金融终端定制细滚动条 */

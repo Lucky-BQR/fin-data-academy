@@ -45,7 +45,10 @@ export const Explorer: React.FC<ExplorerProps> = ({
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'unlearned' | 'mastered' | 'bookmarked'>('all');
-  const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
+  // 手机端自动默认展示精装卡片流，避免宽表左右拖拉；桌面默认高密度表格视图
+  const [viewMode, setViewMode] = useState<'table' | 'cards'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'cards' : 'table'
+  );
 
   const activeModuleMeta = selectedModule !== 'all' ? moduleById[selectedModule] : null;
 
@@ -87,8 +90,8 @@ export const Explorer: React.FC<ExplorerProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* 12大模块横向滚动选择条 */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      {/* 16大模块横向滚动选择条 */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
         <button
           onClick={() => {
             onSelectModule('all');
@@ -151,8 +154,8 @@ export const Explorer: React.FC<ExplorerProps> = ({
       )}
 
       {/* 检索与多维筛选栏 */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-3 flex flex-wrap items-center gap-2.5">
-        <div className="relative flex-1 min-w-[220px]">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-3 flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div className="relative w-full sm:flex-1 sm:min-w-[220px]">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             value={search}

@@ -134,31 +134,31 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] shrink-0">
+        <div className="grid grid-cols-2 lg:inline-flex rounded-xl border border-slate-200 dark:border-slate-700 p-1 bg-slate-100 dark:bg-[#070B14] shrink-0 gap-1">
           <button
             onClick={() => setMode('quiz')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition ${
               mode === 'quiz'
                 ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm'
                 : 'text-slate-500'
             }`}
           >
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            100 题盲测闯关 ({solvedQuizIds.length}/{db.quizBank.length})
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">百题盲测 ({solvedQuizIds.length}/{db.quizBank.length})</span>
           </button>
           <button
             onClick={() => setMode('flashcard')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition ${
               mode === 'flashcard'
                 ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm'
                 : 'text-slate-500'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
-            SM-2 记忆闪卡 ({db.meta.totalItems}张)
+            <Layers className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">SM-2 闪卡</span>
             {dueReviewUids.length > 0 && (
-              <span className="rounded-full bg-amber-500 px-1.5 py-0.2 font-mono text-[10px] text-white">
-                待复习{dueReviewUids.length}
+              <span className="rounded-full bg-amber-500 px-1.5 py-0.2 font-mono text-[10px] text-white shrink-0">
+                {dueReviewUids.length}
               </span>
             )}
           </button>
