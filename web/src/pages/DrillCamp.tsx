@@ -204,10 +204,10 @@ export const DrillCamp: React.FC<DrillCampProps> = ({
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-emerald-500" />
-            SM-2 记忆闪卡 · {db.quizBank.length} 题盲测 · 10 场危机穿越营
+            SM-2 记忆闪卡 · {db.quizBank.length} 题盲测 · {CRISIS_SCENARIOS.length} 场危机穿越营
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            v{db.meta.version} 实战练兵场：{snapshotCount} 道盘面诊断题 + SM-2 艾宾浩斯间隔复习 + 10 场遮蔽年份的真实历史危机盲测穿越！
+            v{db.meta.version} 实战练兵场：{snapshotCount} 道盘面诊断题 + SM-2 艾宾浩斯间隔复习 + {CRISIS_SCENARIOS.length} 场遮蔽年份的真实历史危机盲测穿越！
           </p>
         </div>
 

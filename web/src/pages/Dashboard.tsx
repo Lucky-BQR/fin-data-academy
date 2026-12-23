@@ -266,7 +266,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </h1>
 
               <p className={`text-xs sm:text-[13px] max-w-2xl leading-relaxed ${heroSubTextClass}`}>
-                学（8 卷大典与世界地图）→ 算（9 大精算引擎）→ 练（160 题与 10 场危机穿越）→ 复盘（五维日志与八维能力雷达）。
+                学（{volumeCount} 卷大典与世界地图）→ 算（9 大精算引擎）→ 练（{db.meta.totalQuizzes} 题与 12 场危机穿越）→ 复盘（五维日志与八维能力雷达）。
               </p>
             </div>
 
@@ -477,7 +477,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               全库数据全景、专题矩阵与权威一手源
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              按需切换查看掌握统计图表、20 大硬核专题入口及 16 个全球免费一手官方网站
+              按需切换查看掌握统计图表、{db.meta.totalModules} 大硬核专题入口及 {db.officialSources.length} 个全球免费一手官方网站
             </p>
           </div>
 
@@ -485,7 +485,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {(
               [
                 ['analytics', '掌握分布图表', BarChart3],
-                ['modules', `20大专题矩阵 (${db.meta.totalItems})`, LayoutGrid],
+                ['modules', `${db.meta.totalModules}大专题矩阵 (${db.meta.totalItems})`, LayoutGrid],
                 ['sources', `权威一手源 (${db.officialSources.length})`, Link2],
               ] as const
             ).map(([id, label, Icon]) => (
@@ -509,9 +509,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-span-8">
               <div className="mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                20 大核心专题数据规模与个人掌握分布
+                {db.meta.totalModules} 大核心专题数据规模与个人掌握分布
               </div>
-              <EChartBox option={moduleBarOption} height={470} />
+              <EChartBox option={moduleBarOption} height={510} />
             </div>
 
             <div className="lg:col-span-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-[#080D18] p-4 flex flex-col justify-between">

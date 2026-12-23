@@ -365,7 +365,7 @@ export const DailyStudyWidget: React.FC<DailyStudyWidgetProps> = ({
                 历史危机穿越
               </div>
               <div className="text-[10px] text-amber-700/75 dark:text-amber-200/70 font-mono">
-                已通关 {crisisSolvedCount}/10 战役
+                已通关 {crisisSolvedCount}/12 战役
               </div>
             </div>
             <ArrowUpRight className="w-3.5 h-3.5 text-amber-500 shrink-0 group-hover:translate-x-0.5 transition" />

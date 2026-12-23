@@ -391,6 +391,39 @@ COMPARE_PRESETS = [
             "DR007 vs R007 利差 & 上交所 GC001",
         ],
     },
+    {
+        "id": "preset_yield_tools",
+        "title": "低利率时代四大类固收收息工具对决",
+        "desc": "特许权REITs vs 产权REITs vs 可转债双低 vs 银行二永债 — 彻底分清还本陷阱与条款风险",
+        "codes": [
+            "REITs_IRR",
+            "REITs_CAP_RATE",
+            "CB_DOUBLE_LOW",
+            "BANK_T2_PERP",
+        ],
+    },
+    {
+        "id": "preset_sector_val",
+        "title": "四大核心赛道专属估值框架同屏对照",
+        "desc": "银行PB-ROE vs 科技SaaS Rule40 vs 强周期90分位成本线 vs 创新药rNPV — 告别一把PE尺子量天下",
+        "codes": [
+            "IND_BANK_PB_ROE",
+            "IND_TECH_RULE40",
+            "IND_CYCLE_COST_CURVE",
+            "IND_BIOTECH_RNPV",
+        ],
+    },
+    {
+        "id": "preset_data_forensics",
+        "title": "财报舞弊与宏观统计四大防骗照妖镜",
+        "desc": "存贷双高利率验真 vs 在建工程拖延转固 vs 美国非农Birth-Death大修 vs CPI房租OER滞后",
+        "codes": [
+            "FRAUD_CASH_INTEREST",
+            "FRAUD_CIP_DEPR",
+            "STAT_NFP_BIRTH_DEATH",
+            "STAT_CPI_OER_LAG",
+        ],
+    },
 ]
 
 # 40 道高密度机构级数据端盲测闯关题库

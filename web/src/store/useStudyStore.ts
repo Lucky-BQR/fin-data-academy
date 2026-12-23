@@ -502,7 +502,7 @@ export function useStudyStore() {
         nav *= 1 + c.returnPct / 100;
       }
       lines.push(
-        `## 六、历史危机盲测穿越战绩 (${crisisList.length}/10 战役 · 模拟净值 ¥${nav.toFixed(1)} 万)`
+        `## 六、历史危机盲测穿越战绩 (${crisisList.length}/12 战役 · 模拟净值 ¥${nav.toFixed(1)} 万)`
       );
       for (const c of crisisList) {
         const sign = c.returnPct >= 0 ? '+' : '';
@@ -567,7 +567,7 @@ export function useStudyStore() {
     const chapters = db.academyChapters || [];
     const lines: string[] = [
       '# 经济学、现代金融学、二级市场数据端与全球资本运行全典',
-      `> FinData Terminal v${db.meta.version} · 共 8 大书卷 ${chapters.length} 篇机构级专著（含个人研读心得）`,
+      `> FinData Terminal v${db.meta.version} · 共 ${new Set(chapters.map((c) => c.volumeCode)).size} 大书卷 ${chapters.length} 篇机构级专著（含个人研读心得）`,
       `> 导出时间：${new Date().toLocaleString('zh-CN')}`,
       '',
       '## 全书总目录',

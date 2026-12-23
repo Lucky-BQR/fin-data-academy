@@ -620,6 +620,120 @@ export const CRISIS_SCENARIOS: CrisisScenario[] = [
       '【极端赔率 × 范式拐点 × 反 FOMO 纪律】当 ERP 处于 10 年极值、外资与机构仓位极度低配时，市场就像干透的柴堆；一旦央行推出史无前例的新资产负债表工具，一根火柴就会引发剧烈轧空。切记两点：要么在发令枪响当天凭赔率纪律果断行动，要么耐心等情绪沸点回落后的第二买点，绝不在 3 万亿天量沸点情绪 FOMO 满仓追高！',
     linkedPrinciple: '中国央行新工具箱 (SFISF) · ERP 极值赔率 · 反 FOMO 行为纪律',
   },
+  {
+    id: 'crisis_1997_asia_fx',
+    code: '档案 #11',
+    blindTag: '固定汇率 + 短债外债错配',
+    atmosphere:
+      '过去十年东亚新兴市场被誉为“经济奇迹”，多国维持钉住美元的固定汇率同时放开资本自由流动。为了赚取低息套利，当地银行和地产商疯狂借入廉价短期美元外债投向国内楼市。今天你翻开国际收支表惊出一身冷汗：某国经常账户逆差飙至 GDP 的 -8%，央行可用外汇储备快被远期空头打光，隔夜本币拆借利率被迫拉到 1000% 死守汇率！',
+    metrics: [
+      { label: '经常账户逆差 / GDP', value: '-8.1% (严重入不敷出)', tone: 'danger' },
+      { label: '短期美元外债 / 可用外储', value: '> 165% (严重货币与期限错配)', tone: 'danger' },
+      { label: '宏观制度组合', value: '固定汇率 + 资本自由流动 (违反不可能三角)', tone: 'danger' },
+      { label: '外资对冲基金做空筹码', value: '远期外汇空头围攻央行外储', tone: 'danger' },
+      { label: '美元与美国国债趋势', value: '美元走强 + 避险资金疯狂回流美债', tone: 'opportunity' },
+      { label: '本国商业银行不良率', value: '楼市泡沫破裂、坏账隐性激增', tone: 'danger' },
+    ],
+    choices: [
+      {
+        title: '相信央行“绝不贬值”口头承诺，重仓买入当地高息地产股与本币存款',
+        allocation: '70% 东南亚高息股市 + 30% 当地高息本币理财',
+        returnPct: -58.0,
+        verdictTag: '致命重伤',
+        feedback: '汇率防线一旦击穿，本币瞬间腰斩 -50% 且股市再暴跌 -50%，遭遇最惨烈的“汇股双杀”！',
+      },
+      {
+        title: '立刻撤离外债错配新兴市场，全面切换美元短中国债 + 优质欧美核心宽基',
+        allocation: '55% 美元国债现金 + 35% 标普500核心宽基 + 10% 黄金',
+        returnPct: +21.6,
+        verdictTag: '顶级风控',
+        feedback: '精准识破「不可能三角 + 短期美元外债错配」必然崩盘宿命，完美躲过新兴市场风暴并吃满回流美国的流动性红利！',
+      },
+      {
+        title: '刚贬值 15% 时立刻冲进去满仓抄底暴跌的当地银行股',
+        allocation: '100% 抄底东南亚银行与金融股',
+        returnPct: -44.0,
+        verdictTag: '致命重伤',
+        feedback: '银行借的是美元债、放的是本币房贷！本币贬值 50% 直接让美元负债翻倍、瞬间砸穿全部银行资本金引发连环倒闭！',
+      },
+      {
+        title: '保持 50% 美元现金 + 50% 亚洲高息新兴市场债观望',
+        allocation: '50% 美元现金 + 50% 亚洲新兴债',
+        returnPct: -12.5,
+        verdictTag: '中庸持平',
+        feedback: '一半美元现金救了一命，但新兴市场主权与企业信用违约潮仍造成明显拖累。',
+      },
+    ],
+    revealTitle: '1997年7月 · 泰国泰铢失守与亚洲金融危机爆发',
+    revealDate: '1997-07',
+    revealHorizon: '随后 12 个月跨资产真实走势（1997.7 ~ 1998.7）',
+    realOutcomes: [
+      { asset: '泰铢/印尼盾/韩元汇率', move: '-45% ~ -80% 惨烈贬值', dir: 'down' },
+      { asset: '东南亚及港股恒生指数', move: '-48% ~ -65%', dir: 'down' },
+      { asset: '标普500 / 美国长期国债', move: '+24.5% / +14.8%', dir: 'up' },
+      { asset: '美元指数 DXY', move: '+9.5%', dir: 'up' },
+    ],
+    masterLesson:
+      '【蒙代尔不可能三角 × 货币错配死穴】一个国家如果同时想要固定汇率与资本自由流动，一旦出现「巨额经常账户逆差 + 短期外币外债远超外储」，就等于把命门暴露在国际热钱枪口下！看懂国际收支表与外储覆盖率，就能提前半年撤离新兴市场货币危机！',
+    linkedPrinciple: '蒙代尔不可能三角 · 国际收支经常账户 · 短期外债货币错配',
+  },
+  {
+    id: 'crisis_2023_svb_bankrun',
+    code: '档案 #12',
+    blindTag: '利率久期错配 + 推特数字挤兑',
+    atmosphere:
+      '过去 1 年美联储暴力加息近 500bp，全美第 16 大商业银行（专做硅谷科技创投大额存款）刚宣布抛售 210 亿美元国债/MBS 债券确认 18 亿美元实亏，并紧急增发股票补血失败！社交网络瞬间刷屏，储户用手机 App 在 24 小时内疯狂挤兑提走 420 亿美元存款，美国区域银行板块熔断暴跌、2Y 美债创 1987 年以来最大单日暴跌！',
+    metrics: [
+      { label: '该行未投保存款占比 (>25万美元)', value: '高达 88% (极度不稳定负债端!)', tone: 'danger' },
+      { label: 'HTM 持有到期长债未实现浮亏', value: '超过全部一级核心资本金 100%+', tone: 'danger' },
+      { label: '2Y 美债收益率 3 日变化', value: '5.07% → 3.98% (-109bp 史诗逼空!)', tone: 'opportunity' },
+      { label: '美联储周末紧急救市工具', value: '设立 BTFP (按面值 100% 质押借钱兜底!)', tone: 'opportunity' },
+      { label: '美国科技龙头账面净现金', value: '手握千亿净现金、反成利率下行受益者', tone: 'opportunity' },
+      { label: '现货黄金与流动性预期', value: '市场迅速定价美联储救市转鸽', tone: 'opportunity' },
+    ],
+    choices: [
+      {
+        title: '认定“2008 雷曼 2.0”来临，恐慌做空美股科技巨头 + 买入区域银行股赌反弹',
+        allocation: '50% 做空纳指100 + 50% 抄底暴跌的美国区域银行股',
+        returnPct: -38.5,
+        verdictTag: '致命重伤',
+        feedback: '完美两头挨打！区域银行因商业模式与净息差永久受损继续阴跌甚至倒闭清零（第一共和银行随后倒闭），而科技巨头趁利率大跌与美联储 BTFP 放水暴力狂飙！',
+      },
+      {
+        title: '看穿“利率久期错配 ≠ 信用危机”+ 美联储 BTFP 变相扩表，果断配置纳指科技龙头 + 黄金 + 短中主权债',
+        allocation: '45% 科技龙头宽基 + 30% 现货黄金 + 25% 美国主权国债',
+        returnPct: +27.4,
+        verdictTag: '顶级风控',
+        feedback: '一眼看穿美联储 BTFP 按面值 100% 托底债券直接掐断系统性挤兑，且 2 周扩表 3,000 亿美元变相放水，精准吃满纳指与黄金大涨主升浪！',
+      },
+      {
+        title: '全仓转入美国高息区域银行优先股与次级债 (AT1) 捡便宜',
+        allocation: '100% 区域银行与欧洲弱势银行 AT1 次级债',
+        returnPct: -42.0,
+        verdictTag: '致命重伤',
+        feedback: '一周后瑞士信贷被瑞银紧急收购，170 亿美元瑞信 AT1 应急可转债被监管直接一夜清零减记，血洗盲目抄底银行次级债的资金！',
+      },
+      {
+        title: '全部转为 100% 货币市场基金 (SGOV) 吃无风险利息观望',
+        allocation: '100% 美国短期国库券 ETF',
+        returnPct: +2.6,
+        verdictTag: '稳健对冲',
+        feedback: '安稳避开银行爆雷与瑞信 AT1 清零风险，零回撤稳收无风险票息，表现合格但错过了科技与黄金反转机会。',
+      },
+    ],
+    revealTitle: '2023年3月 · 硅谷银行 (SVB) 推特挤兑倒闭与瑞信 AT1 清零',
+    revealDate: '2023-03',
+    revealHorizon: '随后 6 个月跨资产真实走势（2023.3 ~ 2023.9）',
+    realOutcomes: [
+      { asset: '纳斯达克100指数', move: '+29.4% (AI + BTFP放水共振)', dir: 'up' },
+      { asset: '现货黄金', move: '+11.5% (首月冲破$2050)', dir: 'up' },
+      { asset: '美国区域银行指数 KRE', move: '-24.0% (多家继续倒闭)', dir: 'down' },
+      { asset: '瑞信 AT1 应急可转债', move: '-100.0% (监管直接清零!)', dir: 'down' },
+    ],
+    masterLesson:
+      '【资产负债久期错配 DV01 × 央行 BTFP 兜底识别】硅谷银行倒闭不是因为买了垃圾资产（它买的是零违约美国国债！），而是因为「短负债活期存款 + 未对冲超长久期国债 DV01」！美联储周末立刻祭出按面值质押放款的 BTFP 直接堵死系统性传染——永远别去抄底商业模式受损的弱势银行股/AT1，而是拥抱央行变相扩表受益的核心优质资产与黄金！',
+    linkedPrinciple: '债券 DV01 久期错配 · 机构负债端稳定性 · 瑞信 AT1 清偿顺位排雷',
+  },
 ];
 
 interface CrisisTimeMachineProps {
@@ -702,7 +816,7 @@ export const CrisisTimeMachine: React.FC<CrisisTimeMachineProps> = ({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
               <Flame className="w-3.5 h-3.5" />
-              历史危机盲测穿越模拟器 · 10 场真实史诗战役
+              历史危机盲测穿越模拟器 · {CRISIS_SCENARIOS.length} 场真实史诗战役
             </div>
             <h3 className="text-base sm:text-lg font-bold tracking-tight">
               遮住年份与结局，仅凭客观盘面快照决策：你能穿越几轮金融周期？
@@ -803,7 +917,7 @@ export const CrisisTimeMachine: React.FC<CrisisTimeMachineProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-lg bg-slate-900 dark:bg-blue-600 px-2.5 py-1 font-mono text-xs font-bold text-white">
-              {scenario.code} / 10
+              {scenario.code} / {CRISIS_SCENARIOS.length}
             </span>
             <span className="rounded-lg bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
               {scenario.blindTag}

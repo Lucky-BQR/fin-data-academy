@@ -102,8 +102,8 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 3 ~ 5 周 · 穿透底层原理',
     color: '#8B5CF6',
     goal: '彻底掌握贷款创造存款、离岸欧洲美元、国际收支循环、宏观五大流派、微观博弈护城河以及亲手做三张表 DCF 估值。',
-    chapterIds: ['ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch17', 'ch18'],
-    moduleIds: ['industry_kpis', 'crisis_history', 'finance_strategies', 'corp_econ_models', 'valuation_flows', 'data_dictionary'],
+    chapterIds: ['ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch17', 'ch18', 'ch34', 'ch36'],
+    moduleIds: ['industry_kpis', 'crisis_history', 'finance_strategies', 'corp_econ_models', 'valuation_flows', 'data_dictionary', 'sector_val_forensics'],
     practiceActions: [
       { label: '亲手跑一遍 DCF 三张表估值建模台', hint: '体验 5×5 WACC × g 敏感性热力矩阵', kind: 'lab', target: 'dcf_v8' },
       { label: '推演 12 大宏观冲击情景与 9 条产业链', hint: '建立“牵一发而动全身”跨资产条件反射', kind: 'tab', target: 'sandbox' },
@@ -116,8 +116,8 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 6 ~ 8 周 · 锻造个人系统',
     color: '#10B981',
     goal: '看穿险资 FVOCI、公募排名、Pod Shop 与回购黑窗等 30 类资金行为，配好自己的本土改良全天候底座并通过四大危机压力测试。',
-    chapterIds: ['ch06', 'ch07', 'ch08', 'ch09', 'ch19', 'ch20', 'ch21', 'ch22', 'ch23', 'ch24'],
-    moduleIds: ['institutional_players', 'calendar_rules', 'commodities', 'futures', 'options'],
+    chapterIds: ['ch06', 'ch07', 'ch08', 'ch09', 'ch19', 'ch20', 'ch21', 'ch22', 'ch23', 'ch24', 'ch33'],
+    moduleIds: ['institutional_players', 'calendar_rules', 'commodities', 'futures', 'options', 'yield_alt_crypto'],
     practiceActions: [
       { label: '给自己的配置做四大历史危机压力测试', hint: '测算 2008 / 2020 / 2022 极限回撤与心理红线', kind: 'lab', target: 'stress_dca_v8' },
       { label: '挑战 40 道交易台实战盘面诊断题', hint: '把数据口径、税务、汇率与仓位算账练成肌肉记忆', kind: 'tab', target: 'drill' },
@@ -130,7 +130,7 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 9 ~ 12 周 · 机构级融会贯通',
     color: '#EC4899',
     goal: '深入零息曲线拔靴、DV01/正凸性、Vanna/Charm 波动率曲面、Grinold 基本定律、肥尾 CVaR、美债 QRA/DR007 管道与五维顶底背离侦测。',
-    chapterIds: ['ch16', 'ch25', 'ch26', 'ch27', 'ch28', 'ch29', 'ch30', 'ch31', 'ch32'],
+    chapterIds: ['ch16', 'ch25', 'ch26', 'ch27', 'ch28', 'ch29', 'ch30', 'ch31', 'ch32', 'ch35'],
     moduleIds: ['quant_pricing_fi', 'macro_plumbing_cycles'],
     practiceActions: [
       { label: '实测中美收益率曲线形态与 1 年骑乘收益', hint: '动手拉出倒挂、牛陡与熊陡曲线', kind: 'lab', target: 'yield_curve_v8' },

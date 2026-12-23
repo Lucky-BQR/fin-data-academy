@@ -28,7 +28,7 @@ const SKILL_AXES: SkillAxisSpec[] = [
     id: 'macro_liquidity',
     name: '宏观与全球水龙头',
     shortName: '宏观水龙头',
-    chapterIds: ['ch01', 'ch10', 'ch12', 'ch18', 'ch29'],
+    chapterIds: ['ch01', 'ch10', 'ch12', 'ch18', 'ch29', 'ch35'],
     moduleIds: ['macro', 'macro_plumbing_cycles'],
     practiceLabel: '演练 12 大宏观传导沙盘',
     practiceAction: { kind: 'tab', target: 'sandbox' },
@@ -37,8 +37,8 @@ const SKILL_AXES: SkillAxisSpec[] = [
     id: 'fixed_income',
     name: '固收与利率曲线',
     shortName: '固收利率',
-    chapterIds: ['ch06', 'ch25'],
-    moduleIds: ['fx_rates', 'quant_pricing_fi'],
+    chapterIds: ['ch06', 'ch25', 'ch33'],
+    moduleIds: ['fx_rates', 'quant_pricing_fi', 'yield_alt_crypto'],
     practiceLabel: '拉曲线算 DV01 & 骑乘',
     practiceAction: { kind: 'lab', target: 'yield_curve_v8' },
   },
@@ -46,8 +46,8 @@ const SKILL_AXES: SkillAxisSpec[] = [
     id: 'equity_valuation',
     name: '权益估值与财报排雷',
     shortName: '权益估值',
-    chapterIds: ['ch02', 'ch04', 'ch15', 'ch17', 'ch20'],
-    moduleIds: ['cn_equity', 'global_equity', 'hk_overseas_cn', 'valuation_flows', 'industry_kpis', 'corp_econ_models'],
+    chapterIds: ['ch02', 'ch04', 'ch15', 'ch17', 'ch20', 'ch34', 'ch36'],
+    moduleIds: ['cn_equity', 'global_equity', 'hk_overseas_cn', 'valuation_flows', 'industry_kpis', 'corp_econ_models', 'sector_val_forensics'],
     practiceLabel: '实测双向与逆向 DCF',
     practiceAction: { kind: 'lab', target: 'dcf_v8' },
   },
@@ -153,8 +153,8 @@ export const SkillRadarPanel: React.FC<SkillRadarPanelProps> = ({
 
       let score = 0;
       if (axis.id === 'allocation_discipline') {
-        // 第 8 维结合配置/行为篇章 + 10 场危机穿越 + 周期复盘 + 24 本书单
-        const crisisRate = Math.min(1, crisisSolvedCount / 10);
+        // 第 8 维结合配置/行为篇章 + 12 场危机穿越 + 周期复盘 + 24 本书单
+        const crisisRate = Math.min(1, crisisSolvedCount / 12);
         const habitRate = Math.min(1, (reviewLogsCount * 2 + readBooksCount) / 14);
         score = Math.round((chRate * 0.5 + crisisRate * 0.3 + habitRate * 0.2) * 100);
       } else {
@@ -252,7 +252,7 @@ export const SkillRadarPanel: React.FC<SkillRadarPanelProps> = ({
                 个人八维金融认知能力雷达
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                实时聚合 32 篇精读 · 701 条数据 · 160 真题 · 10 场危机战绩
+                实时聚合 {db.academyChapters?.length || 36} 篇精读 · {db.meta.totalItems} 条数据 · {db.meta.totalQuizzes} 真题 · 12 场危机战绩
               </p>
             </div>
             <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-right shrink-0">
@@ -303,7 +303,7 @@ export const SkillRadarPanel: React.FC<SkillRadarPanelProps> = ({
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                     精读 {w.chDone}/{w.chTotal} 篇
-                    {w.itemTotal > 0 ? ` · 百科 ${w.itemMastered}/${w.itemTotal} 条` : ` · 危机 ${crisisSolvedCount}/10`}
+                    {w.itemTotal > 0 ? ` · 百科 ${w.itemMastered}/${w.itemTotal} 条` : ` · 危机 ${crisisSolvedCount}/12`}
                   </div>
                 </div>
 

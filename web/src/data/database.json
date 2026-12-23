@@ -1,12 +1,12 @@
 {
   "meta": {
-    "version": "13.0",
-    "generatedAt": "2026-12-23 09:10",
-    "totalItems": 701,
-    "totalModules": 20,
-    "totalQuizzes": 160,
-    "totalChapters": 32,
-    "excelFileName": "全球与中国金融市场全景数据手册_终极机构版v6.xlsx"
+    "version": "14.0",
+    "generatedAt": "2026-12-23 09:28",
+    "totalItems": 763,
+    "totalModules": 22,
+    "totalQuizzes": 190,
+    "totalChapters": 36,
+    "excelFileName": "全球与中国金融市场全景数据手册_终极机构版v7.xlsx"
   },
   "modules": [
     {
@@ -1022,6 +1022,102 @@
         {
           "key": "pitfall",
           "label": "指标失效钝化与误判排雷"
+        },
+        {
+          "key": "level",
+          "label": "难度"
+        }
+      ]
+    },
+    {
+      "id": "yield_alt_crypto",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "shortName": "收息与数字美元",
+      "title": "低利率类固收工具（公募REITs / 可转债 / 二永债）与数字美元链上宏观新管道",
+      "subtitle": "全面补齐低利率时代收息资产与全球第五条离岸美元通道：涵盖产权与特许权REITs现金流、转债强赎下修双低、银行二永债条款，以及稳定币美债储备、BTC现货ETF与RWA指标",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "count": 32,
+      "columns": [
+        {
+          "key": "category",
+          "label": "工具与维度"
+        },
+        {
+          "key": "name",
+          "label": "品种/条款/指标名称"
+        },
+        {
+          "key": "code",
+          "label": "核心代码/简称"
+        },
+        {
+          "key": "mechanism",
+          "label": "底层定价机理与现金流特征"
+        },
+        {
+          "key": "key_params",
+          "label": "核心阈值与实战刻度"
+        },
+        {
+          "key": "desk_usage",
+          "label": "机构配置与宏观观测用法"
+        },
+        {
+          "key": "data_source",
+          "label": "权威公开查询渠道"
+        },
+        {
+          "key": "pitfall",
+          "label": "致命条款坑与尾部排雷"
+        },
+        {
+          "key": "level",
+          "label": "难度"
+        }
+      ]
+    },
+    {
+      "id": "sector_val_forensics",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "shortName": "行业估值与防骗",
+      "title": "六大支柱行业专属估值框架、财报舞弊数值尸检与中美宏观统计数据防骗字典",
+      "subtitle": "彻底根治“拿PE一把尺子量全行业”与轻信表面数字：系统对照银行/保险/科技AI/消费/周期/创新药专属估值锚，以及存贷双高、在建工程、非农大修与CPI房租滞后等排雷红线",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "count": 30,
+      "columns": [
+        {
+          "key": "category",
+          "label": "知识域"
+        },
+        {
+          "key": "name",
+          "label": "估值框架/舞弊手法/统计陷阱"
+        },
+        {
+          "key": "code",
+          "label": "核心代码/英文锚"
+        },
+        {
+          "key": "formula",
+          "label": "精确公式或穿帮校验逻辑"
+        },
+        {
+          "key": "healthy_range",
+          "label": "正常健康区间或警戒红线"
+        },
+        {
+          "key": "real_case",
+          "label": "真实历史穿帮与市场映射"
+        },
+        {
+          "key": "cross_check",
+          "label": "机构交叉验证物理/一手锚"
+        },
+        {
+          "key": "pitfall",
+          "label": "致命误判与一票否决铁律"
         },
         {
           "key": "level",
@@ -26624,6 +26720,2209 @@
         "pitfall": "COT 报告有 3 天发布滞后，且在超级单边基本面大牛市中，极端高净多可以钝化维持好几个月——必须配合「价格跌破关键趋势线或技术背离」确认启动再动手！",
         "level": "L2进阶"
       }
+    },
+    {
+      "uid": "yield_alt_crypto_001",
+      "seq": 1,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "公募REITs",
+      "name": "特许经营权REITs真实IRR与本金摊销",
+      "code": "REITs_IRR",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "REITs",
+        "特许经营权",
+        "IRR陷阱"
+      ],
+      "relatedCodes": [
+        "CN10Y",
+        "REITs_CAP_RATE",
+        "REITs_PNAV"
+      ],
+      "summary": "对比剩余特许年限与10Y国债收益率利差，挑选车流量稳健、折旧后真实IRR具高安全边际的标的",
+      "pitfall": "把特许经营权REITs含还本的10%现金分派当成永久10%股息重仓买入，越临近到期二级市场净值必然单边下行归零！",
+      "fields": {
+        "category": "公募REITs",
+        "name": "特许经营权REITs真实IRR与本金摊销",
+        "code": "REITs_IRR",
+        "mechanism": "高速公路、清洁能源与环保水务REITs在特许经营期结束后底层资产无偿归还政府，残值为0；每年派发的8%-12%高现金分派中很大比例其实是提前归还的本金！",
+        "key_params": "真实估值唯一标尺是折现内部收益率IRR（合理中枢约5.0%-7.5%），而非表面现金分派率",
+        "desk_usage": "对比剩余特许年限与10Y国债收益率利差，挑选车流量稳健、折旧后真实IRR具高安全边际的标的",
+        "data_source": "上交所/深交所REITs专区、中证REITs全收益指数(932047)",
+        "pitfall": "把特许经营权REITs含还本的10%现金分派当成永久10%股息重仓买入，越临近到期二级市场净值必然单边下行归零！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_002",
+      "seq": 2,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "公募REITs",
+      "name": "产权类REITs资本化率与出租率",
+      "code": "REITs_CAP_RATE",
+      "level": "L2进阶",
+      "tags": [
+        "REITs",
+        "保租房",
+        "CapRate"
+      ],
+      "relatedCodes": [
+        "REITs_IRR",
+        "CN10Y",
+        "REITs_PNAV"
+      ],
+      "summary": "在低利率资产荒环境中，保租房与核心消费REITs兼具类债现金流与温和抗通胀租金上调弹性",
+      "pitfall": "部分产业园与二三线物流仓储供给过剩，一旦主力大租户退租，出租率与租金单价双杀引发二级市场戴维斯双杀！",
+      "fields": {
+        "category": "公募REITs",
+        "name": "产权类REITs资本化率与出租率",
+        "code": "REITs_CAP_RATE",
+        "mechanism": "保租房、购物中心奥莱、仓储物流与产业园REITs拥有土地使用权续期预期与长期残值；核心指标为净运营收入(NOI)除以底层资产估值即资本化率(Cap Rate)",
+        "key_params": "保租房常态出租率>95%、现金分派率3.8%-4.8%；消费基础设施4.5%-6.0%；核心利差=Cap Rate减10Y国债",
+        "desk_usage": "在低利率资产荒环境中，保租房与核心消费REITs兼具类债现金流与温和抗通胀租金上调弹性",
+        "data_source": "公募REITs季报可供分配金额与底层项目运营月报",
+        "pitfall": "部分产业园与二三线物流仓储供给过剩，一旦主力大租户退租，出租率与租金单价双杀引发二级市场戴维斯双杀！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_003",
+      "seq": 3,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "公募REITs",
+      "name": "公募REITs二级市场P/NAV折溢价",
+      "code": "REITs_PNAV",
+      "level": "L1入门",
+      "tags": [
+        "REITs",
+        "折溢价",
+        "P/NAV"
+      ],
+      "relatedCodes": [
+        "REITs_IRR",
+        "REITs_CAP_RATE"
+      ],
+      "summary": "利用场内流动性情绪错杀在折价时左侧分批配置，狂热高溢价时坚决克制不追高",
+      "pitfall": "切忌在市场高喊资产荒、REITs普遍溢价25%+且IRR跌穿3.5%时无脑冲进去接盘！",
+      "fields": {
+        "category": "公募REITs",
+        "name": "公募REITs二级市场P/NAV折溢价",
+        "code": "REITs_PNAV",
+        "mechanism": "场内交易价格与底层资产评估净值(NAV)之比；因中国REITs流通盘偏小且机构抱团明显，二级市场常出现剧烈情绪溢价或超跌折价",
+        "key_params": "P/NAV < 0.90 往往具备较厚安全边际；P/NAV > 1.25 往往透支未来4-5年分红红利",
+        "desk_usage": "利用场内流动性情绪错杀在折价时左侧分批配置，狂热高溢价时坚决克制不追高",
+        "data_source": "集思录REITs实时表、Wind、交易所披露估值报告",
+        "pitfall": "切忌在市场高喊资产荒、REITs普遍溢价25%+且IRR跌穿3.5%时无脑冲进去接盘！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_004",
+      "seq": 4,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "公募REITs",
+      "name": "中证REITs全收益指数",
+      "code": "932047.CSI",
+      "level": "L1入门",
+      "tags": [
+        "REITs",
+        "全收益指数"
+      ],
+      "relatedCodes": [
+        "REITs_IRR",
+        "000300.SH"
+      ],
+      "summary": "评估中国公募REITs大类资产长期夏普比率与股债低相关性时必须采用全收益口径",
+      "pitfall": "只看REITs价格K线图会误以为长期没涨甚至微跌，因为每年大额现金分红除权会自动拉低价格指数！",
+      "fields": {
+        "category": "公募REITs",
+        "name": "中证REITs全收益指数",
+        "code": "932047.CSI",
+        "mechanism": "将公募REITs每年强制派发的90%+高比例现金分红自动再投资计入指数走势，真实反映REITs板块持有总回报",
+        "key_params": "对比价格指数(932006)每年自然高出约4.5%-7.0%的分红收益差",
+        "desk_usage": "评估中国公募REITs大类资产长期夏普比率与股债低相关性时必须采用全收益口径",
+        "data_source": "中证指数官网",
+        "pitfall": "只看REITs价格K线图会误以为长期没涨甚至微跌，因为每年大额现金分红除权会自动拉低价格指数！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_005",
+      "seq": 5,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "可转债博弈",
+      "name": "可转债双低策略刻度与转股溢价率",
+      "code": "CB_DOUBLE_LOW",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "可转债",
+        "双低策略"
+      ],
+      "relatedCodes": [
+        "000832.CSI",
+        "CB_CALL_RISK",
+        "CB_RESET_PUT"
+      ],
+      "summary": "轮动持仓15-30只高评级分散双低转债，利用下有债底保护、上有正股弹性的非对称正凸性获取稳健复利",
+      "pitfall": "2024年面值退市潮后绝不能机械按最低双低买入ST/微盘垃圾债！必须先剔除正股濒临1元退市或连续巨亏的高违约风险标的！",
+      "fields": {
+        "category": "可转债博弈",
+        "name": "可转债双低策略刻度与转股溢价率",
+        "code": "CB_DOUBLE_LOW",
+        "mechanism": "双低值 = 可转债现价 + 转股溢价率×100；同时筛选绝对价格低(债底防守强)且转股溢价率低(正股跟涨弹性足)的平衡型转债组合",
+        "key_params": "常规双低优选区间约115-130；高价(>140)防强赎，低价(<90)防信用退市违约",
+        "desk_usage": "轮动持仓15-30只高评级分散双低转债，利用下有债底保护、上有正股弹性的非对称正凸性获取稳健复利",
+        "data_source": "集思录可转债实时表、中证转债指数(000832.CSI)",
+        "pitfall": "2024年面值退市潮后绝不能机械按最低双低买入ST/微盘垃圾债！必须先剔除正股濒临1元退市或连续巨亏的高违约风险标的！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_006",
+      "seq": 6,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "可转债博弈",
+      "name": "可转债强赎触发计数与强制赎回核爆",
+      "code": "CB_CALL_RISK",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "可转债",
+        "强赎排雷"
+      ],
+      "relatedCodes": [
+        "CB_DOUBLE_LOW",
+        "000832.CSI"
+      ],
+      "summary": "当计数接近12/30且转债存在高溢价时，溢价率会被迅速压缩归零，需提前规避高溢价强赎风险",
+      "pitfall": "持有150-200元高价转债却忘记关注强赎截止日，一夜被按100.5元强行收走直接净亏35%-50%，且零申诉可能！",
+      "fields": {
+        "category": "可转债博弈",
+        "name": "可转债强赎触发计数与强制赎回核爆",
+        "code": "CB_CALL_RISK",
+        "mechanism": "当正股在任意连续30个交易日中至少有15个交易日收盘价不低于当期转股价的130%时，公司有权按面值加当期应计利息(约100.5元)强制赎回全部未转股转债",
+        "key_params": "触发15/30后公司公告赎回登记日；在此之前必须手动卖出或操作转股",
+        "desk_usage": "当计数接近12/30且转债存在高溢价时，溢价率会被迅速压缩归零，需提前规避高溢价强赎风险",
+        "data_source": "巨潮资讯网强赎提示公告、集思录强赎状态栏",
+        "pitfall": "持有150-200元高价转债却忘记关注强赎截止日，一夜被按100.5元强行收走直接净亏35%-50%，且零申诉可能！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_007",
+      "seq": 7,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "可转债博弈",
+      "name": "可转债下修转股价与回售保护博弈",
+      "code": "CB_RESET_PUT",
+      "level": "L2进阶",
+      "tags": [
+        "可转债",
+        "下修博弈",
+        "回售条款"
+      ],
+      "relatedCodes": [
+        "CB_DOUBLE_LOW",
+        "CB_CALL_RISK"
+      ],
+      "summary": "重点关注剩余期限<2.5年、账面现金偏紧、无退市信用风险且尚未破净的标的，博弈下修公告带来的脉冲套利",
+      "pitfall": "市净率PB<1的破净公司因章程限制下修价不得低于每股净资产，下修空间几乎为零，切勿盲目博弈破净股下修！",
+      "fields": {
+        "category": "可转债博弈",
+        "name": "可转债下修转股价与回售保护博弈",
+        "code": "CB_RESET_PUT",
+        "mechanism": "正股长期低迷时公司为免到期真金白银还债可召开股东大会下修转股价促转股；计息最后2年正股连续30日低于转股价70%则触发回售权(投资者可按约101-103元卖回公司)",
+        "key_params": "下修底线通常受限于最近一期经审计每股净资产(破净国企难以大幅下修！)",
+        "desk_usage": "重点关注剩余期限<2.5年、账面现金偏紧、无退市信用风险且尚未破净的标的，博弈下修公告带来的脉冲套利",
+        "data_source": "巨潮资讯网转债下修/不下修董事会公告",
+        "pitfall": "市净率PB<1的破净公司因章程限制下修价不得低于每股净资产，下修空间几乎为零，切勿盲目博弈破净股下修！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_008",
+      "seq": 8,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "可转债博弈",
+      "name": "可转债纯债溢价率与到期收益率YTM",
+      "code": "CB_YTM_FLOOR",
+      "level": "L2进阶",
+      "tags": [
+        "可转债",
+        "债底",
+        "信用排雷"
+      ],
+      "relatedCodes": [
+        "CB_DOUBLE_LOW",
+        "HY_OAS"
+      ],
+      "summary": "在熊市冰点期批量筛选正YTM的高评级转债，实现“最差拿满利息、遇牛市白赚期权爆发”",
+      "pitfall": "若某低评级弱民企转债YTM高达+15%至+30%，那不是天上掉馅饼，而是市场已经在按实质性违约重组定价！",
+      "fields": {
+        "category": "可转债博弈",
+        "name": "可转债纯债溢价率与到期收益率YTM",
+        "code": "CB_YTM_FLOOR",
+        "mechanism": "剥离转股期权后将转债视作纯信用债计算到期税前收益率YTM与纯债价值；纯债价值越接近面值，下跌保护越厚",
+        "key_params": "对于AAA/AA+优质发行人，YTM > 同期限国债+150bp且价格<108元时具备极佳左侧配置赔率",
+        "desk_usage": "在熊市冰点期批量筛选正YTM的高评级转债，实现“最差拿满利息、遇牛市白赚期权爆发”",
+        "data_source": "集思录、中债估值中心",
+        "pitfall": "若某低评级弱民企转债YTM高达+15%至+30%，那不是天上掉馅饼，而是市场已经在按实质性违约重组定价！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_009",
+      "seq": 9,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "银行二永债",
+      "name": "商业银行二级资本债与永续债",
+      "code": "BANK_T2_PERP",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "二永债",
+        "理财负反馈"
+      ],
+      "relatedCodes": [
+        "CN10Y",
+        "DR007",
+        "REITs_IRR"
+      ],
+      "summary": "银行理财、保险与债券基金在低利率时代增厚收益的核心底仓，也是理财赎回冲击中弹性最大的流动性波段品种",
+      "pitfall": "次级债含减记条款与不赎回风险！只买国有六大行、全国股份行与头部优质城商行，坚决远离资本充足率吃紧的尾部中小农商行！",
+      "fields": {
+        "category": "银行二永债",
+        "name": "商业银行二级资本债与永续债",
+        "code": "BANK_T2_PERP",
+        "mechanism": "商业银行为补充资本充足率发行的次级债(常见10年结构含第5年末发行人赎回权)与无固定期限永续债，比同期限国开债高25-60bp信用与条款利差",
+        "key_params": "核心盯5Y AAA-二级资本债与5Y国开债利差(中枢25-45bp；流动性错杀期可飙破70-90bp)",
+        "desk_usage": "银行理财、保险与债券基金在低利率时代增厚收益的核心底仓，也是理财赎回冲击中弹性最大的流动性波段品种",
+        "data_source": "中债商业银行二级资本债收益率曲线、外汇交易中心",
+        "pitfall": "次级债含减记条款与不赎回风险！只买国有六大行、全国股份行与头部优质城商行，坚决远离资本充足率吃紧的尾部中小农商行！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_010",
+      "seq": 10,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "银行二永债",
+      "name": "同业存单指数基金与短久期流动性底仓",
+      "code": "NCD_INDEX_FUND",
+      "level": "L1入门",
+      "tags": [
+        "同业存单",
+        "现金管理",
+        "干火药"
+      ],
+      "relatedCodes": [
+        "1Y AAA 同业存单收益率 (NCD)",
+        "DR007"
+      ],
+      "summary": "替代传统银行活期/货币基金承接家庭12-24个月生活应急资金与等待极端危机抄底的干火药蓄水池",
+      "pitfall": "同业存单基金采用市值法净值波动而非货币基金摊余成本法，在银行间资金骤紧或理财赎回周仍可能出现轻微几天小幅回撤",
+      "fields": {
+        "category": "银行二永债",
+        "name": "同业存单指数基金与短久期流动性底仓",
+        "code": "NCD_INDEX_FUND",
+        "mechanism": "跟踪中证同业存单AAA指数(931059)，底层投资国有大行与股份行发行的AAA级1年以内同业存单，7天持有期、低费率、极低回撤",
+        "key_params": "组合久期通常<0.6年，历史年化波动率<0.5%，收益紧随1Y AAA同业存单利率中枢",
+        "desk_usage": "替代传统银行活期/货币基金承接家庭12-24个月生活应急资金与等待极端危机抄底的干火药蓄水池",
+        "data_source": "中证指数官网、天天基金/交易所公告",
+        "pitfall": "同业存单基金采用市值法净值波动而非货币基金摊余成本法，在银行间资金骤紧或理财赎回周仍可能出现轻微几天小幅回撤",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_011",
+      "seq": 11,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "红利现金流",
+      "name": "自由现金流分红覆盖率",
+      "code": "FCF_DIV_COVER",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "红利排雷",
+        "自由现金流"
+      ],
+      "relatedCodes": [
+        "980092.CNI",
+        "512890.SH",
+        "000922.CSI"
+      ],
+      "summary": "筛选高股息红利股的第一道财务照妖镜，精准避开借钱分红与重资本吞金兽陷阱",
+      "pitfall": "只看静态股息率排行榜买入，极易掉进“盈利见顶+高资本开支+次年分红腰斩”的价值陷阱！",
+      "fields": {
+        "category": "红利现金流",
+        "name": "自由现金流分红覆盖率",
+        "code": "FCF_DIV_COVER",
+        "mechanism": "企业年度自由现金流(经营现金流减资本开支)除以年度现金分红总额，用于验明高股息是否来自真实造血能力",
+        "key_params": "长期健康线 >= 1.0-1.2倍；连续多年 < 0.7倍说明靠借新债发股息不可持续",
+        "desk_usage": "筛选高股息红利股的第一道财务照妖镜，精准避开借钱分红与重资本吞金兽陷阱",
+        "data_source": "上市公司年报现金流量表、理杏仁",
+        "pitfall": "只看静态股息率排行榜买入，极易掉进“盈利见顶+高资本开支+次年分红腰斩”的价值陷阱！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_012",
+      "seq": 12,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "红利现金流",
+      "name": "股息率减10Y国债利差(红利ERP)",
+      "code": "DIV_BOND_SPREAD",
+      "level": "L2进阶",
+      "tags": [
+        "红利低波",
+        "险资FVOCI",
+        "股债性价比"
+      ],
+      "relatedCodes": [
+        "512890.SH",
+        "CN10Y",
+        "FCF_DIV_COVER"
+      ],
+      "summary": "中国保险资金(IFRS9 FVOCI账户)决定增配还是止盈红利资产的最核心量化标尺",
+      "pitfall": "强周期煤炭/海运在景气高点拉高指数表面股息率，需结合剔除周期波动后的前瞻一致预期股息率同步校验",
+      "fields": {
+        "category": "红利现金流",
+        "name": "股息率减10Y国债利差(红利ERP)",
+        "code": "DIV_BOND_SPREAD",
+        "mechanism": "中证红利/红利低波指数股息率减去10年期中国国债收益率，直接刻画高股息类债股票相对无风险国债的静态配置吸引力",
+        "key_params": "历史极值高赔率区 > 3.5%-4.0%；当利差压窄至 < 1.8% 且红利拥挤度飙升时需防阶段性回撤",
+        "desk_usage": "中国保险资金(IFRS9 FVOCI账户)决定增配还是止盈红利资产的最核心量化标尺",
+        "data_source": "中证指数官网、中债信息网",
+        "pitfall": "强周期煤炭/海运在景气高点拉高指数表面股息率，需结合剔除周期波动后的前瞻一致预期股息率同步校验",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_013",
+      "seq": 13,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "法币抵押稳定币美债储备效应",
+      "code": "STABLECOIN_TBILL",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "稳定币",
+        "美债买家",
+        "数字美元"
+      ],
+      "relatedCodes": [
+        "US3M",
+        "WALCL",
+        "STABLECOIN_MCAP"
+      ],
+      "summary": "作为21世纪数字欧洲美元管道，其净发行量直接反映全球离岸非美居民对美元的边际刚性需求，并为美国财政部QRA发短债提供稳定私营接盘力",
+      "pitfall": "严分法币全额美债抵押稳定币与无抵押算法稳定币(如2022归零的UST/LUNA)；同时需关注发行商储备审计透明度与监管冻卡风险",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "法币抵押稳定币美债储备效应",
+        "code": "STABLECOIN_TBILL",
+        "mechanism": "USDT与USDC等合规稳定币1:1锚定美元，发行商将超80%储备金配置为3个月以内美国短期国库券(T-Bills)与隔夜逆回购，已跃居全球前20大美债买家",
+        "key_params": "全球稳定币总市值突破2000亿美元量级；储备平均久期 < 90天，纯吃无风险短端票息",
+        "desk_usage": "作为21世纪数字欧洲美元管道，其净发行量直接反映全球离岸非美居民对美元的边际刚性需求，并为美国财政部QRA发短债提供稳定私营接盘力",
+        "data_source": "Tether/Circle月度储备审计报告、DefiLlama Stablecoins",
+        "pitfall": "严分法币全额美债抵押稳定币与无抵押算法稳定币(如2022归零的UST/LUNA)；同时需关注发行商储备审计透明度与监管冻卡风险",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_014",
+      "seq": 14,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "全网稳定币总市值(链上M1)",
+      "code": "STABLECOIN_MCAP",
+      "level": "L2进阶",
+      "tags": [
+        "稳定币",
+        "链上M1",
+        "流动性"
+      ],
+      "relatedCodes": [
+        "STABLECOIN_TBILL",
+        "BTC_ETF_IBIT"
+      ],
+      "summary": "比单一币价更诚实的宏观流动性指标，用来验证一轮上涨是真金白银法币增量驱动还是场内高杠杆存量互搏",
+      "pitfall": "单日某交易所内部增发但未进入流通的授权库存不构成有效买盘，需看剔除国库冷钱包后的真实流通市值变化",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "全网稳定币总市值(链上M1)",
+        "code": "STABLECOIN_MCAP",
+        "mechanism": "链上所有美元稳定币流通总规模，相当于数字资产世界的活期货币总量M1与边际法币购买力蓄水池",
+        "key_params": "30日净增 > 50亿美元 = 真实增量法币持续进场；连续3个月负增长 = 场内资金净流出进入熊市",
+        "desk_usage": "比单一币价更诚实的宏观流动性指标，用来验证一轮上涨是真金白银法币增量驱动还是场内高杠杆存量互搏",
+        "data_source": "DefiLlama、CoinMetrics免费公开面板",
+        "pitfall": "单日某交易所内部增发但未进入流通的授权库存不构成有效买盘，需看剔除国库冷钱包后的真实流通市值变化",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_015",
+      "seq": 15,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "美国BTC现货ETF每日净申赎流",
+      "code": "BTC_ETF_IBIT",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "IBIT",
+        "现货ETF",
+        "基差套利"
+      ],
+      "relatedCodes": [
+        "CME_BTC_BASIS",
+        "CRYPTO_FUNDING_RATE",
+        "WALCL"
+      ],
+      "summary": "衡量传统华尔街风险偏好与增量配置节奏的公开晴雨表，同时也是周末休市外交易时段全球高Beta流动性风向标",
+      "pitfall": "绝不能把ETF单日净流入等同于100%单边看多！需对照CME比特币期货非商业空头增长，剔除华尔街买现货ETF空CME期货的期现套利中性盘！",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "美国BTC现货ETF每日净申赎流",
+        "code": "BTC_ETF_IBIT",
+        "mechanism": "2024年1月美国SEC批复贝莱德IBIT、富达FBTC等现货ETF上市，将比特币首次无缝接入华尔街万亿级传统RIA投顾与对冲基金证券账户",
+        "key_params": "高频盯美东收盘后公布的11只现货ETF合计日度净流入/净流出(百万美元)与灰度GBTC流出节奏",
+        "desk_usage": "衡量传统华尔街风险偏好与增量配置节奏的公开晴雨表，同时也是周末休市外交易时段全球高Beta流动性风向标",
+        "data_source": "Farside Investors免费日表、SEC 13F季度机构持仓",
+        "pitfall": "绝不能把ETF单日净流入等同于100%单边看多！需对照CME比特币期货非商业空头增长，剔除华尔街买现货ETF空CME期货的期现套利中性盘！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_016",
+      "seq": 16,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "CME比特币期货年化基差与套利盘",
+      "code": "CME_BTC_BASIS",
+      "level": "L3机构",
+      "tags": [
+        "CME",
+        "基差套利",
+        "COT"
+      ],
+      "relatedCodes": [
+        "BTC_ETF_IBIT",
+        "CRYPTO_FUNDING_RATE"
+      ],
+      "summary": "透视华尔街对冲基金(如Millennium/Brevan Howard)在IBIT背后的真实动机，预判ETF资金流何时突然反转",
+      "pitfall": "当基差收窄至低于美国短债4.5%无风险利率时，套利基金解仓会同时卖出IBIT并买回CME空单，制造看似恐怖的ETF连续大流出",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "CME比特币期货年化基差与套利盘",
+        "code": "CME_BTC_BASIS",
+        "mechanism": "芝商所(CME)标准化现金交割比特币期货相对现货的年化升水率；当升水飙升至15%-25%时，传统宏观对冲基金大举买入IBIT现货+做空CME期货锁死无风险利差",
+        "key_params": "常态年化基差6%-12%；>18%触发大规模中性套利盘入场；跌破5%甚至转负触发套利盘集中平仓引发ETF大额净流出",
+        "desk_usage": "透视华尔街对冲基金(如Millennium/Brevan Howard)在IBIT背后的真实动机，预判ETF资金流何时突然反转",
+        "data_source": "CME Group、CFTC每周五COT比特币期货持仓报告",
+        "pitfall": "当基差收窄至低于美国短债4.5%无风险利率时，套利基金解仓会同时卖出IBIT并买回CME空单，制造看似恐怖的ETF连续大流出",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_017",
+      "seq": 17,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "加密永续合约资金费率",
+      "code": "CRYPTO_FUNDING_RATE",
+      "level": "L2进阶",
+      "tags": [
+        "资金费率",
+        "拥挤度",
+        "情绪温度计"
+      ],
+      "relatedCodes": [
+        "BTC_ETF_IBIT",
+        "CRYPTO_OI_LIQ"
+      ],
+      "summary": "全球7×24小时散户与高杠杆资金投机狂热度的最敏锐实时温度计",
+      "pitfall": "在极高正资金费率叠加未平仓合约(OI)创历史新高时追高，极易遭遇几小时内连环多杀多爆仓插针-15%至-25%！",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "加密永续合约资金费率",
+        "code": "CRYPTO_FUNDING_RATE",
+        "mechanism": "永续期货无到期日，靠每8小时多空双方互付资金费率强制锚定现货价：正费率代表多头付钱给空头(杠杆做多狂热)，负费率代表空头付钱给多头(极端悲观做空)",
+        "key_params": "基准为0.01%/8h(年化10.95%)；飙破0.05%-0.10%/8h(年化55%-110%)为极端过热警报；转负常对应阶段性情绪冰点",
+        "desk_usage": "全球7×24小时散户与高杠杆资金投机狂热度的最敏锐实时温度计",
+        "data_source": "Coinglass免费聚合费率热力图",
+        "pitfall": "在极高正资金费率叠加未平仓合约(OI)创历史新高时追高，极易遭遇几小时内连环多杀多爆仓插针-15%至-25%！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_018",
+      "seq": 18,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "链上未平仓合约与爆仓清算瀑布",
+      "code": "CRYPTO_OI_LIQ",
+      "level": "L2进阶",
+      "tags": [
+        "杠杆踩踏",
+        "去杠杆",
+        "清算"
+      ],
+      "relatedCodes": [
+        "CRYPTO_FUNDING_RATE",
+        "VIX.GI"
+      ],
+      "summary": "结合美元流动性与美股VIX，识别全球高风险资产是否已完成一次性杠杆出清",
+      "pitfall": "中国大陆明确禁止境内虚拟货币非法交易炒作，该指标仅用于全球宏观风险偏好与流动性踩踏学术观测",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "链上未平仓合约与爆仓清算瀑布",
+        "code": "CRYPTO_OI_LIQ",
+        "mechanism": "全市场衍生品未平仓名义总值(Open Interest)与24小时强制平仓金额；因永续合约允许10-50倍高杠杆且无涨跌停板，极易发生自我强化的顺周期爆仓瀑布",
+        "key_params": "单日全网多单强平突破10-20亿美元常标志极端杠杆出清与短线恐慌拐点",
+        "desk_usage": "结合美元流动性与美股VIX，识别全球高风险资产是否已完成一次性杠杆出清",
+        "data_source": "Coinglass全网OI与清算统计",
+        "pitfall": "中国大陆明确禁止境内虚拟货币非法交易炒作，该指标仅用于全球宏观风险偏好与流动性踩踏学术观测",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_019",
+      "seq": 19,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "现实世界资产代币化(RWA链上美债)",
+      "code": "RWA_TOKENIZATION",
+      "level": "L2进阶",
+      "tags": [
+        "RWA",
+        "链上美债",
+        "清结算"
+      ],
+      "relatedCodes": [
+        "STABLECOIN_TBILL",
+        "US3M",
+        "SOFR"
+      ],
+      "summary": "跟踪传统金融清结算管道从SWIFT T+2向7×24链上实时清算演进的长期结构性变革",
+      "pitfall": "RWA底层收益本质仍是普通美债或票据利率，绝非暴利魔法；凡是借RWA名义向散户兜售年化20%+保本收益的100%是非法资金盘！",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "现实世界资产代币化(RWA链上美债)",
+        "code": "RWA_TOKENIZATION",
+        "mechanism": "贝莱德BUIDL、富兰克林BENJI等持牌巨头将美国短期国债货币基金份额在合规链上代币化，实现7×24小时T+0原子级抵押清算与跨境收益分配",
+        "key_params": "底层收益锚定美国SOFR/3M T-Bills利率(约4%-5%)，合规白名单机构准入",
+        "desk_usage": "跟踪传统金融清结算管道从SWIFT T+2向7×24链上实时清算演进的长期结构性变革",
+        "data_source": "RWA.xyz免费机构追踪面板、贝莱德公告",
+        "pitfall": "RWA底层收益本质仍是普通美债或票据利率，绝非暴利魔法；凡是借RWA名义向散户兜售年化20%+保本收益的100%是非法资金盘！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_020",
+      "seq": 20,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "BTC与全球美元净流动性Beta映射",
+      "code": "BTC_GLOBAL_M2_BETA",
+      "level": "L2进阶",
+      "tags": [
+        "全球M2",
+        "流动性金丝雀",
+        "高Beta"
+      ],
+      "relatedCodes": [
+        "WALCL",
+        "NDX",
+        "XAUUSD"
+      ],
+      "summary": "宏观研究台将BTC视作全球流动性极限金丝雀：若美股滞涨而BTC与稳定币净流率先转弱，提示警惕流动性退潮",
+      "pitfall": "切忌盲信危机必避险神话！在2020年3月美元荒与2022年暴力加息期，BTC第一时间随纳指暴跌50%-75%，抗跌属性远不如短债与实物黄金",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "BTC与全球美元净流动性Beta映射",
+        "code": "BTC_GLOBAL_M2_BETA",
+        "mechanism": "实证统计显示比特币中长期走势与全球主要央行广义货币M2同比及美元净流动性(WALCL-TGA-ON RRP)高度正相关，具备约2.5-3.5倍于纳斯达克的高Beta弹性",
+        "key_params": "常领先纳斯达克与高风险成长股1-3周对全球流动性边际转松或转紧作出反应",
+        "desk_usage": "宏观研究台将BTC视作全球流动性极限金丝雀：若美股滞涨而BTC与稳定币净流率先转弱，提示警惕流动性退潮",
+        "data_source": "FRED + 全球央行M2汇总追踪",
+        "pitfall": "切忌盲信危机必避险神话！在2020年3月美元荒与2022年暴力加息期，BTC第一时间随纳指暴跌50%-75%，抗跌属性远不如短债与实物黄金",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_021",
+      "seq": 21,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "MVRV链上实现市值比率",
+      "code": "CRYPTO_MVRV_Z",
+      "level": "L3机构",
+      "tags": [
+        "MVRV",
+        "链上估值",
+        "筹码成本"
+      ],
+      "relatedCodes": [
+        "BTC_ETF_IBIT",
+        "STABLECOIN_MCAP"
+      ],
+      "summary": "类似股票市场的PB市净率或全市场筹码平均成本刻度，提供中长周期估值位置客观参考",
+      "pitfall": "随着大量现货转入贝莱德ETF托管冷钱包不再链上频繁移动，传统链上换手成本指标的灵敏度正逐步钝化，需结合ETF持仓成本修正",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "MVRV链上实现市值比率",
+        "code": "CRYPTO_MVRV_Z",
+        "mechanism": "用全网当前总市值除以所有代币按最后一次链上移动价格加权计算的已实现市值(全市场真实持仓成本基线)，衡量全市场整体浮盈泡沫程度",
+        "key_params": "MVRV < 1.0 代表全市场平均处于亏损深熊底部；MVRV > 3.5-4.0 往往进入泡沫顶部派发区",
+        "desk_usage": "类似股票市场的PB市净率或全市场筹码平均成本刻度，提供中长周期估值位置客观参考",
+        "data_source": "Glassnode / CoinMetrics免费基础图表",
+        "pitfall": "随着大量现货转入贝莱德ETF托管冷钱包不再链上频繁移动，传统链上换手成本指标的灵敏度正逐步钝化，需结合ETF持仓成本修正",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_022",
+      "seq": 22,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "数字美元管道",
+      "name": "香港虚拟资产现货ETF与跨境合规框架",
+      "code": "HK_CRYPTO_ETF",
+      "level": "L1入门",
+      "tags": [
+        "香港合规",
+        "离岸金融",
+        "现货ETF"
+      ],
+      "relatedCodes": [
+        "BTC_ETF_IBIT",
+        "HSI"
+      ],
+      "summary": "观察亚洲离岸金融中心(香港 vs 新加坡 vs 迪拜)在Web3与RWA数字金融合规赛道上的制度竞争",
+      "pitfall": "香港虚拟资产ETF管理费率与盘口流动性目前仍显著落后于美国IBIT，且严守内地跨境合规红线",
+      "fields": {
+        "category": "数字美元管道",
+        "name": "香港虚拟资产现货ETF与跨境合规框架",
+        "code": "HK_CRYPTO_ETF",
+        "mechanism": "香港证监会(SFC)自2024年4月起批准华夏/博时/嘉实等发行比特币与以太坊现货ETF，支持港币/美元柜台交易与实物申赎机制",
+        "key_params": "受限于跨境外汇与港股通准入规定，中国内地投资者不得通过港股通买入香港虚拟资产ETF",
+        "desk_usage": "观察亚洲离岸金融中心(香港 vs 新加坡 vs 迪拜)在Web3与RWA数字金融合规赛道上的制度竞争",
+        "data_source": "香港交易所(HKEX)与香港证监会(SFC)官网",
+        "pitfall": "香港虚拟资产ETF管理费率与盘口流动性目前仍显著落后于美国IBIT，且严守内地跨境合规红线",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_023",
+      "seq": 23,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "海外高息工具",
+      "name": "美国权益型REITs与FFO现金流锚",
+      "code": "US_REITS_VNQ",
+      "level": "L2进阶",
+      "tags": [
+        "美股REITs",
+        "FFO",
+        "数据中心"
+      ],
+      "relatedCodes": [
+        "REITs_CAP_RATE",
+        "US10Y"
+      ],
+      "summary": "美股数据中心与电力基础设施REITs已成为分享全球AI算力机房租金与稳健分红的另类跨界载体",
+      "pitfall": "美国办公楼REITs在远程办公潮叠加高利率再融资冲击下估值腰斩，高股息不等于低风险，必须严审底层物业类型与债务到期墙！",
+      "fields": {
+        "category": "海外高息工具",
+        "name": "美国权益型REITs与FFO现金流锚",
+        "code": "US_REITS_VNQ",
+        "mechanism": "美股REITs(如领航VNQ、数据中心EQIX/DLR、铁塔AMT、工业仓储PLD)法定须将90%应税利润分红；核心盈利指标是运营资金FFO(净利润加回房产折旧)",
+        "key_params": "估值使用P/FFO或P/AFFO，绝不能用传统PE(因巨额房产账面折旧会严重压低GAAP净利润！)",
+        "desk_usage": "美股数据中心与电力基础设施REITs已成为分享全球AI算力机房租金与稳健分红的另类跨界载体",
+        "data_source": "Nareit官网、SEC 10-K财报",
+        "pitfall": "美国办公楼REITs在远程办公潮叠加高利率再融资冲击下估值腰斩，高股息不等于低风险，必须严审底层物业类型与债务到期墙！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_024",
+      "seq": 24,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "海外高息工具",
+      "name": "美股高息优先股与浮动利率优先股",
+      "code": "US_PFF_PREF",
+      "level": "L2进阶",
+      "tags": [
+        "优先股",
+        "清偿顺位",
+        "信用风险"
+      ],
+      "relatedCodes": [
+        "BANK_T2_PERP",
+        "HY_OAS"
+      ],
+      "summary": "在利率见顶回落与金融系统稳健期提供高于投资级企业债的月度稳定现金流",
+      "pitfall": "2023年硅谷银行与瑞信AT1事件证明，银行优先股/次级债在银行破产重组时极易被直接清零减记，绝非无风险存款替代品！",
+      "fields": {
+        "category": "海外高息工具",
+        "name": "美股高息优先股与浮动利率优先股",
+        "code": "US_PFF_PREF",
+        "mechanism": "清偿顺位介于公司债与普通股之间的混合证券，通常由华尔街大型银行与公用事业发行，派发5.5%-7.5%固定或浮动股息，代表ETF为PFF",
+        "key_params": "永续或超长久期，高度对10Y美债利率及银行系统信用风险敏感",
+        "desk_usage": "在利率见顶回落与金融系统稳健期提供高于投资级企业债的月度稳定现金流",
+        "data_source": "SEC EDGAR、iShares官网",
+        "pitfall": "2023年硅谷银行与瑞信AT1事件证明，银行优先股/次级债在银行破产重组时极易被直接清零减记，绝非无风险存款替代品！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_025",
+      "seq": 25,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "海外高息工具",
+      "name": "美国短期国库券ETF(现金之王锚)",
+      "code": "SGOV / BIL",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "短债ETF",
+        "无风险利率"
+      ],
+      "relatedCodes": [
+        "US3M",
+        "FFR",
+        "USDCNH"
+      ],
+      "summary": "当美股ERP极低、长端利率剧烈波动时，美元资产停泊吃4%-5%无风险高息的完美防御堡垒",
+      "pitfall": "人民币资金若不锁汇直接换美元买SGOV，一旦美元兑人民币贬值5%以上就会完全抹平全年利息收益，需牢记抛补利率平价铁律！",
+      "fields": {
+        "category": "海外高息工具",
+        "name": "美国短期国库券ETF(现金之王锚)",
+        "code": "SGOV / BIL",
+        "mechanism": "专投0-3个月美国联邦短期国库券的极低费率ETF(年费约0.09%)，久期几乎为0，每月派息紧贴美联储联邦基金利率",
+        "key_params": "修正久期约0.1年，无信用违约风险(主权最高等级)，是美元账户衡量一切风险资产机会成本的绝对零风险标尺",
+        "desk_usage": "当美股ERP极低、长端利率剧烈波动时，美元资产停泊吃4%-5%无风险高息的完美防御堡垒",
+        "data_source": "iShares / State Street官网、美国财政部",
+        "pitfall": "人民币资金若不锁汇直接换美元买SGOV，一旦美元兑人民币贬值5%以上就会完全抹平全年利息收益，需牢记抛补利率平价铁律！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_026",
+      "seq": 26,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "海外高息工具",
+      "name": "通胀保值债券ETF(抗滞胀真工具)",
+      "code": "TIPS / SCHP",
+      "level": "L2进阶",
+      "tags": [
+        "TIPS",
+        "抗通胀",
+        "实际利率"
+      ],
+      "relatedCodes": [
+        "US10Y",
+        "DFII10",
+        "SGOV / BIL"
+      ],
+      "summary": "当通胀重燃超预期(实际CPI高于盈亏平衡通胀预期Breakeven)时，TIPS相对普通名义国债显著跑赢",
+      "pitfall": "中长期TIPS依然带有显著利率久期！2022年实际利率从-1%飙到+1.6%时，长久期TIPS ETF照样大跌-12%以上，并非任何时候只涨不跌！",
+      "fields": {
+        "category": "海外高息工具",
+        "name": "通胀保值债券ETF(抗滞胀真工具)",
+        "code": "TIPS / SCHP",
+        "mechanism": "美国财政部发行的通胀保值国债，本金随美国CPI同比实时向上调整并按调整后本金付息，直接锁定真实购买力",
+        "key_params": "核心定价锚是10Y TIPS实际利率(DFII10)；当实际利率处于+2.0%以上高位时长期配置价值极佳",
+        "desk_usage": "当通胀重燃超预期(实际CPI高于盈亏平衡通胀预期Breakeven)时，TIPS相对普通名义国债显著跑赢",
+        "data_source": "FRED (DFII10)、美国财政部TreasuryDirect",
+        "pitfall": "中长期TIPS依然带有显著利率久期！2022年实际利率从-1%飙到+1.6%时，长久期TIPS ETF照样大跌-12%以上，并非任何时候只涨不跌！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_027",
+      "seq": 27,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "国内收息工具",
+      "name": "中国30年超长国债ETF(利率交易利器)",
+      "code": "511090.SH",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "30年国债",
+        "DV01",
+        "哑铃策略"
+      ],
+      "relatedCodes": [
+        "TL",
+        "CN30Y",
+        "CN10Y"
+      ],
+      "summary": "作为国内防御经济通缩与利率下行的最强对冲腿，在哑铃策略中与高弹性成长股天然互补",
+      "pitfall": "千万别看见名字带国债就以为保本低波！超长久期债券在财政强刺激或央行提示长债风险时单月回撤可达5%-10%！",
+      "fields": {
+        "category": "国内收息工具",
+        "name": "中国30年超长国债ETF(利率交易利器)",
+        "code": "511090.SH",
+        "mechanism": "场内T+0交易、直接跟踪中债30年期国债财富指数，修正久期高达约18-20年且自带强大正凸性",
+        "key_params": "利率每下行10bp上涨约1.9%-2.0%，利率反弹50bp可瞬间回撤近10%，波动率堪比稳健股票！",
+        "desk_usage": "作为国内防御经济通缩与利率下行的最强对冲腿，在哑铃策略中与高弹性成长股天然互补",
+        "data_source": "上交所、鹏扬基金公告、中债信息网",
+        "pitfall": "千万别看见名字带国债就以为保本低波！超长久期债券在财政强刺激或央行提示长债风险时单月回撤可达5%-10%！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_028",
+      "seq": 28,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "国内收息工具",
+      "name": "上交所国债逆回购跨节薅羊毛机制",
+      "code": "GC001 (204001)",
+      "level": "L1入门",
+      "tags": [
+        "逆回购",
+        "现金管理",
+        "长假计息"
+      ],
+      "relatedCodes": [
+        "DR007",
+        "NCD_INDEX_FUND"
+      ],
+      "summary": "股票账户闲置资金每日尾盘自动增收或长假前锁定高年化无风险现金收益的标准操作",
+      "pitfall": "长假前最后一个交易日(T-1日)才买1天期只能算1天利息，完美错过假期计息红利！务必牢记T-2日操作口诀！",
+      "fields": {
+        "category": "国内收息工具",
+        "name": "上交所国债逆回购跨节薅羊毛机制",
+        "code": "GC001 (204001)",
+        "mechanism": "个人证券账户借出闲置现金给机构、由国债质押担保且中登公司刚性交收的零违约短期拆借工具，1000元起投",
+        "key_params": "盯紧春节/国庆/五一等长假前倒数第二个交易日(T-2日)买1天期GC001，可按实际占用自然日一次性计息7-11天！",
+        "desk_usage": "股票账户闲置资金每日尾盘自动增收或长假前锁定高年化无风险现金收益的标准操作",
+        "data_source": "上交所GC001 / 深交所R-001实时行情",
+        "pitfall": "长假前最后一个交易日(T-1日)才买1天期只能算1天利息，完美错过假期计息红利！务必牢记T-2日操作口诀！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_029",
+      "seq": 29,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "海外高息工具",
+      "name": "备兑看涨期权高息ETF(JEPI/JEPQ)",
+      "code": "JEPI / JEPQ",
+      "level": "L2进阶",
+      "tags": [
+        "备兑期权",
+        "高息ETF",
+        "收益封顶"
+      ],
+      "relatedCodes": [
+        "SPX.GI",
+        "NDX",
+        "VIX.GI"
+      ],
+      "summary": "适合需要极高月度现金流且愿放弃单边暴涨尾部收益的退休或现金流导向配置",
+      "pitfall": "它绝不是保本高息债！大盘暴跌30%时它照样会跌20%+，本质是“跌时扛大部分、涨时设天花板、震荡市赚大钱”的期权结构化收益！",
+      "fields": {
+        "category": "海外高息工具",
+        "name": "备兑看涨期权高息ETF(JEPI/JEPQ)",
+        "code": "JEPI / JEPQ",
+        "mechanism": "持有标普500或纳指100低波股票底仓，同时每月系统性卖出虚值看涨期权(ELN)收割波动率权利金，提供年化7%-11%月度派息",
+        "key_params": "震荡市与慢熊市靠权利金显著跑赢大盘；暴涨大牛市因卖Call封顶上涨空间会大幅跑输原型宽基",
+        "desk_usage": "适合需要极高月度现金流且愿放弃单边暴涨尾部收益的退休或现金流导向配置",
+        "data_source": "J.P. Morgan Asset Management官网",
+        "pitfall": "它绝不是保本高息债！大盘暴跌30%时它照样会跌20%+，本质是“跌时扛大部分、涨时设天花板、震荡市赚大钱”的期权结构化收益！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_030",
+      "seq": 30,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "跨境税制",
+      "name": "港股通红利税20%与28%差异精算",
+      "code": "HK_CONNECT_DIV_TAX",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "港股通",
+        "红利税排雷"
+      ],
+      "relatedCodes": [
+        "HSHYLV.HK",
+        "HSI",
+        "DIV_BOND_SPREAD"
+      ],
+      "summary": "配置港股高股息央企组合时，精算港股通个股、A股对应标的与港股红利ETF(部分享税负优化)的税后真实到手股息率",
+      "pitfall": "很多散户只看软件显示的港股税前8.5%高股息买入，分红到账才发现被悄悄扣掉近三成红利税，实际还不如直接买同公司A股或对应高息ETF划算！",
+      "fields": {
+        "category": "跨境税制",
+        "name": "港股通红利税20%与28%差异精算",
+        "code": "HK_CONNECT_DIV_TAX",
+        "mechanism": "内地个人通过港股通持有港股收分红：H股统一扣20%红利税；红筹股(如中移动/中海油部分结构)若未获豁免综合扣税最高可达28%！而通过QDII基金或直投港股账户部分红筹仅扣0%-10%",
+        "key_params": "假设静态股息率8%，扣20%税后到手6.4%，扣28%税后到手仅5.76%——长持10年复利差距惊人！",
+        "desk_usage": "配置港股高股息央企组合时，精算港股通个股、A股对应标的与港股红利ETF(部分享税负优化)的税后真实到手股息率",
+        "data_source": "国家税务总局、港交所、基金招募说明书",
+        "pitfall": "很多散户只看软件显示的港股税前8.5%高股息买入，分红到账才发现被悄悄扣掉近三成红利税，实际还不如直接买同公司A股或对应高息ETF划算！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_031",
+      "seq": 31,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "另类策略",
+      "name": "私募CTA趋势跟踪策略(危机Alpha)",
+      "code": "MANAGED_FUTURES_CTA",
+      "level": "L2进阶",
+      "tags": [
+        "CTA",
+        "危机Alpha",
+        "股债双杀对冲"
+      ],
+      "relatedCodes": [
+        "CL",
+        "XAUUSD",
+        "US10Y"
+      ],
+      "summary": "高净值与机构大类配置中用于防范滞胀股债双杀的终极第四腿分散化武器",
+      "pitfall": "CTA最怕长期窄幅无趋势宽幅震荡市(反复左右打脸磨损净值)，因此只应作为10%-15%分散腿而非全仓孤注一掷",
+      "fields": {
+        "category": "另类策略",
+        "name": "私募CTA趋势跟踪策略(危机Alpha)",
+        "code": "MANAGED_FUTURES_CTA",
+        "mechanism": "跨商品、利率、外汇与股指全品种期货执行顺势多空规则：通胀大涨做多大宗做空国债，通缩崩盘做空股市与原油做多国债",
+        "key_params": "与传统股债组合长期相关性接近0甚至在2008/2022股债双杀年呈显著负相关(+15%至+30%危机Alpha！)",
+        "desk_usage": "高净值与机构大类配置中用于防范滞胀股债双杀的终极第四腿分散化武器",
+        "data_source": "SG CTA Index、私募排排网指数",
+        "pitfall": "CTA最怕长期窄幅无趋势宽幅震荡市(反复左右打脸磨损净值)，因此只应作为10%-15%分散腿而非全仓孤注一掷",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "yield_alt_crypto_032",
+      "seq": 32,
+      "moduleId": "yield_alt_crypto",
+      "moduleName": "收息与数字美元",
+      "sheetName": "21_REITs转债与数字美元管道",
+      "group": "实战进阶底座",
+      "color": "#D97706",
+      "category": "另类策略",
+      "name": "私募量化中性与基差贴水成本账",
+      "code": "MARKET_NEUTRAL_BASIS",
+      "level": "L3机构",
+      "tags": [
+        "量化中性",
+        "基差成本",
+        "风格暴露"
+      ],
+      "relatedCodes": [
+        "IC",
+        "IM",
+        "CSI1000"
+      ],
+      "summary": "在IC/IM基差平水或小幅升水、且市场成交额充沛(日均>8000亿)时胜率最高",
+      "pitfall": "2024年2月微盘踩踏与924急涨轧空暴露中性策略两大死穴：一是多头偷暴露微盘风格导致超额回撤，二是期货保证金在急涨暴拉日被逼空强平！",
+      "fields": {
+        "category": "另类策略",
+        "name": "私募量化中性与基差贴水成本账",
+        "code": "MARKET_NEUTRAL_BASIS",
+        "mechanism": "多头持有量化AI选出的几百只一篮子股票，同时按等市值做空IC/IM股指期货剥离大盘涨跌Beta，纯赚选股超额Alpha减去期货贴水对冲成本",
+        "key_params": "净收益 = 股票超额Alpha - 股指期货年化贴水成本 - 换手交易冲击与业绩提成",
+        "desk_usage": "在IC/IM基差平水或小幅升水、且市场成交额充沛(日均>8000亿)时胜率最高",
+        "data_source": "中金所IC/IM基差曲线",
+        "pitfall": "2024年2月微盘踩踏与924急涨轧空暴露中性策略两大死穴：一是多头偷暴露微盘风格导致超额回撤，二是期货保证金在急涨暴拉日被逼空强平！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_001",
+      "seq": 1,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "银行业PB-ROE与真实不良生成率框架",
+      "code": "IND_BANK_PB_ROE",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "银行估值",
+        "PB-ROE",
+        "净息差"
+      ],
+      "relatedCodes": [
+        "BANK_T2_PERP",
+        "DIV_BOND_SPREAD"
+      ],
+      "summary": "合理PB = (可持续ROE - g) / (股权要求回报COE - g)；真实不良生成率 = (期末不良-期初不良+当期核销转出) / 期初总贷款",
+      "pitfall": "只看表面不良率1.1%不看核销规模与逾期迁徙率！高拨备覆盖率是银行藏利润的蓄水池，低拨备银行则可能在经济下行期瞬间暴雷！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "银行业PB-ROE与真实不良生成率框架",
+        "code": "IND_BANK_PB_ROE",
+        "formula": "合理PB = (可持续ROE - g) / (股权要求回报COE - g)；真实不良生成率 = (期末不良-期初不良+当期核销转出) / 期初总贷款",
+        "healthy_range": "优秀城农商行/零售大行：净息差NIM稳健、拨备覆盖率>300%、逾期90天以上/不良贷款<80%",
+        "real_case": "银行经营的是钱本身，不能用常规自由现金流折现；2023-2025中国国有大行靠低PB高股息(5%+)叠加险资FVOCI重估走出长牛",
+        "cross_check": "必须核对财报附注里的“逾期贷款”与“关注类贷款占比”，看是否把坏账藏在关注类或借新还旧展期",
+        "pitfall": "只看表面不良率1.1%不看核销规模与逾期迁徙率！高拨备覆盖率是银行藏利润的蓄水池，低拨备银行则可能在经济下行期瞬间暴雷！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_002",
+      "seq": 2,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "寿险业P/EV内含价值与利差损评估",
+      "code": "IND_INSURANCE_EV",
+      "level": "L2进阶",
+      "tags": [
+        "保险估值",
+        "P/EV",
+        "利差损"
+      ],
+      "relatedCodes": [
+        "CN10Y",
+        "CN30Y",
+        "IND_BANK_PB_ROE"
+      ],
+      "summary": "内含价值 EV = 调整后净资产 + 有效业务价值(VIF)；核心景气看一年新业务价值(NBV)同比增速与投资收益率假设偏差",
+      "pitfall": "绝不能只看寿险公司的账面净利润PE！在新会计准则IFRS9下股市涨跌直接进利润表，单季利润暴涨200%或暴跌80%往往纯属持仓股价波动！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "寿险业P/EV内含价值与利差损评估",
+        "code": "IND_INSURANCE_EV",
+        "formula": "内含价值 EV = 调整后净资产 + 有效业务价值(VIF)；核心景气看一年新业务价值(NBV)同比增速与投资收益率假设偏差",
+        "healthy_range": "寿险股P/EV常在0.4x-1.2x之间大幅波动，核心变量是10Y国债收益率与权益大盘走势",
+        "real_case": "1990s日本多家寿险因保单预定利率高达5%而国债跌破1%触发毁灭性利差损破产；中国险企近年持续下调预定利率正是为了根治利差损",
+        "cross_check": "打开险企年报EV敏感性测试表：直接查看“长期投资收益率假设下调50bp，内含价值缩水百分比”！",
+        "pitfall": "绝不能只看寿险公司的账面净利润PE！在新会计准则IFRS9下股市涨跌直接进利润表，单季利润暴涨200%或暴跌80%往往纯属持仓股价波动！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_003",
+      "seq": 3,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "SaaS与AI云软件Rule of 40与NDR估值",
+      "code": "IND_TECH_RULE40",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "科技估值",
+        "Rule of 40",
+        "SBC排雷"
+      ],
+      "relatedCodes": [
+        "NDX",
+        "IND_AI_CAPEX_DEPR"
+      ],
+      "summary": "Rule of 40 = 营收同比增速(%) + 自由现金流利润率(%)；净金额留存率 NDR = 老客户次年续费增购额 / 去年同期额",
+      "pitfall": "把靠巨额销售补贴换来的一次性低粘性收入错当成高复购SaaS订阅收入给10倍市销率PS！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "SaaS与AI云软件Rule of 40与NDR估值",
+        "code": "IND_TECH_RULE40",
+        "formula": "Rule of 40 = 营收同比增速(%) + 自由现金流利润率(%)；净金额留存率 NDR = 老客户次年续费增购额 / 去年同期额",
+        "healthy_range": "顶级美股云软件标杆：Rule of 40 >= 40%，NDR >= 115%-120%，毛利率 >= 75%，CAC回收期 < 18个月",
+        "real_case": "2021年零利率泡沫期一堆Rule of 40为负的烧钱SaaS被炒到40倍PS，加息后全部暴跌80%-90%；唯独高留存高FCF巨头重创新高",
+        "cross_check": "计算自由现金流时必须减去SBC(股权激励费用)！很多公司表面FCF为正，减去SBC后真实股东现金流深度为负",
+        "pitfall": "把靠巨额销售补贴换来的一次性低粘性收入错当成高复购SaaS订阅收入给10倍市销率PS！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_004",
+      "seq": 4,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "AI算力巨头CapEx折旧周期与ROIC检验",
+      "code": "IND_AI_CAPEX_DEPR",
+      "level": "L3机构",
+      "tags": [
+        "AI算力",
+        "CapEx",
+        "折旧魔术"
+      ],
+      "relatedCodes": [
+        "IND_TECH_RULE40",
+        "SOX",
+        "NDX"
+      ],
+      "summary": "真实AI盈利效率 = 新增云与AI商业化增量收入 / 过去2年累计AI基础设施CapEx；重点盯服务器折旧年限(3年 vs 6年)",
+      "pitfall": "只看剔除折旧的EBITDA或拉长折旧后的账面PE，忽视科技巨头从“轻资产印钞机”变为“重资产高折旧基建商”的现金流属性巨变！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "AI算力巨头CapEx折旧周期与ROIC检验",
+        "code": "IND_AI_CAPEX_DEPR",
+        "formula": "真实AI盈利效率 = 新增云与AI商业化增量收入 / 过去2年累计AI基础设施CapEx；重点盯服务器折旧年限(3年 vs 6年)",
+        "healthy_range": "若巨头将GPU折旧从4年拉长至6年但芯片实际3年迭代，每年利润表会虚增数十亿美元账面利润",
+        "real_case": "2024-2026北美四大云厂年资本开支飙破数千亿美元，华尔街估值核心已从单纯算力抢购转向检验云增速与自由现金流ROI",
+        "cross_check": "直接看经营现金流减全部资本开支后的真实FCFF，对比财报附注中“机器设备折旧政策变更说明”",
+        "pitfall": "只看剔除折旧的EBITDA或拉长折旧后的账面PE，忽视科技巨头从“轻资产印钞机”变为“重资产高折旧基建商”的现金流属性巨变！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_005",
+      "seq": 5,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "强周期资源品90分位成本曲线与逆向PE法则",
+      "code": "IND_CYCLE_COST_CURVE",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "周期股",
+        "成本曲线",
+        "高PE买低PE卖"
+      ],
+      "relatedCodes": [
+        "SHFE-CU",
+        "DCE-I",
+        "LC",
+        "FCF_DIV_COVER"
+      ],
+      "summary": "周期底部锚 = 全行业供给成本曲线90%分位现金成本线；合理估值 = 周期中枢正常化盈利 × 合理PE (或重置成本PB)",
+      "pitfall": "绝对禁止在强周期行业产品涨价绝顶时，看着软件显示的6倍低PE和10%静态高股息率满仓追高！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "强周期资源品90分位成本曲线与逆向PE法则",
+        "code": "IND_CYCLE_COST_CURVE",
+        "formula": "周期底部锚 = 全行业供给成本曲线90%分位现金成本线；合理估值 = 周期中枢正常化盈利 × 合理PE (或重置成本PB)",
+        "healthy_range": "最佳左侧窗口：全行业大面积亏损停产、资本开支冻结、现货价跌破85%-90%分位现金成本且静态PE极高或亏损！",
+        "real_case": "航运、煤炭、铜锂、生猪反复上演“景气顶点5倍PE接盘腰斩、冰点亏损谷底抄底翻倍”铁律",
+        "cross_check": "交叉核对全球前五大矿企/龙头年报资本开支指引、在建产能投产时间表与交易所显性库存分位",
+        "pitfall": "绝对禁止在强周期行业产品涨价绝顶时，看着软件显示的6倍低PE和10%静态高股息率满仓追高！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_006",
+      "seq": 6,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "消费与品牌龙头渠道库存及批价估值锚",
+      "code": "IND_CONSUMER_CHANNEL",
+      "level": "L1入门",
+      "tags": [
+        "消费估值",
+        "批价倒挂",
+        "渠道压货"
+      ],
+      "relatedCodes": [
+        "159928.SZ",
+        "FRAUD_CHANNEL_STUFF"
+      ],
+      "summary": "真实终端动销 = 财报出厂营收 - 经销商社会渠道库存净增加；估值核心 = 永续现金流DCF + 终端提价权",
+      "pitfall": "上市公司可通过向经销商强行压货与延长账期在1-2个季度内轻松做出两位数营收假繁荣，必须盯紧终端批价与预收款！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "消费与品牌龙头渠道库存及批价估值锚",
+        "code": "IND_CONSUMER_CHANNEL",
+        "formula": "真实终端动销 = 财报出厂营收 - 经销商社会渠道库存净增加；估值核心 = 永续现金流DCF + 终端提价权",
+        "healthy_range": "健康消费王者：批价高于出厂价形成顺价通道、合同负债(预收款)充裕、经营现金流长期大于净利润(净现比>1.0)",
+        "real_case": "白酒、乳业与名牌消费品每次业绩暴雷前1-2个季度，必然先出现终端批价倒挂与经销商回款意愿骤降",
+        "cross_check": "独立草根调研终端零售批价、电商百亿补贴真实成交价以及财报附注里的合同负债与应收票据变化",
+        "pitfall": "上市公司可通过向经销商强行压货与延长账期在1-2个季度内轻松做出两位数营收假繁荣，必须盯紧终端批价与预收款！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_007",
+      "seq": 7,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "创新药Biotech风险调整管线折现法(rNPV)",
+      "code": "IND_BIOTECH_RNPV",
+      "level": "L2进阶",
+      "tags": [
+        "创新药",
+        "rNPV",
+        "临床PoS",
+        "BD出海"
+      ],
+      "relatedCodes": [
+        "513120.SH",
+        "159992.SZ",
+        "US10Y"
+      ],
+      "summary": "管线价值 rNPV = Σ [ 目标适应症峰值销售 × 净利率 × 累计获批概率PoS / (1+WACC)^t ] - 剩余临床研发开支现值",
+      "pitfall": "创新药存在剧烈二元结果风险！单一大核心管线III期临床失败可致市值单日蒸发50%-70%，非专业医药投研慎用单押，宜用宽基ETF分散",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "创新药Biotech风险调整管线折现法(rNPV)",
+        "code": "IND_BIOTECH_RNPV",
+        "formula": "管线价值 rNPV = Σ [ 目标适应症峰值销售 × 净利率 × 累计获批概率PoS / (1+WACC)^t ] - 剩余临床研发开支现值",
+        "healthy_range": "临床I期到上市平均PoS约10%、II期约25%、III期约60%-80%；现金跑道(账面现金/年烧钱额)须>=24个月防被迫低价配股稀释",
+        "real_case": "中国创新药ADC与双抗管线高频授权出海(BD)给海外MNC巨头，拿到数亿美元首付款即刻验证全球临床竞争力并重塑rNPV",
+        "cross_check": "对比同类靶点全球标准疗法(SOC)的无进展生存期PFS/总生存期OS临床数据及专利悬崖到期时间",
+        "pitfall": "创新药存在剧烈二元结果风险！单一大核心管线III期临床失败可致市值单日蒸发50%-70%，非专业医药投研慎用单押，宜用宽基ETF分散",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_008",
+      "seq": 8,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "公用事业与水电核电类债永续估值框架",
+      "code": "IND_UTILITY_DDM",
+      "level": "L1入门",
+      "tags": [
+        "水电核电",
+        "DDM",
+        "类债股票"
+      ],
+      "relatedCodes": [
+        "159611.SZ",
+        "CN10Y",
+        "DIV_BOND_SPREAD"
+      ],
+      "summary": "核心定价逻辑 = 股利折现模型 DDM (V = D1 / (r - g))；核心观测锚 = 股息率相对10Y国债利差 + 来水/利用小时 + 市场化电价",
+      "pitfall": "火电与新能源风光运营商并非稳定公用事业！火电高度受煤价波动冲击、风光受消纳弃风限电与电价市场化下行挤压，不可与大水电混为一谈！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "公用事业与水电核电类债永续估值框架",
+        "code": "IND_UTILITY_DDM",
+        "formula": "核心定价逻辑 = 股利折现模型 DDM (V = D1 / (r - g))；核心观测锚 = 股息率相对10Y国债利差 + 来水/利用小时 + 市场化电价",
+        "healthy_range": "大水电一旦建完折旧逐年减少、自由现金流极度充沛、分红承诺高达70%+，天然具备“带通胀保护的超长久期永续债”属性",
+        "real_case": "在2022-2025中国无风险利率下行周期中，长江电力等大水电龙头成为跨周期低波压舱石典范",
+        "cross_check": "跟踪流域来水发电量月报、各省年度长协电价签约价与折旧到期释放利润节奏",
+        "pitfall": "火电与新能源风光运营商并非稳定公用事业！火电高度受煤价波动冲击、风光受消纳弃风限电与电价市场化下行挤压，不可与大水电混为一谈！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_009",
+      "seq": 9,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "高端制造出海与全球产能重置估值锚",
+      "code": "IND_MFG_EXPORT",
+      "level": "L2进阶",
+      "tags": [
+        "制造出海",
+        "关税对冲",
+        "海关验真"
+      ],
+      "relatedCodes": [
+        "CN TRADE",
+        "USDCNH"
+      ],
+      "summary": "超额利润来源 = 中国供应链成本优势 × 海外高毛利定价区份额渗透；核心评估指标 = 海外毛利率差 + 在手订单 + 海外本地化建厂进度",
+      "pitfall": "高度依赖单一市场直接出口、缺乏海外本地工厂且产品同质化的企业，在关税突袭或反倾销调查下利润可瞬间归零！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "高端制造出海与全球产能重置估值锚",
+        "code": "IND_MFG_EXPORT",
+        "formula": "超额利润来源 = 中国供应链成本优势 × 海外高毛利定价区份额渗透；核心评估指标 = 海外毛利率差 + 在手订单 + 海外本地化建厂进度",
+        "healthy_range": "优质出海龙头海外毛利率通常比国内高出8-15个百分点，且在东南亚/墨西哥/欧洲具备本地产能对冲关税壁垒",
+        "real_case": "电网变压器、工程机械、新能源车与家电龙头通过全球化产能布局有效摆脱国内价格战内卷",
+        "cross_check": "对照海关总署月度细分品类出口金额/单价同比，核验企业海外营收增速真实性",
+        "pitfall": "高度依赖单一市场直接出口、缺乏海外本地工厂且产品同质化的企业，在关税突袭或反倾销调查下利润可瞬间归零！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_010",
+      "seq": 10,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "半导体设备与存储周期估值节奏",
+      "code": "IND_SEMI_CYCLE",
+      "level": "L2进阶",
+      "tags": [
+        "半导体",
+        "台积电月报",
+        "存储周期"
+      ],
+      "relatedCodes": [
+        "SOX",
+        "588200.SH",
+        "IND_AI_CAPEX_DEPR"
+      ],
+      "summary": "景气先导链：终端AI/手机需求 → 存储芯片现货价(DRAM/NAND)与晶圆厂稼动率 → 晶圆厂CapEx资本开支 → 半导体设备订单",
+      "pitfall": "半导体晶圆代工属于极致重资本高折旧行业，当全行业盲目扩产成熟制程后，产能利用率跌破75%会瞬间触发全行业亏损！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "半导体设备与存储周期估值节奏",
+        "code": "IND_SEMI_CYCLE",
+        "formula": "景气先导链：终端AI/手机需求 → 存储芯片现货价(DRAM/NAND)与晶圆厂稼动率 → 晶圆厂CapEx资本开支 → 半导体设备订单",
+        "healthy_range": "半导体股票通常领先全球半导体月度销售额(WSTS)拐点3-6个月启动，核心盯台积电月度营收与北美云厂CapEx",
+        "real_case": "存储芯片呈极强强周期属性(类似工业大宗品)，而核心光刻/刻蚀设备与EDA软件具备极高技术垄断壁垒",
+        "cross_check": "每月跟踪WSTS全球半导体销售额、台积电每月10日营收快报与DRAMeXchange现货报价",
+        "pitfall": "半导体晶圆代工属于极致重资本高折旧行业，当全行业盲目扩产成熟制程后，产能利用率跌破75%会瞬间触发全行业亏损！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_011",
+      "seq": 11,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "平台互联网网络效应与单位经济模型(UE)",
+      "code": "IND_PLATFORM_UE",
+      "level": "L2进阶",
+      "tags": [
+        "互联网",
+        "TakeRate",
+        "LTV/CAC"
+      ],
+      "relatedCodes": [
+        "HSTECH.HK",
+        "H30533.CSI"
+      ],
+      "summary": "商业壁垒 = 货币化率(Take Rate) × GMV × 履约后净利率；核心健康度 = 客户生命周期总价值 LTV / 获客成本 CAC >= 3.0",
+      "pitfall": "许多伪平台不具备双边锁定效应，一停发补贴用户立刻流失(LTV < CAC)，只能靠持续烧融资维持假繁荣！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "平台互联网网络效应与单位经济模型(UE)",
+        "code": "IND_PLATFORM_UE",
+        "formula": "商业壁垒 = 货币化率(Take Rate) × GMV × 履约后净利率；核心健康度 = 客户生命周期总价值 LTV / 获客成本 CAC >= 3.0",
+        "healthy_range": "真正形成双边网络效应的平台一旦跨过盈亏平衡点，边际成本趋近于0，经营杠杆与自由现金流爆发力极强",
+        "real_case": "拼多多、美团、腾讯、Meta等在停止补贴价格战转向提质增效后，净利润与回购注销力度呈现非线性跃升",
+        "cross_check": "区分“GMV流水规模”与“真实净营收及退货率后实收”，同时密切关注竞争对手重燃补贴战的风险",
+        "pitfall": "许多伪平台不具备双边锁定效应，一停发补贴用户立刻流失(LTV < CAC)，只能靠持续烧融资维持假繁荣！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_012",
+      "seq": 12,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "行业估值框架",
+      "name": "企业并购重组与协同效应真实校验",
+      "code": "IND_MA_SYNERGY",
+      "level": "L2进阶",
+      "tags": [
+        "并购重组",
+        "商誉排雷",
+        "跨界陷阱"
+      ],
+      "relatedCodes": [
+        "FRAUD_GOODWILL_BATH"
+      ],
+      "summary": "真实并购增值 = 并购后综合ROIC提升现值 - 并购支付溢价(商誉) - 整合流失成本",
+      "pitfall": "对一切“热门概念跨界高溢价收购+增发股份+产生巨额商誉”的重组故事保持最高戒备，常是大股东与原股东联手高位套现通道！",
+      "fields": {
+        "category": "行业估值框架",
+        "name": "企业并购重组与协同效应真实校验",
+        "code": "IND_MA_SYNERGY",
+        "formula": "真实并购增值 = 并购后综合ROIC提升现值 - 并购支付溢价(商誉) - 整合流失成本",
+        "healthy_range": "实证统计全球约60%-70%跨界高溢价并购最终毁灭收购方股东价值；同业横向低价整合产能(提升集中度)胜率最高",
+        "real_case": "2014-2015 A股跨界影视游戏并购狂潮在2018年集中爆发数千亿商誉减值潮，吞噬全市场利润",
+        "cross_check": "核对标的公司被收购前1-2年利润是否突然暴增(突击做账卖高价)以及业绩承诺对赌期长度",
+        "pitfall": "对一切“热门概念跨界高溢价收购+增发股份+产生巨额商誉”的重组故事保持最高戒备，常是大股东与原股东联手高位套现通道！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_013",
+      "seq": 13,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "存贷双高与隐含存款利率验真法",
+      "code": "FRAUD_CASH_INTEREST",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "存贷双高",
+        "财报造假",
+        "一票否决"
+      ],
+      "relatedCodes": [
+        "FRAUD_CFO_FACTORING",
+        "FCF_DIV_COVER"
+      ],
+      "summary": "隐含存款利率 = 利润表利息收入 / 期初期末平均货币资金；同时对比有息负债综合融资利率",
+      "pitfall": "唯一例外是部分合法大型跨国/央企子公司资金集中管理或海外低息日元/美元现金，但若民营中小企高息借短债+极低利息收入直接一票否决！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "存贷双高与隐含存款利率验真法",
+        "code": "FRAUD_CASH_INTEREST",
+        "formula": "隐含存款利率 = 利润表利息收入 / 期初期末平均货币资金；同时对比有息负债综合融资利率",
+        "healthy_range": "正常企业隐含存款利率约1.2%-2.5%；若低于0.5%却同时手握百亿现金又以6%-9%高息借短债，极度高度可疑！",
+        "real_case": "康美药业(300亿假货币资金)与康得新(122亿账面存款实际被大股东联动归集抽空)均在违约前多年呈现刺眼存贷双高！",
+        "cross_check": "立刻翻开年报附注「货币资金明细」检查受限资金、定期存单质押担保及存放集团财务公司余额",
+        "pitfall": "唯一例外是部分合法大型跨国/央企子公司资金集中管理或海外低息日元/美元现金，但若民营中小企高息借短债+极低利息收入直接一票否决！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_014",
+      "seq": 14,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "在建工程拖延转固与利息资本化操纵",
+      "code": "FRAUD_CIP_DEPR",
+      "level": "L2进阶",
+      "tags": [
+        "在建工程",
+        "逃避折旧",
+        "财报排雷"
+      ],
+      "relatedCodes": [
+        "FRAUD_RD_CAP",
+        "FRAUD_CASH_INTEREST"
+      ],
+      "summary": "监控指标 = 在建工程 / 固定资产占比 + 重大项目历年预算与完工进度变化 + 利息费用资本化比例",
+      "pitfall": "一旦被审计师强迫一次性转固并补提折旧，当年净利润会瞬间断崖式变脸暴雷！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "在建工程拖延转固与利息资本化操纵",
+        "code": "FRAUD_CIP_DEPR",
+        "formula": "监控指标 = 在建工程 / 固定资产占比 + 重大项目历年预算与完工进度变化 + 利息费用资本化比例",
+        "healthy_range": "正常项目完工达预定可使用状态即须转入固定资产并开始计提折旧，停止借款利息资本化",
+        "real_case": "部分重资产制造与农业公司故意将已投产厂房常年停在95%-98%完工率不转固，借此逃避每年数亿元折旧与财务费用虚增利润",
+        "cross_check": "对比该公司历年年报「重要在建工程变动表」：凡是同一项目连续3年进度卡在90%以上且预算不断追加的，极可能隐藏巨额暗亏或造假！",
+        "pitfall": "一旦被审计师强迫一次性转固并补提折旧，当年净利润会瞬间断崖式变脸暴雷！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_015",
+      "seq": 15,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "研发支出过度资本化虚增利润",
+      "code": "FRAUD_RD_CAP",
+      "level": "L2进阶",
+      "tags": [
+        "研发资本化",
+        "财报排雷",
+        "无形资产"
+      ],
+      "relatedCodes": [
+        "FRAUD_CIP_DEPR",
+        "IND_TECH_RULE40"
+      ],
+      "summary": "研发资本化率 = 当期资本化研发支出 / 研发总投入；真实利润还原 = 账面净利润 - (资本化研发 - 摊销)",
+      "pitfall": "资本化藏起来的研发费迟早要摊销或一次性减值核销，提前把资本化研发全部还原扣减后若公司其实巨亏，果断远离！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "研发支出过度资本化虚增利润",
+        "code": "FRAUD_RD_CAP",
+        "formula": "研发资本化率 = 当期资本化研发支出 / 研发总投入；真实利润还原 = 账面净利润 - (资本化研发 - 摊销)",
+        "healthy_range": "全球顶级硬核科技与药企(如华为/腾讯/微软/恒瑞)研发费用化率常年高达85%-100%，资本化率极低",
+        "real_case": "乐视网及多家科创/医药踩雷公司曾在业绩承压期将研发资本化率拉高至50%-70%，将巨额亏损藏进资产负债表的开发支出与无形资产里",
+        "cross_check": "将该公司研发资本化率与同行业头号龙头并排对比，高出龙头30个百分点以上直接视为激进粉饰信号",
+        "pitfall": "资本化藏起来的研发费迟早要摊销或一次性减值核销，提前把资本化研发全部还原扣减后若公司其实巨亏，果断远离！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_016",
+      "seq": 16,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "商誉大洗澡与跨期利润操纵",
+      "code": "FRAUD_GOODWILL_BATH",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "商誉减值",
+        "财务大洗澡"
+      ],
+      "relatedCodes": [
+        "IND_MA_SYNERGY"
+      ],
+      "summary": "商誉风险度 = 资产负债表商誉总额 / 归母净资产；商誉占净资产超过30%进入高危红区",
+      "pitfall": "在业绩对赌承诺期最后一年，标的往往拼命透支渠道完成业绩，承诺期结束第一年立刻业绩断崖并引爆商誉核弹！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "商誉大洗澡与跨期利润操纵",
+        "code": "FRAUD_GOODWILL_BATH",
+        "formula": "商誉风险度 = 资产负债表商誉总额 / 归母净资产；商誉占净资产超过30%进入高危红区",
+        "healthy_range": "内生增长优质企业商誉占比通常 < 10%；跨界频繁并购公司商誉占比动辄40%-80%",
+        "real_case": "上市公司常借新管理层上任或行业低谷年一次性计提巨额商誉减值亏掉过去5年利润(大洗澡)，次年轻装上阵制造业绩暴增假象",
+        "cross_check": "检查年报「商誉减值测试」中对未来5年增速与折现率的假设是否明显高于行业现实",
+        "pitfall": "在业绩对赌承诺期最后一年，标的往往拼命透支渠道完成业绩，承诺期结束第一年立刻业绩断崖并引爆商誉核弹！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_017",
+      "seq": 17,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "应收账款保理与供应链金融美化现金流",
+      "code": "FRAUD_CFO_FACTORING",
+      "level": "L3机构",
+      "tags": [
+        "现金流造假",
+        "应收保理",
+        "供应链金融"
+      ],
+      "relatedCodes": [
+        "FRAUD_CASH_INTEREST",
+        "FCF_DIV_COVER"
+      ],
+      "summary": "真实现金流还原 = 经营现金流净额(CFO) - 异常激增的应收保理贴现 - 恶意拖欠上游应付账款增量",
+      "pitfall": "连经营现金流都可以被保理贴现和拖欠供应商短期粉饰，必须连续看3-5年累计自由现金流与有息负债净增减！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "应收账款保理与供应链金融美化现金流",
+        "code": "FRAUD_CFO_FACTORING",
+        "formula": "真实现金流还原 = 经营现金流净额(CFO) - 异常激增的应收保理贴现 - 恶意拖欠上游应付账款增量",
+        "healthy_range": "健康的经营现金流增长应伴随应收账款周转天数稳定及应付账款占营收比例平稳",
+        "real_case": "部分资金链紧绷企业把难收回的应收款通过附追索权保理变现记入经营现金流入，表面净现比>1.0实则背负巨额隐形有息负债",
+        "cross_check": "精读年报附注「终止确认的金融资产」与「应收款项融资/应收票据贴现」及「应付账款账龄结构」",
+        "pitfall": "连经营现金流都可以被保理贴现和拖欠供应商短期粉饰，必须连续看3-5年累计自由现金流与有息负债净增减！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_018",
+      "seq": 18,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "渠道压货与年末突击确认收入",
+      "code": "FRAUD_CHANNEL_STUFF",
+      "level": "L2进阶",
+      "tags": [
+        "渠道压货",
+        "应收账款",
+        "收入确认"
+      ],
+      "relatedCodes": [
+        "IND_CONSUMER_CHANNEL",
+        "FRAUD_CFO_FACTORING"
+      ],
+      "summary": "预警信号 = 第四季营收占比异常飙升 + 应收账款增速远超营收增速 + 合同负债骤降 + 次年Q1退货/毛利滑坡",
+      "pitfall": "不要被Q4单季利润大超预期迷惑，先查应收账款是否同步暴增、经营现金流是否背离转负！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "渠道压货与年末突击确认收入",
+        "code": "FRAUD_CHANNEL_STUFF",
+        "formula": "预警信号 = 第四季营收占比异常飙升 + 应收账款增速远超营收增速 + 合同负债骤降 + 次年Q1退货/毛利滑坡",
+        "healthy_range": "正常季节性公司各季度营收占比稳定，应收账款增速应与营收增速基本同步",
+        "real_case": "部分消费/软件/设备企业在年末12月向关联经销商突击发货放宽信用账期冲刺股权激励解锁线，次年一季度业绩立刻现原形",
+        "cross_check": "对比单季应收账款增幅与单季营收增幅，并追踪次年一季报退货与回款率",
+        "pitfall": "不要被Q4单季利润大超预期迷惑，先查应收账款是否同步暴增、经营现金流是否背离转负！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_019",
+      "seq": 19,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "存货异常积压与跌价准备计提不足",
+      "code": "FRAUD_INVENTORY_WRITE",
+      "level": "L2进阶",
+      "tags": [
+        "存货造假",
+        "跌价准备",
+        "发出商品"
+      ],
+      "relatedCodes": [
+        "FRAUD_CHANNEL_STUFF"
+      ],
+      "summary": "存货周转天数 = 365 × 平均存货 / 营业成本；存货跌价准备占比 = 存货跌价准备 / 存货账面余额",
+      "pitfall": "农业生物资产、高端酒类原浆与偏远海外仓库存货极难物理盘点，审计穿透难度极大，需额外提高安全边际门槛！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "存货异常积压与跌价准备计提不足",
+        "code": "FRAUD_INVENTORY_WRITE",
+        "formula": "存货周转天数 = 365 × 平均存货 / 营业成本；存货跌价准备占比 = 存货跌价准备 / 存货账面余额",
+        "healthy_range": "快消/电子/科技/生鲜产品贬值极快，周转天数连续攀升却几乎不计提跌价准备即为重大造假或藏亏警报",
+        "real_case": "历史著名的“扇贝跑了”农业存货造假以及部分服装/电子企业把过时滞销废品长期按原价挂账充当资产",
+        "cross_check": "将存货周转天数与同业竞争对手横向对比，并细查存货明细中“库存商品”与“发出商品”是否畸高",
+        "pitfall": "农业生物资产、高端酒类原浆与偏远海外仓库存货极难物理盘点，审计穿透难度极大，需额外提高安全边际门槛！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_020",
+      "seq": 20,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "明股实债与少数股东权益异常陷阱",
+      "code": "FRAUD_MINORITY_DEBT",
+      "level": "L3机构",
+      "tags": [
+        "明股实债",
+        "少数股东权益",
+        "表外负债"
+      ],
+      "relatedCodes": [
+        "FRAUD_CASH_INTEREST"
+      ],
+      "summary": "照妖镜 = (少数股东损益 / 净利润) vs (少数股东权益 / 净资产) 两者长期严重背离！",
+      "pitfall": "表面资产负债率只有60%很健康，把明股实债还原成真实负债后实际负债率飙破85%一触即溃！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "明股实债与少数股东权益异常陷阱",
+        "code": "FRAUD_MINORITY_DEBT",
+        "formula": "照妖镜 = (少数股东损益 / 净利润) vs (少数股东权益 / 净资产) 两者长期严重背离！",
+        "healthy_range": "正常合资子公司少数股东的权益占比与分走利润占比应大体匹配",
+        "real_case": "多家爆雷房企与重资产集团曾将信托/基金借款包装成子公司少数股东入股，实则私下签抽屉回购协议刚性付息，大幅压低账面资产负债率！",
+        "cross_check": "若少数股东占了40%净资产，每年却只分走固定5%利润(或净亏损时仍固定拿走正收益)，99%是藏在表外的明股实债！",
+        "pitfall": "表面资产负债率只有60%很健康，把明股实债还原成真实负债后实际负债率飙破85%一触即溃！",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_021",
+      "seq": 21,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "财报舞弊尸检",
+      "name": "审计意见非标与年报前临阵换所红灯",
+      "code": "FRAUD_AUDITOR_CHANGE",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "非标审计",
+        "换所警报"
+      ],
+      "relatedCodes": [
+        "FRAUD_CASH_INTEREST"
+      ],
+      "summary": "最高级别治理红灯：保留意见 / 无法表示意见 / 否定意见 / 持续经营重大不确定性段落 / 12月至次年3月突击更换会计师事务所",
+      "pitfall": "原审计师在年报发布前几个月因“审计范围受限”或“意见分歧”辞职，是资本市场最响亮的火警警报——先跑为敬，绝不抄底！",
+      "fields": {
+        "category": "财报舞弊尸检",
+        "name": "审计意见非标与年报前临阵换所红灯",
+        "code": "FRAUD_AUDITOR_CHANGE",
+        "formula": "最高级别治理红灯：保留意见 / 无法表示意见 / 否定意见 / 持续经营重大不确定性段落 / 12月至次年3月突击更换会计师事务所",
+        "healthy_range": "优质公司长期聘任口碑良好的大型会计师事务所，连续出具标准无保留意见且内控审计无重大缺陷",
+        "real_case": "A股与中概股历史上80%以上的财务大暴雷在东窗事发前1-2年都曾出现年报季前突然辞退原大所、改聘小所并压低审计费",
+        "cross_check": "上巨潮资讯网直接搜索公司近3年「变更会计师事务所公告」及前任事务所沟通回复函",
+        "pitfall": "原审计师在年报发布前几个月因“审计范围受限”或“意见分歧”辞职，是资本市场最响亮的火警警报——先跑为敬，绝不抄底！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_022",
+      "seq": 22,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "美国非农Birth-Death模型与QCEW年度大修",
+      "code": "STAT_NFP_BIRTH_DEATH",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "非农NFP",
+        "基准修正",
+        "宏观防骗"
+      ],
+      "relatedCodes": [
+        "US NFP",
+        "US10Y",
+        "STAT_CPI_OER_LAG"
+      ],
+      "summary": "每月非农初值 = 抽样企业调查 + 统计局Birth-Death模型估算新创/倒闭企业净岗位；每年8月按全量税表QCEW做年度基准修正",
+      "pitfall": "单凭某一个月非农初值大超预期就断定美国经济绝无衰退风险，忽略回复率跌破45%与连续下修趋势！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "美国非农Birth-Death模型与QCEW年度大修",
+        "code": "STAT_NFP_BIRTH_DEATH",
+        "formula": "每月非农初值 = 抽样企业调查 + 统计局Birth-Death模型估算新创/倒闭企业净岗位；每年8月按全量税表QCEW做年度基准修正",
+        "healthy_range": "经济平稳期误差小；经济减速拐点期Birth-Death模型系统性高估就业，2024年8月初修一次性砍掉81.8万岗位！",
+        "real_case": "每月第一个周五晚非农初值引发美债美股暴涨暴跌，但2个月后的终值与年度基准修正经常彻底改写当时就业强弱判断",
+        "cross_check": "永远同时核对「家庭调查就业(Household Survey)」「每周四初请/续请失业金」与「JOLTS主动离职率」四方互验！",
+        "pitfall": "单凭某一个月非农初值大超预期就断定美国经济绝无衰退风险，忽略回复率跌破45%与连续下修趋势！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_023",
+      "seq": 23,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "美国CPI房租OER滞后12个月统计幻觉",
+      "code": "STAT_CPI_OER_LAG",
+      "level": "L2进阶",
+      "tags": [
+        "必背",
+        "美国CPI",
+        "OER滞后",
+        "Supercore"
+      ],
+      "relatedCodes": [
+        "US CPI / Core PCE",
+        "US10Y",
+        "STAT_NFP_BIRTH_DEATH"
+      ],
+      "summary": "美国CPI中居住项(Shelter，含业主等价租金OER)权重高达约34%-36%，按全美存量租约半年轮换抽样统计",
+      "pitfall": "不懂OER滞后机制的人会在真实房租已降温时恐慌通胀失控，或在真实房租已反弹时盲目相信CPI回落！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "美国CPI房租OER滞后12个月统计幻觉",
+        "code": "STAT_CPI_OER_LAG",
+        "formula": "美国CPI中居住项(Shelter，含业主等价租金OER)权重高达约34%-36%，按全美存量租约半年轮换抽样统计",
+        "healthy_range": "官方CPI房租同比走势系统性滞后市场实时新签房租指数(Zillow ZORI / Apartment List)整整10-12个月！",
+        "real_case": "2023-2024市场真实房租涨幅已回落至2%-3%，但官方CPI仍被滞后的OER卡在3.5%上方长达一年，反复制造通胀粘性假象",
+        "cross_check": "每月跟踪免费公开的Zillow Observed Rent Index与超级核心通胀(Supercore，剔除食品能源和住房的服务通胀)",
+        "pitfall": "不懂OER滞后机制的人会在真实房租已降温时恐慌通胀失控，或在真实房租已反弹时盲目相信CPI回落！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_024",
+      "seq": 24,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "实际GDP vs 名义GDP与GDP平减指数",
+      "code": "STAT_GDP_DEFLATOR",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "名义GDP",
+        "平减指数",
+        "盈利体感"
+      ],
+      "relatedCodes": [
+        "CN GDP",
+        "CN CPI / PPI"
+      ],
+      "summary": "名义GDP增速 ≈ 实际GDP增速 + GDP平减指数(物价综合变动)；GDP平减指数反映全社会商品与服务的广义价格水平",
+      "pitfall": "只看新闻播报的实际GDP增长率达标，却奇怪为什么企业盈利和体感冷淡——核心差值全藏在GDP平减指数里！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "实际GDP vs 名义GDP与GDP平减指数",
+        "code": "STAT_GDP_DEFLATOR",
+        "formula": "名义GDP增速 ≈ 实际GDP增速 + GDP平减指数(物价综合变动)；GDP平减指数反映全社会商品与服务的广义价格水平",
+        "healthy_range": "健康温和通胀期平减指数约+1.5%至+2.5%；若连续多个季度为负，说明全社会处于名义价格通缩状态",
+        "real_case": "上市公司的营收、利润、政府税收和普通员工工资全都是按名义价格结算！实际GDP+5%若平减指数-1%，名义体感仅+4%",
+        "cross_check": "季度GDP发布时同时计算当季名义GDP同比，并与A股非金融上市公司合计营收增速曲线叠加对照",
+        "pitfall": "只看新闻播报的实际GDP增长率达标，却奇怪为什么企业盈利和体感冷淡——核心差值全藏在GDP平减指数里！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_025",
+      "seq": 25,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "制造业PMI荣枯线(50)环比扩散陷阱",
+      "code": "STAT_PMI_MOM_TRAP",
+      "level": "L1入门",
+      "tags": [
+        "PMI",
+        "环比陷阱",
+        "新订单减库存"
+      ],
+      "relatedCodes": [
+        "CN PMI",
+        "US ISM PMI"
+      ],
+      "summary": "PMI = 调查企业中回答“比上月变好”的比例 + 0.5×“与上月持平”的比例；本质是环比动量指标而非产值绝对水平",
+      "pitfall": "把单一月份PMI从50.1跌到49.8解读成“经济突然崩盘”，犯了把环比扩散指数当成绝对水平看的经典错误！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "制造业PMI荣枯线(50)环比扩散陷阱",
+        "code": "STAT_PMI_MOM_TRAP",
+        "formula": "PMI = 调查企业中回答“比上月变好”的比例 + 0.5×“与上月持平”的比例；本质是环比动量指标而非产值绝对水平",
+        "healthy_range": "读懂PMI要看3个月趋势，核心拆解「新订单 - 产成品库存」(未来补库先行差)与「新出口订单」",
+        "real_case": "经济从低谷强劲反弹后产值保持高位但不再继续加速，PMI会从53跌破50，并不代表经济重回谷底",
+        "cross_check": "将统计局官方PMI(偏大中型国企重工业)与财新PMI(偏中小民企沿海出口)交叉比对，再用工业增加值与发电量硬数据核实",
+        "pitfall": "把单一月份PMI从50.1跌到49.8解读成“经济突然崩盘”，犯了把环比扩散指数当成绝对水平看的经典错误！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_026",
+      "seq": 26,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "中国2025年M1新口径修订与活化判断",
+      "code": "STAT_CN_NEW_M1",
+      "level": "L2进阶",
+      "tags": [
+        "新M1口径",
+        "M1-M2剪刀差",
+        "资金活化"
+      ],
+      "relatedCodes": [
+        "CN M1 / M2",
+        "CN TSF"
+      ],
+      "summary": "2025年1月起中国新M1 = 流通中现金M0 + 单位活期存款 + 个人活期存款 + 非银行支付机构客户备付金(支付宝/微信零钱)",
+      "pitfall": "跨口径直接比对历史极值会得出完全错误的结论！换口径后一律只看央行同口径可比序列的边际拐点方向！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "中国2025年M1新口径修订与活化判断",
+        "code": "STAT_CN_NEW_M1",
+        "formula": "2025年1月起中国新M1 = 流通中现金M0 + 单位活期存款 + 个人活期存款 + 非银行支付机构客户备付金(支付宝/微信零钱)",
+        "healthy_range": "核心盯新M1同比趋势与「新M1 - M2剪刀差」是否持续向上收窄(资金从定期死水活化为交易与投资动能)",
+        "real_case": "旧M1不含居民活期和微信支付宝余额，在2024年严禁手工补息后出现剧烈失真跌至-7%，新口径大幅提升货币活度统计真实性",
+        "cross_check": "必须同步对照央行可比回溯历史序列，不可将2025年新口径读数直接拿来与2020年旧口径绝对值生硬对比！",
+        "pitfall": "跨口径直接比对历史极值会得出完全错误的结论！换口径后一律只看央行同口径可比序列的边际拐点方向！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_027",
+      "seq": 27,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "中国社融增量中的政府债与票据冲量水分",
+      "code": "STAT_TSF_STRUCTURE",
+      "level": "L1入门",
+      "tags": [
+        "必背",
+        "社融拆解",
+        "宽信用验真"
+      ],
+      "relatedCodes": [
+        "CN TSF",
+        "STAT_CN_NEW_M1",
+        "CN10Y"
+      ],
+      "summary": "真实私人宽信用 = 社融增量 - 政府债券净融资 - 银行表内票据冲量 = 企业中长期贷款 + 居民中长期贷款 + 企业债/股权",
+      "pitfall": "只看财经快讯标题的“本月社融大超预期”就冲进顺周期股，不拆结构极易被财政与票据水分忽悠！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "中国社融增量中的政府债与票据冲量水分",
+        "code": "STAT_TSF_STRUCTURE",
+        "formula": "真实私人宽信用 = 社融增量 - 政府债券净融资 - 银行表内票据冲量 = 企业中长期贷款 + 居民中长期贷款 + 企业债/股权",
+        "healthy_range": "高质量复苏必然表现为企业中长贷(扩产投资)与居民中长贷(购房消费)同步同比多增",
+        "real_case": "部分月份社融总量大超预期，拆开一看竟是财政集中发债+银行月末买票据冲指标，实体融资需求依然冰冷，股市冲高一日游后继续走弱",
+        "cross_check": "每月央行金融数据发布后花2分钟在表格里单独挑出「住户中长贷」与「企事业单位中长贷」同比多增/少增数",
+        "pitfall": "只看财经快讯标题的“本月社融大超预期”就冲进顺周期股，不拆结构极易被财政与票据水分忽悠！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_028",
+      "seq": 28,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "统计同比基数效应与季调环比折年(SAAR)",
+      "code": "STAT_BASE_EFFECT",
+      "level": "L1入门",
+      "tags": [
+        "基数效应",
+        "SAAR",
+        "宏观防骗"
+      ],
+      "relatedCodes": [
+        "US CPI / Core PCE",
+        "CN CPI / PPI"
+      ],
+      "summary": "同比YoY = 当期 / 去年同期 - 1；季调环比折年 SAAR = (1 + 当月季调环比)^12 - 1 (更能刻画当下真实加速度)",
+      "pitfall": "把纯属去年低基数制造的“同比暴增”错当成当下经济突然爆发，是宏观看盘最常犯的低级幻觉！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "统计同比基数效应与季调环比折年(SAAR)",
+        "code": "STAT_BASE_EFFECT",
+        "formula": "同比YoY = 当期 / 去年同期 - 1；季调环比折年 SAAR = (1 + 当月季调环比)^12 - 1 (更能刻画当下真实加速度)",
+        "healthy_range": "当去年同期因疫情封控、极寒天气或能源暴涨形成极端基数时，同比读数会严重失真",
+        "real_case": "2023年夏天美国CPI同比从9%快速跌回3%很大程度得益于2022高油价基数退出；而下半年高基数消失后CPI同比立刻陷入平台震荡",
+        "cross_check": "分析通胀(CPI/PCE)、出口与消费数据时，永远同时盯「3个月季调环比年化(3m SAAR)」与「两年平均复合增速」",
+        "pitfall": "把纯属去年低基数制造的“同比暴增”错当成当下经济突然爆发，是宏观看盘最常犯的低级幻觉！",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_029",
+      "seq": 29,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "软调查数据(Soft Data)与硬产出数据(Hard Data)背离",
+      "code": "STAT_SOFT_VS_HARD",
+      "level": "L2进阶",
+      "tags": [
+        "软硬数据背离",
+        "用电量",
+        "预期差"
+      ],
+      "relatedCodes": [
+        "STAT_PMI_MOM_TRAP",
+        "US RETAIL"
+      ],
+      "summary": "软数据(PMI/密歇根消费者信心/NFIB情绪) vs 硬数据(工业产出/真实零售/全社会用电量/铁路货运/报税收入)",
+      "pitfall": "把情绪极易受新闻标题左右的消费者信心问卷直接当成衰退铁证而提前清仓踏空整轮牛市！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "软调查数据(Soft Data)与硬产出数据(Hard Data)背离",
+        "code": "STAT_SOFT_VS_HARD",
+        "formula": "软数据(PMI/密歇根消费者信心/NFIB情绪) vs 硬数据(工业产出/真实零售/全社会用电量/铁路货运/报税收入)",
+        "healthy_range": "当党派极化或媒体恐慌导致软数据大跌、但硬数据依然稳健时，往往制造绝佳预期差黄金坑",
+        "real_case": "2022-2024美国密歇根消费者信心指数曾跌至媲美2008危机冰点，但美国真实居民消费支出与航空客流量却连创历史新高！",
+        "cross_check": "牢记原则：“听其言(问卷调查)，更要观其行(信用卡消费、用电量、货运与企业真实订单)”！",
+        "pitfall": "把情绪极易受新闻标题左右的消费者信心问卷直接当成衰退铁证而提前清仓踏空整轮牛市！",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "sector_val_forensics_030",
+      "seq": 30,
+      "moduleId": "sector_val_forensics",
+      "moduleName": "行业估值与防骗",
+      "sheetName": "22_行业估值与数据防骗字典",
+      "group": "实战进阶底座",
+      "color": "#E11D48",
+      "category": "宏观统计防骗",
+      "name": "春节错位与1-2月中国数据合并原则",
+      "code": "STAT_CN_LNY_DISTORT",
+      "level": "L1入门",
+      "tags": [
+        "春节错位",
+        "中国宏观",
+        "合并口径"
+      ],
+      "relatedCodes": [
+        "CN TRADE",
+        "CN CPI / PPI"
+      ],
+      "summary": "因农历春节在公历1月下旬至2月下旬之间大幅漂移，单看中国1月或2月CPI、进出口、工增、社零同比存在严重工作日错位失真",
+      "pitfall": "在2月中旬仅凭1月单月CPI跳涨或出口暴跌就惊呼通胀/外贸崩溃，纯属没看日历的春节错位闹剧！",
+      "fields": {
+        "category": "宏观统计防骗",
+        "name": "春节错位与1-2月中国数据合并原则",
+        "code": "STAT_CN_LNY_DISTORT",
+        "formula": "因农历春节在公历1月下旬至2月下旬之间大幅漂移，单看中国1月或2月CPI、进出口、工增、社零同比存在严重工作日错位失真",
+        "healthy_range": "国家统计局已将工业增加值、社零与固定资产投资合并发布「1-2月累计同比」，进出口与CPI也必须手动合并1-2月均值评估",
+        "real_case": "某年春节落在1月而上年落在2月，导致单月出口或CPI同比出现+20%与-10%的剧烈过山车假象",
+        "cross_check": "每年3月中旬拿到完整1-2月合并数据后，再对全年开年基本面强弱做正式定性",
+        "pitfall": "在2月中旬仅凭1月单月CPI跳涨或出口暴跌就惊呼通胀/外贸崩溃，纯属没看日历的春节错位闹剧！",
+        "level": "L1入门"
+      }
     }
   ],
   "futuresContracts": [
@@ -28196,6 +30495,39 @@
         "US Treasury QRA (T-Bills vs Coupons 久期供给)",
         "Fed Net Liquidity = WALCL - TGA - ON RRP",
         "DR007 vs R007 利差 & 上交所 GC001"
+      ]
+    },
+    {
+      "id": "preset_yield_tools",
+      "title": "低利率时代四大类固收收息工具对决",
+      "desc": "特许权REITs vs 产权REITs vs 可转债双低 vs 银行二永债 — 彻底分清还本陷阱与条款风险",
+      "codes": [
+        "REITs_IRR",
+        "REITs_CAP_RATE",
+        "CB_DOUBLE_LOW",
+        "BANK_T2_PERP"
+      ]
+    },
+    {
+      "id": "preset_sector_val",
+      "title": "四大核心赛道专属估值框架同屏对照",
+      "desc": "银行PB-ROE vs 科技SaaS Rule40 vs 强周期90分位成本线 vs 创新药rNPV — 告别一把PE尺子量天下",
+      "codes": [
+        "IND_BANK_PB_ROE",
+        "IND_TECH_RULE40",
+        "IND_CYCLE_COST_CURVE",
+        "IND_BIOTECH_RNPV"
+      ]
+    },
+    {
+      "id": "preset_data_forensics",
+      "title": "财报舞弊与宏观统计四大防骗照妖镜",
+      "desc": "存贷双高利率验真 vs 在建工程拖延转固 vs 美国非农Birth-Death大修 vs CPI房租OER滞后",
+      "codes": [
+        "FRAUD_CASH_INTEREST",
+        "FRAUD_CIP_DEPR",
+        "STAT_NFP_BIRTH_DEATH",
+        "STAT_CPI_OER_LAG"
       ]
     }
   ],
@@ -30439,6 +32771,426 @@
       ],
       "answer": 1,
       "explanation": "真正能陪伴普通人穿越 30 年周期的终极操作系统：以博格低费率宽基 + 达利欧全天候为稳固底座，以塔勒布防肥尾为防火墙，以宏观五维雷达与微观护城河作理性卫星增强！"
+    },
+    {
+      "id": "q161",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】低利率时代你对比两只公募 REITs：A 为保租房产权类 REITs（出租率 96%，表面现金分派率 4.5%）；B 为剩余特许经营期仅剩 10 年的高速公路 REITs（表面现金分派率 10.8%）。以下哪项估值判断最专业？",
+      "options": [
+        "B 分派率是 A 的两倍多，闭眼满仓 B 吃 10.8% 永续年息",
+        "特许经营权 REITs 到期后资产无偿归零，B 每年派发的 10.8% 中包含大额本金摊销，必须用折现内部收益率 (IRR) 而非表面分派率对比两者真实回报！",
+        "公募 REITs 由国家兜底保本，到期一定按发行价退还本金",
+        "产权类 REITs 从不分红，只能靠炒作差价赚钱"
+      ],
+      "answer": 1,
+      "explanation": "中国公募 REITs 最大认知陷阱就是混淆「产权类」与「特许经营权类」！高速/环保特许权到期残值为 0，10.8% 表面分派大部分是把你自己的本金提前还给你，真实年化 IRR 可能只有 4%~5%！"
+    },
+    {
+      "id": "q162",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某上市公司年报显示：账面「货币资金」高达 120 亿元，同时短期借款与高息公司债高达 95 亿元（综合借款利率 7.2%）；但你翻开利润表发现全年「利息收入」竟然只有 1,800 万元！你算完后第一时间应做出什么判断？",
+      "options": [
+        "说明公司极其安全，手握 120 亿现金随时能还债",
+        "触发顶级财务舞弊红灯【存贷双高】！隐含存款利率 = 1800万 ÷ 120亿 = 0.15%（远低于正常 1.5%~2.2%），高度怀疑账面百亿现金已被大股东挪用、受限质押或纯属虚构，立刻一票否决！",
+        "说明银行不给大企业发利息，完全正常",
+        "趁股价回调立刻融资加杠杆抄底"
+      ],
+      "answer": 1,
+      "explanation": "存贷双高+极低隐含存款利率（利息收入÷平均货币资金 < 0.5%）是康美药业与康得新百亿财务暴雷前最刺眼的经典数值铁证！"
+    },
+    {
+      "id": "q163",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某强周期海运/煤炭龙头今年迎来百年罕见高景气，净利润同比暴涨 400%，软件显示的静态市盈率 PE-TTM 跌到只有 4.8 倍、过去 12 个月静态股息率高达 12.5%！但同时行业内所有对手都在疯狂下订单造新船/扩建新产能。此时最理性的判断是？",
+      "options": [
+        "4.8 倍 PE + 12.5% 股息率是天上掉馅饼的价值白马，满仓长持十年",
+        "典型【强周期景气顶峰低 PE 陷阱】！强周期行业必须“高 PE 亏损谷底买、低 PE 盈利顶峰卖”——全行业疯狂 CapEx 扩产意味着未来 1~2 年供给过剩盈利腰斩，静态高股息无法持续！",
+        "只要 PE 低于 5 倍的股票历史上从未跌过",
+        "立刻加 3 倍融资杠杆买入吃分红"
+      ],
+      "answer": 1,
+      "explanation": "彼得·林奇周期股铁律：当全行业暴利、静态 PE 极低且所有人都在扩产时，正是盈利与股价同步见顶的危险时刻；真正的安全买点在全行业亏穿 90 分位现金成本线、资本开支冻结的冰点！"
+    },
+    {
+      "id": "q164",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】你账户里有一只此前 108 元买入的优质可转债，因正股大涨现已飙升至 168 元，今天上市公司正式公告触发“15/30 强赎条款”，确定两周后为最后交易日，未卖出也未转股的将按 100.6 元强制赎回。你如果忘记管它，两周后会发生什么？",
+      "options": [
+        "券商会自动按 168 元市价帮你卖出落袋为安",
+        "惨剧发生！到期未卖出也未手动操作转股，系统直接按 100.6 元强制收走，一夜之间凭空血亏 -40.1%（每张白丢 67.4 元）！",
+        "公司会免费把它延期 6 年继续生息",
+        "转债会自动变成 168 元的现金分红"
+      ],
+      "answer": 1,
+      "explanation": "强赎条款是高价可转债最致命的规则坑！公告强赎登记日截止前，投资者必须主动卖出或执行转股指令，绝不会自动按市价保底！"
+    },
+    {
+      "id": "q165",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某月美国劳工部公布当月 CPI 同比依然顽固停在 3.5%，其中占权重 34% 的房租分项 (Shelter/OER) 同比高达 +5.8%，但你查了免费公开的 Zillow 实时新签房租指数 (ZORI)，发现全美真实市场新签房租涨幅过去半年早已回落至 +2.2%！这说明什么？",
+      "options": [
+        "Zillow 数据造假，必须无条件相信官方房租还在狂涨",
+        "典型的【CPI 房租 OER 统计滞后 10~12 个月幻觉】！官方 CPI 抽样统计存量续签租约，必然在未来半年逐步向 2.2% 实时新签房租收敛，这恰恰构成宏观交易的宝贵预期差！",
+        "说明美国即将立刻进入恶性通胀 20%",
+        "说明房租在美国 CPI 里权重只有 1% 无关紧要"
+      ],
+      "answer": 1,
+      "explanation": "吃透美国 CPI 中权重 34% 居住项 (OER) 滞后真实新签房租约 1 年的统计机制，是华尔街宏观交易台提前半年预判通胀降温与美联储转向的核心密码。"
+    },
+    {
+      "id": "q166",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【交易台实战诊断】某周你看到新闻刷屏：“贝莱德比特币现货 ETF (IBIT) 连续 5 天累计净流入 25 亿美元，传统机构疯抢！”但你翻开 CFTC 每周五的 COT 持仓报告发现，同期芝商所 CME 比特币期货的对冲基金净空头暴增了 21 亿美元，且 CME 期货相对现货年化升水高达 20%。背后最真实的资金意图是？",
+      "options": [
+        "华尔街对冲基金全面看空比特币归零",
+        "约 80% 增量是中性【期现基差套利盘 (Cash-and-Carry)】：千亿对冲基金买入 IBIT 现货 ETF 同时等额做空 CME 期货，无方向风险白吃 20% 年化升水——绝不可机械等同于 25 亿美元纯单边看多买盘！",
+        "说明贝莱德和芝商所数据统计出错",
+        "说明比特币已经完全取代黄金成为无波动资产"
+      ],
+      "answer": 1,
+      "explanation": "看懂 ETF 资金流必须叠加 CME 期货空头持仓校验！一旦基差收窄至低于美国短债无风险利率，这批套利盘集中平仓又会瞬间制造看似恐怖的 ETF 大额净流出！"
+    },
+    {
+      "id": "q167",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某美股高成长 SaaS 软件公司财报亮眼：营收同比增长 25%，账面宣称自由现金流利润率 (FCF Margin) 高达 +22%（看似 Rule of 40 = 47% 极佳）。但你细看现金流量表附注，发现当年发给员工的高额股权激励 (SBC) 竟占了营收的 20%！还原后的真实股东盈利成色如何？",
+      "options": [
+        "SBC 不用掏现金，所以永远是白捡的利润",
+        "严重注水！扣除真实人工成本 SBC (20%) 后，归属普通股东的真实自由现金流利润率仅剩 +2%，还原 Rule of 40 仅 27%——公司赚的现金全用来回购股票抵消高管股权稀释了！",
+        "SBC 越多说明公司越便宜",
+        "美股会计准则禁止披露 SBC 金额"
+      ],
+      "answer": 1,
+      "explanation": "巴菲特与顶级美股买方反复警告：SBC 本质就是用新发股票给高管发工资！评估美股科技与 SaaS 企业时必须从 FCF 中扣除 SBC 才能看清真实留给股东的现金流。"
+    },
+    {
+      "id": "q168",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某月中国社融数据发布，财经快讯弹窗：“单月新增社融 3.8 万亿大超预期！”但你花 2 分钟点开央行明细表发现：当月政府债券净融资高达 1.9 万亿、银行表内票据冲量 7,000 亿，而【居民中长期贷款】和【企业中长期贷款】竟然双双同比少增！这份社融的真实定性是？",
+      "options": [
+        "实体私人部门投资和买房需求全面井喷，立刻满仓强周期",
+        "典型【政府债+票据托底型社融】：总量靠财政发债撑住，但私人部门内生扩信用尚未启动，债市依然具备支撑，顺周期权益需等待企业与居民中长贷真正同比转正再确认！",
+        "说明央行立刻要暴力加息 100bp",
+        "说明所有商业银行已经停止放贷"
+      ],
+      "answer": 1,
+      "explanation": "拆解中国社融第一铁律：剔除政府债和银行月末冲指标的票据融资，盯紧企业中长贷（扩产意愿）与居民中长贷（地产消费意愿）才是真·宽信用验金石！"
+    },
+    {
+      "id": "q169",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】某公司发布年度业绩，表面利润增长 30%，资产负债率只有健康的 55%。但你翻开合并资产负债表与利润表发现：「少数股东权益」占净资产高达 42%，而「少数股东损益」过去三年一直稳定只占净利润的 6%（即使集团亏损年少数股东依然拿走固定正收益）。这隐藏了什么重大财务暗雷？",
+      "options": [
+        "说明少数股东发扬风格主动让利给上市公司",
+        "高度疑似【明股实债】表外隐形负债！大概率是把刚性付息的信托/私募借款包装成子公司股权融资以压低账面负债率，还原后真实资产负债率已飙破红线！",
+        "说明子公司盈利能力天下第一",
+        "这是完全无意义的会计尾差无需关注"
+      ],
+      "answer": 1,
+      "explanation": "少数股东权益占比 vs 少数股东损益占比长期严重背离（尤其是固定回报特征），是多家爆雷房企与高杠杆集团掩盖表外刚兑负债的经典照妖镜！"
+    },
+    {
+      "id": "q170",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【交易台实战诊断】你在春节前想用股票账户里的 20 万闲置资金做 1 天期上交所国债逆回购 (GC001) 赚取春节 8 天长假利息。假设周四是节前最后一个交易日、周五开始放假，请问最迟应该在哪一天下单才能享受到整个春节长假多日计息？",
+      "options": [
+        "周四（节前最后一个交易日 T-1 日）下午买 1 天期",
+        "周三（节前倒数第二个交易日 T-2 日）买 1 天期 GC001！按 T+1 资金可用交收规则，周三借出占用整个春节假期可一次性计息 8~10 天；周四买只能算 1 天利息！",
+        "大年初一早上在手机里下单",
+        "哪一天买利息天数都一模一样"
+      ],
+      "answer": 1,
+      "explanation": "国债逆回购按资金实际占用自然日计息！节前倒数第 2 个交易日（T-2 日）操作 1 天期 GC001，资金 T+1（节前最后一天）可用但不可取，因此直接覆盖整个长假计息！"
+    },
+    {
+      "id": "q171",
+      "module": "yield_alt_crypto",
+      "level": "L1入门",
+      "question": "中国公募 REITs 按底层资产本质分为「产权类」与「特许经营权类」。以下哪一组全部属于拥有长期残值、适合用资本化率 (Cap Rate) 估值的产权类 REITs？",
+      "options": [
+        "收费高速公路、污水处理厂、垃圾焚烧发电",
+        "保障性租赁住房、奥莱/购物中心消费基础设施、工业仓储物流与产业园",
+        "风力发电站、水力发电特许权",
+        "国债期货与同业存单"
+      ],
+      "answer": 1,
+      "explanation": "保租房、消费商业体、仓储与产业园属产权类 REITs；高速公路、环保水务与能源发电属到期无偿移交政府的特许经营权类 REITs。"
+    },
+    {
+      "id": "q172",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "某只可转债发行人为破净国有银行（当前正股市净率 PB = 0.65），正股价格长期低于转股价 25%。很多散户冲进去博弈“公司下修转股价送大礼”。请问这种博弈最大的制度死穴是什么？",
+      "options": [
+        "银行股不允许发行可转债",
+        "根据国资与交易所章程规定，转债下修后的转股价通常【不得低于最近一期经审计每股净资产】！破净公司几乎没有下修空间，盲目博弈下修极易落空！",
+        "银行股每天只能涨 1%",
+        "可转债一旦下修就会立刻退市"
+      ],
+      "answer": 1,
+      "explanation": "博弈可转债下修第一条核查：先看正股 PB 是否大于 1！破净股（PB < 1）受“下修底价不低于每股净资产”硬约束，几乎无法通过大幅下修促转股。"
+    },
+    {
+      "id": "q173",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "关于商业银行发行的二级资本债与永续债（简称“二永债”），为什么机构投资者普遍将其集中在国有大行、股份行与头部城商行，而严防尾部农商行二永债？",
+      "options": [
+        "因为大行二永债永远不会随市场利率波动",
+        "因为二永债带有次级减记条款与第 5 年末【发行人赎回选择权】；资本充足率吃紧的尾部中小银行历史上多次在满 5 年时宣布“不行使赎回权”，引发债价暴跌！",
+        "因为尾部农商行二永债禁止机构买入",
+        "因为大行二永债免征一切增值税"
+      ],
+      "answer": 1,
+      "explanation": "商业银行二永债的“不赎回风险”与“资本充足率触发减记条款”是其相对普通金融债高出 25~60bp 利差的根本由来，信用下沉切忌踩雷尾部弱资质银行。"
+    },
+    {
+      "id": "q174",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "为什么说 USDT / USDC 等法币全额抵押稳定币在过去五年客观上强化了美元霸权并成为美国财政部的“隐形新盟友”？",
+      "options": [
+        "因为稳定币发行商承诺每年无偿向美联储捐款 50%",
+        "因为稳定币发行商将全球持币人换入的超 2,000 亿美元准备金 80%+ 配置为 3 个月以内美国短期国库券 (T-Bills)，成为全球前 20 大美债短债刚性买家！",
+        "因为稳定币可以替代美联储印钞机直接发美债",
+        "因为稳定币必须以实物黄金 100% 兑换"
+      ],
+      "answer": 1,
+      "explanation": "法币抵押稳定币本质是“离岸数字狭义银行”，零息吸收全球美元需求、资产端大买美国 T-Bills，在顺差国央行减持美债之际为美国短债创造了庞大私营买盘。"
+    },
+    {
+      "id": "q175",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "在链上加密衍生品市场，永续合约「资金费率 (Funding Rate)」飙升至每 8 小时 +0.08%（折合年化近 +90%）通常释放什么强烈信号？",
+      "options": [
+        "市场空头极度拥挤，马上要轧空暴涨",
+        "多头高杠杆极度狂热拥挤！多头每天被迫向空头支付惊人年化资金费，一旦边际买盘停滞极易触发剧烈的多杀多连环爆仓插针！",
+        "说明美联储刚刚降息 90bp",
+        "说明所有交易所暂停了期货交易"
+      ],
+      "answer": 1,
+      "explanation": "正资金费率代表永续合约大幅升水现货，由多头向空头付费；年化费率飙破 50%~100% 历史上屡次对应极端杠杆过热与清算瀑布前夕。"
+    },
+    {
+      "id": "q176",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "内地个人投资者通过「港股通」买入港股高股息央企红筹股收取现金分红时，相比直接在 A 股买高股息股票（持股超 1 年免红利税），存在什么显著的隐形税收成本？",
+      "options": [
+        "港股通买任何港股分红都完全免税",
+        "港股通个人收红利需缴纳 20%（H股）甚至最高 28%（部分红筹股）红利税！若税前股息率 8%，扣 28% 税后实际到手仅 5.76%，必须按税后净股息率与 A 股精算比价！",
+        "港股通只收 1% 印花税不收红利税",
+        "港股通分红会自动翻倍变成双倍股息"
+      ],
+      "answer": 1,
+      "explanation": "港股通 20%~28% 红利税是内地跨境高股息投资者最容易忽略的复利磨损项，配置前务必对比 A/H 折价率是否足以覆盖多年税负差！"
+    },
+    {
+      "id": "q177",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "关于美股备兑看涨期权高息 ETF（如 JEPI / JEPQ，表面月度分红折合年化 8%~10%），以下哪项理解最准确？",
+      "options": [
+        "它等同于保本 10% 年化收益的银行大额存单",
+        "它通过“持有股票底仓 + 持续卖出虚值 Call 收权利金”把潜在单边暴涨收益提前折现为月度现金流：震荡市极其优秀，但大盘暴跌时照样大幅下跌，且大牛市会上涨封顶跑输指数！",
+        "大盘暴跌 40% 时它反而能大涨 40%",
+        "它的全部收益都来自美国国债利息"
+      ],
+      "answer": 1,
+      "explanation": "Covered Call 策略天然具备“跌时承担大部分跌幅 + 涨时设定收益天花板 + 震荡慢市场稳收权利金”的非对称收益特征，绝非保本固收品。"
+    },
+    {
+      "id": "q178",
+      "module": "yield_alt_crypto",
+      "level": "L1入门",
+      "question": "国内场内 30 年期国债 ETF (`511090`) 修正久期接近 19 年。以下哪项关于它的风险认知是完全正确的？",
+      "options": [
+        "既然底层是国家主权信用国债，那么净值永远只涨不跌毫无回撤",
+        "虽无主权违约风险，但利率久期极长！只要 30 年国债收益率意外向上反弹 50bp，净值就会快速下跌近 -9%~-10%，必须按“高波动利率交易/哑铃对冲腿”管理仓位！",
+        "它的净值每天固定只波动 0.01%",
+        "它只能 T+1 交易且不能场内卖出"
+      ],
+      "answer": 1,
+      "explanation": "信用零风险 ≠ 价格零波动！超长久期债券对利率变化高度敏感（DV01 极大），切忌把 30Y 国债 ETF 当成低波货币基金满仓重压。"
+    },
+    {
+      "id": "q179",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "2024 年起传统资管巨头贝莱德推出的链上美债代币基金 `BUIDL` 代表了哪一前沿金融演进方向？其底层收益来源是什么？",
+      "options": [
+        "高风险山寨币挖矿，承诺年化 50% 保本收益",
+        "现实世界资产代币化 (RWA)：把合规美国短期国债/货基搬到 7×24 链上实现 T+0 原子级抵押与清算，底层收益本质依然只是 4%~5% 真实美债利息，绝非暴利魔法！",
+        "取代央行发行无抵押纸币",
+        "专门用于逃避所有国家金融监管"
+      ],
+      "answer": 1,
+      "explanation": "合规 RWA 的价值在于升级全球金融清结算底层轨道效率，而非创造脱离无风险利率的神奇暴利；打着 RWA 幌子兜售高息暴利的皆为资金盘骗局。"
+    },
+    {
+      "id": "q180",
+      "module": "yield_alt_crypto",
+      "level": "L2进阶",
+      "question": "为什么在 2008 年金融危机与 2022 年“股债双杀”年份，传统 60/40 股债组合双双惨跌，而跨品种趋势跟踪 CTA 策略往往能跑出 +15%~+30% 的亮眼正收益（危机 Alpha）？",
+      "options": [
+        "因为 CTA 基金只买货币基金不承担任何风险",
+        "因为 CTA 横跨商品、利率、外汇与股指期货双向做多做空：通胀滞胀年顺势做多原油大宗+做空国债，通缩危机年顺势做空股市+做多国债，在极端单边宏观大趋势中天然大赚！",
+        "因为交易所给 CTA 基金提供无风险补贴",
+        "因为 CTA 永远满仓单边做多纳斯达克"
+      ],
+      "answer": 1,
+      "explanation": "危机与滞胀往往伴随长达数月的跨资产强单边趋势，这正是趋势跟踪 CTA 策略发挥“危机 Alpha”分散化魔力的黄金环境（但在长期窄幅震荡市会磨损）。"
+    },
+    {
+      "id": "q181",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "给商业银行和寿险公司估值时，为什么机构研究员从来不用通用的企业自由现金流折现 (FCFF/DCF)，而是分别改用 PB-ROE 与 P/EV（内含价值）？",
+      "options": [
+        "因为银行和保险公司不公布财务报表",
+        "因为金融机构的原材料就是“钱和负债”本身，存贷款变动与保费收支会让常规经营现金流剧烈失真；银行核心看净息差与不良约束下的可持续 ROE→PB，寿险核心看长久期有效保单折现内含价值 EV！",
+        "因为银行和保险股的 PE 永远等于 100 倍",
+        "因为国家规定不能用 DCF 算金融股"
+      ],
+      "answer": 1,
+      "explanation": "金融股的负债即其生产资料！看银行盯 PB-ROE / NIM / 真实不良生成率 / 拨备覆盖率；看寿险盯 P/EV / NBV 与长债利率利差损。"
+    },
+    {
+      "id": "q182",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "对于一家尚未实现商业化盈利、核心管线正处于 III 期临床试验阶段的创新药 Biotech 公司，机构最标准的核心估值方法是？",
+      "options": [
+        "直接按静态市盈率 PE=15 倍估值（因为亏损所以估值等于 0）",
+        "风险调整净现值法 (rNPV)：估算各适应症未来峰值销售额与净利率，乘以对应临床阶段的累计获批成功率 (PoS) 折现，再减去未来研发开支现值并核查现金跑道！",
+        "只按公司办公楼房产市值 PB 估值",
+        "直接按在职员工人数乘以 1000 万估算"
+      ],
+      "answer": 1,
+      "explanation": "创新药 Biotech 价值呈阶梯式跳跃（I期成功 PoS~10% → III期成功跃升至 ~80%+），rNPV + 临床数据优效度 + 出海 BD 金额 + 账面现金可烧月数才是专业标尺。"
+    },
+    {
+      "id": "q183",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "某重资产制造企业财报显示：一个总投资 30 亿元的新工厂，其实早在两年前就已经悄悄投产卖货，但连续 3 年年报中该项目依然停留在「在建工程」科目（完工进度永远写 96%），迟迟不转入「固定资产」。公司管理层此举最隐蔽的目的是什么？",
+      "options": [
+        "单纯忘了在电脑上点确认按钮",
+        "经典的【拖延转固操纵利润】：只要不转入固定资产，就不用计提每年数亿元的折旧费用，同时还能继续把项目贷款利息资本化而不进财务费用，从而大幅虚增账面净利润！",
+        "为了向税务局多交企业所得税",
+        "为了主动压低公司股价"
+      ],
+      "answer": 1,
+      "explanation": "在建工程常年完工率卡在 90%~99% 拒不转固，是重资产与农业企业逃避折旧、粉饰利润表的高频财报魔术！"
+    },
+    {
+      "id": "q184",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "对比研发投入的会计处理，为什么投资界普遍认为“研发支出 90%+ 直接费用化（如华为/腾讯/微软）”比“将 60% 研发支出资本化挂在无形资产里”财务质量高得多？",
+      "options": [
+        "因为费用化能让当年账面利润虚高",
+        "研发费用化意味着当期就把全部研发烧钱实打实扣出利润，利润含金量极高且无未来减值隐患；过度资本化则是把当期亏损藏进资产负债表“开发支出”美化利润，未来随时爆雷减值！",
+        "因为资本化研发不需要花真钱",
+        "两者对利润表和资产负债表毫无区别"
+      ],
+      "answer": 1,
+      "explanation": "对比行业头号龙头的研发资本化率！中小科技或药企若资本化率突然大幅高于行业龙头，高度预警其在用会计手段调节净利润。"
+    },
+    {
+      "id": "q185",
+      "module": "sector_val_forensics",
+      "level": "L1入门",
+      "question": "上市公司如果在年报法定披露截止日前两三个月（12 月至次年 3 月），突然公告辞退合作多年的知名大型会计师事务所，改聘一家名不见经传的小所且大幅压低审计费用，资本市场老兵的第一反应是？",
+      "options": [
+        "重大利好！公司勤俭节约省下了审计费",
+        "一级火警拉响【临阵换所逃避非标意见】！大概率是原审计师查出重大财务问题拒绝签字，管理层急找小所“买意见”，应立刻回避绝不抄底！",
+        "完全属于正常年度例行操作无需关注",
+        "说明公司即将被纳入沪深 300 指数"
+      ],
+      "answer": 1,
+      "explanation": "历史无数爆雷案例证明，年报前夕突击换所（尤其伴随原审计师提示“审计范围受限”或沟通分歧）是最明确、胜率最高的排雷预警信号之一。"
+    },
+    {
+      "id": "q186",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "为什么美国劳工部 (BLS) 每月发布的非农就业数据 (NFP) 初值在经济减速拐点期常常显著偏高，直到次年 8 月 QCEW 年度基准修正时才一次性向下砍掉数十万个岗位？",
+      "options": [
+        "因为劳工部故意每天手写假数字",
+        "因为企业抽样调查回复率大幅跌破 45%，BLS 每月依赖历史外推的【出生-死亡模型 (Birth-Death Model)】估算新创与倒闭企业净岗位——在周期向下拐点该模型会系统性高估新企业存活数！",
+        "因为美国每年 8 月会强制裁员 80 万人",
+        "因为非农只统计华尔街金融从业者"
+      ],
+      "answer": 1,
+      "explanation": "看美国就业绝不单看非农初值！必须同步用家庭调查就业、每周四初请/续请失业金人数与 JOLTS 主动离职率做四方交叉校验。"
+    },
+    {
+      "id": "q187",
+      "module": "sector_val_forensics",
+      "level": "L1入门",
+      "question": "某季度一国公布「实际 GDP 同比 +5.0%」，但同时「GDP 平减指数（广义物价）」为 -1.2%。请问决定上市公司账面营收、税收与居民工资体感的「名义 GDP 增速」大约是多少？",
+      "options": [
+        "+6.2%（体感极度火热）",
+        "约 +3.8%（计算：实际增速 5.0% + 平减指数 -1.2%）！因为一切企业营收和盈利都以名义货币计价，物价平减指数为负会直接压制企业盈利与微观体感！",
+        "+10.0%",
+        "名义 GDP 永远严格等于实际 GDP"
+      ],
+      "answer": 1,
+      "explanation": "名义 GDP ≈ 实际 GDP + GDP 平减指数！股票买的是企业名义现金流，理解名义增速与平减指数才能看懂为什么有时实际 GDP 达标但盈利修复偏慢。"
+    },
+    {
+      "id": "q188",
+      "module": "sector_val_forensics",
+      "level": "L1入门",
+      "question": "关于中国国家统计局每月公布的制造业 PMI（荣枯线 50），以下哪种理解犯了最经典的统计口径错误？",
+      "options": [
+        "PMI 是环比扩散指数，反映“本月比上月好还是差”的边际变化方向",
+        "“某月 PMI 从 52.0 回落到 49.8，说明全社会工厂总产值已经暴跌到不如去年危机谷底！”（错把环比动量指数当成产值绝对水平！）",
+        "把 PMI 分项里的「新订单 - 产成品库存」相减，可以观察未来主动补库动能",
+        "应同时结合财新 PMI（偏沿海民企）与发电量、工业增加值等硬数据互验"
+      ],
+      "answer": 1,
+      "explanation": "PMI 是环比问卷调查！高位走平略有回落就会让 PMI 跌破 50，但产值绝对值依然远高于谷底；必须看连续 3 个月趋势与硬产出数据交叉验证。"
+    },
+    {
+      "id": "q189",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "2025 年 1 月起中国人民银行正式修订了中国广义活期货币 `M1` 的统计口径，重点新增纳入了哪两项与现代经济高度相关的活期资金？",
+      "options": [
+        "全部股票市值与房地产评估总值",
+        "【个人活期存款】与【非银行支付机构客户备付金（如支付宝/微信零钱余额）】！同时历史对比必须使用央行可比回溯序列，严禁拿新旧口径生硬直比！",
+        "全部 30 年期国债与黄金储备",
+        "所有外资在美股的持仓市值"
+      ],
+      "answer": 1,
+      "explanation": "随着移动支付普及，个人活期与微信/支付宝备付金具备极强即期消费与投资支付属性，纳入新 M1 后大幅提升了中国货币活化指标的真实度。"
+    },
+    {
+      "id": "q190",
+      "module": "sector_val_forensics",
+      "level": "L2进阶",
+      "question": "当欧美大选或舆论极化期间，消费者信心问卷（Soft Data 软数据）暴跌至衰退冰点，但同期信用卡真实零售消费、航空客流量与全社会用电量（Hard Data 硬数据）持续稳健增长。机构研究台最专业的应对原则是？",
+      "options": [
+        "立刻清仓所有权益，因为问卷情绪永远领先现实 100% 准确",
+        "警惕【软硬数据背离】！问卷调查极易受媒体叙事和党派情绪扭曲，应秉持“听其言更观其行”，以真实产出、消费与信用利差 HY OAS 等硬数据为最终决策锚！",
+        "把所有硬数据全部忽略，只看社交媒体热搜",
+        "说明统计局把软硬数据写反了"
+      ],
+      "answer": 1,
+      "explanation": "2022~2024 年密歇根消费者信心指数长期处于历史低谷但美国真实消费与股市连创新高，正是软数据被情绪与通胀体感扭曲、而硬数据诚实运行的经典教材！"
     }
   ],
   "knowledgeGraph": {
@@ -30502,7 +33254,7 @@
         "code": "000300.SH / H00300.CSI",
         "moduleName": "中国A股指数",
         "category": 1,
-        "degree": 38,
+        "degree": 39,
         "symbolSize": 42
       },
       {
@@ -30524,16 +33276,6 @@
         "category": 1,
         "degree": 20,
         "symbolSize": 42
-      },
-      {
-        "id": "cn_equity_016",
-        "name": "中证2000指数",
-        "fullName": "中证2000指数",
-        "code": "932000.CSI",
-        "moduleName": "中国A股指数",
-        "category": 1,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
       },
       {
         "id": "cn_equity_017",
@@ -30562,8 +33304,8 @@
         "code": "980092.CNI",
         "moduleName": "中国A股指数",
         "category": 1,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 8,
+        "symbolSize": 31.6
       },
       {
         "id": "cn_equity_027",
@@ -30592,7 +33334,7 @@
         "code": "000922.CSI",
         "moduleName": "中国A股指数",
         "category": 1,
-        "degree": 16,
+        "degree": 17,
         "symbolSize": 42
       },
       {
@@ -30652,7 +33394,7 @@
         "code": "CME NYMEX WTI (CL)",
         "moduleName": "大宗商品",
         "category": 2,
-        "degree": 19,
+        "degree": 20,
         "symbolSize": 42
       },
       {
@@ -30702,8 +33444,8 @@
         "code": "512890.SH",
         "moduleName": "ETF实盘工具",
         "category": 3,
-        "degree": 8,
-        "symbolSize": 31.6
+        "degree": 10,
+        "symbolSize": 36.0
       },
       {
         "id": "etf_vehicles_025",
@@ -30736,16 +33478,6 @@
         "symbolSize": 40.400000000000006
       },
       {
-        "id": "etf_vehicles_047",
-        "name": "鹏扬30年国债ETF",
-        "fullName": "鹏扬30年国债ETF / 博时30年国债指数ETF",
-        "code": "511090.SH / 511130.SH",
-        "moduleName": "ETF实盘工具",
-        "category": 3,
-        "degree": 10,
-        "symbolSize": 36.0
-      },
-      {
         "id": "etf_vehicles_048",
         "name": "国泰十年国债ETF ",
         "fullName": "国泰十年国债ETF / 富国政金债券ETF",
@@ -30772,7 +33504,7 @@
         "code": "IC",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 17,
+        "degree": 18,
         "symbolSize": 42
       },
       {
@@ -30782,7 +33514,7 @@
         "code": "IM",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 15,
+        "degree": 16,
         "symbolSize": 42
       },
       {
@@ -30802,7 +33534,7 @@
         "code": "TL",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 14,
+        "degree": 15,
         "symbolSize": 42
       },
       {
@@ -30952,18 +33684,8 @@
         "code": "lc",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 15,
+        "degree": 16,
         "symbolSize": 42
-      },
-      {
-        "id": "futures_041",
-        "name": "工业硅期货",
-        "fullName": "工业硅期货",
-        "code": "si",
-        "moduleName": "期货参数矩阵",
-        "category": 2,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
       },
       {
         "id": "futures_043",
@@ -30992,8 +33714,8 @@
         "code": "HSI / MHI",
         "moduleName": "期货参数矩阵",
         "category": 2,
-        "degree": 10,
-        "symbolSize": 36.0
+        "degree": 12,
+        "symbolSize": 40.400000000000006
       },
       {
         "id": "fx_rates_001",
@@ -31012,8 +33734,8 @@
         "code": "USDCNH / USDCNY",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 12,
-        "symbolSize": 40.400000000000006
+        "degree": 14,
+        "symbolSize": 42
       },
       {
         "id": "fx_rates_005",
@@ -31052,7 +33774,7 @@
         "code": "US10Y / ^TNX / DGS10",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 52,
+        "degree": 58,
         "symbolSize": 42
       },
       {
@@ -31062,8 +33784,8 @@
         "code": "DFII10",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 8,
+        "symbolSize": 31.6
       },
       {
         "id": "fx_rates_018",
@@ -31072,7 +33794,7 @@
         "code": "CN10Y",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 33,
+        "degree": 41,
         "symbolSize": 42
       },
       {
@@ -31084,6 +33806,16 @@
         "category": 0,
         "degree": 7,
         "symbolSize": 29.400000000000002
+      },
+      {
+        "id": "fx_rates_031",
+        "name": "中证可转换债券指数",
+        "fullName": "中证可转换债券指数",
+        "code": "000832.CSI",
+        "moduleName": "外汇利率债",
+        "category": 0,
+        "degree": 8,
+        "symbolSize": 31.6
       },
       {
         "id": "global_equity_003",
@@ -31112,7 +33844,7 @@
         "code": "SPX / ^GSPC / SPXT",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 62,
+        "degree": 63,
         "symbolSize": 42
       },
       {
@@ -31122,7 +33854,7 @@
         "code": "NDX / ^NDX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 31,
+        "degree": 35,
         "symbolSize": 42
       },
       {
@@ -31132,7 +33864,7 @@
         "code": "SOX / ^SOX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 14,
+        "degree": 16,
         "symbolSize": 42
       },
       {
@@ -31162,7 +33894,7 @@
         "code": "VIX / ^VIX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 39,
+        "degree": 41,
         "symbolSize": 42
       },
       {
@@ -31212,7 +33944,7 @@
         "code": "HSTECH.HK",
         "moduleName": "港台与中概",
         "category": 1,
-        "degree": 18,
+        "degree": 19,
         "symbolSize": 42
       },
       {
@@ -31222,8 +33954,8 @@
         "code": "HSHYLV.HK",
         "moduleName": "港台与中概",
         "category": 1,
-        "degree": 8,
-        "symbolSize": 31.6
+        "degree": 9,
+        "symbolSize": 33.8
       },
       {
         "id": "hk_overseas_cn_020",
@@ -31252,8 +33984,28 @@
         "code": "CN TSF",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 10,
-        "symbolSize": 36.0
+        "degree": 12,
+        "symbolSize": 40.400000000000006
+      },
+      {
+        "id": "macro_014",
+        "name": "中国M1/M2货币供",
+        "fullName": "中国M1/M2货币供应量与M1-M2剪刀差",
+        "code": "CN M1 / M2",
+        "moduleName": "宏观与央行",
+        "category": 0,
+        "degree": 7,
+        "symbolSize": 29.400000000000002
+      },
+      {
+        "id": "macro_015",
+        "name": "中国CPI与PPI及",
+        "fullName": "中国CPI与PPI及PPI-CPI剪刀差",
+        "code": "CN CPI / PPI",
+        "moduleName": "宏观与央行",
+        "category": 0,
+        "degree": 7,
+        "symbolSize": 29.400000000000002
       },
       {
         "id": "macro_021",
@@ -31272,8 +34024,8 @@
         "code": "CN TRADE",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 9,
+        "symbolSize": 33.8
       },
       {
         "id": "macro_025",
@@ -31282,7 +34034,7 @@
         "code": "FFR / FOMC",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 16,
+        "degree": 17,
         "symbolSize": 42
       },
       {
@@ -31292,8 +34044,8 @@
         "code": "SOFR",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 12,
-        "symbolSize": 40.400000000000006
+        "degree": 13,
+        "symbolSize": 42
       },
       {
         "id": "macro_027",
@@ -31302,8 +34054,8 @@
         "code": "WALCL / WTREGEN / RRPONTSYD",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
+        "degree": 10,
+        "symbolSize": 36.0
       },
       {
         "id": "macro_028",
@@ -31322,8 +34074,8 @@
         "code": "DR007",
         "moduleName": "宏观与央行",
         "category": 0,
-        "degree": 8,
-        "symbolSize": 31.6
+        "degree": 11,
+        "symbolSize": 38.2
       },
       {
         "id": "macro_033",
@@ -31395,6 +34147,14 @@
       },
       {
         "source": "cn_equity_012",
+        "target": "macro_014"
+      },
+      {
+        "source": "cn_equity_012",
+        "target": "macro_015"
+      },
+      {
+        "source": "cn_equity_012",
         "target": "options_006"
       },
       {
@@ -31412,6 +34172,14 @@
       {
         "source": "cn_equity_015",
         "target": "futures_004"
+      },
+      {
+        "source": "cn_equity_015",
+        "target": "fx_rates_031"
+      },
+      {
+        "source": "cn_equity_015",
+        "target": "macro_014"
       },
       {
         "source": "cn_equity_015",
@@ -31530,14 +34298,6 @@
         "target": "global_equity_006"
       },
       {
-        "source": "etf_vehicles_047",
-        "target": "etf_vehicles_048"
-      },
-      {
-        "source": "etf_vehicles_047",
-        "target": "futures_008"
-      },
-      {
         "source": "etf_vehicles_048",
         "target": "futures_007"
       },
@@ -31654,12 +34414,12 @@
         "target": "futures_029"
       },
       {
-        "source": "futures_037",
-        "target": "macro_021"
+        "source": "futures_031",
+        "target": "macro_015"
       },
       {
-        "source": "futures_040",
-        "target": "futures_041"
+        "source": "futures_037",
+        "target": "macro_021"
       },
       {
         "source": "futures_043",
@@ -33815,6 +36575,58 @@
             "**龙虎榜 4 类席位一眼辨成色**：**机构专用**（公私募/社保中长线定价）｜ **沪深股通专用**（外资或跨境量化）｜ **量化高频席位**（当日拉板、次日极易砸盘做 T）｜ **东方财富拉萨营业部群（拉萨天团）**（纯散户扎堆接盘情绪高潮警示）。",
             "**大宗交易折价警报**：常态折价 -2%~-5%；若出现 **-8%~-10% 深度折价**大宗成交，往往是大股东急于变现，过桥盘接货后次日直接在二级市场砸盘出货！"
           ]
+        },
+        {
+          "heading": "五、限价订单簿 (LOB) 微观结构、盘口流动性真空与算法拆单",
+          "lead": "K 线图只告诉你“成交了什么价格”，而限价订单簿（Limit Order Book）才决定了你点下市价单那一秒究竟要付出多少隐性滑点成本：",
+          "table": {
+            "headers": [
+              "盘口微观现象",
+              "底层订单簿成因",
+              "散户常踩坑",
+              "机构交易台标准对策"
+            ],
+            "rows": [
+              [
+                "买卖盘口骤然变薄（流动性真空）",
+                "重大数据前 5 分钟做市商集体撤离近端挂单防被“毒流量”狙击",
+                "在非农/议息落地瞬间用市价单追涨杀跌，直接成交在极端滑点针尖上",
+                "数据落地前 15 分钟暂停市价执行，改用限价单或等待盘口深度恢复后再成交"
+              ],
+              [
+                "冰山单 (Iceberg Order) 压盘/托盘",
+                "机构把 2 亿元大单拆成每笔 200 手隐藏在买一/卖一，吃掉一笔立刻毫秒补单",
+                "看到买一只有几百手以为支撑极弱，或卖一一直吃不完怀疑出货",
+                "观察分时成交量持续放大而价格被钉在单一价位纹丝不动，识别真实机构对手盘"
+              ],
+              [
+                "TWAP / VWAP 算法拆单指纹",
+                "公募/被动 ETF 须按日内成交量加权均价完成建仓，每隔固定秒数均匀挂单",
+                "误以为盘中规律性小单买盘是“游资悄悄吸筹”而追高短炒",
+                "叠加 ETF 当日申购赎回份额变化核验，区分机械被动申赎流与主动增持流"
+              ],
+              [
+                "涨跌停板封单“撤单潮”",
+                "通道优先的游资排在最前排，一旦炸板风险升温瞬间毫秒级撤单把后排散户埋在板上",
+                "看涨停板封单 5 亿盲目排板，结果 10 秒内封单撤到只剩 2000 万被秒炸",
+                "永远关注“封单占流通市值比”与板块整体梯队强弱，绝不迷信绝对封单金额"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "六、实战数值复盘：一场 500 亿指数调样日的尾盘微观套利与防坑课",
+          "lead": "假设每年 6 月或 12 月中证指数半年度调样生效日，某中等市值科技股（平时日均成交额仅 4 亿元）新纳入沪深 300 指数，全市场跟踪 300 的被动 ETF 合计需在生效日尾盘买入 **12 亿元（相当于平时 3 天成交量！）**：",
+          "bullets": [
+            "**生效前 2 周（公告日 → 生效日前一日）**：事件驱动对冲基金提前精准算出被动买盘缺口（12 亿 ÷ 4 亿 = 3 倍日均成交额），分批低调潜伏把股价温和推高 6%~10%。",
+            "**生效日当天 14:57 ~ 15:00（收盘集合竞价 3 分钟）**：被动 ETF 为追求 0 跟踪误差，不管价格高低在 14:57 后一次性砸出 12 亿市价买单；潜伏套利盘精准借着这波天量买盘在收盘集合竞价瞬间派发离场，股价尾盘直线拉升 +4% 创出 5 倍天量！",
+            "**次日开盘（T+1 日）**：被动买盘一次性耗尽，失去边际承接力量，股价往往顺势低开回吐 -3%~-5%——无数散户看到前一天尾盘“放巨量暴力抢筹”冲进去接了套利盘的最后一棒！"
+          ],
+          "callout": {
+            "type": "pitfall",
+            "title": "微观结构铁律：先问“谁在买卖”，再看“K 线形态”",
+            "text": "遇到毫无公告却尾盘放 5 倍天量的异动，第一步不是画技术趋势线，而是立刻打开本站「全年 1~12 月作战日历」核对当天是不是 MSCI / 富时罗素 / 中证 / 恒生调样生效日、美股四巫日或期权交割日！看穿机械筹码流，至少帮你避开 50% 的假突破陷阱。"
+          }
         }
       ],
       "relatedCodes": [
@@ -34157,6 +36969,52 @@
             "title": "高级宏观看盘心法：看懂抵押品链条",
             "text": "现代全球影子银行的底层血液是【美债抵押品 + 回购市场 (Repo)】。所以当债市波动率指数 MOVE 飙破 130~150 时，绝不只是债市自己的事，而是全球离岸美元融资的抵押品在剧烈缩水，股市和商品随时面临连环去杠杆！"
           }
+        },
+        {
+          "heading": "四、手把手 T 型账本演练：4 种宏观大动作如何真实改写你的钱？",
+          "lead": "不用背任何抽象宏观口号，直接看商业银行与央行的 T 型复式记账，一秒彻底分清「放水」「抽水」与「资产负债表衰退」：",
+          "table": {
+            "headers": [
+              "宏观现实动作",
+              "央行基础货币 (准备金)",
+              "全社会广义货币 M2",
+              "实体通胀与股市真实后果"
+            ],
+            "rows": [
+              [
+                "① 央行降准 50bp (释放 1 万亿)",
+                "总量不变（仅把法定准备金转为可自由使用的超额准备金）",
+                "0 变化！（除非银行真找到愿意借钱的优质客户）",
+                "先利好债市与银行间资金面；股市能否起飞取决于后续信贷需求"
+              ],
+              [
+                "② 银行向制造业发放 100 亿设备贷",
+                "0 变化",
+                "**凭空净增 +100 亿 M2**（资产+贷款，负债+企业存款）",
+                "真·宽信用！直接拉动设备投资、PPI 企稳与顺周期股市盈利"
+              ],
+              [
+                "③ 居民集中提前还房贷 100 亿",
+                "0 变化",
+                "**凭空消灭 -100 亿 M2**（资产-贷款，负债-居民存款）",
+                "真·信用收缩！即便央行利率一降再降，消费与名义 GDP 依然承压"
+              ],
+              [
+                "④ 财政部发 1 万亿特别国债 → 立刻拨付消费补贴/基建",
+                "发债瞬间进政府存款(-1万亿准备金)；拨款花出瞬间回流(+1万亿)",
+                "发债由银行买单并花给居民企业 ⇒ **净增 +1 万亿 M2！**",
+                "财政货币协同破局“推绳子”的唯一核武器（直接创造私人部门净存款！）"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "五、中国 M1 新口径重构与“宽货币 ≠ 宽信用”4 个实盘识别锚",
+          "lead": "2025 年 1 月起中国央行正式修订了沿用 30 年的 `M1` 统计口径（将**个人活期存款**与**非银行支付机构客户备付金（支付宝/微信零钱）**纳入新 `M1`），看中国数据必须同步更新认知：",
+          "bullets": [
+            "**为何旧 M1 在 2024 年暴跌至 -7%？**：旧 M1 仅统计企业活期存款+现金；严禁手工补息后企业活期大量搬家去买理财/定存，叠加地产预售款萎缩导致旧 M1 深度失真。新口径平滑了居民活期与移动支付，但核心规律不变——**`M1 - M2 剪刀差` 向上收敛永远代表资金从定期死水重新活化为投资与消费动能！**",
+            "**宽货币 → 宽信用 4 步接力验证清单**：① 第一步看 **`DR007` 与 `1Y 同业存单`** 下行（央行放水，先牛利率债）；② 第二步看 **政府债净融资** 放量（财政先行托底）；③ 第三步看 **企业中长贷 + 新 M1 同比** 连续 3 个月拐头向上（宽信用真正落地，周期与核心权益起飞）；④ 第四步看 **PPI 转正与二手房成交量企稳**（盈利复苏全面确认）。"
+          ]
         }
       ],
       "relatedCodes": [
@@ -34253,6 +37111,50 @@
           "bullets": [
             "**两难悖论**：全世界贸易增长需要更多美元流动性，这要求美国必须持续保持**贸易逆差**把美元送到全地球；但持续几十年的巨额逆差叠加美债无限滚雪球，又必然缓慢侵蚀全世界对美元购买力和美债安全性的信任！",
             "**1971 与 2022 的历史回响**：1971 年法国开军舰去纽约换黄金直接击穿了 35 美元/盎司的布雷顿森林金本位；2022 年俄乌冲突外储冻结叠加美国债务突破 36 万亿美元，再度点燃全球非美央行连续年均购金超千吨，推动黄金脱离传统 TIPS 实际利率定价突破 $3,000+/盎司！"
+          ]
+        },
+        {
+          "heading": "四、真实国际收支账本拆解：中国近 1 万亿美元贸易顺差究竟去哪了？",
+          "lead": "很多人疑惑：“中国一年商品贸易顺差接近 1 万亿美元，为什么央行外汇储备一直稳定在 3.2 万亿美元左右没怎么涨，人民币反而阶段性承压？”打开国际收支表 4 个科目瞬间真相大白：",
+          "table": {
+            "headers": [
+              "国际收支流向科目",
+              "大致年度体量特征",
+              "背后的微观主体真实行为"
+            ],
+            "rows": [
+              [
+                "① 货物贸易大顺差 (+)",
+                "近 $9,000亿 ~ $10,000亿",
+                "新能源汽车、光伏锂电、机电与消费电子全球竞争力碾压"
+              ],
+              [
+                "② 服务贸易逆差 (-)",
+                "约 -$2,000亿 ~ -$2,400亿",
+                "出境旅游、海外留学消费、国际海运专利授权支出"
+              ],
+              [
+                "③ 出口商“藏汇于民”未结汇 (-)",
+                "累计留存海外数千亿美元",
+                "中美利差倒挂期（美元存款 4.5%+ vs 人民币 1.5%），外贸商把赚来的美元留在香港/新加坡账户吃高息不急着换回人民币！"
+              ],
+              [
+                "④ 产业出海绿地投资 + 证券资本流出 (-)",
+                "约 -$2,000亿+",
+                "中资车企/电池厂赴东南亚、墨西哥、匈牙利建厂投资，以及南向资金买港股与居民购入 QDII"
+              ]
+            ]
+          },
+          "bullets": [
+            "**重磅交易推论（外贸结汇踩踏效应）**：正因为出口商在海外囤积了海量未结汇美元，一旦美联储大幅降息导致中美利差收窄、或人民币突然单周快速升值，出口商唯恐汇兑亏损会瞬间蜂拥结汇，往往在 2~4 周内制造惊人的**人民币脉冲暴涨行情**（同时强力提振外资买港股与 A 股核心资产的汇兑吸引力）！"
+          ]
+        },
+        {
+          "heading": "五、关税战下的反直觉汇率力学：为什么加征关税往往先推强本币？",
+          "lead": "教科书和自媒体常说“加关税伤经济→本币贬值”，但 2018~2019 与 2025 年实盘反复打脸——从国际收支视角看，关税战存在清晰的「两阶段反转剧本」：",
+          "bullets": [
+            "**第一阶段（关税落地初期 · 美元走强、被加税国货币承压）**：进口关税一次性减少美国进口需求（缩小逆差预期）+ 一次性推高美国进口物价迫使美联储推迟降息（维持高利差）+ 全球避险情绪升温 → 三重力量反而先推高美元指数 `DXY`，而被加税出口国为缓冲企业利润受损往往默许汇率温和贬值！",
+            "**第二阶段（若升级为全面无差别关税 + 财政失控 · 资本账户反转反噬美元！）**：当关税严重打击美国本土消费者与跨国科技巨头全球利润、同时迫使欧日主权资本削减对美股美债的配置回流本土，**资本账户净流入坍塌的力量会压过贸易逆差收窄**——此时罕见出现「美股跌 + 美债收益率涨 + 美元跌」的**股债汇三杀警报**，唯一绝对赢家是无主权信用对手方风险的**实物黄金**！"
           ]
         }
       ],
@@ -34447,6 +37349,90 @@
             "**时间平均 ≠ 集合平均**：1000 个人各玩一次的平均财富（集合平均），完全不等于你 1 个人连续玩 1000 次的财富（时间平均）！",
             "**复利乘法世界的终极铁律**：一次 -90% 的毁灭性爆仓需要 +900% 才能回本。控仓、低相关分散与杜绝致命杠杆不是保守胆小，而是乘法复利世界里唯一能把正期望兑现为长期财富的数学必然法则！"
           ]
+        },
+        {
+          "heading": "四、马科维茨分散化手算演示：两腿 20% 高波动资产如何拼出低波高夏普？",
+          "lead": "别只听概念，花 30 秒亲手算一遍两资产等权组合（各配 50%），你就会一辈子相信跨资产分散与再平衡的数学奇迹：",
+          "table": {
+            "headers": [
+              "假设两资产相关性 ρ₁₂",
+              "单资产波动率 σ",
+              "50/50 组合总波动率 σ_p",
+              "组合方差拖累 (½σ²) 对比",
+              "现实市场典型配对例子"
+            ],
+            "rows": [
+              [
+                "ρ = +1.00 (完全同涨同跌)",
+                "20.0%",
+                "**20.0%**（毫无分散效果）",
+                "-2.00%/年",
+                "把钱分散买 5 只全是白酒/新能源/同一风格的基金——伪分散！"
+              ],
+              [
+                "ρ = +0.50 (中度正相关)",
+                "20.0%",
+                "**17.3%**（降波 -13.5%）",
+                "-1.50%/年",
+                "沪深 300 搭配恒生指数（同受中国基本面驱动）"
+              ],
+              [
+                "ρ = 0.00 (彼此独立不相关)",
+                "20.0%",
+                "**14.1%**（降波 -29.3%！）",
+                "-1.00%/年",
+                "沪深 300 搭配实物黄金或海外纳斯达克 100"
+              ],
+              [
+                "ρ = -0.30 (负相关对冲)",
+                "20.0%",
+                "**11.8%**（降波 -40.8%！！）",
+                "-0.70%/年",
+                "权益资产搭配长期主权国债（非通胀衰退周期）或趋势 CTA"
+              ]
+            ]
+          },
+          "bullets": [
+            "**香农恶魔 / 再平衡红利 (Rebalancing Bonus)**：更神奇的是，因为几何复利 `g ≈ μ - ½σ²`，把两腿不相关资产组合并定期再平衡（把涨多的一腿切回跌多的一腿），在单腿算术均值不变的情况下，组合总方差骤降直接凭空额外多挤出 **+1.0%~+1.5%/年** 的纯粹几何复利超额收益！"
+          ]
+        },
+        {
+          "heading": "五、全球 5 大核心风险溢价因子在中美市场的周期轮动与排雷表",
+          "lead": "学会给任何策略贴上 Fama-French 因子基因标签，从此告别“在因子最拥挤的高点盲目追高、在因子逆风谷底绝望割肉”：",
+          "table": {
+            "headers": [
+              "核心因子",
+              "顺风宏观环境",
+              "最惨逆风期（忍耐门票）",
+              "拥挤过热预警信号"
+            ],
+            "rows": [
+              [
+                "价值 / 红利 (`HML`)",
+                "利率偏高或低利率资产荒 + 经济温和修复",
+                "流动性极度泛滥 + 新技术故事爆发期（如 2020 成长狂潮）",
+                "红利指数股息率跌破历史 20% 分位、换手率占全市场飙升至高位"
+              ],
+              [
+                "质量 / 自由现金流 (`RMW`)",
+                "经济放缓、退市趋严、存量龙头通吃期",
+                "垃圾小票爆炒、困境反转低价股暴涨期",
+                "优质白马 PE 被推至 50x+（如 2021 年初茅指数泡沫顶）"
+              ],
+              [
+                "小盘 (`SMB`)",
+                "宽信用流动性极度充裕 + 并购重组活跃",
+                "严监管退市、流动性收紧或量化踩踏期（如 2024.2）",
+                "微盘股相对大盘估值比冲至历史 95%+ 分位、量化指增规模暴增"
+              ],
+              [
+                "动量 (`MOM`)",
+                "强趋势产业周期或宏观单边主线",
+                "突发政策大反转 V 型轧空（动量崩溃 Momentum Crash！）",
+                "领涨板块拥挤度极高且出现“缩量背离+信用利差抬头”"
+              ]
+            ]
+          }
         }
       ],
       "relatedCodes": [
@@ -36160,6 +39146,49 @@
               ]
             ]
           }
+        },
+        {
+          "heading": "三、1998 LTCM 崩盘 45 天数字尸检：两位诺贝尔奖得主如何亏光 46 亿美元？",
+          "lead": "长期资本管理公司（LTCM）集齐了 BSM 期权公式发明人默顿与斯科尔斯，前 4 年年化净赚 40%，却在 1998 年 8~9 月短短 45 天内灰飞烟灭——记住下面这 4 组致命数字：",
+          "table": {
+            "headers": [
+              "崩盘阶段",
+              "账面核心数字与杠杆状态",
+              "毁灭机理（每一条都在今天反复重演）"
+            ],
+            "rows": [
+              [
+                "1998 年初（巅峰期）",
+                "自有资本 **$47 亿**，表内资产 **$1,250 亿 (26 倍杠杆)**，表外利率衍生品名义本金 **$1.25 万亿！**",
+                "用过去 5 年平静期历史数据算出「99% 日度 VaR 仅几千万美元」，误把“流动性差的老券利差”当无风险捡硬币"
+              ],
+              [
+                "1998.8.17（黑天鹅引爆）",
+                "俄罗斯宣布卢布贬值并拖欠国内主权债",
+                "原本与俄债毫无关系的丹麦抵押债、意大利国债、美股并购套利一夜之间全线反向暴走！"
+              ],
+              [
+                "1998.8.21（单日巨震）",
+                "单日亏掉 **$5.5 亿美元**（按其正态模型属于“宇宙诞生以来都不会发生一次的 10 西格玛事件”）",
+                "所有模仿 LTCM 的华尔街大行交易台一起夺门而出抢流动性——**相同持仓拥挤踩踏使策略间相关性瞬间飙至 0.95！**"
+              ],
+              [
+                "1998.9.23（清零接管）",
+                "净值从 $47 亿跌至不足 $4 亿（杠杆反飙至 **250 倍**），美联储紧急召集 14 家大行注资 $36 亿接管",
+                "讽刺结局：1 年后 LTCM 当年被强平的头寸几乎全部按原逻辑收敛大赚——**方向 100% 对，却因高杠杆死在黎明前的流动性黑洞里！**"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "四、个人组合「四层反脆弱尾部防线」定量自检表",
+          "lead": "不需要买昂贵的专业尾部看跌期权，普通人只要把下面 4 条定量护栏刻进投资纪律，就能免疫 99% 的黑天鹅致命伤：",
+          "bullets": [
+            "**防线 1 · 零追保硬底线（切除强平机制）**：绝不让任何资产因为“盘中突然跌 30%”就被迫被动平仓（不碰高倍场外配资、不碰满额融资、不碰期货重仓隔夜、不裸卖虚值期权）。没有强制平仓线，时间就是你的盟友。",
+            "**防线 2 · 极端危机压力测试上限（最大可承受回撤锚定）**：在本站「量化实验室 → 全天候四大危机压测」里输入你的真实持仓比例，强制验证其在 **2008 雷曼 + 2022 股债双杀** 中的模拟回撤不超过你心理承受红线（通常建议 ≤ -18%~-22%）。",
+            "**防线 3 · 12~24 个月生活现金防火墙**：永远在独立货币基金/短债中锁死 1~2 年家庭刚性开支，确保哪怕股市腰斩叠加职场裁员（人力资本与金融资产双重黑天鹅），也绝不需要在历史大底割肉卖筹码！",
+            "**防线 4 · 保留 15%~25% 低相关反脆弱资产（实物黄金 + 短中利率债）**：在危机来袭时不仅帮你稳住心态，更让你手里永远握着能以 5 折价格收割恐慌筹码的珍贵干火药。"
+          ]
         }
       ],
       "relatedCodes": [
@@ -36251,6 +39280,57 @@
               ]
             ]
           }
+        },
+        {
+          "heading": "三、手算实战演练：每周四晚 3 分钟自己算完「美元净流动性」与 QRA 拐点",
+          "lead": "打开免费官网 FRED，只需抄下 3 个官方序列代码，就能复现华尔街宏观对冲基金每周四的头号流动性看板：",
+          "table": {
+            "headers": [
+              "FRED 免费代码",
+              "指标名称与含义",
+              "实盘变化情景（例：2023.11 ~ 2024.3）",
+              "对美元净流动性的方向影响"
+            ],
+            "rows": [
+              [
+                "`WALCL`",
+                "美联储总资产规模（周度）",
+                "QT 缩表从 $7.9 万亿 → $7.5 万亿 (**-4,000亿**)",
+                "抽水 -4,000 亿美元"
+              ],
+              [
+                "`WTREGEN`",
+                "美国财政部一般账户 TGA（周度）",
+                "基本稳定在 $7,500亿 左右 (**±0 亿**)",
+                "中性影响 0"
+              ],
+              [
+                "`RRPONTSYD`",
+                "隔夜逆回购池 ON RRP（日度）",
+                "财政部狂发短债，货基从池中掏出 **$1.1 万亿 → $4,000 亿 (-7,000亿)**",
+                "**巨量放水 +7,000 亿美元！**"
+              ],
+              [
+                "**净流动性合力**",
+                "`WALCL - TGA - ON RRP`",
+                "(-4,000) - 0 - (-7,000) = **净注入 +3,000 亿美元！**",
+                "完美解释美联储缩表期间美股、黄金与加密齐创新高的底层真相！"
+              ]
+            ]
+          },
+          "bullets": [
+            "**2025+ 后 ON RRP 枯竭时代的新警惕点**：当 `RRPONTSYD` 余额消耗殆尽跌到不足 $1,000 亿之后，这道“免费缓冲垫”已经用光！此后财政部再发债充实 `TGA` 或央行继续缩表，抽走的将是实打实的**商业银行准备金 (`WRESBAL`)**——盯紧 **`SOFR - IORB`** 利差，一旦连续正值跳升，就是警报拉响与美联储被迫结束缩表 (End of QT) 的历史大拐点！"
+          ]
+        },
+        {
+          "heading": "四、中国银行间与交易所资金面 4 指标日常诊断 SOP",
+          "lead": "在国内做股、债、转债或红利策略，每天下午 15:30 后花 1 分钟扫一眼这 4 个公开免费数字，立刻感知全市场真实资金体温：",
+          "bullets": [
+            "**① `DR007` vs 央行 7 天 OMO 利率**：紧贴 OMO 上下 5~10bp = 央行态度温和呵护；持续高于 OMO +20bp 以上且央行净回笼 = 央行在主动敲打防债市过度加杠杆空转！",
+            "**② `R007 - DR007`（非银资金分层利差）**：常态 5~15bp；一旦飙破 **50~80bp**，说明大行不愿融出给券商基金，非银融资链瞬间绷紧，短线极易引发信用债/二永债与小微盘同步回调。",
+            "**③ 上交所 `GC001` 尾盘脉冲**：每逢月末、季末、国庆/春节前 2 个交易日，`GC001` 盘中常飙至 4%~7%，普通投资者可在 T-2 日（取现前两日）做 1 天期国债逆回购白赚长假多天无风险利息！",
+            "**④ `1Y AAA 同业存单收益率 (NCD)`**：如果 1Y NCD 持续跌破政策锚、远低于历史均值，说明银行表内极端缺高息资产（典型“资产荒”），此时长债收益率易下难上，险资和银行理财资金会被迫源源不断涌向**高股息红利股与高等级二永债**！"
+          ]
         }
       ],
       "relatedCodes": [
@@ -36607,6 +39687,548 @@
         "为什么巴菲特、达利欧、索罗斯、西蒙斯和塔勒布的投资风格截然不同甚至看似矛盾，却都在百年金融史上取得了殿堂级成就？他们共同遵守的底层复利原则是什么？",
         "结合你自身的年龄、职业稳定性（人力资本属性）、时间精力与心理最大回撤承受力，请试着用本篇的「五层个人投资操作系统」勾勒出你自己的大类资产底座蓝图！",
         "如果你只能向 5 年前的自己传授全站 8 卷 32 篇里最重要的一条“保命铁律”和一条“复利核心”，你会挑选哪两条？"
+      ]
+    },
+    {
+      "id": "ch33",
+      "volume": "卷九 · 低利率收息工具、行业估值与数据防骗",
+      "volumeCode": "V9",
+      "volumeColor": "#D97706",
+      "chapterNum": 33,
+      "title": "低利率资产荒“类固收”全解：公募 REITs 现金流陷阱、可转债三条款博弈、银行二永债与红利排雷",
+      "subtitle": "当 10 年国债收益率步入 1.7%~2.0% 低利率时代，纯存银行跑不赢通胀、满仓股票扛不住波动——彻底掌握四大「中间收益层」资产的真实定价与隐形排雷",
+      "level": "L2进阶",
+      "readMinutes": 20,
+      "coreQuestion": "为什么一只号称“年化分派率 10%”的高速公路 REITs 实际长期真实回报可能只有 4%？为什么可转债下修和强赎规则能瞬间制造 30% 的暴赚或暴亏？",
+      "keyEquations": [
+        {
+          "label": "公募 REITs 真实内部收益率 (IRR) vs 表面现金分派率陷阱",
+          "formula": "表面现金分派率 = 年度可供分配现金流 ÷ 总市值   |   特许经营权 REITs 每年分派 = 利息收益 + 提前归还的本金 (到期残值 = 0！)",
+          "note": "这是中国公募 REITs 散户踩得最惨的坑！高速公路、环保水务等特许经营权到期无偿归还政府，必须用 IRR（考虑本金摊销归零）而非表面分派率估值！"
+        },
+        {
+          "label": "可转债核心定价与双低刻度",
+          "formula": "转股价值 = (100 ÷ 转股价) × 正股价   |   转股溢价率 = (转债价 - 转股价值) ÷ 转股价值   |   双低值 = 转债价 + 溢价率×100",
+          "note": "可转债 = 一张纯企业债（债底） + 一份长达 6 年的看涨期权（含下修与强赎博弈）！"
+        },
+        {
+          "label": "真伪高股息排雷铁律（自由现金流分红覆盖率）",
+          "formula": "真实分红安全垫 = 企业自由现金流 (FCFF) ÷ 年度现金分红总额   （健康阈值必须长期 ≥ 1.0~1.2！）",
+          "note": "如果一家公司表面股息率 8%，但赚的钱不够资本开支、只能靠借新债发股息，属于典型「价值陷阱 (Value Trap)」，迟早削减分红引发戴维斯双杀！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、中国公募 REITs 两大流派：产权类 vs 特许经营权类天壤之别",
+          "lead": "中国公募 REITs 强制要求将 **90% 以上年度可供分配金额** 向投资者分红，成为低利率时代的明星资产——但买入前必须先分清它属于哪一类底层资产：",
+          "table": {
+            "headers": [
+              "REITs 资产类别",
+              "代表底层项目",
+              "表面分派率中枢",
+              "到期残值真相与核心定价锚",
+              "最大实盘雷区"
+            ],
+            "rows": [
+              [
+                "**产权类 REITs**",
+                "保租房、消费基础设施（奥莱/购物中心）、工业仓储物流、产业园",
+                "4.0% ~ 5.5%",
+                "土地使用权可续期、资产长期存在 → 用 **资本化率 (Cap Rate) & 出租率/租金增速** 估值",
+                "产业园与仓储供给过剩导致空置率飙升、续租被迫降价（2023 工业园 REITs 惨痛教训）"
+              ],
+              [
+                "**特许经营权类 REITs**",
+                "收费高速公路、清洁能源发电（风电/光伏/水电）、环保污水处理",
+                "7.5% ~ 12.0%（含还本！）",
+                "特许期（通常剩余 10~25 年）一到**资产无偿移交归零** → 唯一标尺是 **折现 IRR (合理中枢 5%~7%)**！",
+                "把 10% 含本金摊销的分派率当成“永久 10% 股息”重仓买入，越临近到期二级市场净值必然单边下行！"
+              ]
+            ]
+          },
+          "bullets": [
+            "**保租房与核心消费 REITs 抗周期密码**：保障性租赁住房需求刚性、出租率常年 95%+，现金流最接近长久期通胀保护债；而高速车流量与经济货运高度正相关，新能源发电则高度依赖当地电价与补贴回款进度。",
+            "**P/NAV 与流动性折溢价**：公募 REITs 场内流通盘较小，市场情绪狂热时常出现 **+20%~+30% 二级市场高溢价**（直接把未来 5 年分红透支光！）——严禁在大幅高于底层评估净值或 IRR 跌破 4% 时追高！"
+          ]
+        },
+        {
+          "heading": "二、中国可转债全条款博弈：下修送钱、强赎核爆与信用违约红线",
+          "lead": "中国可转债是全球独一无二的“含权固收极品工具”，理解发行人（上市公司大股东）的心理博弈，就掌握了转债全部赚钱密码：",
+          "bullets": [
+            "**条款 1 · 强赎条款（高价转债头号死神）**：正股连续 30 个交易日中至少 15 日收盘价 ≥ 转股价的 130%，公司有权按约 `100.5元` 强行赎回！如果你买了 155 元高价转债，公告强赎登记日后忘记卖出或转股，**一夜直接强制按 100.5 元收走，净亏 35% 无处申诉！**",
+            "**条款 2 · 下修条款（发行人促转股大礼包）**：当正股长期低迷远低于转股价时，公司不想在到期日掏真金白银还本付息，便召开股东大会向下修正转股价——转股价值瞬间跃升，转债价格往往立刻跳涨 **+8%~+20%**！（重点盯临近到期/触发回售前 2 年、国企/无退市风险且账上现金紧绷的标的。）",
+            "**条款 3 · 回售条款（最后两年的保护伞）**：计息最后 2 年，若正股连续 30 个交易日低于转股价 70%，持有人有权按面值+利息（约 101~103 元）强行卖回给公司——这是逼迫公司主动下修转股价的最强谈判筹码！",
+            "**条款 4 · 2024+ 信用退市新红线**：过去 30 年中国公募可转债零违约神话已在 2024 年被蓝盾/搜特/鸿达/岭南打破！凡是正股逼近 **1 元面值退市红线**、连年巨亏带 ST、或大股东全额质押爆雷的垃圾转债，**绝对没有“100 元债底”**，必须一票否决直接剔除！"
+          ]
+        },
+        {
+          "heading": "三、银行二永债（二级资本债/永续债）与真伪红利高股息排雷",
+          "lead": "保险资金、银行理财与稳健个人资金在国债收益率跌破 2% 后，正大规模增配「二永债」与「高股息红利股」——必须看懂它们的隐蔽尾部条款：",
+          "bullets": [
+            "**银行二永债的“不赎回条款”与高弹性**：商业银行发行的 10 年期二级资本债（第 5 年末含发行人赎回权）与永续债，比同期限国开债高出 **25~60bp 信用与条款溢价**，是机构做波段最爱的“债券里的弹性股”。**唯一红线**：只买国有六大行、全国股份行与头部优质城商行；坚决远离资本充足率吃紧的尾部农商行（曾多次出现第 5 年宣布不赎回导致债价暴跌！）。",
+            "**真红利 vs 伪高股息 4 步照妖镜**：① **看自由现金流覆盖率**（分红必须来自真金白银经营现金流，拒绝借债分红）；② **看周期顶部陷阱**（强周期煤炭/航运/钢铁在景气绝顶时过去 12 个月静态股息率常高达 12%，但次年盈利腰斩股息率瞬间归零！）；③ **看大股东持股与国企考核导向**（央国企市值管理与分红率提升具备硬政策约束）；④ **看股息率减 10Y 国债利差**（中证红利股息率减去 10Y 国债超过 **3.5%~4.0%** 时安全边际最厚）。"
+          ],
+          "callout": {
+            "type": "pitfall",
+            "title": "低利率资产荒时代的三大情绪大坑",
+            "text": "① 把特许经营权高速 REITs 含还本的 10% 分派率当成“稳赚 10% 永续利息”；② 贪便宜去抄 70 元濒临面值退市的 ST 垃圾可转债赌“刚性兑付”；③ 在强周期行业盈利最高峰看着 12% 的历史静态股息率全仓接盘！"
+          }
+        },
+        {
+          "heading": "四、实战配置组合演示：低利率时代的「三层收息金字塔」",
+          "lead": "把纯债、类固收与高股息组合起来，可构建兼顾低波动与跑赢通胀的稳健收息底座：",
+          "table": {
+            "headers": [
+              "金字塔层级",
+              "代表工具标的",
+              "典型年化波动率",
+              "核心角色定位与风控铁律"
+            ],
+            "rows": [
+              [
+                "底仓安全层 (45%)",
+                "短融/同业存单基金 + 中长期利率债 ETF (`511260` / `511090`)",
+                "1.5% ~ 5.0%",
+                "提供确定性流动性与衰退期负相关保护；控好 30Y 超长债仓位防利率急升"
+              ],
+              [
+                "中间增强层 (30%)",
+                "优质产权/保租房 REITs + 高评级低溢价转债 ETF (`511380`) + 大行二永债",
+                "5.0% ~ 10.0%",
+                "在纯债低息下增厚 150~300bp 收益弹性，同时保持远低于纯股票的最大回撤"
+              ],
+              [
+                "权益红利层 (25%)",
+                "自由现金流 ETF (`980092`) + 红利低波 ETF (`512890`) / 港股高息央企",
+                "11.0% ~ 16.0%",
+                "对抗长期温和通胀与货币贬值，分享真现金流龙头复利；注意港股通 20%/28% 红利税差"
+              ]
+            ]
+          }
+        }
+      ],
+      "relatedCodes": [
+        "REITs_IRR",
+        "CB_DOUBLE_LOW",
+        "BANK_T2_PERP",
+        "512890.SH",
+        "980092.CNI",
+        "000832.CSI",
+        "CN10Y"
+      ],
+      "linkedTools": [
+        {
+          "tab": "explorer",
+          "label": "去第21表 · REITs / 可转债与数字金融工具库",
+          "hint": "系统核对产权/特许权 REITs、转债条款与二永债全部指标"
+        },
+        {
+          "tab": "lab",
+          "label": "去量化实验室 · 全天候定投 & 四大危机压力测试",
+          "hint": "把收息底座配进你的全天候模型里测算极限回撤"
+        }
+      ],
+      "selfCheck": [
+        "两只公募 REITs 表面现金分派率分别是：保租房 REITs 4.5%、剩余特许期 12 年的高速公路 REITs 10.5%。为什么不能简单说高速公路更划算？",
+        "持有 150 元的高价可转债，最致命的制度雷区是什么？在什么情况下可以博弈发行人的“下修转股价”红利？",
+        "如何用「自由现金流覆盖率」与「行业景气位置」一眼识破 10%+ 高股息率背后的价值陷阱？"
+      ]
+    },
+    {
+      "id": "ch34",
+      "volume": "卷九 · 低利率收息工具、行业估值与数据防骗",
+      "volumeCode": "V9",
+      "volumeColor": "#D97706",
+      "chapterNum": 34,
+      "title": "全球六大支柱行业商业模式与专属估值总纲：银行保险、科技 AI、消费、强周期、创新药与制造出海",
+      "subtitle": "二级市场最致命的错误就是“拿市盈率 PE 一把尺子去量全天下公司”——穿透六大核心赛道的商业本质、专属估值锚与经典估值陷阱",
+      "level": "L2进阶",
+      "readMinutes": 22,
+      "coreQuestion": "为什么强周期资源股要“高 PE 买、低 PE 卖”？为什么不能用常规现金流折现给银行估值，也不能拿传统 PE 去给还在烧钱做三期临床的创新药定价？",
+      "keyEquations": [
+        {
+          "label": "银行与重资产金融核心定价方程 (PB-ROE 锚)",
+          "formula": "合理市净率 PB = (ROE - g) ÷ (COE 股权要求回报率 - g)   |   保险核心估值锚 = P/EV (股价 ÷ 内含价值)",
+          "note": "银行经营的是钱本身，经营现金流无意义！净息差 (NIM)、拨备覆盖率与真实不良生成率决定了其长期可持续 ROE，从而锁死合理 PB！"
+        },
+        {
+          "label": "SaaS / 科技成长健康度黄金法则 (Rule of 40)",
+          "formula": "Rule of 40 得分 = 营业收入同比增速 (%) + 自由现金流利润率 FCF Margin (%)   （顶级 SaaS 必须 ≥ 40%！）",
+          "note": "精准区分“烧钱换假增长的伪科技”与“高粘性、高留存 (NDR > 115%) 的真软件印钞机”！"
+        },
+        {
+          "label": "创新药管线风险调整折现公式 (rNPV)",
+          "formula": "管线估值 rNPV = Σ [ 未来峰值销售额 × 净利率 × 临床累计获批概率 PoS ÷ (1 + WACC)^t ] - 研发投入现值",
+          "note": "I期到获批平均成功率仅 ~10%，III期成功后飙升至 ~80%+——所以一次关键 III 期临床顶线数据读出就能让市值单日翻倍或腰斩！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、全球六大核心支柱行业「专属估值方法与致命禁忌总矩阵」",
+          "lead": "顶级买方行业研究员换赛道的第一步，永远是切换整套估值坐标系。把这张总矩阵贴在书桌前，永不犯张冠李戴的幼稚错误：",
+          "table": {
+            "headers": [
+              "核心赛道",
+              "首选专属估值锚",
+              "最致命错误估值法",
+              "3 个穿透商业本质的胜负手 KPI"
+            ],
+            "rows": [
+              [
+                "**① 银行与保险**",
+                "银行：**PB-ROE** & 股息率；\n保险：**P/EV**（内含价值）& NBV",
+                "绝不能用 DCF/EV-EBITDA 或经营现金流！",
+                "银行：净息差 `NIM`、真实不良生成率、拨备覆盖率；保险：新业务价值 `NBV`、利差损（投资收益率 vs 预定利率）"
+              ],
+              [
+                "**② 科技 AI 与 SaaS**",
+                "成熟巨头：**FCF Yield / 远期 PE / PEG**；\n高增云软件：**EV/Sales × Rule of 40**",
+                "只看表面 GAAP PE 忽略巨额 SBC 股权激励稀释或 AI 折旧周期",
+                "云厂商 `CapEx` 与折旧年限、净金额留存率 `NDR`、毛利率、剔除 `SBC` 后的真实自由现金流"
+              ],
+              [
+                "**③ 品牌消费与必选**",
+                "**PE-TTM / EV-EBITDA / 永续 DCF**（现金奶牛典范）",
+                "只看财报出厂营收，不查终端动销与经销商渠道压货库存！",
+                "终端真实**批价**与价盘稳定度、合同负债（预收款蓄水池）、单店同店增速 (`SSSG`)、自由现金流分红率"
+              ],
+              [
+                "**④ 强周期资源品**（铜/油/煤/航运/猪）",
+                "**重置成本 PB / EV-吨储量 / 正常化中枢盈利 PE**",
+                "**在景气顶点看 5 倍低 PE 冲进去接盘！**（高 PE 谷底买、低 PE 顶峰卖）",
+                "行业**供给成本曲线 90 分位现金成本线**、全球资本开支 `CapEx` 周期（扩产需 5~8 年）、显性库存分位"
+              ],
+              [
+                "**⑤ 创新药与 Biotech**",
+                "**rNPV 管线折现法** + BD 授权首付款现金流",
+                "对尚未商业化的临床期药企用传统 PE 或 PB 一刀切",
+                "临床 I/II/III 期**顶线读出数据**（对比现有标准疗法 SOC 优效度）、海外 MNC 授权 BD 金额、账面现金可烧月数 (Cash Runway)"
+              ],
+              [
+                "**⑥ 高端制造与全球出海**",
+                "**动态 PEG / EV-EBITDA / 全球市占率折现**",
+                "在资本开支刚投产、产能利用率爬坡期盲目线性外推高毛利",
+                "在手订单与合同负债、**海外高毛利区营收占比**、研发费用率与全球市占率、应收账款与存货周转天数"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、深拆 1：为什么强周期股必须“高 PE 买、低 PE 卖”？",
+          "lead": "彼得·林奇在《战胜华尔街》中点破周期股最大反人性陷阱——用 30 秒数字演练让你终身难忘：",
+          "bullets": [
+            "**行业冰点谷底（最佳买点）**：假设某铜矿/猪企/航运龙头在全行业亏穿现金成本线时，年盈利跌到只剩 1 亿元，市值跌至 60 亿元——此时软件显示的静态 **PE 高达 60 倍（甚至亏损显示负 PE）**！散户觉得“太贵了不敢买”，但此时高成本中小竞争对手正在破产退场、全球矿山停止资本开支，供给铁底正在铸就。",
+            "**行业景气绝顶（最惨套牢点）**：2 年后供不应求大涨价，该公司年利润暴增至 30 亿元，市值炒到 180 亿元——此时软件显示的静态 **PE 只有区区 6 倍、股息率 10%！**无数散户冲进去喊“白捡低估大白马”，结果全行业疯狂扩产新产能集中投产，次年产品价格腰斩、利润跌回 3 亿，股价直接腰斩再腰斩！",
+            "**机构真正用法**：看周期股永远用 **「周期中枢正常化盈利 × 合理 PE」** 或 **「市值 ÷ 吨储量/头均市值/重置成本 PB」**，同时紧盯全行业是否已经停止资本开支（供给侧出清）。"
+          ]
+        },
+        {
+          "heading": "三、深拆 2：科技 AI 巨头的「CapEx 折旧周期」与「SBC 股权激励暗门」",
+          "lead": "研究美股科技七巨头、中国互联网与 AI 算力产业链，两把财务手术刀不可或缺：",
+          "bullets": [
+            "**暗门 1 · GPU 服务器折旧年限游戏**：云巨头每年砸下数千亿美元购买 AI GPU 芯片，在利润表上并非一次性计入费用，而是按折旧年限分摊。把服务器折旧从 4 年偷偷拉长到 6 年，账面净利润能瞬间多出数十亿美元——但芯片实际 3 年就被下一代架构淘汰！**真相只看 `经营现金流 - 资本开支 CapEx = 真实自由现金流`，现金流出做不了假！**",
+            "**暗门 2 · SBC (股权激励) 隐形稀释**：很多美股 SaaS 公司爱展示剔除 SBC 的 `Non-GAAP 净利润` 和表面 `FCF`——其实 SBC 就是拿新发股票给高管发巨额工资，如果公司每年增发 4% 股票给员工、同时花掉全部自由现金流在二级市场回购注销 4% 股票，**普通股东拿到手的真实经济收益其实是 0！**算估值务必将 SBC 视作真实人工现金成本扣除！"
+          ]
+        },
+        {
+          "heading": "四、深拆 3：消费品牌的「渠道蓄水池」与银行保险的「利率敏感性」",
+          "lead": "在低利率与存量竞争时代，看消费与大金融盯紧两个最诚实的领先指针：",
+          "bullets": [
+            "**消费品先看终端价盘与渠道库存，后看财报营收**：高端白酒、家电、医药 OTC 极易通过向经销商压货在短期做出“两位数增长”的漂亮报表——一旦**终端批价持续倒挂跌破出厂价**且**合同负债大幅萎缩**，说明渠道蓄水池已经见底，后续必然迎来惨烈去库业绩暴雷！",
+            "**寿险公司的“利差损”命门**：寿险卖出承诺 3.0%~3.5% 刚性复利的几十年长期保单，再把保费拿去买 10Y/30Y 国债。当无风险长债利率跌破 2% 时，新钱配置收益率低于负债端刚性成本即形成「利差损」（1990s 日本多家寿险因此破产，也是中国寿险股高度跟随 10Y 国债收益率与权益大盘共振的根本逻辑！）。"
+          ]
+        }
+      ],
+      "relatedCodes": [
+        "IND_BANK_PB_ROE",
+        "IND_TECH_RULE40",
+        "IND_CYCLE_COST_CURVE",
+        "IND_BIOTECH_RNPV",
+        "IND_CONSUMER_CHANNEL",
+        "IND_INSURANCE_EV"
+      ],
+      "linkedTools": [
+        {
+          "tab": "explorer",
+          "label": "去第22表 · 六大行业估值框架与排雷对照库",
+          "hint": "逐条速查银行、保险、科技SaaS、消费、周期与创新药的估值公式与排雷阈值"
+        },
+        {
+          "tab": "lab",
+          "label": "去量化实验室 · 双向 & 逆向 DCF 预期差估值台",
+          "hint": "把行业研究结论代入逆向 DCF 反推当前股价隐含的 5 年增速"
+        }
+      ],
+      "selfCheck": [
+        "为什么强周期资源股常常在 PE=60 倍（甚至亏损）时迎来世纪买点，而在 PE=6 倍、股息率 10% 时反而迎来最惨烈的暴跌套牢？",
+        "为什么分析美国科技与 SaaS 公司时，必须把财报里的 SBC（股权激励）当作真实人工成本从自由现金流中扣除？",
+        "同样是金融股，为什么银行最核心锚定 PB-ROE 与净息差，而寿险公司最怕 10 年国债收益率单边跌破负债预定利率？"
+      ]
+    },
+    {
+      "id": "ch35",
+      "volume": "卷九 · 低利率收息工具、行业估值与数据防骗",
+      "volumeCode": "V9",
+      "volumeColor": "#D97706",
+      "chapterNum": 35,
+      "title": "数字美元与全球链上宏观新管道：稳定币美债储备、BTC 现货 ETF 资金流、永续资金费率与 RWA",
+      "subtitle": "抛开暴富神话与情绪偏见，从纯宏观金融学与美元流动性管道视角，读懂过去五年诞生的“全球第五条离岸美元通道”",
+      "level": "L2进阶",
+      "readMinutes": 17,
+      "coreQuestion": "为什么说 USDT/USDC 稳定币本质上是“绕开传统商业银行的离岸数字美元发行商”？它购买超千亿美元短期美债如何反向影响美国财政部与全球流动性？",
+      "keyEquations": [
+        {
+          "label": "法币抵押稳定币资产负债表恒等式 (数字狭义银行)",
+          "formula": "负债端：向全球发行 1:1 锚定美元的 USDT/USDC   =   资产端：80%+ 美国 3M 短期国库券 (T-Bills) + 隔夜逆回购",
+          "note": "稳定币发行商不付给持币人一分钱利息，却把背后 2,000+ 亿美元储备全买成 4%~5% 短期美债，已跃居全球前 20 大美债主权级买家，成为美联储与财政部的隐形新盟友！"
+        },
+        {
+          "label": "加密永续合约资金费率与期现套利年化公式",
+          "formula": "年化资金费率 = (8 小时资金费率) × 3 × 365   （正常基准 +10.95%/年；飙破 +50%~100% = 多头杠杆极度拥挤！）",
+          "note": "华尔街对冲基金大量执行「买入 IBIT 现货 ETF + 做空 CME 比特币期货」的无方向基差套利，导致 ETF 单日净流入并不等于 100% 纯看多买盘！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、从离岸美元视角看懂稳定币 (`USDT / USDC`)：21 世纪的“数字欧洲美元”",
+          "lead": "回想第 10 篇讲过的「离岸欧洲美元体系」——今天，稳定币正在成为普通人、跨境贸易商与高通胀新兴市场居民直接触达美元的**数字欧洲美元 2.0**：",
+          "bullets": [
+            "**为什么新兴市场疯狂拥抱稳定币？**：在阿根廷、土耳其、尼日利亚等本币年通胀 50%~100% 的国家，普通居民很难开出美国本土银行账户，但只需一部智能手机就能持有 1:1 锚定美元的 `USDT/USDC` 避险保值，并实现 7×24 小时秒级跨境结算。",
+            "**对美国财政部 `QRA` 的超级红利**：过去顺差国央行买美债，如今稳定币总市值突破 2,000 亿美元且持续扩张，其法定准备金按监管要求几乎全额配置 **3 个月以内美国短期国库券 (`T-Bills`)**——这客观上替美国财政部创造了一支源源不断、无条件吸收短债供给的全球私人买盘，进一步强化了美元数字霸权！",
+            "**稳定币总市值 (`Stablecoin MCap`) 作为全球风险偏好先行指标**：因为稳定币是链上世界的“活期现金 M1”，当稳定币总市值加速扩张时代表真实法币正净流入数字资产生态；当稳定币市值连续萎缩时代表资金正在彻底抽离离场！"
+          ]
+        },
+        {
+          "heading": "二、BTC 现货 ETF (`IBIT / FBTC`) 与 CME 基差套利真相",
+          "lead": "2024 年 1 月美国 SEC 批准贝莱德 `IBIT` 等比特币现货 ETF 上市，标志着该资产正式接入华尔街万亿级传统证券账户与宏观流动性管道：",
+          "table": {
+            "headers": [
+              "机构追踪核心数据锚",
+              "表面直觉解读",
+              "华尔街交易台真实拆解（防误读！）"
+            ],
+            "rows": [
+              [
+                "**现货 ETF 每日净流入 (`IBIT` 等)**",
+                "每天净流入 5 亿美元 = 传统机构疯狂看好翻倍",
+                "先核对同期 **CME 比特币期货空头持仓**！其中相当比例是千亿对冲基金（如 Millennium/Citadel）做「买 IBIT 现货 + 空 CME 期货」吃 15% 无风险基差套利的中性盘！"
+              ],
+              [
+                "**永续合约资金费率 (`Funding Rate`)**",
+                "费率越高说明多头越强、行情越牛",
+                "**反向拥挤警报！**8 小时费率突破 0.05%~0.10%（年化 55%~110%）说明杠杆多头极度拥挤，任何微小利空都会触发连环多杀多爆仓清算瀑布！"
+              ],
+              [
+                "**7×24 周末宏观情绪晴雨表**",
+                "传统股市周末休市无行情",
+                "因为全球股市债市周末休市，**BTC 成为周末突发地缘冲突或宏观黑天鹅的唯一实时定价温度计**——周日夜间暴跌往往提前预告周一亚太与美股期指低开！"
+              ],
+              [
+                "**与美元净流动性 (`WALCL-TGA-ON RRP`) 相关性**",
+                "被宣传为“独立于法币的数字黄金”",
+                "实证数据显示：在绝大多数周期里，BTC 是**全球美元净流动性最高 Beta 的风险放大器**（类似 3 倍波动率的纳斯达克科技股），遇到 2020.3 / 2022 流动性紧缩同样暴跌 -50%~-75%！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "三、现实世界资产代币化 (`RWA`) 与传统金融基础设施融合",
+          "lead": "贝莱德（发行 `BUIDL` 链上美债货币基金）、富兰克林邓普顿与新加坡/香港金管局正在全力推进的 `RWA (Real World Assets)`，本质是把传统金融最核心的国债与货币基金搬到 7×24 全天候清结算轨道上：",
+          "bullets": [
+            "**核心痛点解决**：传统跨境美元汇款（SWIFT + 代理行）需 T+2 工作日且高昂手续费、周六日停摆；链上国债代币化后，抵押品转移、回购融资与收益分配可实现 **T+0 原子级实时清算**，大幅压缩金融中介摩擦成本。",
+            "**对二级市场投资者的客观边界**：RWA 并非“无风险暴利新风口”，底层美债收益率仍是 4%~5%；它的真正长期意义在于**重构全球债券、票据与跨境支付的清结算管道**（类比 1970s 股票纸质凭证电子化革命）。"
+          ],
+          "callout": {
+            "type": "pitfall",
+            "title": "加密与链上资产 3 条硬核风控红线（纯学术研究与防骗声明）",
+            "text": "① 中国大陆明确禁止任何境内虚拟货币非法交易炒作与发币集资，本篇仅作全球宏观流动性、美元管道与跨境金融工程学术研究；② 永续合约高杠杆爆仓机制呈极端左偏肥尾，2022 LUNA 算法稳定币死亡螺旋与 FTX 挪用客户资金破产均在 72 小时内归零；③ 任何承诺“稳定币高息保本年化 20%+”的项目，在金融学上 100% 违背无套利铁律（要么是庞氏资金盘，要么隐藏致命去锚与黑客清零风险）！"
+          }
+        },
+        {
+          "heading": "四、把数字美元管道纳入你的全球宏观全景图",
+          "lead": "即便你一分钱都不配加密资产，在你的宏观复盘台账里顺手盯 2 个免费公开读数，也能比别人更早感知全球风险偏好拐点：",
+          "bullets": [
+            "**读数 1 · 全球美元流动性极限温度计**：当美股高处不胜寒、而最高 Beta 的 BTC 与稳定币净流入率先连续两周拐头走弱时，往往是全球美元边际流动性开始收紧的最早金丝雀信号！",
+            "**读数 2 · 极端去杠杆出清观测**：当全网加密单日清算暴仓超 10 亿美元、资金费率骤转负值时，往往对应全球高风险偏好的短线情绪冰点。"
+          ]
+        }
+      ],
+      "relatedCodes": [
+        "STABLECOIN_TBILL",
+        "BTC_ETF_IBIT",
+        "CRYPTO_FUNDING_RATE",
+        "RWA_TOKENIZATION",
+        "WALCL",
+        "US3M"
+      ],
+      "linkedTools": [
+        {
+          "tab": "explorer",
+          "label": "去第21表 · 稳定币、ETF资金流与RWA全指标",
+          "hint": "系统核对数字美元管道、CME基差套利与链上情绪指标"
+        },
+        {
+          "tab": "sandbox",
+          "label": "去宏观传导沙盘 · 观察全球美元流动性多米诺骨牌",
+          "hint": "结合美元水龙头与 12 大跨资产冲击情景建立立体联动感"
+        }
+      ],
+      "selfCheck": [
+        "为什么说 USDT/USDC 稳定币客观上成了美国财政部短期国库券 (T-Bills) 的重要新增买家？它的商业盈利模式是什么？",
+        "为什么看到贝莱德 IBIT 单日净流入 5 亿美元时，不能机械认为传统机构全在单边看多？哪一类华尔街对冲基金策略制造了大量中性流入？",
+        "从实证流动性相关性看，BTC 在大多数宏观看盘场景下更像“避险黄金”，还是更像“高 Beta 的全球美元流动性放大器”？"
+      ]
+    },
+    {
+      "id": "ch36",
+      "volume": "卷九 · 低利率收息工具、行业估值与数据防骗",
+      "volumeCode": "V9",
+      "volumeColor": "#D97706",
+      "chapterNum": 36,
+      "title": "财报舞弊数值解剖课 & 宏观经济统计数据“防骗指南”：识破账面魔术与统计滞后陷阱",
+      "subtitle": "金融市场里，比“不懂财务和宏观”更危险的是“轻信表面数字”——用逐项数值尸检拆穿 5 大经典财务造假魔术，并彻底扫清 6 大中美宏观数据统计盲区",
+      "level": "L3机构",
+      "readMinutes": 22,
+      "coreQuestion": "一家账上趴着 100 亿现金的公司为什么会连 5 亿元债券都违约？为什么美国非农就业数据刚发布时一片大好，半年后却被悄悄下修抹去 80 万个岗位？",
+      "keyEquations": [
+        {
+          "label": "存贷双高舞弊第一照妖镜（货币资金真实收益率验真）",
+          "formula": "隐含存款利率 = 利润表「利息收入」 ÷ 资产负债表期初期末「平均货币资金」",
+          "note": "正常企业活期+协定存款综合利息率约 1.2%~2.5%。如果某公司账上号称有 100 亿现金，全年利息收入却只有 1,500 万（隐含利率 0.15%），同时还借着 7% 高息债——99% 账面现金被大股东挪用或根本是虚构假存款（康美/康得新经典穿帮铁证）！"
+        },
+        {
+          "label": "净现比与资本化操纵校验方程",
+          "formula": "净现比 = 经营活动现金流净额 (CFO) ÷ 净利润   |   真实利润修正 = 账面净利润 - (异常增加的资本化研发 + 拖延未转固应计折旧)",
+          "note": "连续 3 年累计净现比 < 0.7 且应收账款增速远超营收增速的公司，账面利润极可能全是“打白条”纸面富贵！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、财报舞弊 5 大经典魔术「逐项数值尸检解剖表」",
+          "lead": "造假者总爱美化利润表，但复式记账法决定了“利润表每造 1 块钱假收入，资产负债表和现金流量表必然在某处鼓出一个藏不住的畸形肿瘤”：",
+          "table": {
+            "headers": [
+              "经典财务舞弊手法",
+              "造假者如何粉饰利润表？",
+              "资产负债表/现金流必然露出的肿瘤",
+              "30 秒一票否决硬指标"
+            ],
+            "rows": [
+              [
+                "**① 存贷双高（货币资金造假）**",
+                "虚构现金销售收入，把假钱记在账面“货币资金”里",
+                "账上趴着百亿现金却借 6%~9% 高息短债，且**利息收入极低**",
+                "隐含存款利率 < 0.5% 且 有息负债/货币资金同步飙升、受限资金比例模糊"
+              ],
+              [
+                "**② 在建工程拖延转固**",
+                "工厂早已投产卖货，但故意把几十亿工程挂在“在建工程”不转入固定资产，逃避每年数亿元折旧费！",
+                "在建工程常年高企、完工进度永远停在 95%~99%，**在建工程/固定资产占比畸高**",
+                "重大项目连续 2 年以上完工率 >90% 却不转固，同时还持续把贷款利息资本化"
+              ],
+              [
+                "**③ 研发支出过度资本化**",
+                "把本该当期扣减利润的研发工资，包装成“开发支出/无形资产”，直接拉高当年净利润",
+                "利润表研发费用骤降，资产负债表**开发支出与无形资产暴增**",
+                "对比行业龙头（华为/恒瑞/微软几乎 90%+ 费用化！），若小厂资本化率 > 40% 极度危险"
+              ],
+              [
+                "**④ 应收保理与供应链金融粉饰现金流**",
+                "把收不回来的应收账款打折卖给保理公司（附追索权），把筹资借款伪装成“销售商品收到的现金”",
+                "财报附注里隐藏大量**未终止确认的应收票据贴现/保理**，且应收账款周转天数逐年恶化",
+                "剔除异常票据贴现与应付账款恶意拖欠供应商后，真实自由现金流长期为负"
+              ],
+              [
+                "**⑤ 体外关联方循环 & 商誉大洗澡**",
+                "高溢价并购大股东关联公司做高营收和巨额商誉；业绩承诺期一过一次性计提几十亿商誉减值“财务大洗澡”",
+                "资产负债表**商誉占净资产 > 30%**、前五大客户/供应商高度重叠或新成立空壳公司",
+                "翻查年报「商誉减值测试假设」与前五大客户工商实缴资本，商誉 > 净资产 30% 直接拉黑！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、中美宏观经济统计数据 6 大“防骗与滞后陷阱”",
+          "lead": "哪怕官方宏观数据完全合规发布，其固有的统计抽样方法、滞后模型和季节调整也会反复误导市场——顶级宏观基金正是靠吃透统计口径差来赚“预期差”的钱：",
+          "table": {
+            "headers": [
+              "高频重磅宏观指标",
+              "表面误读（新手常踩）",
+              "底层统计机制真相与防骗心法"
+            ],
+            "rows": [
+              [
+                "**① 美国非农就业 (`NFP`) 出生-死亡模型与年度大修**",
+                "周五晚非农大超预期 = 美国经济绝对火热",
+                "美国劳工部 (BLS) 抽样回复率近年跌至不足 45%，每月靠统计模型凭空估算“新创/倒闭企业净增岗位 (`Birth-Death`)”！经济拐点期该模型系统性高估，导致次年 8 月 QCEW 普查一次性下修 **60~80 万岗位**——必须同时核对 **家庭调查就业、初请失业金与 JOLTS 主动离职率**！"
+              ],
+              [
+                "**② 美国 CPI 住房项 (`OER`) 12 个月滞后幻觉**",
+                "CPI 同比还卡在 3.5% = 房租还在狂涨",
+                "美国 CPI 中权重高达 **34%** 的房租 (`Shelter / OER`) 统计的是全美存量续签合同均值，**整整滞后真实市场新签房租指数 (Zillow / Apartment List) 10~12 个月**！盯紧 Zillow 新签房租，你能提前半年预判 CPI 拐点！"
+              ],
+              [
+                "**③ 制造业 `PMI` 荣枯线 (50) 环比误区**",
+                "PMI 50.5 一定比 49.5 经济好很多",
+                "PMI 是**环比扩散指数**（问企业“这个月比上个月好还是差”），不是绝对水平！经济从谷底暴弹后，只要增速略有放缓 PMI 就会从 53 跌回 49.5，但实际产出绝对值依然很高——看 PMI 要同时看 **新订单减产成品库存 (动能差)** 与连续 3 个月移动趋势！"
+              ],
+              [
+                "**④ 实际 GDP vs 名义 GDP 与 GDP 平减指数**",
+                "实际 GDP 增长 5.0% = 企业盈利自然也涨 5%+",
+                "**上市公司营收和居民体感收入看的是「名义 GDP」！**如果实际 GDP +5.0%，但 GDP 平减指数（物价）为 -1.0%，则名义 GDP 只有 +4.0%——价格通缩会直接压缩企业名义营收与利润率！"
+              ],
+              [
+                "**⑤ 中国社融总量 vs 私人部门内生信贷**",
+                "单月社融暴增 4 万亿 = 实体投资全面复苏",
+                "必须拆开社融结构！如果增量里 **70% 来自政府债发行 + 银行票据冲量**，而**居民与企业中长期贷款同比少增**，说明只是“财政顶着干”，私人部门尚未启动宽信用！"
+              ],
+              [
+                "**⑥ 统计基数效应 (Base Effect) 幻觉**",
+                "某月 CPI/出口同比突然大涨 = 需求井喷",
+                "同比增速 = 今年 ÷ 去年同期。去年同期若因疫情/暴雪/低油价形成极低基数，今年哪怕环比零增长，同比也会自动跳涨！分析一切月度宏观数据，必须**同时看季调环比折年率 (`MoM SAAR`) 与两年复合增速**！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "三、机构研究员「三步交叉验证法」：把假信号挡在门外",
+          "lead": "如何保证你这辈子不被任何一份美化财报或失真快讯带偏？牢记这三步物理交叉验证：",
+          "bullets": [
+            "**验公司（三表 + 行业物理数据互验）**：利润表营收增长 → 必须有 **经营现金流 (`CFO`) + 增值税/所得税实缴税额 + 行业上下游出货量/海关出口数据** 四方一致！凡是财务数字和物理用电量/发运量/终端批价背离的，永远相信物理世界！",
+            "**验宏观（软调查 + 硬产出 + 市场价格互验）**：PMI 与消费者信心属于**软调查数据 (Soft Data)**，极易受党派情绪和媒体叙事干扰；工业增加值、全社会用电量、铁路货运量与核心零售属于**硬数据 (Hard Data)**；国债曲线、信用利差 `HY OAS` 与铜金比属于**真金白银市场定价**——三者共振才是铁板钉钉的大周期！",
+            "**验自己（防确认偏误）**：每次读完一篇宏观新闻或研报让你血脉偾张想立刻下单时，强迫自己停下来写下 1 条「**如果我看错了，下个月哪一个硬数据会直接打我脸？**」——把它存进本站的「周期复盘作战室」。"
+          ],
+          "callout": {
+            "type": "insight",
+            "title": "全书 9 卷 36 篇收官寄语：数据是眼睛，框架是大脑，纪律是脊梁",
+            "text": "读完这 36 篇，你已经完整穿越了现代经济学、全球货币管道、二级市场数据底座、机构对手盘博弈、固收金工精算、低利率收息工具、六大行业估值与数据防骗的全景地图。记住：真正的护城河从不在某个“必胜神秘指标”，而在于你能否在全市场陷入群体狂躁或极度恐慌时，冷静打开客观一手数据与复盘清单，做一个永远留在牌桌上的长期复利者。"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "FRAUD_CASH_INTEREST",
+        "FRAUD_CIP_DEPR",
+        "FRAUD_GOODWILL_BATH",
+        "STAT_NFP_BIRTH_DEATH",
+        "STAT_CPI_OER_LAG",
+        "STAT_GDP_DEFLATOR"
+      ],
+      "linkedTools": [
+        {
+          "tab": "review",
+          "label": "去复盘作战室 · 一手年报精读 15 问交互排雷单",
+          "hint": "实战研读任何一家公司年报时，逐条打钩排查上述舞弊陷阱并一键存档"
+        },
+        {
+          "tab": "explorer",
+          "label": "去第22表 · 财报舞弊与宏观统计防骗完整对照字典",
+          "hint": "系统速查 30 条行业估值模型、财务照妖镜与宏观统计口径防骗红线"
+        }
+      ],
+      "selfCheck": [
+        "如何用「隐含存款利率 = 利息收入 ÷ 平均货币资金」30 秒识破一家存贷双高公司的账面现金造假？",
+        "为什么美国非农就业数据在经济周期拐点期常常大幅高估，半年后才被年度基准修正砍掉几十万岗位？应搭配哪 3 个硬指标交叉核验？",
+        "为什么分析中国和全球上市公司盈利前景时，看「名义 GDP 增速」往往比单纯看「实际 GDP 增速」更贴近真实体感？"
       ]
     }
   ],

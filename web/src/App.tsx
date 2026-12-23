@@ -83,7 +83,7 @@ const NAV_GROUPS: {
     items: [
       { id: 'sandbox', label: '宏观与作战月历', sub: `${db.macroScenarios.length}情景 · 12月历`, icon: Compass },
       { id: 'lab', label: '量化精算实验室', sub: '9大引擎 · 24公式墙', icon: Calculator },
-      { id: 'drill', label: '闪卡·题库·危机', sub: `${db.meta.totalQuizzes}题 · 10场穿越`, icon: GraduationCap },
+      { id: 'drill', label: '闪卡·题库·危机', sub: `${db.meta.totalQuizzes}题 · 12场穿越`, icon: GraduationCap },
     ],
   },
 ];
@@ -302,7 +302,7 @@ export function App() {
                   </div>
                   {nav.id === 'academy' && (
                     <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-purple-500/15 text-purple-500">
-                      {state.readChapters.length}/{db.academyChapters?.length || 32}
+                      {state.readChapters.length}/{db.academyChapters?.length || 36}
                     </span>
                   )}
                   {nav.id === 'comparator' && state.compareUids.length > 0 && (
