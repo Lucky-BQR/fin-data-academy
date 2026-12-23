@@ -3,6 +3,7 @@
 > **个人经济学、现代金融学、二级市场数据端、金融工程与全球资本运行深度学习主阵地**
 > 在线访问（GitHub Pages · 桌面与手机双端原生适配）：**https://lucky-bqr.github.io/fin-data-academy/**
 > Gitee 国内镜像仓库：**https://gitee.com/Lucky-BQR/fin-data-academy**
+> **新手必读详细使用指南**：[FinData_Terminal_详细使用指南.md](./FinData_Terminal_详细使用指南.md)（站内右上角「使用指南」也可随时一键打开！）
 
 ---
 

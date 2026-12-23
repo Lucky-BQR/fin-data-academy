@@ -19,6 +19,7 @@ import {
   ArrowUp,
   ChevronDown,
   ChevronRight,
+  HelpCircle,
 } from 'lucide-react';
 import { db } from './data/db';
 import { useStudyStore } from './store/useStudyStore';
@@ -34,6 +35,7 @@ import { DetailDrawer } from './components/DetailDrawer';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { MarketPulseBar } from './components/MarketPulseBar';
 import { BackupModal } from './components/BackupModal';
+import { UserGuideModal } from './components/UserGuideModal';
 
 // 路由级按需懒加载：大幅压缩首屏初始 JS 体积，让手机端与弱网秒开！
 const StudyReviewHub = lazy(() => import('./pages/StudyReviewHub').then((m) => ({ default: m.StudyReviewHub })));
@@ -140,6 +142,7 @@ export function App() {
   const [detailItem, setDetailItem] = useState<DataItem | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
@@ -167,6 +170,7 @@ export function App() {
       } else if (e.key === 'Escape') {
         setSearchOpen(false);
         setBackupOpen(false);
+        setGuideOpen(false);
         setDetailItem(null);
       }
     };
@@ -445,6 +449,14 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              onClick={() => setGuideOpen(true)}
+              title="打开全站小白上手与详细使用指南"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-2 sm:px-2.5 py-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 transition"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span className="hidden sm:inline">使用指南</span>
+            </button>
             <button
               onClick={() => setBackupOpen(true)}
               title="导入/导出进度备份或Markdown复习手册"
@@ -749,6 +761,15 @@ export function App() {
         onImportSyncCode={importSyncCode}
         onExportMarkdown={exportMarkdownHandbook}
         onExportFullEbook={exportFullAcademyEbook}
+      />
+
+      <UserGuideModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        onNavigateTab={(t) => setActiveTab(t)}
+        onNavigateChapter={handleNavigateChapter}
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenBackup={() => setBackupOpen(true)}
       />
 
       <DetailDrawer
