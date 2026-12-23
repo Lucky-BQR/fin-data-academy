@@ -12,6 +12,7 @@ import { db } from '../data/db';
 import type { DataItem, NavTab } from '../types';
 import type { LabTab } from '../pages/QuantLab';
 import type { QuantHubTab } from '../pages/QuantTradingHub';
+import type { PortfolioHubTab } from '../pages/PortfolioLab';
 import type { SandboxSubTab } from '../pages/MacroSandbox';
 import type { DrillMode } from '../pages/DrillCamp';
 import { LEVEL_BADGE } from './DetailDrawer';
@@ -23,6 +24,7 @@ interface CommandSearchModalProps {
   onNavigateChapter: (chapterId: string) => void;
   onNavigateLab: (labTab: LabTab) => void;
   onNavigateQuant: (sub: QuantHubTab) => void;
+  onNavigatePortfolio: (sub: PortfolioHubTab) => void;
   onNavigateSandbox: (sub: SandboxSubTab) => void;
   onNavigateDrill: (mode: DrillMode) => void;
   onNavigateTab: (tab: NavTab) => void;
@@ -33,6 +35,7 @@ type ToolSearchEntry = {
   action:
     | { type: 'lab'; id: LabTab }
     | { type: 'quant'; sub: QuantHubTab }
+    | { type: 'portfolio'; sub: PortfolioHubTab }
     | { type: 'sandbox'; sub: SandboxSubTab }
     | { type: 'drill'; mode: DrillMode }
     | { type: 'tab'; tab: NavTab };
@@ -42,6 +45,27 @@ type ToolSearchEntry = {
 };
 
 const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
+  {
+    key: 'fund_portfolio_builder_v19',
+    action: { type: 'portfolio', sub: 'builder' },
+    title: '国内基金组合配置沙盘 (16只真实ETF/联接 · 8大师预设 · 风险平价与再平衡 PK)',
+    keywords: '基金 组合 配置 etf 联接 沪深300 红利低波 纳指 黄金 国债 全天候 永久组合 60/40 杠铃 风险平价 再平衡 纯比例',
+    desc: '100% 权重比例自由搭建中国基金组合，一键优化风险平价、对比 10 年净值与再平衡红利并生成分享卡',
+  },
+  {
+    key: 'fund_valuation_thermometer_v19',
+    action: { type: 'portfolio', sub: 'valuation' },
+    title: '国内基金低估/高估温度计 (0°~100°仪表盘 & 8大赛道估值尺)',
+    keywords: '低估 高估 估值 温度计 pe pb 百分位 erp 股债性价比 股息率 溢价 qdii 定投 止盈 买基金',
+    desc: '输入 PE/PB 分位、国债利率、股息率与溢价率，1 秒给出估值温度、定投倍率与 8 大赛道估值标尺',
+  },
+  {
+    key: 'fund_12_params_v19',
+    action: { type: 'portfolio', sub: 'fund_params' },
+    title: '国内选基 12 大核心排雷参数 & 费率 20 年复利侵蚀算盘',
+    keywords: '选基 参数 规模 费率 a类 c类 7天赎回 跟踪误差 夏普 卡玛 最大回撤 经理 任期 风格漂移 换手率 久期 纯债 固收+',
+    desc: '一站吃透基金规模/费率/跟踪误差/溢价/回撤修复/经理任期/债基久期等 12 大必查参数',
+  },
   {
     key: 'fundamental_toolkit_v17',
     action: { type: 'tab', tab: 'review' },
@@ -172,6 +196,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   onNavigateChapter,
   onNavigateLab,
   onNavigateQuant,
+  onNavigatePortfolio,
   onNavigateSandbox,
   onNavigateDrill,
   onNavigateTab,
@@ -360,6 +385,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                   onClick={() => {
                     if (lab.action.type === 'lab') onNavigateLab(lab.action.id);
                     else if (lab.action.type === 'quant') onNavigateQuant(lab.action.sub);
+                    else if (lab.action.type === 'portfolio') onNavigatePortfolio(lab.action.sub);
                     else if (lab.action.type === 'sandbox') onNavigateSandbox(lab.action.sub);
                     else if (lab.action.type === 'tab') onNavigateTab(lab.action.tab);
                     else onNavigateDrill(lab.action.mode);

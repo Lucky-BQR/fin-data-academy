@@ -1,5 +1,5 @@
-// FinData Terminal v18.0 一年52周终极完全体离线缓存 Service Worker
-const CACHE_NAME = 'findata-terminal-v18-final-cache';
+// FinData Terminal v19.0 基金估值与组合配置旗舰版离线缓存 Service Worker
+const CACHE_NAME = 'findata-terminal-v19-portfolio-cache';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

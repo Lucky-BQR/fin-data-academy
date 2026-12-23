@@ -8,6 +8,7 @@ import {
   Compass,
   Calculator,
   Cpu,
+  PieChart,
   GraduationCap,
   Search,
   Menu,
@@ -28,6 +29,7 @@ import { Dashboard } from './pages/Dashboard';
 import type { ReviewDraftSeed } from './pages/StudyReviewHub';
 import type { LabTab } from './pages/QuantLab';
 import type { QuantHubTab } from './pages/QuantTradingHub';
+import type { PortfolioHubTab } from './pages/PortfolioLab';
 import type { SandboxSubTab } from './pages/MacroSandbox';
 import type { MonthlyBattlePlan } from './components/AnnualBattleCalendar';
 import type { DrillMode } from './pages/DrillCamp';
@@ -46,6 +48,7 @@ const Comparator = lazy(() => import('./pages/Comparator').then((m) => ({ defaul
 const MacroSandbox = lazy(() => import('./pages/MacroSandbox').then((m) => ({ default: m.MacroSandbox })));
 const QuantLab = lazy(() => import('./pages/QuantLab').then((m) => ({ default: m.QuantLab })));
 const QuantTradingHub = lazy(() => import('./pages/QuantTradingHub').then((m) => ({ default: m.QuantTradingHub })));
+const PortfolioLab = lazy(() => import('./pages/PortfolioLab').then((m) => ({ default: m.PortfolioLab })));
 const DrillCamp = lazy(() => import('./pages/DrillCamp').then((m) => ({ default: m.DrillCamp })));
 
 const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 13;
@@ -76,8 +79,9 @@ const NAV_GROUPS: {
     ],
   },
   {
-    groupTitle: '量化交易与代码工程',
+    groupTitle: '基金配置与量化工程',
     items: [
+      { id: 'portfolio', label: '基金估值与组合台', sub: '16基沙盘 · 12参数', icon: PieChart },
       { id: 'quant', label: '量化交易学院', sub: '回测台 · Python全栈', icon: Cpu },
     ],
   },
@@ -136,6 +140,7 @@ export function App() {
   const [targetChapterId, setTargetChapterId] = useState<string | undefined>(undefined);
   const [targetLabTab, setTargetLabTab] = useState<LabTab | undefined>(undefined);
   const [targetQuantTab, setTargetQuantTab] = useState<QuantHubTab | undefined>(undefined);
+  const [targetPortfolioTab, setTargetPortfolioTab] = useState<PortfolioHubTab | undefined>(undefined);
   const [targetSandboxTab, setTargetSandboxTab] = useState<SandboxSubTab | undefined>(undefined);
   const [targetDrillMode, setTargetDrillMode] = useState<DrillMode | undefined>(undefined);
   const [reviewDraftSeed, setReviewDraftSeed] = useState<ReviewDraftSeed | undefined>(undefined);
@@ -206,6 +211,12 @@ export function App() {
   const handleNavigateQuant = (sub?: QuantHubTab) => {
     if (sub) setTargetQuantTab(sub);
     setActiveTab('quant');
+    setMobileMenuOpen(false);
+  };
+
+  const handleNavigatePortfolio = (sub?: PortfolioHubTab) => {
+    if (sub) setTargetPortfolioTab(sub);
+    setActiveTab('portfolio');
     setMobileMenuOpen(false);
   };
 
@@ -328,6 +339,11 @@ export function App() {
                   {nav.id === 'quant' && (
                     <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-teal-500/15 text-teal-500">
                       9源码
+                    </span>
+                  )}
+                  {nav.id === 'portfolio' && (
+                    <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-indigo-500/15 text-indigo-400">
+                      温度计
                     </span>
                   )}
                   {nav.id === 'comparator' && state.compareUids.length > 0 && (
@@ -542,6 +558,7 @@ export function App() {
               onOpenCalendar={() => handleNavigateSandbox('calendar')}
               onOpenFormulas={() => handleNavigateLab('formulas_v13')}
               onOpenQuant={handleNavigateQuant}
+              onOpenPortfolio={handleNavigatePortfolio}
               onNavigateChapter={handleNavigateChapter}
               onNavigateModule={handleNavigateModule}
               onNavigateTab={(t) => setActiveTab(t)}
@@ -647,6 +664,16 @@ export function App() {
               />
             )}
 
+            {activeTab === 'portfolio' && (
+              <PortfolioLab
+                theme={echartsTheme}
+                initialSubTab={targetPortfolioTab}
+                onNavigateChapter={handleNavigateChapter}
+                onNavigateModule={(mid) => handleNavigateModule(mid)}
+                onNavigateTab={(t) => setActiveTab(t)}
+              />
+            )}
+
             {activeTab === 'drill' && (
               <DrillCamp
                 initialMode={targetDrillMode}
@@ -704,16 +731,16 @@ export function App() {
             );
           })}
 
-          {/* 第 5 键：驾驶舱、量化交易学院、9大实验室、220题与全23专题抽屉 */}
+          {/* 第 5 键：驾驶舱、基金估值与组合台、量化交易学院、9大实验室、300题与全27专题抽屉 */}
           <button
             onClick={() => setMobileMenuOpen(true)}
             className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ${
-              ['dashboard', 'comparator', 'sandbox', 'lab', 'quant', 'drill'].includes(activeTab)
+              ['dashboard', 'comparator', 'sandbox', 'lab', 'quant', 'portfolio', 'drill'].includes(activeTab)
                 ? 'text-blue-600 dark:text-blue-400'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            {['dashboard', 'comparator', 'sandbox', 'lab', 'quant', 'drill'].includes(activeTab) && (
+            {['dashboard', 'comparator', 'sandbox', 'lab', 'quant', 'portfolio', 'drill'].includes(activeTab) && (
               <span className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-blue-600 dark:bg-blue-400" />
             )}
             <div className="relative">
@@ -747,6 +774,7 @@ export function App() {
         onNavigateChapter={handleNavigateChapter}
         onNavigateLab={handleNavigateLab}
         onNavigateQuant={handleNavigateQuant}
+        onNavigatePortfolio={handleNavigatePortfolio}
         onNavigateSandbox={handleNavigateSandbox}
         onNavigateDrill={handleNavigateDrill}
         onNavigateTab={(t) => setActiveTab(t)}

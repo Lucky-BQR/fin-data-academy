@@ -16,6 +16,7 @@ import {
   ScrollText,
   Clock,
   Cpu,
+  PieChart,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
@@ -23,6 +24,7 @@ import { GlobalMarketClock } from '../components/GlobalMarketClock';
 import { DailyStudyWidget } from '../components/DailyStudyWidget';
 import type { DataItem, NavTab, StudyStatus, ThemeMode } from '../types';
 import type { QuantHubTab } from './QuantTradingHub';
+import type { PortfolioHubTab } from './PortfolioLab';
 
 interface DashboardProps {
   theme: 'dark' | 'light';
@@ -43,6 +45,7 @@ interface DashboardProps {
   onOpenCalendar: () => void;
   onOpenFormulas: () => void;
   onOpenQuant: (sub?: QuantHubTab) => void;
+  onOpenPortfolio: (sub?: PortfolioHubTab) => void;
   onNavigateChapter: (chapterId: string) => void;
   onNavigateModule: (moduleId: string, levelFilter?: string) => void;
   onNavigateTab: (tab: NavTab) => void;
@@ -67,6 +70,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onOpenCalendar,
   onOpenFormulas,
   onOpenQuant,
+  onOpenPortfolio,
   onNavigateChapter,
   onNavigateModule,
   onNavigateTab,
@@ -438,11 +442,18 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <button
+                onClick={() => onOpenPortfolio('builder')}
+                className="inline-flex items-center justify-center gap-1 rounded-xl border border-indigo-500/35 bg-indigo-500/10 hover:bg-indigo-500/20 py-2 px-2.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-300 transition"
+              >
+                <PieChart className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                基金估值与组合台
+              </button>
+              <button
                 onClick={() => onOpenQuant('sandbox')}
-                className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal-500/35 bg-teal-500/10 hover:bg-teal-500/20 py-2 px-3 text-[11.5px] font-bold text-teal-700 dark:text-teal-300 transition"
+                className="inline-flex items-center justify-center gap-1 rounded-xl border border-teal-500/35 bg-teal-500/10 hover:bg-teal-500/20 py-2 px-2.5 text-[11px] font-bold text-teal-700 dark:text-teal-300 transition"
               >
                 <Cpu className="w-3.5 h-3.5 text-teal-500 shrink-0" />
-                进入独立大类 · 量化交易学院 (回测台 & 9套Python源码)
+                量化交易学院
               </button>
               <button
                 onClick={onOpenFormulas}

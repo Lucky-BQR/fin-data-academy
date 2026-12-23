@@ -89,12 +89,12 @@ const SKILL_AXES: SkillAxisSpec[] = [
   },
   {
     id: 'allocation_discipline',
-    name: '大类配置与防骗风控',
+    name: '基金配置与防骗风控',
     shortName: '配置与防骗',
     chapterIds: ['ch13', 'ch21', 'ch23', 'ch24', 'ch31', 'ch32', 'ch49', 'ch50', 'ch51', 'ch52'],
-    moduleIds: ['practical_survival_guide'],
-    practiceLabel: '实测全天候四大危机压测',
-    practiceAction: { kind: 'lab', target: 'stress_dca_v8' },
+    moduleIds: ['practical_survival_guide', 'cn_funds_allocation'],
+    practiceLabel: '实测基金估值温度与组合沙盘',
+    practiceAction: { kind: 'tab', target: 'portfolio' },
   },
 ];
 
