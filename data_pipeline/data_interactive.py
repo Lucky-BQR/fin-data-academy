@@ -468,6 +468,28 @@ COMPARE_PRESETS = [
             "QUANT_CRISIS_2024_DMA",
         ],
     },
+    {
+        "id": "preset_fin_accounts",
+        "title": "小白必背：财报最易混四大核心科目对决",
+        "desc": "应收账款(白条) vs 合同负债(黄金预收) vs 存货 vs 商誉(并购溢价雷) — 1分钟彻底分清",
+        "codes": [
+            "FIN_AR_VS_REV",
+            "FIN_CONTRACT_LIAB",
+            "FIN_INVENTORY_CHECK",
+            "FIN_GOODWILL_TRAP",
+        ],
+    },
+    {
+        "id": "preset_fundamental_pillars",
+        "title": "买方基本面研究四大核心决策引擎同屏对照",
+        "desc": "现金流8象限 vs 渗透率S曲线 vs 5大真护城河 vs 1页投研备忘录 — 搭建完整研究闭环",
+        "codes": [
+            "FIN_CF_8_MATRIX",
+            "IND_RES_S_CURVE",
+            "COMP_MOAT_5TYPES",
+            "COMP_INVESTMENT_MEMO",
+        ],
+    },
 ]
 
 # 40 道高密度机构级数据端盲测闯关题库

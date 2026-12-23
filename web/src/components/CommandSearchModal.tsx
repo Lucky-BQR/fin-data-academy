@@ -34,13 +34,21 @@ type ToolSearchEntry = {
     | { type: 'lab'; id: LabTab }
     | { type: 'quant'; sub: QuantHubTab }
     | { type: 'sandbox'; sub: SandboxSubTab }
-    | { type: 'drill'; mode: DrillMode };
+    | { type: 'drill'; mode: DrillMode }
+    | { type: 'tab'; tab: NavTab };
   title: string;
   keywords: string;
   desc: string;
 };
 
 const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
+  {
+    key: 'fundamental_toolkit_v17',
+    action: { type: 'tab', tab: 'review' },
+    title: '现金流 8 象限秒诊器 & 买方 1 页投研备忘录 (小白财报/行研/公司分析实战台)',
+    keywords: '财报 财务报表 资产负债表 利润表 现金流量表 8象限 行业分析 行业研究 渗透率 tam 利润池 护城河 公司分析 投研备忘录 memo 小白 入门',
+    desc: '点选经营/投资/筹资三项正负号 3 秒给企业画像，并用买方标准 6 栏模板写出可证伪投研备忘录',
+  },
   {
     key: 'quant_starter_pack',
     action: { type: 'quant', sub: 'starter' },
@@ -353,6 +361,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                     if (lab.action.type === 'lab') onNavigateLab(lab.action.id);
                     else if (lab.action.type === 'quant') onNavigateQuant(lab.action.sub);
                     else if (lab.action.type === 'sandbox') onNavigateSandbox(lab.action.sub);
+                    else if (lab.action.type === 'tab') onNavigateTab(lab.action.tab);
                     else onNavigateDrill(lab.action.mode);
                     onClose();
                   }}

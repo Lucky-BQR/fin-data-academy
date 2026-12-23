@@ -19,6 +19,7 @@ import {
 import { db, itemByUid } from '../data/db';
 import { AnnualReportAndBooks } from '../components/AnnualReportAndBooks';
 import { SkillRadarPanel } from '../components/SkillRadarPanel';
+import { FundamentalToolkit } from '../components/FundamentalToolkit';
 import type {
   DataItem,
   NavTab,
@@ -102,8 +103,8 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 3 ~ 5 周 · 穿透底层原理',
     color: '#8B5CF6',
     goal: '彻底掌握贷款创造存款、离岸欧洲美元、国际收支循环、宏观五大流派、微观博弈护城河以及亲手做三张表 DCF 估值。',
-    chapterIds: ['ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch17', 'ch18', 'ch34', 'ch36', 'ch41', 'ch42'],
-    moduleIds: ['industry_kpis', 'crisis_history', 'finance_strategies', 'corp_econ_models', 'valuation_flows', 'data_dictionary', 'sector_val_forensics', 'case_studies_forensics'],
+    chapterIds: ['ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch17', 'ch18', 'ch34', 'ch36', 'ch41', 'ch42', 'ch45', 'ch46', 'ch47', 'ch48'],
+    moduleIds: ['industry_kpis', 'crisis_history', 'finance_strategies', 'corp_econ_models', 'valuation_flows', 'data_dictionary', 'sector_val_forensics', 'case_studies_forensics', 'fundamental_research_guide'],
     practiceActions: [
       { label: '亲手跑一遍 DCF 三张表估值建模台', hint: '体验 5×5 WACC × g 敏感性热力矩阵', kind: 'lab', target: 'dcf_v8' },
       { label: '推演 12 大宏观冲击情景与 9 条产业链', hint: '建立“牵一发而动全身”跨资产条件反射', kind: 'tab', target: 'sandbox' },
@@ -195,7 +196,7 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
   onSelectItem,
   onOpenBackup,
 }) => {
-  const [subTab, setSubTab] = useState<'roadmap' | 'journal' | 'weakness' | 'annual_books'>('roadmap');
+  const [subTab, setSubTab] = useState<'roadmap' | 'fundamental' | 'journal' | 'weakness' | 'annual_books'>('roadmap');
 
   // 周期复盘表单状态
   const defaultPeriod = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')} 月度宏观与学习复盘`;
@@ -338,6 +339,7 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
           {(
             [
               ['roadmap', '5阶系统通关路线图', Map],
+              ['fundamental', '现金流8象限 & 1页投研备忘录', Sparkles],
               ['journal', `个人周期复盘作战台 (${reviewLogs.length})`, ClipboardCheck],
               ['annual_books', `年报15问 & 24本原典 (${readBooks.length}/24)`, FileSearch],
               ['weakness', `错题 · 笔记 · 收藏 (${wrongQuestions.length + notedChapters.length + bookmarkedItems.length})`, BookMarked],
@@ -813,6 +815,14 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
             )}
           </div>
         </div>
+      )}
+
+      {/* ==================== SUBTAB NEW: 现金流 8 象限诊断器 & 买方 1 页投研备忘录 ==================== */}
+      {subTab === 'fundamental' && (
+        <FundamentalToolkit
+          onNavigateChapter={onNavigateChapter}
+          onSaveMemoToReview={onAddReviewLog}
+        />
       )}
 
       {/* ==================== SUBTAB 4: 一手年报精读 15 问体检单 & 24 本跨学科殿堂书单 ==================== */}
