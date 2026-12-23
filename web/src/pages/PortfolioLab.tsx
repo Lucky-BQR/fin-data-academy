@@ -17,25 +17,40 @@ import {
   ClipboardList,
   AlertTriangle,
   Database,
+  Search,
+  Plus,
+  Trash2,
+  Store,
+  X,
+  CheckCircle2,
 } from 'lucide-react';
 import { EChartBox } from '../components/EChartBox';
 import {
+  CN_FUND_CATALOG,
+  FUND_CAMPS,
+  CAMP_COLORS,
+  CUSTOM_FUND_PROFILES,
+  type CnFundSpec,
+  type FundCamp,
+} from '../data/cnFundCatalog';
+import {
   PORTFOLIO_ASSETS,
-  PORTFOLIO_PRESETS,
   CORR_MATRIX_8X8,
   FUND_VALUATION_RULERS,
   FUND_12_CORE_PARAMS,
-  analyzePortfolio,
-  optimizeRiskParity,
-  simulateTenYearPortfolio,
+  FUND_BASKET_PRESETS,
+  presetToBasket,
+  analyzeBasket,
+  optimizeBasketRiskParity,
+  simulateTenYearBasket,
   evaluateFundValuation,
-  type AssetKey,
-  type WeightMap,
+  getFundAnnVol,
+  type BasketEntry,
   type RebalanceMode,
 } from '../data/portfolioLabEngine';
 import type { NavTab } from '../types';
 
-export type PortfolioHubTab = 'builder' | 'valuation' | 'fund_params' | 'stress_corr';
+export type PortfolioHubTab = 'builder' | 'catalog' | 'valuation' | 'fund_params' | 'stress_corr';
 
 interface PortfolioLabProps {
   theme: 'dark' | 'light';
@@ -45,12 +60,25 @@ interface PortfolioLabProps {
   onNavigateTab: (tab: NavTab) => void;
 }
 
+const CUSTOM_FUNDS_STORAGE_KEY = 'findata_custom_funds_v20';
+
 const VALUATION_PRESETS = [
   { label: '低估冰点示例 (如熊市沪深300)', pePercentile: 16, peCurrent: 11.2, cn10yPct: 1.85, divYieldPct: 3.4, qdiiPremiumPct: 0.1 },
   { label: '高股息红利示例 (红利低波)', pePercentile: 38, peCurrent: 7.4, cn10yPct: 1.85, divYieldPct: 5.6, qdiiPremiumPct: 0.0 },
   { label: '高溢价追高警报 (热门QDII)', pePercentile: 82, peCurrent: 34.0, cn10yPct: 4.2, divYieldPct: 0.7, qdiiPremiumPct: 9.5 },
   { label: '泡沫顶峰示例 (2021核心资产)', pePercentile: 94, peCurrent: 52.0, cn10yPct: 3.2, divYieldPct: 0.9, qdiiPremiumPct: 0.2 },
 ];
+
+function loadCustomFunds(): CnFundSpec[] {
+  try {
+    const raw = localStorage.getItem(CUSTOM_FUNDS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export const PortfolioLab: React.FC<PortfolioLabProps> = ({
   theme,
@@ -66,66 +94,76 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
     if (initialSubTab) setHubTab(initialSubTab);
   }, [initialSubTab]);
 
-  // ==================== 模块 1：基金组合配置沙盘状态（纯 100% 权重比例） ====================
+  // ==================== 自定义任意 6 位基金库（仅存本地浏览器，零隐私外传） ====================
+  const [customFunds, setCustomFunds] = useState<CnFundSpec[]>(() => loadCustomFunds());
+  const [customModalOpen, setCustomModalOpen] = useState(false);
+  const [customCode, setCustomCode] = useState('');
+  const [customName, setCustomName] = useState('');
+  const [customProfileId, setCustomProfileId] = useState(CUSTOM_FUND_PROFILES[0].id);
+  const [customFee, setCustomFee] = useState('0.50');
+  const [customOtcNote, setCustomOtcNote] = useState('');
+  const [customError, setCustomError] = useState('');
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CUSTOM_FUNDS_STORAGE_KEY, JSON.stringify(customFunds));
+    } catch {
+      // 忽略本地存储空间受限
+    }
+  }, [customFunds]);
+
+  const allFunds = useMemo(() => [...customFunds, ...CN_FUND_CATALOG], [customFunds]);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => {
+      setToastMsg((prev) => (prev === msg ? null : prev));
+    }, 2600);
+  };
+
+  // ==================== 工作区 01：动态 N 基金组合配置沙盘状态（纯 100% 权重比例） ====================
   const [activePresetId, setActivePresetId] = useState<string>('all_weather_cn');
-  const [weightsA, setWeightsA] = useState<WeightMap>({ ...PORTFOLIO_PRESETS[0].weights });
-  // 每个大类下用户可自由挑选具体落地中国基金代码！
-  const [selectedFunds, setSelectedFunds] = useState<Record<AssetKey, string>>({
-    cn_core: '510300',
-    cn_div: '512890',
-    us_tech: '513100',
-    cn_bond: '511010',
-    us_bond: 'QDII美债',
-    gold: '159934',
-    commodity: '159985',
-    cash: '511990',
-  });
+  const [basketA, setBasketA] = useState<BasketEntry[]>(() => presetToBasket(FUND_BASKET_PRESETS[0]));
   const [comparePresetId, setComparePresetId] = useState<string>('all_in_a_share');
   const [rebalMode, setRebalMode] = useState<RebalanceMode>('annual');
   const [builderChartTab, setBuilderChartTab] = useState<'nav' | 'risk'>('nav');
   const [copiedCard, setCopiedCard] = useState(false);
 
-  // ==================== 模块 2：基金估值温度计状态 ====================
+  // ==================== 工作区 02：85+ 全市场基金超市筛选状态 ====================
+  const [catalogCamp, setCatalogCamp] = useState<'全部' | FundCamp>('全部');
+  const [catalogRisk, setCatalogRisk] = useState<'全部' | CnFundSpec['riskLevel']>('全部');
+  const [catalogQuery, setCatalogQuery] = useState('');
+  const [catalogSort, setCatalogSort] = useState<'default' | 'fee_asc' | 'vol_asc' | 'ret_desc'>('default');
+
+  // ==================== 工作区 03：基金估值温度计状态 ====================
+  const [valTargetName, setValTargetName] = useState<string>('沪深300 / 自定义目标指数');
   const [pePercentile, setPePercentile] = useState(22);
   const [peCurrent, setPeCurrent] = useState(12.2);
   const [cn10yPct, setCn10yPct] = useState(1.85);
   const [divYieldPct, setDivYieldPct] = useState(3.2);
   const [qdiiPremiumPct, setQdiiPremiumPct] = useState(0.2);
 
-  // ==================== 模块 3：12 大选基参数分组筛选 + 费率对比算盘 ====================
+  // ==================== 工作区 04：12 大选基参数分组筛选 + 费率对比算盘 ====================
   const [paramGroup, setParamGroup] = useState<'全部' | '基础安全' | '费率与交易' | '风控绩效' | '主动与债基专属'>('全部');
   const [feeYears, setFeeYears] = useState(20);
   const [grossAnnualPct, setGrossAnnualPct] = useState(8.5);
 
-  const rawSumA = useMemo(
-    () => PORTFOLIO_ASSETS.reduce((acc, a) => acc + (weightsA[a.key] || 0), 0),
-    [weightsA]
-  );
+  const basketFundIds = useMemo(() => new Set(basketA.map((b) => b.fund.id)), [basketA]);
+  const rawSumA = useMemo(() => basketA.reduce((acc, b) => acc + (b.weight || 0), 0), [basketA]);
 
   const comparePreset = useMemo(
-    () => PORTFOLIO_PRESETS.find((p) => p.id === comparePresetId) || PORTFOLIO_PRESETS[7],
+    () => FUND_BASKET_PRESETS.find((p) => p.id === comparePresetId) || FUND_BASKET_PRESETS[FUND_BASKET_PRESETS.length - 1],
     [comparePresetId]
   );
+  const basketB = useMemo(() => presetToBasket(comparePreset), [comparePreset]);
 
-  const analyticsA = useMemo(() => analyzePortfolio(weightsA), [weightsA]);
-  const analyticsB = useMemo(() => analyzePortfolio(comparePreset.weights), [comparePreset]);
+  const analyticsA = useMemo(() => analyzeBasket(basketA), [basketA]);
+  const analyticsB = useMemo(() => analyzeBasket(basketB), [basketB]);
 
-  // 结合用户挑选的具体基金精确计算加权年综合费率
-  const exactWeightedFeePct = useMemo(() => {
-    let fee = 0;
-    PORTFOLIO_ASSETS.forEach((a, i) => {
-      const chosen = a.funds.find((f) => f.code === selectedFunds[a.key]) || a.funds[0];
-      fee += analyticsA.weights[i] * chosen.annualFeePct;
-    });
-    return fee;
-  }, [analyticsA.weights, selectedFunds]);
-
-  const btA = useMemo(() => simulateTenYearPortfolio(weightsA, rebalMode), [weightsA, rebalMode]);
-  const btANoRebal = useMemo(() => simulateTenYearPortfolio(weightsA, 'never'), [weightsA]);
-  const btB = useMemo(
-    () => simulateTenYearPortfolio(comparePreset.weights, rebalMode),
-    [comparePreset, rebalMode]
-  );
+  const btA = useMemo(() => simulateTenYearBasket(basketA, rebalMode), [basketA, rebalMode]);
+  const btANoRebal = useMemo(() => simulateTenYearBasket(basketA, 'never'), [basketA]);
+  const btB = useMemo(() => simulateTenYearBasket(basketB, rebalMode), [basketB, rebalMode]);
 
   const valDiag = useMemo(
     () =>
@@ -139,40 +177,169 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
     [pePercentile, peCurrent, cn10yPct, divYieldPct, qdiiPremiumPct]
   );
 
+  // 基金超市实时筛选排序
+  const filteredCatalog = useMemo(() => {
+    const q = catalogQuery.trim().toLowerCase();
+    let list = allFunds.filter((f) => {
+      if (catalogCamp !== '全部' && f.camp !== catalogCamp) return false;
+      if (catalogRisk !== '全部' && f.riskLevel !== catalogRisk) return false;
+      if (!q) return true;
+      return (
+        f.code.toLowerCase().includes(q) ||
+        f.name.toLowerCase().includes(q) ||
+        f.subTrack.toLowerCase().includes(q) ||
+        f.otcRef.toLowerCase().includes(q) ||
+        f.camp.toLowerCase().includes(q) ||
+        f.note.toLowerCase().includes(q)
+      );
+    });
+    if (catalogSort === 'fee_asc') {
+      list = [...list].sort((a, b) => a.annualFeePct - b.annualFeePct);
+    } else if (catalogSort === 'vol_asc') {
+      list = [...list].sort((a, b) => getFundAnnVol(a) - getFundAnnVol(b));
+    } else if (catalogSort === 'ret_desc') {
+      list = [...list].sort((a, b) => b.expReturn - a.expReturn);
+    }
+    return list;
+  }, [allFunds, catalogCamp, catalogRisk, catalogQuery, catalogSort]);
+
+  const campCounts = useMemo(() => {
+    const map: Record<string, number> = { 全部: allFunds.length };
+    FUND_CAMPS.forEach((c) => {
+      map[c] = allFunds.filter((f) => f.camp === c).length;
+    });
+    return map;
+  }, [allFunds]);
+
+  // ==================== 交互事件函数 ====================
   const handleApplyPreset = (presetId: string) => {
-    const found = PORTFOLIO_PRESETS.find((p) => p.id === presetId);
+    const found = FUND_BASKET_PRESETS.find((p) => p.id === presetId);
     if (!found) return;
     setActivePresetId(found.id);
-    setWeightsA({ ...found.weights });
+    setBasketA(presetToBasket(found));
   };
 
-  const handleSliderChange = (key: AssetKey, val: number) => {
+  const handleWeightChange = (fundId: string, val: number) => {
     setActivePresetId('custom');
-    setWeightsA((prev) => ({ ...prev, [key]: val }));
+    const safeVal = Math.max(0, Math.min(100, Math.round(val)));
+    setBasketA((prev) => prev.map((b) => (b.fund.id === fundId ? { ...b, weight: safeVal } : b)));
+  };
+
+  const handleAddFundToBasket = (fund: CnFundSpec) => {
+    if (basketFundIds.has(fund.id)) {
+      showToast(`[${fund.code}] ${fund.name} 已在当前组合中`);
+      return;
+    }
+    setActivePresetId('custom');
+    setBasketA((prev) => [...prev, { fund, weight: 10 }]);
+    showToast(`已将 [${fund.code}] ${fund.name} 加入组合（默认 +10%，可在沙盘一键归一）`);
+  };
+
+  const handleRemoveFundFromBasket = (fundId: string) => {
+    if (basketA.length <= 1) {
+      showToast('组合中至少保留 1 只基金');
+      return;
+    }
+    setActivePresetId('custom');
+    setBasketA((prev) => prev.filter((b) => b.fund.id !== fundId));
   };
 
   const handleNormalizeTo100 = () => {
     if (rawSumA <= 0) return;
-    const next: WeightMap = { ...weightsA };
+    const nonZero = basketA.filter((b) => b.weight > 0);
+    if (nonZero.length === 0) return;
     let allocated = 0;
-    const nonZero = PORTFOLIO_ASSETS.filter((a) => (weightsA[a.key] || 0) > 0);
-    PORTFOLIO_ASSETS.forEach((a) => {
-      next[a.key] = 0;
+    const nextMap: Record<string, number> = {};
+    nonZero.forEach((b, i) => {
+      const pct = i === nonZero.length - 1 ? Math.max(0, 100 - allocated) : Math.round((b.weight / rawSumA) * 100);
+      nextMap[b.fund.id] = pct;
+      allocated += pct;
     });
-    nonZero.forEach((a, i) => {
-      const pct =
-        i === nonZero.length - 1
-          ? 100 - allocated
-          : Math.round(((weightsA[a.key] || 0) / rawSumA) * 100);
-      next[a.key] = Math.max(0, pct);
-      allocated += Math.max(0, pct);
-    });
-    setWeightsA(next);
+    setBasketA((prev) => prev.map((b) => ({ ...b, weight: nextMap[b.fund.id] ?? 0 })));
+  };
+
+  const handleEqualWeight = () => {
+    if (basketA.length === 0) return;
+    setActivePresetId('custom');
+    let allocated = 0;
+    setBasketA((prev) =>
+      prev.map((b, i) => {
+        const pct = i === prev.length - 1 ? 100 - allocated : Math.round(100 / prev.length);
+        allocated += pct;
+        return { ...b, weight: Math.max(1, pct) };
+      })
+    );
   };
 
   const handleOptimizeRiskParity = () => {
     setActivePresetId('risk_parity_opt');
-    setWeightsA(optimizeRiskParity(weightsA));
+    setBasketA((prev) => optimizeBasketRiskParity(prev));
+    showToast('已用多因子协方差矩阵一键求解等风险贡献配比！');
+  };
+
+  const handleSendToValuation = (fund: CnFundSpec) => {
+    setValTargetName(`[${fund.code}] ${fund.name}`);
+    setPePercentile(fund.valSample.pePercentile);
+    setPeCurrent(fund.valSample.peCurrent);
+    setCn10yPct(fund.valSample.cn10yPct);
+    setDivYieldPct(fund.valSample.divYieldPct);
+    setQdiiPremiumPct(fund.valSample.qdiiPremiumPct);
+    setHubTab('valuation');
+  };
+
+  const handleCreateCustomFund = (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = customCode.trim().toUpperCase();
+    const name = customName.trim();
+    if (!code || code.length < 4 || code.length > 10) {
+      setCustomError('请输入有效的基金代码（通常为国内 6 位数字，如 110011 或 510300）');
+      return;
+    }
+    if (!name) {
+      setCustomError('请输入基金名称（例如：易方达蓝筹精选 / 某纯债A）');
+      return;
+    }
+    const profile = CUSTOM_FUND_PROFILES.find((p) => p.id === customProfileId) || CUSTOM_FUND_PROFILES[0];
+    const feeVal = Math.max(0, Math.min(3.5, Number(customFee) || profile.defaultFeePct));
+    const newFund: CnFundSpec = {
+      id: `custom_${code}_${Date.now()}`,
+      code,
+      name,
+      camp: profile.camp,
+      subTrack: '自定义录入',
+      otcRef: customOtcNote.trim() || '自定义录入基金（按选定资产因子映射回测）',
+      annualFeePct: Number(feeVal.toFixed(2)),
+      riskLevel: profile.riskLevel,
+      factorKey: profile.factorKey,
+      betaToFactor: profile.betaToFactor,
+      idioVol: profile.idioVol,
+      expReturn: profile.expReturn,
+      typicalMaxDdPct: profile.typicalMaxDdPct,
+      valRuler: profile.valRuler,
+      valSample: { pePercentile: 40, peCurrent: 16, cn10yPct: 1.85, divYieldPct: 2.5, qdiiPremiumPct: 0 },
+      note: `用户本地自定义基金，风险映射模板：${profile.label}（数据仅保存在你本机浏览器）。`,
+      isCustom: true,
+    };
+
+    setCustomFunds((prev) => [newFund, ...prev]);
+    setBasketA((prev) => [...prev, { fund: newFund, weight: 10 }]);
+    setActivePresetId('custom');
+    setCustomModalOpen(false);
+    setCustomCode('');
+    setCustomName('');
+    setCustomOtcNote('');
+    setCustomError('');
+    setHubTab('builder');
+    showToast(`已创建并加入自定义基金 [${newFund.code}] ${newFund.name}！`);
+  };
+
+  const handleDeleteCustomFund = (fundId: string) => {
+    setCustomFunds((prev) => prev.filter((f) => f.id !== fundId));
+    setBasketA((prev) => {
+      const next = prev.filter((b) => b.fund.id !== fundId);
+      return next.length > 0 ? next : presetToBasket(FUND_BASKET_PRESETS[0]);
+    });
+    showToast('已删除该本地自定义基金');
   };
 
   // ==================== ECharts 配置组 ====================
@@ -197,16 +364,16 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
       },
       series: [
         {
-          name: '基金方案 A (含再平衡)',
+          name: `我的组合 A (${basketA.length}只 · 含再平衡)`,
           type: 'line',
           data: btA.navSeries,
           showSymbol: false,
           lineStyle: { width: 2.6, color: '#10B981' },
         },
-        ...(rebalMode !== 'never'
+        ...(rebalMode !== 'never' && basketA.length > 1
           ? [
               {
-                name: '方案 A (从不再平衡漂移)',
+                name: '组合 A (从不再平衡漂移)',
                 type: 'line',
                 data: btANoRebal.navSeries,
                 showSymbol: false,
@@ -223,7 +390,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         },
       ],
     };
-  }, [isDark, btA, btANoRebal, btB, rebalMode, comparePreset.name]);
+  }, [isDark, btA, btANoRebal, btB, rebalMode, comparePreset.name, basketA.length]);
 
   const ddCompareOption = useMemo(() => {
     const textColor = isDark ? '#94A3B8' : '#475569';
@@ -245,7 +412,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
       },
       series: [
         {
-          name: '方案 A 水下回撤%',
+          name: '我的组合 A 水下回撤%',
           type: 'line',
           data: btA.ddSeries,
           showSymbol: false,
@@ -267,6 +434,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
   const riskContribOption = useMemo(() => {
     const textColor = isDark ? '#CBD5E1' : '#334155';
     const gridLine = isDark ? 'rgba(148,163,184,0.1)' : 'rgba(15,23,42,0.08)';
+    const rotate = basketA.length > 6 ? 24 : 0;
     return {
       tooltip: {
         trigger: 'axis',
@@ -276,11 +444,11 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 11.5 },
       },
       legend: { top: 0, textStyle: { color: textColor, fontSize: 11 } },
-      grid: { left: 48, right: 18, top: 38, bottom: 32 },
+      grid: { left: 48, right: 18, top: 38, bottom: rotate ? 52 : 34 },
       xAxis: {
         type: 'category',
-        data: PORTFOLIO_ASSETS.map((a) => a.shortName),
-        axisLabel: { color: textColor, fontSize: 10.5 },
+        data: basketA.map((b) => (b.fund.name.length > 7 ? `${b.fund.name.slice(0, 7)}…` : b.fund.name)),
+        axisLabel: { color: textColor, fontSize: 10, interval: 0, rotate },
       },
       yAxis: {
         type: 'value',
@@ -304,9 +472,8 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         },
       ],
     };
-  }, [isDark, analyticsA]);
+  }, [isDark, basketA, analyticsA]);
 
-  // ECharts：0°~100° 基金估值温度计仪表盘！
   const gaugeOption = useMemo(() => {
     return {
       series: [
@@ -386,7 +553,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
       },
       series: [
         {
-          name: '基金方案 A 危机表现 (%)',
+          name: `我的组合 A (${basketA.length}只) 表现%`,
           type: 'bar',
           barMaxWidth: 26,
           data: analyticsA.crisisResults.map((c) => ({
@@ -405,7 +572,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         },
       ],
     };
-  }, [isDark, analyticsA, analyticsB, comparePreset.name]);
+  }, [isDark, analyticsA, analyticsB, comparePreset.name, basketA.length]);
 
   const regimeRadarOption = useMemo(() => {
     const textColor = isDark ? '#CBD5E1' : '#334155';
@@ -432,7 +599,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
           data: [
             {
               value: analyticsA.regimeScores.map((r) => r.score),
-              name: '基金方案 A',
+              name: `我的组合 A (${basketA.length}只)`,
               lineStyle: { color: '#10B981', width: 2 },
               itemStyle: { color: '#10B981' },
               areaStyle: { color: 'rgba(16,185,129,0.22)' },
@@ -448,9 +615,8 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         },
       ],
     };
-  }, [isDark, analyticsA, analyticsB]);
+  }, [isDark, analyticsA, analyticsB, basketA.length]);
 
-  // 费率复利侵蚀测算（0.2% 宽基 ETF vs 1.5% 主动基金 vs 0.6% C类长持）
   const feeErosion = useMemo(() => {
     const r = grossAnnualPct / 100;
     const etfFinal = Math.pow(1 + r - 0.002, feeYears) * 100;
@@ -471,21 +637,22 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
 
   const shareCardText = useMemo(() => {
     const lines = [
-      `【FinData Terminal · 国内基金与大类资产配比卡（100% 权重比例 · 无金额隐私）】`,
+      `【FinData Terminal · 国内基金自由组合配比卡（共 ${basketA.length} 只 · 纯百分比 · 零金额隐私）】`,
       `• 模拟 10 年年化：${(btA.cagr * 100).toFixed(2)}% | 波动：${(btA.annVol * 100).toFixed(2)}% | 夏普：${btA.sharpe.toFixed(2)} | 最大回撤：${(btA.maxDd * 100).toFixed(1)}%`,
-      `• 组合加权年运作费率：${exactWeightedFeePct.toFixed(2)}%/年 | 分散降波乘数：${analyticsA.divRatio.toFixed(2)}x`,
+      `• 加权年运作费率：${analyticsA.weightedFeePct.toFixed(2)}%/年 | 分散降波乘数：${analyticsA.divRatio.toFixed(2)}x`,
       `• 具体基金配比清单（合计 100%）：`,
-      ...PORTFOLIO_ASSETS.map((a, i) => {
-        const wPct = analyticsA.weights[i] * 100;
-        if (wPct < 0.5) return null;
-        const chosen = a.funds.find((f) => f.code === selectedFunds[a.key]) || a.funds[0];
-        const rPct = analyticsA.riskContribs[i] * 100;
-        return `  - [${chosen.code}] ${chosen.name} (${chosen.otcRef})：权重 ${wPct.toFixed(1)}% | 真实风险贡献 ${rPct.toFixed(1)}% | 年费 ${chosen.annualFeePct}%`;
-      }).filter(Boolean),
-      `（自定义调参与估值温度计：https://lucky-bqr.github.io/fin-data-academy/）`,
+      ...basketA
+        .map((b, i) => {
+          const wPct = (analyticsA.weights[i] || 0) * 100;
+          if (wPct < 0.1) return null;
+          const rPct = (analyticsA.riskContribs[i] || 0) * 100;
+          return `  - [${b.fund.code}] ${b.fund.name} (${b.fund.camp})：权重 ${wPct.toFixed(1)}% | 真实风险贡献 ${rPct.toFixed(1)}% | 年费 ${b.fund.annualFeePct}%`;
+        })
+        .filter(Boolean),
+      `（85+全谱系基金超市 & 估值温度计：https://lucky-bqr.github.io/fin-data-academy/）`,
     ];
     return lines.join('\n');
-  }, [btA, exactWeightedFeePct, analyticsA, selectedFunds]);
+  }, [btA, analyticsA, basketA]);
 
   const handleCopyShareCard = async () => {
     try {
@@ -500,30 +667,45 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
   const rebalBonusBps = Math.round((btA.cagr - btANoRebal.cagr) * 10000);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 relative">
+      {/* 轻量化顶部 Toast 提示 */}
+      {toastMsg && (
+        <div className="fixed bottom-20 md:bottom-6 right-4 z-50 flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-slate-900/95 px-4 py-2.5 text-xs font-bold text-emerald-300 shadow-2xl">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+          <span>{toastMsg}</span>
+        </div>
+      )}
+
       {/* 顶部独立大类指挥横幅 */}
       <div className="rounded-2xl border border-indigo-500/25 bg-gradient-to-br from-[#0E1329] via-[#151E3E] to-[#0B101D] p-4 sm:p-6 text-white shadow-lg">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/35 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
               <PieChart className="w-3.5 h-3.5" />
-              独立一级大类 · 国内基金估值、选基参数与大类组合配置实验室（纯比例 · 零隐私）
+              v20.0 全景升级 · {allFunds.length} 只国内全谱系标杆基金 + 自定义任意 6 位基金代码（纯比例 · 零隐私）
             </div>
             <h1 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight">
-              国内基金估值温度计、12 大选基排雷参数与买方组合配置沙盘
+              国内全市场基金全景超市、估值温度计与自由组合配置实验室
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-              一站式解决普通人买基金三大核心难题：① 怎么配（16 只真实场内/场外基金自由组合 + 一键风险平价）；② 怎么判低估高估（0~100° 估值温度计 + 8 大赛道估值尺）；③ 怎么选基防踩坑（12 大核心参数与费率复利算盘）。
+              完整覆盖 <strong>8 大阵营（宽基指增 · 红利SmartBeta · 21大行业主题 · 港股与美日德法沙亚QDII · 纯债/30Y国债/转债/固收+ · 公募REITs · 黄金白银商品期货 · 主动风格锚）</strong>，支持从超市自由勾选组装或手动录入全市场 12,000+ 只里的任意 6 位基金代码！
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
+              onClick={() => setCustomModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 shadow transition"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              自定义任意 6 位基金
+            </button>
+            <button
               onClick={() => onNavigateModule('cn_funds_allocation')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 px-3.5 py-2 text-xs font-bold text-white shadow transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 px-3 py-2 text-xs font-bold text-white shadow transition"
             >
               <Database className="w-3.5 h-3.5" />
-              表27 基金估值词典 (28条)
+              表27 估值词典
             </button>
             <button
               onClick={() => onNavigateChapter('ch21')}
@@ -532,26 +714,20 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
               <BookOpen className="w-3.5 h-3.5 text-indigo-300" />
               Ch21 大类配置
             </button>
-            <button
-              onClick={handleCopyShareCard}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 text-xs font-bold text-emerald-200 transition"
-            >
-              {copiedCard ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedCard ? '已复制配比卡' : '复制纯比例配比卡'}
-            </button>
           </div>
         </div>
       </div>
 
-      {/* 4 大工作区主切换导航栏（手机单行丝滑横滑） */}
+      {/* 5 大工作区主切换导航栏（手机单行丝滑横滑） */}
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-2 shadow-sm">
         <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5">
           {(
             [
-              ['builder', '01 · 16只国内真实基金组合沙盘 & A/B PK', PieChart],
-              ['valuation', '02 · 基金低估/高估温度计 & 8赛道估值尺', Gauge],
-              ['fund_params', '03 · 选基 12 大核心参数排雷 & 费率算盘', ClipboardList],
-              ['stress_corr', '04 · 5大危机压测 · 6象限雷达 & 相关性', ShieldAlert],
+              ['builder', `01 · 自由基金组合沙盘 (${basketA.length}只)`, PieChart],
+              ['catalog', `02 · 国内全谱系基金超市 (${allFunds.length}只)`, Store],
+              ['valuation', '03 · 低估/高估温度计 & 8赛道尺', Gauge],
+              ['fund_params', '04 · 选基12大排雷参数 & 费率', ClipboardList],
+              ['stress_corr', '05 · 5大危机压测 & 相关性', ShieldAlert],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -570,15 +746,15 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         </div>
       </div>
 
-      {/* ==================== 工作区 01：16 只国内真实基金自由配置台 + 8 大师预设 + A/B 回测 ==================== */}
+      {/* ==================== 工作区 01：动态 N 只国内基金自由配置台 + 10 套大师与实战预设 ==================== */}
       {hubTab === 'builder' && (
         <div className="space-y-4">
-          {/* 8 套大师预设条 + 对照 B 选择 */}
+          {/* 10 套经典大师 + 国内实战组合预设条 + 对照 B 选择 */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-3.5 shadow-sm space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                 <Compass className="w-4 h-4 text-indigo-500" />
-                一键载入 8 套经典大类基金配置流派（也可在下方任选具体 ETF/联接基金自由微调）
+                一键载入 10 套实战基金组合模板（覆盖宽基+行业卫星、REITs收息、多国QDII、全天候等）
               </span>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <button
@@ -586,7 +762,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                   className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-950 transition"
                 >
                   <Sparkles className="w-3 h-3" />
-                  一键自动优化风险平价
+                  一键风险平价优化
                 </button>
                 <span className="text-slate-500">对照 B：</span>
                 <select
@@ -594,7 +770,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                   onChange={(e) => setComparePresetId(e.target.value)}
                   className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B14] px-2 py-1 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                 >
-                  {PORTFOLIO_PRESETS.map((p) => (
+                  {FUND_BASKET_PRESETS.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
                     </option>
@@ -603,8 +779,8 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {PORTFOLIO_PRESETS.map((p) => {
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              {FUND_BASKET_PRESETS.map((p) => {
                 const active = activePresetId === p.id;
                 return (
                   <button
@@ -617,14 +793,14 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11.5px] font-bold text-slate-900 dark:text-white truncate">
+                      <span className="text-[11px] font-bold text-slate-900 dark:text-white truncate">
                         {p.name.split(' (')[0]}
                       </span>
-                      <span className="rounded bg-indigo-500/15 px-1.5 py-0.2 text-[9.5px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">
+                      <span className="rounded bg-indigo-500/15 px-1.5 py-0.2 text-[9px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">
                         {p.tag}
                       </span>
                     </div>
-                    <p className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                    <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">
                       {p.desc}
                     </p>
                   </button>
@@ -634,14 +810,20 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            {/* 左 5 列：8 大基金腿具体标的切换 + 比例滑杆 */}
+            {/* 左 5 列：动态自由基金篮子（可增删任意 85+ 基金与自定义 6 位代码） */}
             <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
                 <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                   <Sliders className="w-4 h-4 text-indigo-500" />
-                  具体国内基金挑选 & 比例调配
+                  我的基金组合篮 ({basketA.length}只)
                 </div>
                 <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={handleEqualWeight}
+                    className="rounded-md border border-slate-200 dark:border-slate-700 hover:border-indigo-500 px-2 py-0.5 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 transition"
+                  >
+                    均分权重
+                  </button>
                   <span
                     className={`font-mono text-xs font-bold px-2 py-0.5 rounded-md ${
                       rawSumA === 100
@@ -662,56 +844,87 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-3">
-                {PORTFOLIO_ASSETS.map((a, idx) => {
-                  const rawPct = weightsA[a.key] || 0;
-                  const normPct = analyticsA.weights[idx] * 100;
-                  const riskPct = analyticsA.riskContribs[idx] * 100;
-                  const chosenFund = a.funds.find((f) => f.code === selectedFunds[a.key]) || a.funds[0];
+              {/* 快捷加基入口栏 */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => setHubTab('catalog')}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/[0.08] hover:bg-indigo-500/15 py-2 px-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 transition"
+                >
+                  <Store className="w-3.5 h-3.5" />+ 从 {allFunds.length} 只基金超市挑基
+                </button>
+                <button
+                  onClick={() => setCustomModalOpen(true)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/[0.08] hover:bg-amber-500/15 py-2 px-2.5 text-xs font-bold text-amber-700 dark:text-amber-300 transition"
+                >
+                  <Plus className="w-3.5 h-3.5" />+ 自定义任意 6 位代码
+                </button>
+              </div>
+
+              {/* 动态基金滑杆列表 */}
+              <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-0.5">
+                {basketA.map((entry, idx) => {
+                  const f = entry.fund;
+                  const normPct = (analyticsA.weights[idx] || 0) * 100;
+                  const riskPct = (analyticsA.riskContribs[idx] || 0) * 100;
+                  const dotColor = CAMP_COLORS[f.camp] || '#6366F1';
                   return (
                     <div
-                      key={a.key}
-                      className="rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/60 dark:bg-[#080D18] p-2.5 space-y-1.5"
+                      key={f.id}
+                      className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] p-2.5 space-y-1.5"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: a.color }} />
-                          <span className="font-bold text-slate-800 dark:text-slate-100 truncate">{a.name}</span>
+                      <div className="flex items-start justify-between gap-2 text-xs">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: dotColor }} />
+                            <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                              {f.code}
+                            </span>
+                            <span className="font-bold text-slate-900 dark:text-white truncate">{f.name}</span>
+                            {f.isCustom && (
+                              <span className="rounded bg-purple-500/20 px-1 py-0.2 text-[9px] font-bold text-purple-400">
+                                自定义
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                            {f.camp} · 年费 {f.annualFeePct}% · {f.otcRef.split(' / ')[0]}
+                          </div>
                         </div>
-                        <div className="font-mono text-[11px] shrink-0 tabular-nums">
-                          <span className="font-bold text-slate-900 dark:text-white">{normPct.toFixed(0)}%</span>
-                          <span className="text-amber-500 ml-1.5 text-[10px]">(风{riskPct.toFixed(0)}%)</span>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <div className="text-right font-mono text-[11px] tabular-nums">
+                            <span className="font-bold text-slate-900 dark:text-white">{normPct.toFixed(0)}%</span>
+                            <span className="text-amber-500 ml-1 text-[10px]">(风{riskPct.toFixed(0)}%)</span>
+                          </div>
+                          <button
+                            onClick={() => handleRemoveFundFromBasket(f.id)}
+                            title="从组合中移除"
+                            className="rounded p-1 text-slate-400 hover:bg-rose-500/15 hover:text-rose-500 transition"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <select
-                          value={chosenFund.code}
-                          onChange={(e) =>
-                            setSelectedFunds((prev) => ({ ...prev, [a.key]: e.target.value }))
-                          }
-                          className="flex-1 min-w-0 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
-                        >
-                          {a.funds.map((f) => (
-                            <option key={f.code} value={f.code}>
-                              [{f.code}] {f.name} · 年费{f.annualFeePct}%
-                            </option>
-                          ))}
-                        </select>
-                        <span className="font-mono text-[10px] text-slate-400 shrink-0 hidden sm:inline">
-                          {chosenFund.otcRef.split(' / ')[0]}
-                        </span>
+                        <input
+                          type="range"
+                          min={0}
+                          max={100}
+                          step={1}
+                          value={entry.weight}
+                          onChange={(e) => handleWeightChange(f.id, Number(e.target.value))}
+                          className="flex-1 accent-indigo-500 h-1.5"
+                        />
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={entry.weight}
+                          onChange={(e) => handleWeightChange(f.id, Number(e.target.value))}
+                          className="w-12 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] px-1.5 py-0.5 text-center font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
+                        />
                       </div>
-
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        step={5}
-                        value={rawPct}
-                        onChange={(e) => handleSliderChange(a.key, Number(e.target.value))}
-                        className="w-full accent-indigo-500 h-1.5"
-                      />
                     </div>
                   );
                 })}
@@ -724,7 +937,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                     <RefreshCw className="w-3.5 h-3.5 text-emerald-500" />
                     再平衡纪律
                   </span>
-                  {rebalMode !== 'never' && (
+                  {rebalMode !== 'never' && basketA.length > 1 && (
                     <span className="font-mono text-[10.5px] text-emerald-500 font-bold">
                       10年调仓 {btA.rebalCount} 次 · 红利 {rebalBonusBps >= 0 ? `+${rebalBonusBps}` : rebalBonusBps}bp/年
                     </span>
@@ -755,7 +968,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
               </div>
             </div>
 
-            {/* 右 7 列：6 项实时 PK KPI + 净值回测 vs 风险贡献切换 */}
+            {/* 右 7 列：6 项实时 PK KPI + 净值回测 vs 风险贡献切换 + 分享卡 */}
             <div className="lg:col-span-7 space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {[
@@ -779,9 +992,9 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                   },
                   {
                     label: '组合加权年费率',
-                    val: `${exactWeightedFeePct.toFixed(2)}%`,
+                    val: `${analyticsA.weightedFeePct.toFixed(2)}%`,
                     sub: '对比主动基 1.50%/年',
-                    cls: exactWeightedFeePct <= 0.4 ? 'text-emerald-500' : 'text-amber-500',
+                    cls: analyticsA.weightedFeePct <= 0.45 ? 'text-emerald-500' : 'text-amber-500',
                   },
                   {
                     label: '年化波动率',
@@ -793,7 +1006,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                     label: '分散降波乘数',
                     val: `${analyticsA.divRatio.toFixed(2)}x`,
                     sub: '越高抗风险能力越强',
-                    cls: analyticsA.divRatio >= 1.4 ? 'text-indigo-500' : 'text-amber-500',
+                    cls: analyticsA.divRatio >= 1.45 ? 'text-indigo-500' : 'text-amber-500',
                   },
                 ].map((k) => (
                   <div
@@ -830,7 +1043,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                   }`}
                 >
                   <Scale className="w-3.5 h-3.5" />
-                  资金占比 vs 真实风险贡献 (风险平价真相)
+                  资金占比 vs 真实风险贡献
                 </button>
               </div>
 
@@ -839,7 +1052,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                   <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                       <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                        10 年跨宏观周期净值 PK（起步 100，含 2018/2020/2022/2024）
+                        10 年多宏观周期动态净值 PK（起步 100 · 已扣除各基金真实年费率）
                       </span>
                       <span className="font-mono text-[11px] font-bold text-emerald-500">
                         期末净值 A: {btA.finalNav.toFixed(1)} vs B: {btB.finalNav.toFixed(1)}
@@ -859,7 +1072,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                      为什么经典 60/40 其实被股票绑架了 88% 风险？点「一键优化风险平价」立见奇迹！
+                      透视组合真实风险归因：防止 1 只高波行业基绑架全组合 60% 波动！
                     </div>
                     <button
                       onClick={handleOptimizeRiskParity}
@@ -872,11 +1085,11 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                 </div>
               )}
 
-              {/* 资产权重彩条 + 纯比例清单预览 */}
+              {/* 纯比例清单分享卡 */}
               <div className="rounded-2xl border border-emerald-500/30 bg-[#070B14] overflow-hidden shadow-sm">
                 <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800 text-xs">
-                  <span className="font-mono text-emerald-400 font-bold">
-                    当前具体基金配比单（纯百分比 · 零金额隐私 · 可直接复制给朋友）
+                  <span className="font-mono text-emerald-400 font-bold truncate">
+                    当前具体基金配比单（纯百分比 · 零金额隐私 · 可直接发朋友）
                   </span>
                   <button
                     onClick={handleCopyShareCard}
@@ -895,28 +1108,261 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         </div>
       )}
 
-      {/* ==================== 工作区 02：基金低估/高估温度计交互诊断器 & 8 大赛道估值尺 ==================== */}
+      {/* ==================== 工作区 02：85+ 国内全谱系标杆基金全景超市 ==================== */}
+      {hubTab === 'catalog' && (
+        <div className="space-y-4">
+          {/* 顶部说明与搜索筛选工具栏 */}
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm space-y-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Store className="w-4 h-4 text-indigo-500" />
+                  中国公募基金全谱系全景超市（内置 {CN_FUND_CATALOG.length} 只标杆 + {customFunds.length} 只自定义）
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  全市场 12,000+ 只基金中 90% 为同质化份额；这里精选覆盖 8 大阵营全赛道标杆，没找到的代码点右上角「+ 自定义 6 位基金」即刻接入组合！
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  onClick={() => setCustomModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 transition"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  录入任意 6 位基金代码
+                </button>
+                <button
+                  onClick={() => setHubTab('builder')}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3 py-2 text-xs font-bold text-white transition"
+                >
+                  去组合沙盘回测 ({basketA.length}只) <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* 8 大阵营胶囊切换条 */}
+            <div className="flex overflow-x-auto no-scrollbar gap-1.5 pb-0.5">
+              {(['全部', ...FUND_CAMPS] as const).map((camp) => (
+                <button
+                  key={camp}
+                  onClick={() => setCatalogCamp(camp)}
+                  className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                    catalogCamp === camp
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {camp} ({campCounts[camp] || 0})
+                </button>
+              ))}
+            </div>
+
+            {/* 搜索框 + 风险等级 + 排序 */}
+            <div className="flex flex-col sm:flex-row gap-2">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={catalogQuery}
+                  onChange={(e) => setCatalogQuery(e.target.value)}
+                  placeholder="搜代码(如 512480 / 511090 / 513520)、赛道(如 半导体 / 红利 / REIT / 30年国债 / 白酒 / 日经)..."
+                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+
+              <select
+                value={catalogRisk}
+                onChange={(e) => setCatalogRisk(e.target.value as '全部' | CnFundSpec['riskLevel'])}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
+              >
+                <option value="全部">全部风险等级 (R1~R5)</option>
+                <option value="R1低">R1 低风险 (货币/存单)</option>
+                <option value="R2中低">R2 中低风险 (纯债/利率债)</option>
+                <option value="R3中">R3 中风险 (红利/黄金/REIT/固收+)</option>
+                <option value="R4中高">R4 中高风险 (宽基/全球QDII/商品)</option>
+                <option value="R5高">R5 高风险 (行业主题/小盘/科技)</option>
+              </select>
+
+              <select
+                value={catalogSort}
+                onChange={(e) => setCatalogSort(e.target.value as 'default' | 'fee_asc' | 'vol_asc' | 'ret_desc')}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
+              >
+                <option value="default">按 8 大阵营默认排序</option>
+                <option value="fee_asc">按年运作费率从低到高</option>
+                <option value="vol_asc">按波动率从稳到猛</option>
+                <option value="ret_desc">按长期锚定回报从高到低</option>
+              </select>
+            </div>
+          </div>
+
+          {/* 基金卡片全景网格 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+            {filteredCatalog.map((f) => {
+              const inBasket = basketFundIds.has(f.id);
+              const estVolPct = (getFundAnnVol(f) * 100).toFixed(1);
+              const dotColor = CAMP_COLORS[f.camp] || '#6366F1';
+              return (
+                <div
+                  key={f.id}
+                  className={`rounded-2xl border p-4 shadow-sm flex flex-col justify-between gap-3 transition ${
+                    inBasket
+                      ? 'border-emerald-500/50 bg-emerald-500/[0.04] dark:bg-[#0B171D]'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] hover:border-indigo-500/40'
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: dotColor }} />
+                          <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                            {f.code}
+                          </span>
+                          <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                            {f.subTrack}
+                          </span>
+                          {f.isCustom && (
+                            <span className="rounded bg-purple-500/20 px-1.5 py-0.5 text-[10px] font-bold text-purple-400">
+                              自定义
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-1 text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                          {f.name}
+                        </h3>
+                      </div>
+
+                      <span
+                        className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                          f.riskLevel === 'R1低' || f.riskLevel === 'R2中低'
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                            : f.riskLevel === 'R3中'
+                              ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400'
+                              : f.riskLevel === 'R4中高'
+                                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                                : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                        }`}
+                      >
+                        {f.riskLevel}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-50 dark:bg-[#080D18] p-2 text-center font-mono text-[10.5px]">
+                      <div>
+                        <div className="text-slate-400">年综合费</div>
+                        <div className={`font-bold ${f.annualFeePct <= 0.25 ? 'text-emerald-500' : 'text-slate-700 dark:text-slate-200'}`}>
+                          {f.annualFeePct.toFixed(2)}%
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">参考波动</div>
+                        <div className="font-bold text-slate-700 dark:text-slate-200">{estVolPct}%</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">极端回撤</div>
+                        <div className="font-bold text-rose-500">{f.typicalMaxDdPct}%</div>
+                      </div>
+                    </div>
+
+                    <div className="text-[11px] space-y-1 text-slate-600 dark:text-slate-300">
+                      <div>
+                        <span className="text-slate-400">场外参考：</span>
+                        <span className="font-mono text-[10.5px]">{f.otcRef}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400">估值标尺：</span>
+                        <span className="font-semibold text-indigo-600 dark:text-indigo-300">{f.valRuler}</span>
+                      </div>
+                      <p className="text-slate-500 dark:text-slate-400 leading-relaxed pt-0.5">{f.note}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    {inBasket ? (
+                      <button
+                        onClick={() => handleRemoveFundFromBasket(f.id)}
+                        className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-rose-500/15 hover:border-rose-500/40 hover:text-rose-500 py-1.5 px-2.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 transition"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        已在组合中 (点此移出)
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => handleAddFundToBasket(f)}
+                        className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 py-1.5 px-2.5 text-xs font-bold text-white transition"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        加入我的组合
+                      </button>
+                    )}
+
+                    <button
+                      onClick={() => handleSendToValuation(f)}
+                      className="shrink-0 inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 py-1.5 px-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
+                    >
+                      <Gauge className="w-3.5 h-3.5 text-emerald-500" />
+                      测估值
+                    </button>
+
+                    {f.isCustom && (
+                      <button
+                        onClick={() => handleDeleteCustomFund(f.id)}
+                        title="删除自定义基金"
+                        className="shrink-0 rounded-xl border border-rose-500/30 p-1.5 text-rose-500 hover:bg-rose-500/15 transition"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {filteredCatalog.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
+              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                当前筛选下没有匹配的内置标杆基金
+              </p>
+              <p className="text-xs text-slate-500">
+                没关系！你可以直接点下方按钮，把你在支付宝/天天基金看到的任意 6 位基金代码录入进组合台！
+              </p>
+              <button
+                onClick={() => setCustomModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 transition"
+              >
+                <Plus className="w-4 h-4" />
+                立即自定义录入该 6 位基金
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ==================== 工作区 03：基金低估/高估温度计交互诊断器 & 8 大赛道估值尺 ==================== */}
       {hubTab === 'valuation' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* 左 7 列：5 大实时估值参数滑杆 + 4 个典型情景一键演示 */}
             <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 shadow-sm space-y-4">
-              <div>
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Gauge className="w-4 h-4 text-emerald-500" />
-                  互动式「基金/指数低估与高估温度计」测算台
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  把从理杏仁/集思录查到的 5 个客观数据拖进去，1 秒给出 0°~100° 估值温度与科学定投倍率建议！
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Gauge className="w-4 h-4 text-emerald-500" />
+                    互动式「基金/指数低估与高估温度计」测算台
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    当前诊断参考：<strong className="text-indigo-500">{valTargetName}</strong>（可在「基金超市」点击任意基金一键带入，或手工填入理杏仁/集思录最新数据）
+                  </p>
+                </div>
               </div>
 
-              {/* 4 个快速情景示例 */}
               <div className="flex flex-wrap gap-1.5">
                 {VALUATION_PRESETS.map((vp) => (
                   <button
                     key={vp.label}
                     onClick={() => {
+                      setValTargetName(vp.label);
                       setPePercentile(vp.pePercentile);
                       setPeCurrent(vp.peCurrent);
                       setCn10yPct(vp.cn10yPct);
@@ -1029,7 +1475,6 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
               )}
             </div>
 
-            {/* 右 5 列：ECharts 0°~100° 估值温度计 + 实操定投指令卡 */}
             <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
               <EChartBox option={gaugeOption} height={210} />
 
@@ -1052,7 +1497,6 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
             </div>
           </div>
 
-          {/* 8 大国内基金赛道专属估值标尺矩阵（绝不能全用同一把 PE 尺子！） */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 shadow-sm space-y-3">
             <div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -1093,10 +1537,9 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         </div>
       )}
 
-      {/* ==================== 工作区 03：国内选基 12 大核心参数排雷 + 费率侵蚀算盘 ==================== */}
+      {/* ==================== 工作区 04：国内选基 12 大核心参数排雷 + 费率侵蚀算盘 ==================== */}
       {hubTab === 'fund_params' && (
         <div className="space-y-5">
-          {/* 交互式：0.2% 宽基 ETF vs 0.6% C类长持 vs 1.5% 主动基金复利侵蚀算盘 */}
           <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/[0.07] via-indigo-500/[0.04] to-transparent p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -1175,7 +1618,6 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
             </div>
           </div>
 
-          {/* 12 大选基核心参数分类筛选 + 卡片网格 */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -1232,13 +1674,13 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
         </div>
       )}
 
-      {/* ==================== 工作区 04：5 大危机压测 + 6 象限雷达 + 8×8 相关性矩阵 ==================== */}
+      {/* ==================== 工作区 05：5 大危机压测 + 6 象限雷达 + 8×8 相关性矩阵 ==================== */}
       {hubTab === 'stress_corr' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
             <div className="xl:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
               <div className="text-xs font-bold text-slate-800 dark:text-slate-100 mb-1">
-                当前基金组合（方案 A）vs 对照 B · 五大历史极端危机压力测试
+                当前动态基金组合（{basketA.length}只）vs 对照 B · 五大历史极端危机压力测试
               </div>
               <EChartBox option={crisisBarOption} height={300} />
             </div>
@@ -1249,7 +1691,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
               </div>
               <EChartBox option={regimeRadarOption} height={260} />
               <div className="text-[11px] text-slate-500 leading-relaxed">
-                若雷达图在「滞胀双杀」明显凹陷，说明组合缺少<strong>黄金 ETF 或商品期货 ETF 抗通胀腿</strong>！
+                若雷达图在「滞胀双杀」凹陷，建议从 85+ 基金超市添入<strong>低费黄金 ETF (159934)、豆粕 (159985) 或标普油气 (159518)</strong>！
               </div>
             </div>
           </div>
@@ -1258,7 +1700,7 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                 <Activity className="w-4 h-4 text-emerald-500" />
-                8 大基金大类长期相关性矩阵（绿色负相关/低相关 = 绝佳组合降波搭档）
+                8 大底层宏观资产长期相关性矩阵（绿色负相关/低相关 = 黄金降波搭档）
               </span>
               <button
                 onClick={() => onNavigateTab('quant')}
@@ -1305,6 +1747,140 @@ export const PortfolioLab: React.FC<PortfolioLabProps> = ({
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== 自定义录入全市场任意 6 位基金代码弹窗 ==================== */}
+      {customModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3">
+          <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm" onClick={() => setCustomModalOpen(false)} />
+          <div className="relative z-10 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] p-5 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  自定义录入全市场任意 6 位国内基金
+                </h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  覆盖 12,000+ 只任意公募基金！仅存本地浏览器、不涉及金额隐私，立即可跑回测与风险平价！
+                </p>
+              </div>
+              <button
+                onClick={() => setCustomModalOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateCustomFund} className="space-y-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                    6 位基金代码 *
+                  </label>
+                  <input
+                    type="text"
+                    value={customCode}
+                    onChange={(e) => {
+                      setCustomCode(e.target.value);
+                      setCustomError('');
+                    }}
+                    placeholder="如 110011 / 005827 / 159941"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 font-mono text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                    基金简称 *
+                  </label>
+                  <input
+                    type="text"
+                    value={customName}
+                    onChange={(e) => {
+                      setCustomName(e.target.value);
+                      setCustomError('');
+                    }}
+                    placeholder="如 易方达优质精选 / 某中长纯债A"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  底层风险与相关性因子映射模板 *（决定协方差与危机压测）
+                </label>
+                <select
+                  value={customProfileId}
+                  onChange={(e) => {
+                    const pid = e.target.value;
+                    setCustomProfileId(pid);
+                    const found = CUSTOM_FUND_PROFILES.find((p) => p.id === pid);
+                    if (found) setCustomFee(found.defaultFeePct.toFixed(2));
+                  }}
+                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                >
+                  {CUSTOM_FUND_PROFILES.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label} ({p.riskLevel})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                    年综合运作费率 (管理+托管+C销售 %)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.05"
+                    min="0"
+                    max="3.5"
+                    value={customFee}
+                    onChange={(e) => setCustomFee(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 font-mono text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                    备忘说明（可选，不含金额）
+                  </label>
+                  <input
+                    type="text"
+                    value={customOtcNote}
+                    onChange={(e) => setCustomOtcNote(e.target.value)}
+                    placeholder="如 支付宝A类长持 / 券商定投"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080D18] px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+              </div>
+
+              {customError && (
+                <div className="rounded-lg bg-rose-500/15 border border-rose-500/35 px-3 py-2 text-rose-500 font-semibold">
+                  {customError}
+                </div>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setCustomModalOpen(false)}
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-2 font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                >
+                  取消
+                </button>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 font-bold text-white shadow transition"
+                >
+                  <Plus className="w-4 h-4" />
+                  保存并加入我的组合
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

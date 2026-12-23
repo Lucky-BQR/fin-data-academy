@@ -46,11 +46,18 @@ type ToolSearchEntry = {
 
 const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
   {
-    key: 'fund_portfolio_builder_v19',
+    key: 'fund_portfolio_builder_v20',
     action: { type: 'portfolio', sub: 'builder' },
-    title: '国内基金组合配置沙盘 (16只真实ETF/联接 · 8大师预设 · 风险平价与再平衡 PK)',
-    keywords: '基金 组合 配置 etf 联接 沪深300 红利低波 纳指 黄金 国债 全天候 永久组合 60/40 杠铃 风险平价 再平衡 纯比例',
-    desc: '100% 权重比例自由搭建中国基金组合，一键优化风险平价、对比 10 年净值与再平衡红利并生成分享卡',
+    title: '国内基金自由组合配置沙盘 (85+全谱系基金 · 10套预设 · 自定义6位代码 · 风险平价PK)',
+    keywords: '基金 组合 配置 etf 联接 沪深300 红利低波 纳指 黄金 国债 全天候 永久组合 60/40 杠铃 风险平价 再平衡 纯比例 自定义 代码',
+    desc: '打破固定滑杆限制！自由增删85+标杆基金或录入任意6位代码，实时跑10年回测、风险贡献与纯比例分享卡',
+  },
+  {
+    key: 'fund_catalog_supermarket_v20',
+    action: { type: 'portfolio', sub: 'catalog' },
+    title: '国内全市场 85+ 标杆基金全景超市 (8大阵营 · 宽基/行业/多国QDII/纯债/REITs/商品)',
+    keywords: '基金超市 全市场 宽基 创业板 科创50 中证1000 中证2000 北证50 半导体 芯片 ai 机器人 新能源 光伏 创新药 医疗 白酒 消费 银行 证券 煤炭 有色 军工 电力 恒生 恒生科技 中概 日经 德国 法国 沙特 亚太 油气 30年国债 政金债 可转债 固收+ 同业存单 reit 保障房 黄金 白银 豆粕 原油',
+    desc: '覆盖A股宽基指增、红利SmartBeta、21行业主题、港股与全球QDII、纯债转债固收+、公募REITs、商品及主动模板',
   },
   {
     key: 'fund_valuation_thermometer_v19',

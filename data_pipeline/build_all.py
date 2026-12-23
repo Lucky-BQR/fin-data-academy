@@ -298,7 +298,7 @@ def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[st
         for tool in ch.get("linkedTools", []):
             assert tool.get("tab") in valid_tabs, f"篇章 {ch['id']} 外链无效 tab: {tool.get('tab')}"
 
-    print(f"[校验通过 v19.0] {len(MODULES)} 大模块合计 {total} 条机构级金融数据！")
+    print(f"[校验通过 v20.0] {len(MODULES)} 大模块合计 {total} 条机构级金融数据！")
     print(f"[难度分布] L1入门: {level_counts['L1入门']} | L2进阶: {level_counts['L2进阶']} | L3机构: {level_counts['L3机构']}")
     print(f"[题库规模] 合计 {len(all_quizzes)} 道高含金量真题（含 {sum(1 for q in all_quizzes if q['module'] == 'snapshot')} 道盘面/财报/行研/防骗/代码抓虫诊断题）")
     print(f"[宏观推演 & 产业链] {len(MACRO_SCENARIOS)} 个跨资产情景 | {len(INDUSTRY_CHAINS)} 条实体产业链 | {len(COMPARE_PRESETS)} 组同屏对比")
@@ -382,7 +382,7 @@ def main():
 
     db_payload = {
         "meta": {
-            "version": "19.0",
+            "version": "20.0",
             "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "totalItems": len(unified),
             "totalModules": len(MODULES),
@@ -405,13 +405,13 @@ def main():
 
     with open(JSON_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(db_payload, f, ensure_ascii=False, indent=2)
-    print(f"[JSON v19.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
+    print(f"[JSON v20.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
 
     # 4. 同步生成全本 13 卷 52 篇离线精装 Markdown 电子书至项目根目录
     ebook_path = os.path.join(PROJECT_ROOT, "FinData深度学院全典_13卷52篇完整电子书.md")
     md_lines = [
         "# 经济学、现代金融学、二级市场数据端、量化工程、买方基本面与基金配置全典（13 卷 52 篇 · 一年 52 周终极完全体电子书）",
-        f"> FinData Terminal v19.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        f"> FinData Terminal v20.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
         "",
         "## 全书总目录",
         "",

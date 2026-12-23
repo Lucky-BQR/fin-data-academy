@@ -81,7 +81,7 @@ const NAV_GROUPS: {
   {
     groupTitle: '基金配置与量化工程',
     items: [
-      { id: 'portfolio', label: '基金估值与组合台', sub: '16基沙盘 · 12参数', icon: PieChart },
+      { id: 'portfolio', label: '基金估值与组合台', sub: '85+基金库 · 沙盘', icon: PieChart },
       { id: 'quant', label: '量化交易学院', sub: '回测台 · Python全栈', icon: Cpu },
     ],
   },

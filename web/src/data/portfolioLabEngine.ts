@@ -1,4 +1,5 @@
-// -*- 国内基金估值温度计、12大选基参数 & 买方大类资产组合配置数学引擎（纯比例权重，零隐私泄露） -*-
+// -*- 国内基金估值温度计、12大选基参数 & 动态 N 基金多因子组合配置数学引擎（纯比例权重，零隐私泄露） -*-
+import { CN_FUND_CATALOG, FUND_MAP_BY_ID, type CnFundSpec } from './cnFundCatalog';
 
 export type AssetKey =
   | 'cn_core'
@@ -846,6 +847,482 @@ export function simulateTenYearPortfolio(raw: WeightMap, mode: RebalanceMode): B
     }
 
     if (needRebal) {
+      const turn = holdings.reduce((acc, val, i) => acc + Math.abs(val / curTotal - targetW[i]), 0);
+      curTotal *= 1 - turn * 0.0004;
+      holdings = targetW.map((w) => w * curTotal);
+      rebalCount++;
+    }
+
+    portMonthlyRets.push(curTotal / prevTotal - 1);
+    navSeries.push(Number(curTotal.toFixed(2)));
+    if (curTotal > peak) peak = curTotal;
+    ddSeries.push(Number(((curTotal / peak - 1) * 100).toFixed(2)));
+  }
+
+  const finalNav = navSeries[navSeries.length - 1];
+  const cagr = Math.pow(Math.max(finalNav, 1) / 100, 1 / 10) - 1;
+  const meanM = portMonthlyRets.reduce((a, b) => a + b, 0) / portMonthlyRets.length;
+  const varM =
+    portMonthlyRets.reduce((a, b) => a + (b - meanM) ** 2, 0) / Math.max(portMonthlyRets.length - 1, 1);
+  const annVol = Math.sqrt(varM * 12);
+  const sharpe = (cagr - 0.022) / Math.max(annVol, 0.005);
+  const maxDd = Math.min(...ddSeries) / 100;
+  const calmar = maxDd < -1e-4 ? cagr / Math.abs(maxDd) : 0;
+
+  return {
+    labels: ['2015-12', ...labels],
+    navSeries,
+    ddSeries,
+    cagr,
+    annVol,
+    sharpe,
+    maxDd,
+    calmar,
+    finalNav,
+    rebalCount,
+  };
+}
+
+// ==================== v20.0 动态 N 只任意国内基金组合数学引擎 ====================
+export interface BasketEntry {
+  fund: CnFundSpec;
+  weight: number; // 0~100 原始权重
+}
+
+export interface FundBasketPreset {
+  id: string;
+  name: string;
+  tag: string;
+  desc: string;
+  items: { fundId: string; weight: number }[];
+}
+
+export const FUND_BASKET_PRESETS: FundBasketPreset[] = [
+  {
+    id: 'all_weather_cn',
+    name: '本土改良全天候 (8基均衡)',
+    tag: '买方推荐',
+    desc: '沪深300+红利低波+纳指100+政金债+美元债+低费黄金+豆粕+货币ETF，穿越滞胀通缩牛熊。',
+    items: [
+      { fundId: 'f_510300', weight: 15 },
+      { fundId: 'f_512890', weight: 15 },
+      { fundId: 'f_513100', weight: 15 },
+      { fundId: 'f_511520', weight: 25 },
+      { fundId: 'f_000043', weight: 5 },
+      { fundId: 'f_159934', weight: 15 },
+      { fundId: 'f_159985', weight: 5 },
+      { fundId: 'f_511990', weight: 5 },
+    ],
+  },
+  {
+    id: 'core_satellite_cn',
+    name: '核心宽基 + 热门行业卫星',
+    tag: '实战进阶',
+    desc: '60%核心压舱(A500+红利+国债+黄金) + 40%进攻卫星(纳指+半导体+创新药+恒科)，兼顾锐度与风控！',
+    items: [
+      { fundId: 'f_512050', weight: 15 },
+      { fundId: 'f_512890', weight: 15 },
+      { fundId: 'f_513100', weight: 15 },
+      { fundId: 'f_512480', weight: 10 },
+      { fundId: 'f_159992', weight: 10 },
+      { fundId: 'f_513180', weight: 5 },
+      { fundId: 'f_511260', weight: 20 },
+      { fundId: 'f_159934', weight: 10 },
+    ],
+  },
+  {
+    id: 'low_rate_income',
+    name: '低利率多资产收息堡垒',
+    tag: '稳健收息',
+    desc: '国内低利率时代防线：红利低波+港股高息+30年国债+可转债+保障房REIT+黄金+同业存单！',
+    items: [
+      { fundId: 'f_512890', weight: 20 },
+      { fundId: 'f_513630', weight: 10 },
+      { fundId: 'f_511090', weight: 15 },
+      { fundId: 'f_511380', weight: 10 },
+      { fundId: 'f_508058', weight: 10 },
+      { fundId: 'f_159934', weight: 15 },
+      { fundId: 'f_003358', weight: 10 },
+      { fundId: 'f_014424', weight: 10 },
+    ],
+  },
+  {
+    id: 'global_multi_country',
+    name: '全球多国跨境分散组合',
+    tag: '全球视野',
+    desc: '不赌单一国运！A股+纳指+日经225+德国DAX+亚太精选+标普油气+国债黄金，彻底消除单一市场风险。',
+    items: [
+      { fundId: 'f_512050', weight: 15 },
+      { fundId: 'f_513100', weight: 20 },
+      { fundId: 'f_513520', weight: 10 },
+      { fundId: 'f_513030', weight: 10 },
+      { fundId: 'f_159687', weight: 10 },
+      { fundId: 'f_159518', weight: 5 },
+      { fundId: 'f_511520', weight: 15 },
+      { fundId: 'f_159934', weight: 15 },
+    ],
+  },
+  {
+    id: 'permanent_4x25',
+    name: '哈利·布朗永久组合 (4×25%)',
+    tag: '极简省心',
+    desc: '只配 5 只地板费率 ETF：宽基权益25% + 10年国债25% + 低费黄金25% + 货币短债25%，一年调仓一次！',
+    items: [
+      { fundId: 'f_510300', weight: 15 },
+      { fundId: 'f_513500', weight: 10 },
+      { fundId: 'f_511260', weight: 25 },
+      { fundId: 'f_159934', weight: 25 },
+      { fundId: 'f_511990', weight: 25 },
+    ],
+  },
+  {
+    id: 'classic_60_40',
+    name: '华尔街经典股债 60/40',
+    tag: '百年基准',
+    desc: '60% 股票宽基 + 40% 中美利率债。切去「风险贡献」一眼看穿 60% 资金贡献 >85% 波动的真相！',
+    items: [
+      { fundId: 'f_510300', weight: 30 },
+      { fundId: 'f_513500', weight: 30 },
+      { fundId: 'f_511260', weight: 25 },
+      { fundId: 'f_000043', weight: 15 },
+    ],
+  },
+  {
+    id: 'taleb_barbell',
+    name: '塔勒布反脆弱杠铃 (75/25)',
+    tag: '极端抗摔',
+    desc: '75% 极低波国债/同业存单/货币锁死本金，25% 押注纳指/半导体/黄金/豆粕博取极端右尾！',
+    items: [
+      { fundId: 'f_511010', weight: 30 },
+      { fundId: 'f_014424', weight: 25 },
+      { fundId: 'f_511990', weight: 20 },
+      { fundId: 'f_513100', weight: 10 },
+      { fundId: 'f_512480', weight: 5 },
+      { fundId: 'f_159934', weight: 5 },
+      { fundId: 'f_159985', weight: 5 },
+    ],
+  },
+  {
+    id: 'yale_endowment',
+    name: '耶鲁捐赠多资产实物配置',
+    tag: '机构典范',
+    desc: '跨国权益 + 公募REITs不动产 + 黄金/有色期货抗通胀 + 政金债打底，压低低息现金追求长期复利。',
+    items: [
+      { fundId: 'f_512050', weight: 15 },
+      { fundId: 'f_512890', weight: 15 },
+      { fundId: 'f_513500', weight: 25 },
+      { fundId: 'f_508056', weight: 10 },
+      { fundId: 'f_159934', weight: 15 },
+      { fundId: 'f_159980', weight: 10 },
+      { fundId: 'f_511520', weight: 10 },
+    ],
+  },
+  {
+    id: 'global_growth_dca',
+    name: '中美科技与医药定投进攻',
+    tag: '高波定投',
+    desc: '适合有持续工资现金流、能扛 20%+ 波动的长期定投者：中美科技+创业板+创新药+20%黄金国债减震。',
+    items: [
+      { fundId: 'f_512050', weight: 15 },
+      { fundId: 'f_159915', weight: 15 },
+      { fundId: 'f_513180', weight: 15 },
+      { fundId: 'f_513100', weight: 25 },
+      { fundId: 'f_159992', weight: 10 },
+      { fundId: 'f_159934', weight: 10 },
+      { fundId: 'f_511260', weight: 10 },
+    ],
+  },
+  {
+    id: 'all_in_a_share',
+    name: '满仓单押沪深300 (反面对照)',
+    tag: 'PK对照',
+    desc: '把全部筹码压在单一市场宽基上的散户常态——强烈建议设为对照 B，亲眼看分散组合如何削平深坑！',
+    items: [{ fundId: 'f_510300', weight: 100 }],
+  },
+];
+
+export function presetToBasket(preset: FundBasketPreset): BasketEntry[] {
+  return preset.items
+    .map((it) => {
+      const fund = FUND_MAP_BY_ID[it.fundId] || CN_FUND_CATALOG[0];
+      return { fund, weight: it.weight };
+    })
+    .filter((e) => Boolean(e.fund));
+}
+
+const FACTOR_IDX: Record<AssetKey, number> = {
+  cn_core: 0,
+  cn_div: 1,
+  us_tech: 2,
+  cn_bond: 3,
+  us_bond: 4,
+  gold: 5,
+  commodity: 6,
+  cash: 7,
+};
+
+function buildBasketCov(entries: BasketEntry[]): number[][] {
+  const n = entries.length;
+  const cov: number[][] = Array.from({ length: n }, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    const fi = entries[i].fund;
+    const idxI = FACTOR_IDX[fi.factorKey];
+    for (let j = 0; j < n; j++) {
+      const fj = entries[j].fund;
+      const idxJ = FACTOR_IDX[fj.factorKey];
+      const sysCov = fi.betaToFactor * fj.betaToFactor * COV_8X8[idxI][idxJ];
+      const idio = i === j ? fi.idioVol * fi.idioVol : 0;
+      cov[i][j] = sysCov + idio;
+    }
+  }
+  return cov;
+}
+
+export function getFundAnnVol(fund: CnFundSpec): number {
+  const idx = FACTOR_IDX[fund.factorKey];
+  const fVol = PORTFOLIO_ASSETS[idx].annVol;
+  return Math.sqrt(Math.pow(fund.betaToFactor * fVol, 2) + fund.idioVol * fund.idioVol);
+}
+
+export function normalizeBasketWeights(entries: BasketEntry[]): number[] {
+  if (entries.length === 0) return [];
+  const raw = entries.map((e) => Math.max(0, e.weight || 0));
+  const sum = raw.reduce((a, b) => a + b, 0);
+  if (sum <= 1e-6) return entries.map(() => 1 / entries.length);
+  return raw.map((v) => v / sum);
+}
+
+export interface BasketAnalytics {
+  weights: number[];
+  expReturn: number;
+  geomReturn: number;
+  annVol: number;
+  sharpe: number;
+  divRatio: number;
+  weightedFeePct: number;
+  riskContribs: number[];
+  regimeScores: { label: string; score: number }[];
+  crisisResults: { id: string; label: string; drawdownPct: number }[];
+}
+
+export function analyzeBasket(entries: BasketEntry[]): BasketAnalytics {
+  const n = entries.length;
+  if (n === 0) {
+    return {
+      weights: [],
+      expReturn: 0,
+      geomReturn: 0,
+      annVol: 0,
+      sharpe: 0,
+      divRatio: 1,
+      weightedFeePct: 0,
+      riskContribs: [],
+      regimeScores: [],
+      crisisResults: [],
+    };
+  }
+  const w = normalizeBasketWeights(entries);
+  const cov = buildBasketCov(entries);
+
+  let expReturn = 0;
+  let weightedVolSum = 0;
+  let weightedFeePct = 0;
+  for (let i = 0; i < n; i++) {
+    const f = entries[i].fund;
+    expReturn += w[i] * f.expReturn;
+    weightedVolSum += w[i] * Math.sqrt(Math.max(cov[i][i], 1e-8));
+    weightedFeePct += w[i] * f.annualFeePct;
+  }
+
+  const sigmaW = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    for (let j = 0; j < n; j++) s += cov[i][j] * w[j];
+    sigmaW[i] = s;
+  }
+  let variance = 0;
+  for (let i = 0; i < n; i++) variance += w[i] * sigmaW[i];
+  const annVol = Math.sqrt(Math.max(variance, 1e-8));
+  const geomReturn = expReturn - 0.5 * variance;
+  const sharpe = (expReturn - 0.022) / Math.max(annVol, 0.005);
+  const divRatio = weightedVolSum / Math.max(annVol, 0.005);
+  const riskContribs = w.map((wi, i) => (wi * sigmaW[i]) / Math.max(variance, 1e-8));
+
+  const regimeKeys: { key: keyof AssetSpec['regimeScore']; label: string }[] = [
+    { key: 'recovery', label: '复苏高增长' },
+    { key: 'overheat', label: '过热通胀' },
+    { key: 'stagflation', label: '滞胀双杀' },
+    { key: 'deflation', label: '衰退通缩' },
+    { key: 'crash', label: '流动性闪崩' },
+    { key: 'lowRate', label: '低利率资产荒' },
+  ];
+  const regimeScores = regimeKeys.map((rk) => {
+    let sc = 0;
+    for (let i = 0; i < n; i++) {
+      const f = entries[i].fund;
+      const baseAsset = PORTFOLIO_ASSETS[FACTOR_IDX[f.factorKey]];
+      const scaled = Math.max(-2, Math.min(2, baseAsset.regimeScore[rk.key] * Math.min(1.25, Math.max(0.65, f.betaToFactor))));
+      sc += w[i] * scaled;
+    }
+    return { label: rk.label, score: Number(sc.toFixed(2)) };
+  });
+
+  const crisisDefs: { id: keyof AssetSpec['crisisDrawdowns']; label: string }[] = [
+    { id: 'gfc2008', label: '2008 全球金融危机' },
+    { id: 'cn2015', label: '2015 A股去杠杆股灾' },
+    { id: 'trade2018', label: '2018 贸易战紧缩' },
+    { id: 'covid2020', label: '2020 全球疫情熔断' },
+    { id: 'infl2022', label: '2022 全球股债双杀' },
+  ];
+  const crisisResults = crisisDefs.map((cd) => {
+    let dd = 0;
+    for (let i = 0; i < n; i++) {
+      const f = entries[i].fund;
+      const baseAsset = PORTFOLIO_ASSETS[FACTOR_IDX[f.factorKey]];
+      const baseDd = baseAsset.crisisDrawdowns[cd.id];
+      const scaledDd = baseDd < 0 ? Math.max(-85, baseDd * Math.min(1.35, Math.max(0.4, f.betaToFactor))) : baseDd * Math.min(1.4, Math.max(0.4, f.betaToFactor));
+      dd += w[i] * scaledDd;
+    }
+    return { id: cd.id, label: cd.label, drawdownPct: Number(dd.toFixed(1)) };
+  });
+
+  return {
+    weights: w,
+    expReturn,
+    geomReturn,
+    annVol,
+    sharpe,
+    divRatio,
+    weightedFeePct,
+    riskContribs,
+    regimeScores,
+    crisisResults,
+  };
+}
+
+/** 通用 N 只任意国内基金「一键风险平价」迭代求解器 */
+export function optimizeBasketRiskParity(entries: BasketEntry[]): BasketEntry[] {
+  if (entries.length === 0) return [];
+  if (entries.length === 1) return [{ ...entries[0], weight: 100 }];
+
+  // 排除几乎零波动的纯现金货币类，其余风险资产均分风险预算
+  let activePos = entries
+    .map((e, i) => (e.fund.factorKey !== 'cash' && getFundAnnVol(e.fund) > 0.015 ? i : -1))
+    .filter((i) => i >= 0);
+  if (activePos.length < 2) {
+    activePos = entries.map((_, i) => i);
+  }
+
+  const cov = buildBasketCov(entries);
+  const m = activePos.length;
+  let w = activePos.map((idx) => 1 / Math.max(Math.sqrt(cov[idx][idx]), 0.01));
+  const sum0 = w.reduce((a, b) => a + b, 0);
+  w = w.map((v) => v / sum0);
+
+  for (let iter = 0; iter < 140; iter++) {
+    const sw = new Array(m).fill(0);
+    for (let a = 0; a < m; a++) {
+      let s = 0;
+      for (let b = 0; b < m; b++) s += cov[activePos[a]][activePos[b]] * w[b];
+      sw[a] = s;
+    }
+    const portVar = w.reduce((acc, wi, a) => acc + wi * sw[a], 0);
+    const targetRc = portVar / m;
+    const nextW = w.map((wi, a) => {
+      const rc = wi * sw[a];
+      const ratio = targetRc / Math.max(rc, 1e-10);
+      return wi * Math.pow(ratio, 0.35);
+    });
+    const ns = nextW.reduce((a, b) => a + b, 0);
+    w = nextW.map((v) => v / ns);
+  }
+
+  const out = entries.map((e) => ({ ...e, weight: 0 }));
+  let allocated = 0;
+  activePos.forEach((idx, pos) => {
+    const pct = pos === m - 1 ? Math.max(0, 100 - allocated) : Math.max(1, Math.round(w[pos] * 100));
+    out[idx].weight = pct;
+    allocated += pct;
+  });
+  return out;
+}
+
+function hashFundCode(code: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < code.length; i++) {
+    h ^= code.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) || 1337;
+}
+
+/** 通用 N 只国内基金 10 年多宏观周期动态净值与再平衡红利模拟 */
+export function simulateTenYearBasket(entries: BasketEntry[], mode: RebalanceMode): Backtest10YResult {
+  const { labels, monthlyRets } = getTenYearMonthlyReturns();
+  if (entries.length === 0) {
+    return {
+      labels: ['2015-12', ...labels],
+      navSeries: [100, ...labels.map(() => 100)],
+      ddSeries: [0, ...labels.map(() => 0)],
+      cagr: 0,
+      annVol: 0,
+      sharpe: 0,
+      maxDd: 0,
+      calmar: 0,
+      finalNav: 100,
+      rebalCount: 0,
+    };
+  }
+
+  const targetW = normalizeBasketWeights(entries);
+  const n = entries.length;
+
+  // 为每只细分基金预生成确定性特质波动序列（按代码哈希固定种子，0均值不扭曲预期收益）
+  const idioPaths: number[][] = entries.map((e) => {
+    const rand = mulberry32(hashFundCode(`${e.fund.id}_${e.fund.code}`));
+    const mIdioVol = e.fund.idioVol / Math.sqrt(12);
+    const raw = Array.from({ length: monthlyRets.length }, () => boxMuller(rand) * mIdioVol);
+    const mean = raw.reduce((a, b) => a + b, 0) / raw.length;
+    return raw.map((v) => v - mean);
+  });
+
+  // 为每只基金计算 120 个月真实映射收益率 = 预期月收益 + Beta * (底层因子月超额波动) + 独立特质波动 - 运作费率拖累
+  const fundMonthlyRets: number[][] = entries.map((e, i) => {
+    const f = e.fund;
+    const fIdx = FACTOR_IDX[f.factorKey];
+    const baseAsset = PORTFOLIO_ASSETS[fIdx];
+    const baseMeanM = baseAsset.expReturn / 12;
+    const fundMeanM = (f.expReturn - f.annualFeePct / 100) / 12;
+    return monthlyRets.map((mRow, m) => {
+      const factorShock = mRow[fIdx] - baseMeanM;
+      const r = fundMeanM + f.betaToFactor * factorShock + idioPaths[i][m];
+      return Math.max(-0.28, Math.min(0.32, r));
+    });
+  });
+
+  let holdings = targetW.map((w) => w * 100);
+  const navSeries: number[] = [100];
+  const ddSeries: number[] = [0];
+  const portMonthlyRets: number[] = [];
+  let peak = 100;
+  let rebalCount = 0;
+
+  for (let m = 0; m < monthlyRets.length; m++) {
+    const prevTotal = holdings.reduce((a, b) => a + b, 0);
+    holdings = holdings.map((val, i) => val * (1 + fundMonthlyRets[i][m]));
+    let curTotal = holdings.reduce((a, b) => a + b, 0);
+
+    let needRebal = false;
+    if (mode === 'annual' && (m + 1) % 12 === 0) {
+      needRebal = true;
+    } else if (mode === 'semiannual' && (m + 1) % 6 === 0) {
+      needRebal = true;
+    } else if (mode === 'threshold5') {
+      const maxDrift = holdings.reduce((mx, val, i) => Math.max(mx, Math.abs(val / curTotal - targetW[i])), 0);
+      if (maxDrift >= 0.05) needRebal = true;
+    }
+
+    if (needRebal && n > 1) {
       const turn = holdings.reduce((acc, val, i) => acc + Math.abs(val / curTotal - targetW[i]), 0);
       curTotal *= 1 - turn * 0.0004;
       holdings = targetW.map((w) => w * curTotal);

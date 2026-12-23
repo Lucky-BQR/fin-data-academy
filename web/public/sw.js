@@ -1,5 +1,5 @@
-// FinData Terminal v19.0 基金估值与组合配置旗舰版离线缓存 Service Worker
-const CACHE_NAME = 'findata-terminal-v19-portfolio-cache';
+// FinData Terminal v20.0 全市场85+基金超市与自由组合旗舰版离线缓存 Service Worker
+const CACHE_NAME = 'findata-terminal-v20-fund-supermarket-cache';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

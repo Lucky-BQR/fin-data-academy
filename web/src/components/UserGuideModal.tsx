@@ -61,7 +61,7 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
-                FinData Terminal v19.0 · 全站详细使用指南（一年 52 周 + 基金组合旗舰版）
+                FinData Terminal v20.0 · 全站详细使用指南（52周学院 + 85+全市场基金组合版）
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 专为零基础小白到买方进阶打造的 3 分钟上手手册与 4 阶段通关路线
@@ -136,7 +136,7 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
                       </button>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300">
-                      看财报或新闻遇到不懂的词（如 <code>合同负债</code>、<code>商誉</code>、<code>US10Y</code>、<code>DCF</code>、<code>HRP</code>），按 <code>Ctrl+K</code> 一秒搜遍 48 篇专著、855 条百科与所有实战工具！
+                      看财报或新闻遇到不懂的词（如 <code>合同负债</code>、<code>商誉</code>、<code>US10Y</code>、<code>半导体</code>、<code>30年国债</code>），按 <code>Ctrl+K</code> 一秒搜遍 52 篇专著、908 条百科、85+ 基金超市与所有实战工具！
                     </p>
                   </div>
 
@@ -337,7 +337,7 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
                   ['dashboard', '1. 全景驾驶舱', '书房一键续读、16 周学习绿格子热力图、每日 5 分钟通勤微复盘、全球 24h 市场钟与 16 个免费官方一手源导航。'],
                   ['review', '2. 学习路线与复盘', '八维能力雷达补课处方、5 阶路线图、现金流 8 象限诊断器、买方 1 页投研备忘录、五维复盘日志、年报 15 问与 24 本书单。'],
                   ['academy', '3. 深度学院大典 (13卷52篇)', '支持专注沉浸模式、三档字号；正文里高亮的代码术语胶囊可直接点击滑出百科详解，篇尾自检追问可一键摘入个人笔记！'],
-                  ['portfolio', '4. 基金估值与组合台 (独立大类)', '16只国内真实ETF/联接自由配置 + 8大师预设 + 一键风险平价优化 + 0~100°低估高估温度计 + 选基12大核心排雷参数（纯比例零隐私）！'],
+                  ['portfolio', '4. 基金估值与组合台 (独立大类)', '85+只国内全谱系标杆基金超市 + 自定义录入任意6位代码 + 10套实战组合预设 + 风险平价优化 + 0~100°估值温度计 + 12大排雷参数（纯比例零隐私）！'],
                   ['quant', '5. 量化交易学院 (独立大类)', '浏览器实时交互回测台（含未来函数作弊对比）、9 套工业级 Python 源码一键复制、12 大红线 Diff 与本地实战包 quant_starter。'],
                   ['atlas', '6. 全球作战地图', '离线 5 图层世界地图（20 经济体枢纽、跨境资金流、16 大宗产区咽喉、AI 芯片链、危机震中）；手机端带防误触锁屏开关。'],
                   ['explorer', '7. 全市场数据百科 (27表908条)', '随时按模块/难度/收藏筛选，点开任意条目可标「熟悉/已掌握」、记排雷心得笔记或一键「加入对比」。'],
