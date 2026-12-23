@@ -42,6 +42,13 @@ type ToolSearchEntry = {
 
 const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
   {
+    key: 'quant_starter_pack',
+    action: { type: 'quant', sub: 'starter' },
+    title: '本地可运行 Python 量化实战包 quant_starter/ (克隆即跑 4 套实测脚本)',
+    keywords: 'starter 本地 克隆 clone akshare etf 轮动 实盘 环境 搭建 uv parquet 自己电脑',
+    desc: '回到自己电脑 3 步跑通：真实 ETF 采集、跨资产双动量回测、多因子 RankIC 五分层与协整配对脚本',
+  },
+  {
     key: 'quant_backtest_sandbox',
     action: { type: 'quant', sub: 'sandbox' },
     title: '量化交易交互回测与未来函数对比实验台 (v15 独立大类)',

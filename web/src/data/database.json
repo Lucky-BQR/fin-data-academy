@@ -1,12 +1,12 @@
 {
   "meta": {
-    "version": "15.0",
-    "generatedAt": "2026-12-23 09:50",
-    "totalItems": 795,
-    "totalModules": 23,
-    "totalQuizzes": 220,
-    "totalChapters": 40,
-    "excelFileName": "全球与中国金融市场全景数据手册_终极机构版v8.xlsx"
+    "version": "16.0",
+    "generatedAt": "2026-12-23 10:25",
+    "totalItems": 823,
+    "totalModules": 24,
+    "totalQuizzes": 250,
+    "totalChapters": 44,
+    "excelFileName": "全球与中国金融市场全景数据手册_终极机构版v9.xlsx"
   },
   "modules": [
     {
@@ -1166,6 +1166,54 @@
         {
           "key": "pitfall",
           "label": "致命代码Bug与过拟合排雷"
+        },
+        {
+          "key": "level",
+          "label": "难度"
+        }
+      ]
+    },
+    {
+      "id": "case_studies_forensics",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "shortName": "龙头范本与大案",
+      "title": "五大行业真实龙头财报解剖范本、个人量化落地栈与历史量化爆仓尸检总库",
+      "subtitle": "将全站理论落地为可对照的真实范本与血泪教训：涵盖招行/工行/神华/茅台/英伟达/微软/百济/紫金/宁德估值拆解，个人低频实盘SOP，以及2007量化地震至2024微盘股DMA踩踏尸检",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "count": 28,
+      "columns": [
+        {
+          "key": "category",
+          "label": "实战案例域"
+        },
+        {
+          "key": "name",
+          "label": "龙头范本/实盘方案/历史铁案"
+        },
+        {
+          "key": "code",
+          "label": "核心代码/简称"
+        },
+        {
+          "key": "mechanism",
+          "label": "商业内核/工程架构或崩盘病理"
+        },
+        {
+          "key": "key_metrics",
+          "label": "必盯核心财务科目或风控红线"
+        },
+        {
+          "key": "desk_usage",
+          "label": "机构实战拆解与实操对标用法"
+        },
+        {
+          "key": "takeaway",
+          "label": "可复用核心法则与纪律警钟"
+        },
+        {
+          "key": "pitfall",
+          "label": "常见误读与致命踩雷暗坑"
         },
         {
           "key": "level",
@@ -30100,6 +30148,1012 @@
         "pitfall": "严禁使用非合规抓包模拟点击外挂软件接入证券账户，既不稳定且触碰监管红线；务必走券商官方合规量化柜台！",
         "level": "L1入门"
       }
+    },
+    {
+      "uid": "case_studies_forensics_001",
+      "seq": 1,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·金融",
+      "name": "招商银行 vs 工商银行(零售高拨备与国有大行对决)",
+      "code": "CASE_CMB_ICBC",
+      "level": "L2进阶",
+      "tags": [
+        "龙头范本",
+        "银行财报",
+        "必背"
+      ],
+      "relatedCodes": [
+        "IND_BANK_PB_ROE",
+        "CN10Y",
+        "BANK_T2_PERP"
+      ],
+      "summary": "对比银行利润增速前先算拨备前利润PPOP增速与拨备覆盖率变动，识别是真增长还是靠释放拨备粉饰。",
+      "pitfall": "只看静态PE或高股息买入不良偏离度超100%且拨备贴近150%红线的中小城农商行，一旦地产或城投信用暴露净资产瞬间蒸发。",
+      "fields": {
+        "category": "龙头财报范本·金融",
+        "name": "招商银行 vs 工商银行(零售高拨备与国有大行对决)",
+        "code": "CASE_CMB_ICBC",
+        "mechanism": "银行业不看毛利率与存货，核心看负债端活期存款沉淀成本、资产端不良认定严苛度与超额拨备蓄水池厚度；招行靠零售财富管理高非息与400%以上高拨备稳居ROE标杆，工行靠巨量低波分红对标CN10Y形成险资FVOCI铁底。",
+        "key_metrics": "净息差NIM、活期存款占比、逾期90天+/不良贷款偏离度(<80%)、拨备覆盖率(红线150%)、核心一级资本充足率CET1",
+        "desk_usage": "对比银行利润增速前先算拨备前利润PPOP增速与拨备覆盖率变动，识别是真增长还是靠释放拨备粉饰。",
+        "takeaway": "高ROE内生资本充足加超额拨备厚实才是顶级银行，低利率时代国有大行本质是永续高息信用债替代品。",
+        "pitfall": "只看静态PE或高股息买入不良偏离度超100%且拨备贴近150%红线的中小城农商行，一旦地产或城投信用暴露净资产瞬间蒸发。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_002",
+      "seq": 2,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·红利",
+      "name": "中国神华(煤电运一体化现金牛与真高股息范本)",
+      "code": "CASE_SHENHUA_FCF",
+      "level": "L2进阶",
+      "tags": [
+        "龙头范本",
+        "高股息",
+        "自由现金流"
+      ],
+      "relatedCodes": [
+        "IND_DIV_TRAP",
+        "CN10Y",
+        "CASE_CMB_ICBC"
+      ],
+      "summary": "作为检验全市场所有高股息红利股的黄金基准尺：用OCF减去购建固定资产现金直接测算分红可持续性。",
+      "pitfall": "把无铁路港口护城河、全靠现货煤价吃大起大落且高负债扩产的普通煤企误当成神华类红利公用事业长期重仓。",
+      "fields": {
+        "category": "龙头财报范本·红利",
+        "name": "中国神华(煤电运一体化现金牛与真高股息范本)",
+        "code": "CASE_SHENHUA_FCF",
+        "mechanism": "集低成本露天煤矿、自有货运铁路、黄骅港口、航运与坑口火电于一体，煤炭与发电上下游天然对冲叠加80%长协煤锁死盈利下限，把强周期商品硬生生做成类公用事业现金奶牛。",
+        "key_metrics": "经营现金流OCF(800-1000亿级)、维持性Capex(300-400亿)、真实自由现金流分红覆盖率(FCF/分红>1.2)、长协煤占比",
+        "desk_usage": "作为检验全市场所有高股息红利股的黄金基准尺：用OCF减去购建固定资产现金直接测算分红可持续性。",
+        "takeaway": "真正穿越周期的高股息必须来自低Capex垄断闭环产生的内生自由现金流，绝非靠景气顶点一次性暴利。",
+        "pitfall": "把无铁路港口护城河、全靠现货煤价吃大起大落且高负债扩产的普通煤企误当成神华类红利公用事业长期重仓。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_003",
+      "seq": 3,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·消费",
+      "name": "贵州茅台(合同负债蓄水池与负营运资金永动机)",
+      "code": "CASE_MOUTAI_POOL",
+      "level": "L2进阶",
+      "tags": [
+        "龙头范本",
+        "高端消费",
+        "ROIC"
+      ],
+      "relatedCodes": [
+        "IND_CONS_CHANNEL",
+        "CASE_SHENHUA_FCF",
+        "DCF_FCFF"
+      ],
+      "summary": "研究高端消费龙头永远先盯高频渠道一批价与社会库存水位，领先利润表财报至少1至2个季度预判拐点。",
+      "pitfall": "当渠道一批价连续阴跌逼近出厂价且合同负债暴降时，仍迷信历史增长惯性把当季压货做出的表面利润增速线性外推。",
+      "fields": {
+        "category": "龙头财报范本·消费",
+        "name": "贵州茅台(合同负债蓄水池与负营运资金永动机)",
+        "code": "CASE_MOUTAI_POOL",
+        "mechanism": "极强品牌定价权带来90%以上毛利率与先款后货模式，经销商提前打入百亿级合同负债免息供厂方运转，基酒存货越陈越升值无跌价风险，维持性Capex极低使ROIC与净现比长期傲视全市场。",
+        "key_metrics": "营收加合同负债环比变动(真实动销)、市场一批价/出厂价安全垫、净现比(OCF/净利润>=1.0)、应收票据占比",
+        "desk_usage": "研究高端消费龙头永远先盯高频渠道一批价与社会库存水位，领先利润表财报至少1至2个季度预判拐点。",
+        "takeaway": "伟大消费品的终极财务特征是高毛利、负营运资金占用与极低再投资资本需求。",
+        "pitfall": "当渠道一批价连续阴跌逼近出厂价且合同负债暴降时，仍迷信历史增长惯性把当季压货做出的表面利润增速线性外推。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_004",
+      "seq": 4,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·科技AI",
+      "name": "英伟达与微软(AI算力卖水人vs云Capex折旧闭环)",
+      "code": "CASE_NVDA_CAPEX_SBC",
+      "level": "L3机构",
+      "tags": [
+        "龙头范本",
+        "AI科技",
+        "SBC排雷"
+      ],
+      "relatedCodes": [
+        "IND_TECH_RULE40",
+        "NDX / ^NDX",
+        "DCF_FCFF"
+      ],
+      "summary": "把算力卖水人与云买单人财报配对交叉审阅，并用逆向DCF检验当前市值隐含的未来5年自由现金流复合增速。",
+      "pitfall": "轻信剔除几十亿美元股权激励的Non-GAAP EPS，或忽视云巨头将服务器折旧年限从3年拉长至6年带来的账面利润虚增。",
+      "fields": {
+        "category": "龙头财报范本·科技AI",
+        "name": "英伟达与微软(AI算力卖水人vs云Capex折旧闭环)",
+        "code": "CASE_NVDA_CAPEX_SBC",
+        "mechanism": "英伟达凭GPU芯片加CUDA软件护城河获取70%+毛利率与轻资产极高FCF，但其订单本质是微软、Meta等四大云巨头的Capex；云厂将数百亿美元GPU投入资本化并在5-6年内摊销折旧进利润表。",
+        "key_metrics": "四大云厂季度Capex指引增速、英伟达数据中心毛利率、剔除SBC股权激励后的真实FCF(OCF-Capex-SBC)、AI云增量ROI",
+        "desk_usage": "把算力卖水人与云买单人财报配对交叉审阅，并用逆向DCF检验当前市值隐含的未来5年自由现金流复合增速。",
+        "takeaway": "科技股估值的终极试金石是剔除SBC后的EV/真实FCF与资本开支回报闭环能否跑赢折旧潮。",
+        "pitfall": "轻信剔除几十亿美元股权激励的Non-GAAP EPS，或忽视云巨头将服务器折旧年限从3年拉长至6年带来的账面利润虚增。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_005",
+      "seq": 5,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·医药",
+      "name": "百济神州与恒瑞医药(管线rNPV与出海BD算账范本)",
+      "code": "CASE_BIOTECH_RNPV_CASE",
+      "level": "L3机构",
+      "tags": [
+        "龙头范本",
+        "创新药",
+        "rNPV"
+      ],
+      "relatedCodes": [
+        "IND_BIOTECH_RNPV",
+        "CASE_NVDA_CAPEX_SBC"
+      ],
+      "summary": "将公司拆分为已上市品种DCF加各在研管线rNPV加净现金做分部加总估值SOTP，动态追踪临床读数节点。",
+      "pitfall": "盲目听信靶点宏大叙事买入现金跑道不足12个月、且在同质化拥挤赛道做Me-too仿创的小Biotech，常遭折价增发与临床失败双重腰斩。",
+      "fields": {
+        "category": "龙头财报范本·医药",
+        "name": "百济神州与恒瑞医药(管线rNPV与出海BD算账范本)",
+        "code": "CASE_BIOTECH_RNPV_CASE",
+        "mechanism": "创新药企业价值由已上市大单品现金流加在研管线风险调整净现值rNPV构成；美国创新药定价常为国内5-10倍，能否通过FDA头对头优效试验或向跨国MNC高额授权License-out决定市值天花板。",
+        "key_metrics": "核心单品全球峰值销售额Peak Sales、各临床分期成功概率PoS(I期约10%至III期65%+)、BD首付款、现金跑道(现金/季烧钱>=6季)",
+        "desk_usage": "将公司拆分为已上市品种DCF加各在研管线rNPV加净现金做分部加总估值SOTP，动态追踪临床读数节点。",
+        "takeaway": "创新药核心涨跌驱动是临床成功概率PoS阶跃与专利悬崖后的管线接续能力，绝不能用传统PE衡量未盈利Biotech。",
+        "pitfall": "盲目听信靶点宏大叙事买入现金跑道不足12个月、且在同质化拥挤赛道做Me-too仿创的小Biotech，常遭折价增发与临床失败双重腰斩。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_006",
+      "seq": 6,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·周期制造",
+      "name": "紫金矿业与宁德时代(低成本矿山储量与制造折旧剪刀差)",
+      "code": "CASE_ZIJIN_CATL_CYCLE",
+      "level": "L3机构",
+      "tags": [
+        "龙头范本",
+        "强周期",
+        "高端制造"
+      ],
+      "relatedCodes": [
+        "IND_CYCLE_COST_CURVE",
+        "CASE_SHENHUA_FCF",
+        "HG / LME Copper"
+      ],
+      "summary": "践行强周期高PE买低PE卖反直觉律：景气顶点PE仅6倍时减仓，全行业跌破90分位现金成本大面积停产减供时深度布局成本最低龙头。",
+      "pitfall": "在商品或产能景气最高峰看5倍超低静态PE冲进高成本二三线扩产弹性股，景气反转时遭遇业绩腰斩与估值压缩戴维斯双杀。",
+      "fields": {
+        "category": "龙头财报范本·周期制造",
+        "name": "紫金矿业与宁德时代(低成本矿山储量与制造折旧剪刀差)",
+        "code": "CASE_ZIJIN_CATL_CYCLE",
+        "mechanism": "紫金通过逆周期并购将铜金全维持成本AISC压在全球25分位以下，享商品寒冬存活与牛市量价双击；宁德凭3-5年加速折旧、良率与海外溢价维持单Wh显著盈利剪刀差，在行业价格战出清中反收份额。",
+        "key_metrics": "矿企铜金可采储量增量与AISC成本分位、全球90分位行业现金成本支撑线、制造业单GWh净利差额与折旧年限激进程度",
+        "desk_usage": "践行强周期高PE买低PE卖反直觉律：景气顶点PE仅6倍时减仓，全行业跌破90分位现金成本大面积停产减供时深度布局成本最低龙头。",
+        "takeaway": "周期股的真正阿尔法不在猜明天商品价格，而在成本曲线最左端的不可复制资源与加速折旧形成的穿越寒冬护城河。",
+        "pitfall": "在商品或产能景气最高峰看5倍超低静态PE冲进高成本二三线扩产弹性股，景气反转时遭遇业绩腰斩与估值压缩戴维斯双杀。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_007",
+      "seq": 7,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·保险",
+      "name": "中国平安与友邦保险(内含价值EV与新业务价值NBV拆解)",
+      "code": "CASE_INSURANCE_EV_NBV",
+      "level": "L3机构",
+      "tags": [
+        "龙头范本",
+        "保险估值",
+        "利差损"
+      ],
+      "relatedCodes": [
+        "IND_INS_PEV",
+        "CN10Y",
+        "CASE_CMB_ICBC"
+      ],
+      "summary": "当10年期国债收益率筑底企稳叠加权益市场回暖时，保险股凭资产端利差修复与负债端NBV改善形成极强顺周期弹性。",
+      "pitfall": "忽视保险精算投资回报假设高达4.5%而当前无风险利率已跌破2%的现实缺口，低估潜在利差损对内含价值的侵蚀。",
+      "fields": {
+        "category": "龙头财报范本·保险",
+        "name": "中国平安与友邦保险(内含价值EV与新业务价值NBV拆解)",
+        "code": "CASE_INSURANCE_EV_NBV",
+        "mechanism": "寿险保单长达数十年导致当年利润表严重失真，机构使用内含价值EV(净资产加有效业务未来贴现值)衡量存量家底，用新业务价值NBV衡量当年新卖保单创造的长期价值，核心死穴是利率下行引发利差损。",
+        "key_metrics": "P/EV倍数(低位常至0.5-0.7x)、NBV新业务价值增速与NBV利润率、投资假设收益率与实际总投资收益率差、久期缺口",
+        "desk_usage": "当10年期国债收益率筑底企稳叠加权益市场回暖时，保险股凭资产端利差修复与负债端NBV改善形成极强顺周期弹性。",
+        "takeaway": "买保险股本质是买带杠杆的长期利率看涨期权加权益牛市看涨期权，利率单边暴跌期绝忌盲目抄底低P/EV。",
+        "pitfall": "忽视保险精算投资回报假设高达4.5%而当前无风险利率已跌破2%的现实缺口，低估潜在利差损对内含价值的侵蚀。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_008",
+      "seq": 8,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·互联网",
+      "name": "腾讯与苹果(巨额注销式回购与股东真实回报率范本)",
+      "code": "CASE_TENCENT_AAPL_BUYBACK",
+      "level": "L2进阶",
+      "tags": [
+        "龙头范本",
+        "注销式回购",
+        "股东回报"
+      ],
+      "relatedCodes": [
+        "CASE_NVDA_CAPEX_SBC",
+        "HSTECH.HK",
+        "Corporate Buybacks (S&P 500 每年近万亿美元)"
+      ],
+      "summary": "评估成熟互联网与科技蓝筹时，将股息率与净回购率相加计算真实股东回报率，直接与10年期无风险国债收益率比价。",
+      "pitfall": "把回购后用于发员工期权激励并未注销、甚至回购金额远低于大股东减持和SBC增发的伪回购公司当成股东友好型典范。",
+      "fields": {
+        "category": "龙头财报范本·互联网",
+        "name": "腾讯与苹果(巨额注销式回购与股东真实回报率范本)",
+        "code": "CASE_TENCENT_AAPL_BUYBACK",
+        "mechanism": "成熟期超级平台不再需要重资本扩产，将海量自由现金流通过分红叠加注销式股票回购直接返还股东；持续注销总股本可在营收温和增长时驱动每股收益EPS实现双位数复利跃升。",
+        "key_metrics": "股东综合回报率=(年度现金分红+净股票回购金额-SBC增发)/总市值、总股本同比净变化率、净现金占比",
+        "desk_usage": "评估成熟互联网与科技蓝筹时，将股息率与净回购率相加计算真实股东回报率，直接与10年期无风险国债收益率比价。",
+        "takeaway": "在低估值区间持续大手笔注销式回购(如腾讯百亿港元级回购与苹果千亿美元级回购)是给长线股东最顶级的复利加速器。",
+        "pitfall": "把回购后用于发员工期权激励并未注销、甚至回购金额远低于大股东减持和SBC增发的伪回购公司当成股东友好型典范。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_009",
+      "seq": 9,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·财报联动",
+      "name": "三张表5分钟快速体检SOP(现金流-资产-利润倒推法)",
+      "code": "CASE_3STMT_5MIN_SOP",
+      "level": "L1入门",
+      "tags": [
+        "财报SOP",
+        "排雷",
+        "必背"
+      ],
+      "relatedCodes": [
+        "FRAUD_CASH_DEBT",
+        "FRAUD_CIP_DEPR",
+        "CASE_MOUTAI_POOL"
+      ],
+      "summary": "配合本站年报精读15问体检单，在5-15分钟内把80%平庸或潜在造假公司直接过滤出研究池。",
+      "pitfall": "一拿到财报就直奔第一页归母净利润同比暴增50%的喜报，完全漏掉背后应收账款同步翻倍与经营现金流大额为负的致命穿帮。",
+      "fields": {
+        "category": "龙头财报范本·财报联动",
+        "name": "三张表5分钟快速体检SOP(现金流-资产-利润倒推法)",
+        "code": "CASE_3STMT_5MIN_SOP",
+        "mechanism": "反直觉但最高效的看报表顺序不是先看利润表，而是①先看现金流量表验真FCF与分红覆盖；②再看资产负债表查有息负债/存贷双高/商誉/应收合同负债；③最后才看利润表验证毛利与费用趋势。",
+        "key_metrics": "净现比(OCF/净利)、FCF/净利润、有息负债率、应收账款周转天数变化、货币资金利息收入率",
+        "desk_usage": "配合本站年报精读15问体检单，在5-15分钟内把80%平庸或潜在造假公司直接过滤出研究池。",
+        "takeaway": "利润表是公司最容易讲故事的化妆间，现金流量表与资产负债表才是极难长期伪造的X光片。",
+        "pitfall": "一拿到财报就直奔第一页归母净利润同比暴增50%的喜报，完全漏掉背后应收账款同步翻倍与经营现金流大额为负的致命穿帮。",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_010",
+      "seq": 10,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "龙头财报范本·估值安全边际",
+      "name": "逆向DCF预期差实战算账法(反推市场隐含假设)",
+      "code": "CASE_REVERSE_DCF_WORKFLOW",
+      "level": "L2进阶",
+      "tags": [
+        "逆向DCF",
+        "估值方法",
+        "必背"
+      ],
+      "relatedCodes": [
+        "DCF_FCFF",
+        "CASE_NVDA_CAPEX_SBC",
+        "CASE_SHENHUA_FCF"
+      ],
+      "summary": "当一家优质龙头当前市值隐含的未来5年增长率已低至0%-2%甚至负增长时，即便你预测不准具体增速也拥有极厚赔率安全边际。",
+      "pitfall": "在正向DCF表格里悄悄把永续增长率g调高1%或把WACC调低1%，只为了强行凑出高于现价的心理安慰目标价。",
+      "fields": {
+        "category": "龙头财报范本·估值安全边际",
+        "name": "逆向DCF预期差实战算账法(反推市场隐含假设)",
+        "code": "CASE_REVERSE_DCF_WORKFLOW",
+        "mechanism": "放弃盲目拍脑袋预测未来10年精准利润的正向DCF，转而将当前市场总市值作为已知结果，输入合理WACC与永续增速反推出市场当下隐含的未来5年自由现金流复合增速，再评估这增速是否现实。",
+        "key_metrics": "隐含5年FCF复合增速(Implied CAGR)、WACC敏感度、商业模式护城河能否支撑该隐含增速与终端利润率",
+        "desk_usage": "当一家优质龙头当前市值隐含的未来5年增长率已低至0%-2%甚至负增长时，即便你预测不准具体增速也拥有极厚赔率安全边际。",
+        "takeaway": "投资不必精确算出公司值103.5元，只需一眼看出市场正在按极度悲观的隐含假设打折贱卖，或按绝不可能实现的神话透支未来十年。",
+        "pitfall": "在正向DCF表格里悄悄把永续增长率g调高1%或把WACC调低1%，只为了强行凑出高于现价的心理安慰目标价。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_011",
+      "seq": 11,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "个人本地零成本量化技术栈(uv+AKShare+Parquet+DuckDB)",
+      "code": "QUANT_LOCAL_STACK",
+      "level": "L1入门",
+      "tags": [
+        "个人量化",
+        "Python工程",
+        "必背"
+      ],
+      "relatedCodes": [
+        "QUANT_PARQUET_STORAGE",
+        "QUANT_PIT_DATA",
+        "QUANT_EVENT_BACKTEST"
+      ],
+      "summary": "直接克隆本仓库内置quant_starter实战工程包，10分钟即可在自己电脑复现ETF双动量回测、多因子RankIC与协整配对脚本。",
+      "pitfall": "在回测循环内部直接调用在线网络API拉行情，不仅极慢易被限流封IP，且每次重跑数据微调导致回测完全不可复现。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "个人本地零成本量化技术栈(uv+AKShare+Parquet+DuckDB)",
+        "code": "QUANT_LOCAL_STACK",
+        "mechanism": "放弃高昂商业终端与笨重网页平台，在个人笔记本上采用Python 3.11叠加uv极速包管理、AKShare免费拉取A股/ETF/期货/宏观数据、Parquet列式落盘与DuckDB毫秒级SQL查询，构成零订阅费专业研究机。",
+        "key_metrics": "10年全市场日线本地加载耗时<0.3秒、数据目录按品种/年份分区、依赖锁定requirements.txt可一键复现",
+        "desk_usage": "直接克隆本仓库内置quant_starter实战工程包，10分钟即可在自己电脑复现ETF双动量回测、多因子RankIC与协整配对脚本。",
+        "takeaway": "把数据层、策略信号层与回测撮合层彻底解耦，策略研究速度可比每次在线爬接口提升100倍。",
+        "pitfall": "在回测循环内部直接调用在线网络API拉行情，不仅极慢易被限流封IP，且每次重跑数据微调导致回测完全不可复现。",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_012",
+      "seq": 12,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "Parquet列式行情库与每日增量更新机制",
+      "code": "QUANT_PARQUET_STORAGE",
+      "level": "L2进阶",
+      "tags": [
+        "数据工程",
+        "Parquet",
+        "Python"
+      ],
+      "relatedCodes": [
+        "QUANT_LOCAL_STACK",
+        "QUANT_PIT_DATA",
+        "QUANT_LOOKAHEAD_BIAS"
+      ],
+      "summary": "每日增量落盘前先自动校验缺失值、单日异常涨跌幅(>30%非新股)及时间戳严格递增，杜绝脏数据污染实盘信号。",
+      "pitfall": "每天覆盖式保存第三方前复权CSV却不记录复权因子，某次除权后历史价格全线平移，导致实盘信号与旧回测神秘对不上。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "Parquet列式行情库与每日增量更新机制",
+        "code": "QUANT_PARQUET_STORAGE",
+        "mechanism": "Apache Parquet按列压缩存储金融OHLCV与财务面板，体积仅为CSV的1/5至1/10，支持只读所需列与日期谓词下推；每日15:45收盘后增量追加当日数据并同步保留不复权价与复权因子两列。",
+        "key_metrics": "必须同时存储raw_close不复权价、adj_factor复权因子、volume与is_suspended状态，严禁只存单一前复权价",
+        "desk_usage": "每日增量落盘前先自动校验缺失值、单日异常涨跌幅(>30%非新股)及时间戳严格递增，杜绝脏数据污染实盘信号。",
+        "takeaway": "金融数据工程的核心竞争力是可复现、可回溯的本地干净冷存储，而不是写花哨的深度学习网络。",
+        "pitfall": "每天覆盖式保存第三方前复权CSV却不记录复权因子，某次除权后历史价格全线平移，导致实盘信号与旧回测神秘对不上。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_013",
+      "seq": 13,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "个人首选低频策略A：全球跨资产ETF动量加波动率轮动",
+      "code": "QUANT_ETF_DUAL_MOM",
+      "level": "L1入门",
+      "tags": [
+        "ETF轮动",
+        "个人实盘",
+        "必背"
+      ],
+      "relatedCodes": [
+        "QUANT_VOL_TARGET",
+        "QUANT_LOCAL_STACK",
+        "510300.SH / 159919.SZ"
+      ],
+      "summary": "10-50万个人资金从主观炒股转向系统量化最务实、夏普/体感最高的第一条实盘落地主线，可直接运行quant_starter中02号脚本。",
+      "pitfall": "在跨境ETF场内溢价高达10%-20%时机械按收盘价追买，一旦套利盘涌入溢价回归，动量赚的钱全被溢价腰斩吃光。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "个人首选低频策略A：全球跨资产ETF动量加波动率轮动",
+        "code": "QUANT_ETF_DUAL_MOM",
+        "mechanism": "精选6-10只极高流动性低相关核心ETF(沪深300/中证500/纳指100/黄金/10年国债/货币)，每周或每月末按20/60日动量过滤弱势资产，并对入选标的按滚动波动率倒数动态配权控制组合总波动。",
+        "key_metrics": "免印花税、万0.5-1低佣金、目标年化波动率8%-12%、单只ETF上限35%、防QDII高溢价(>3%跳过或替代)",
+        "desk_usage": "10-50万个人资金从主观炒股转向系统量化最务实、夏普/体感最高的第一条实盘落地主线，可直接运行quant_starter中02号脚本。",
+        "takeaway": "利用宽基、黄金与国债的跨周期天然低相关性，既避开个股退市暴雷又彻底消除冲击成本，把个人小体量优势发挥到极致。",
+        "pitfall": "在跨境ETF场内溢价高达10%-20%时机械按收盘价追买，一旦套利盘涌入溢价回归，动量赚的钱全被溢价腰斩吃光。",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_014",
+      "seq": 14,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "个人首选低频策略B：可转债双低轮动与信用排雷过滤",
+      "code": "QUANT_CB_DOUBLE_LOW_SYS",
+      "level": "L2进阶",
+      "tags": [
+        "可转债量化",
+        "个人实盘",
+        "正凸性"
+      ],
+      "relatedCodes": [
+        "CB_DOUBLE_LOW",
+        "CB_FORCE_REDEEM",
+        "QUANT_ETF_DUAL_MOM"
+      ],
+      "summary": "T+0交易且免印花税，适合中小体量个人资金作为权益类固收增强腿，与大盘宽基和债券形成互补。",
+      "pitfall": "不加信用过滤把双低模型跑成垃圾债收容所，重仓买入面值退市违约转债导致单票暴跌70%击穿全年组合收益。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "个人首选低频策略B：可转债双低轮动与信用排雷过滤",
+        "code": "QUANT_CB_DOUBLE_LOW_SYS",
+        "mechanism": "在全市场场内可转债中计算双低值(现价+100乘转股溢价率)，剔除临近强赎、正股ST/面值退市高危及剩余规模过小标的，双周或月频等权轮动排名前15-20只，系统收割债底保护加下修/牛市期权正凸性。",
+        "key_metrics": "持仓分散>=15只、单债权重<=7%、强制过滤正股股价<2元/ST/评级低于A+与已发强赎公告转债",
+        "desk_usage": "T+0交易且免印花税，适合中小体量个人资金作为权益类固收增强腿，与大盘宽基和债券形成互补。",
+        "takeaway": "2024年低价债违约与退市风波证明，可转债量化决胜关键已从无脑买最低价转向严苛的信用违约与退市硬过滤。",
+        "pitfall": "不加信用过滤把双低模型跑成垃圾债收容所，重仓买入面值退市违约转债导致单票暴跌70%击穿全年组合收益。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_015",
+      "seq": 15,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "半自动信号推送加人工30秒终审实盘SOP",
+      "code": "QUANT_SEMI_AUTO_SOP",
+      "level": "L1入门",
+      "tags": [
+        "实盘SOP",
+        "风控纪律",
+        "必背"
+      ],
+      "relatedCodes": [
+        "QUANT_KILL_SWITCH",
+        "QUANT_LOCAL_STACK",
+        "QUANT_RECONCILIATION"
+      ],
+      "summary": "兼顾量化纪律的绝对客观与安全合规底线，彻底免除折腾高危非官方自动下单外挂或程序死循环乱下单的风险。",
+      "pitfall": "在未做独立风控熔断与幂等校验的情况下，草率挂接无人值守循环脚本，遇接口脏数据或断网重连瞬间把全仓买成一只错票。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "半自动信号推送加人工30秒终审实盘SOP",
+        "code": "QUANT_SEMI_AUTO_SOP",
+        "mechanism": "对于周频/月频个人低频量化，采用程序收盘自动拉数算权重并通过飞书/微信/邮件Webhook推送明日目标仓位表，下单前由人工花30秒核对数据跳空、溢价与总仓位上限后手动或券商条件单执行。",
+        "key_metrics": "每日收盘定时运行、自动输出昨日持仓vs明日目标调仓差额、下单前3项人工必检(除权异常/总仓位<=100%/溢价公告)",
+        "desk_usage": "兼顾量化纪律的绝对客观与安全合规底线，彻底免除折腾高危非官方自动下单外挂或程序死循环乱下单的风险。",
+        "takeaway": "低频策略根本不在乎那500毫秒成交速度，稳定安全与铁血执行比炫技全自动重要一百倍。",
+        "pitfall": "在未做独立风控熔断与幂等校验的情况下，草率挂接无人值守循环脚本，遇接口脏数据或断网重连瞬间把全仓买成一只错票。",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_016",
+      "seq": 16,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "四级实盘通关门控(样本外-仿真盘-迷你实盘-全仓)",
+      "code": "QUANT_4STAGE_GATE",
+      "level": "L1入门",
+      "tags": [
+        "实盘上线",
+        "防过拟合",
+        "必背"
+      ],
+      "relatedCodes": [
+        "QUANT_DSR_OVERFIT",
+        "QUANT_PURGED_CV",
+        "QUANT_SEMI_AUTO_SOP"
+      ],
+      "summary": "强迫自己用时间检验策略在全新未见行情中的存活能力，把90%隐蔽过拟合假圣杯挡在真金白银门外。",
+      "pitfall": "周五晚上刚调出一根45度完美历史回测曲线，周一早盘就一把梭哈全部身家上实盘，三天撞上过拟合失效深度套牢。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "四级实盘通关门控(样本外-仿真盘-迷你实盘-全仓)",
+        "code": "QUANT_4STAGE_GATE",
+        "mechanism": "任何新研发量化策略上线必须严格跨过四关：①严格样本外OOS夏普>0.8且扣2倍真实滑点盈利；②连续60交易日收盘仿真盘纸面跟踪零代码偏差；③10%迷你资金实盘跑满3个月验证真实摩擦；④再分批放大至目标资金。",
+        "key_metrics": "仿真盘周期>=60交易日、实盘vs回测月度追踪误差归因、最大允许实盘回撤触发减半与停机阈值",
+        "desk_usage": "强迫自己用时间检验策略在全新未见行情中的存活能力，把90%隐蔽过拟合假圣杯挡在真金白银门外。",
+        "takeaway": "回测里省下3个月仿真验证的急躁，往往会在实盘里用亏掉30%本金来加倍偿还。",
+        "pitfall": "周五晚上刚调出一根45度完美历史回测曲线，周一早盘就一把梭哈全部身家上实盘，三天撞上过拟合失效深度套牢。",
+        "level": "L1入门"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_017",
+      "seq": 17,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "实盘交割单与理论回测月度对账归因(Tracking Error)",
+      "code": "QUANT_RECONCILIATION",
+      "level": "L2进阶",
+      "tags": [
+        "实盘对账",
+        "滑点归因"
+      ],
+      "relatedCodes": [
+        "QUANT_SLIPPAGE_IMPACT",
+        "QUANT_SEMI_AUTO_SOP",
+        "QUANT_EVENT_BACKTEST"
+      ],
+      "summary": "建立月度实盘对账表，持续反哺修正回测引擎里的真实滑点参数，让回测越来越逼近残酷现实。",
+      "pitfall": "实盘跑输回测时归咎于运气不好，从不复盘交割单，直到一年后才发现高频换手光冲击滑点就吃掉了8%年化收益。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "实盘交割单与理论回测月度对账归因(Tracking Error)",
+        "code": "QUANT_RECONCILIATION",
+        "mechanism": "每月末将券商真实交割单收益与同期间策略回测脚本的理论收益逐笔比对，拆解差异究竟来自佣金滑点、限价未成交踏空、停牌涨跌停锁死、QDII溢价变化还是人为手痒干预破坏纪律。",
+        "key_metrics": "年化执行损耗(Implementation Shortfall)、成交完成率、主观干预造成的正负超额归因",
+        "desk_usage": "建立月度实盘对账表，持续反哺修正回测引擎里的真实滑点参数，让回测越来越逼近残酷现实。",
+        "takeaway": "没有实盘对账的回测永远只是电子游戏，把每一分执行损耗查清才能把纸面Alpha真正装进兜里。",
+        "pitfall": "实盘跑输回测时归咎于运气不好，从不复盘交割单，直到一年后才发现高频换手光冲击滑点就吃掉了8%年化收益。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_018",
+      "seq": 18,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "多策略低相关资金分配与动态回撤去杠杆规则",
+      "code": "QUANT_MULTI_STRAT_RISK",
+      "level": "L2进阶",
+      "tags": [
+        "组合风控",
+        "多策略",
+        "回撤控制"
+      ],
+      "relatedCodes": [
+        "QUANT_HRP_PORTFOLIO",
+        "QUANT_KILL_SWITCH",
+        "QUANT_CRISIS_2007_QUAKE"
+      ],
+      "summary": "用本站HRP层次风险平价或波动率倒数法为不同策略分配权重，显著抬升整体夏普比率并大幅压缩最痛回撤时长。",
+      "pitfall": "把3个看似名字不同、实则底层都在赌小盘股上涨或都在卖波动率的同源策略拼一起，平时风平浪静，黑天鹅一来同时暴毙。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "多策略低相关资金分配与动态回撤去杠杆规则",
+        "code": "QUANT_MULTI_STRAT_RISK",
+        "mechanism": "避免把全部资金赌在单一策略上，而是按风险预算同时运行2-3个底层逻辑正交的引擎(如跨资产ETF动量 + 固收转债双低 + 危机CTA/黄金底仓)，并设组合总回撤阶梯降仓机制(如回撤-10%风险预算减半)。",
+        "key_metrics": "策略日收益两两相关性目标<0.3、组合回撤预警线(-8%)、减半降仓线(-10%)、强制停机复审线(-15%)",
+        "desk_usage": "用本站HRP层次风险平价或波动率倒数法为不同策略分配权重，显著抬升整体夏普比率并大幅压缩最痛回撤时长。",
+        "takeaway": "华尔街顶级多策略平台(如Millennium/Citadel)常胜秘诀不是某个单策略神准，而是几十个低相关策略叠加严酷回撤止损线。",
+        "pitfall": "把3个看似名字不同、实则底层都在赌小盘股上涨或都在卖波动率的同源策略拼一起，平时风平浪静，黑天鹅一来同时暴毙。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_019",
+      "seq": 19,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "个人量化实盘工程",
+      "name": "限价保护单与流动性成交额过滤铁律",
+      "code": "QUANT_LIMIT_LIQ_FILTER",
+      "level": "L2进阶",
+      "tags": [
+        "交易执行",
+        "流动性风控",
+        "必背"
+      ],
+      "relatedCodes": [
+        "QUANT_SLIPPAGE_IMPACT",
+        "QUANT_CRISIS_2010_FLASH",
+        "QUANT_CRISIS_2024_DMA"
+      ],
+      "summary": "在所有策略选股与调仓前写死流动性前置过滤函数，确保在极端暴跌行情中依然有路可退。",
+      "pitfall": "为了追求历史回测更高超额而把策略下沉到日均成交仅几百万的微盘冷门股，实盘刚想卖出就把股价自己砸去跌停板。",
+      "fields": {
+        "category": "个人量化实盘工程",
+        "name": "限价保护单与流动性成交额过滤铁律",
+        "code": "QUANT_LIMIT_LIQ_FILTER",
+        "mechanism": "实盘执行严禁裸挂无价格上限的市价单(防闪电崩盘1美分成交惨案)，统一采用对手盘买一/卖一加减合理保护价差的限价单；股票池硬性剔除日均成交额低于3000万或换手枯竭的僵尸品种。",
+        "key_metrics": "单笔委托占标的日均成交额ADV比例<1%、保护限价偏离<=0.3%-0.5%、单日成交额底线阈值",
+        "desk_usage": "在所有策略选股与调仓前写死流动性前置过滤函数，确保在极端暴跌行情中依然有路可退。",
+        "takeaway": "流动性就像空气，平时感觉不到它的存在，一旦枯竭只需3分钟就会窒息。",
+        "pitfall": "为了追求历史回测更高超额而把策略下沉到日均成交仅几百万的微盘冷门股，实盘刚想卖出就把股价自己砸去跌停板。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_020",
+      "seq": 20,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2007年8月华尔街量化大地震(Quant Quake拥挤踩踏)",
+      "code": "QUANT_CRISIS_2007_QUAKE",
+      "level": "L3机构",
+      "tags": [
+        "量化尸检",
+        "拥挤踩踏",
+        "2007"
+      ],
+      "relatedCodes": [
+        "QUANT_CRISIS_2024_DMA",
+        "QUANT_MULTI_STRAT_RISK",
+        "QUANT_KILL_SWITCH"
+      ],
+      "summary": "检验多因子策略时必须监控因子拥挤度(如估值分散度、空头借券费率与全行业同类产品规模)，防备同行被迫去杠杆连坐。",
+      "pitfall": "以为严格Beta=0多空对冲就能高枕无忧叠加6-8倍杠杆，完全没把同行集体砍仓的流动性传染写进压力测试。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2007年8月华尔街量化大地震(Quant Quake拥挤踩踏)",
+        "code": "QUANT_CRISIS_2007_QUAKE",
+        "mechanism": "2007年8月初美股大盘风平浪静，但高盛Global Alpha、AQR等顶级多因子股票市场中性基金在3天内惨遭20%-30%剧烈回撤；根源是某大型多策略基金因次贷亏损被迫急卖最易变现的量化仓位，引发全行业相同多空拥挤因子同步触及止损连环砍仓。",
+        "key_metrics": "市场中性Beta=0失效、3天内10+倍标准差极端事件、多空拥挤因子相关性瞬间飙升至1.0",
+        "desk_usage": "检验多因子策略时必须监控因子拥挤度(如估值分散度、空头借券费率与全行业同类产品规模)，防备同行被迫去杠杆连坐。",
+        "takeaway": "策略本身是否拥挤(Crowding)是一种独立于基本面的高危流动性因子，高杠杆市场中性在拥挤去杠杆时照样尸横遍野。",
+        "pitfall": "以为严格Beta=0多空对冲就能高枕无忧叠加6-8倍杠杆，完全没把同行集体砍仓的流动性传染写进压力测试。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_021",
+      "seq": 21,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2010年5月美股闪电崩盘(Flash Crash高频流动性蒸发)",
+      "code": "QUANT_CRISIS_2010_FLASH",
+      "level": "L2进阶",
+      "tags": [
+        "量化尸检",
+        "闪电崩盘",
+        "流动性"
+      ],
+      "relatedCodes": [
+        "QUANT_LIMIT_LIQ_FILTER",
+        "QUANT_SLIPPAGE_IMPACT",
+        "SPX / ^GSPC / SPXT"
+      ],
+      "summary": "深刻理解订单簿微观流动性的脆弱性，实盘止损单严禁使用无保护市价止损，必须带限价保护或波动率过滤。",
+      "pitfall": "在美股或期货上挂无保护市价止损单(Stop Market)，遭遇瞬间闪崩插针被精准扫在地板价，10分钟后价格原路拉回却已永久割肉。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2010年5月美股闪电崩盘(Flash Crash高频流动性蒸发)",
+        "code": "QUANT_CRISIS_2010_FLASH",
+        "mechanism": "2010年5月6日某大型共同基金使用仅按成交量比例不设价格底线的算法猛抛41亿美元标普E-mini期货，触发高频做市商风控集体撤单抽干盘口买盘，道指36分钟内暴跌近1000点，埃森哲等蓝筹股惊现0.01美元成交。",
+        "key_metrics": "订单簿深度瞬间清零、蓝筹股数分钟跌99%又拉回、触发美股个股熔断LULD制度诞生",
+        "desk_usage": "深刻理解订单簿微观流动性的脆弱性，实盘止损单严禁使用无保护市价止损，必须带限价保护或波动率过滤。",
+        "takeaway": "算法高频做市商只在晴天提供无限流动性假象，一旦风暴来临它们比谁撤得都快。",
+        "pitfall": "在美股或期货上挂无保护市价止损单(Stop Market)，遭遇瞬间闪崩插针被精准扫在地板价，10分钟后价格原路拉回却已永久割肉。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_022",
+      "seq": 22,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2018年2月波动率末日(Volmageddon与XIV一夜清零)",
+      "code": "QUANT_CRISIS_2018_XIV",
+      "level": "L3机构",
+      "tags": [
+        "量化尸检",
+        "波动率末日",
+        "负凸性"
+      ],
+      "relatedCodes": [
+        "VIX / ^VIX",
+        "QUANT_CRISIS_2021_ARCHEGOS",
+        "QUANT_KILL_SWITCH"
+      ],
+      "summary": "作为所有卖期权、卖波动率、网格逆势加仓策略的终极反面教材，强制测算极端3日波动率翻倍时的保证金与清盘线。",
+      "pitfall": "盯着卖波动率产品过去5年平滑如45度直线的历史净值，误以为这是低风险稳健理财并重仓甚至融资买入。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2018年2月波动率末日(Volmageddon与XIV一夜清零)",
+        "code": "QUANT_CRISIS_2018_XIV",
+        "mechanism": "做空VIX波动率的明星ETN产品XIV连续6年收割VIX期货升水收益被散户奉为印钞机；2018年2月5日标普仅跌4%却引爆VIX单日暴涨115%，XIV按条款尾盘被迫机械追高买回巨量VIX期货平仓引发自我强化轧空，一夜蒸发96%触发强制清盘。",
+        "key_metrics": "VIX单日飙升+115%、单日净值暴跌超80%触发加速终止条款、负偏度极端左尾核弹",
+        "desk_usage": "作为所有卖期权、卖波动率、网格逆势加仓策略的终极反面教材，强制测算极端3日波动率翻倍时的保证金与清盘线。",
+        "takeaway": "平时每天稳定捡钢镚的负凸性策略(卖波/卖保险)，如果叠加杠杆或无尾部保护，一次黑天鹅就会永久清盘出局。",
+        "pitfall": "盯着卖波动率产品过去5年平滑如45度直线的历史净值，误以为这是低风险稳健理财并重仓甚至融资买入。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_023",
+      "seq": 23,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2021年3月Archegos家族办公室百亿TRS隐形杠杆穿仓",
+      "code": "QUANT_CRISIS_2021_ARCHEGOS",
+      "level": "L3机构",
+      "tags": [
+        "杠杆尸检",
+        "TRS互换",
+        "集中度风险"
+      ],
+      "relatedCodes": [
+        "QUANT_CRISIS_2018_XIV",
+        "QUANT_CRISIS_2024_DMA",
+        "QUANT_MULTI_STRAT_RISK"
+      ],
+      "summary": "识别单一筹码高度集中且伴随异常大宗折价抛售时的踩踏风险，任何组合严禁叠加高杠杆加极度集中持仓。",
+      "pitfall": "在连胜期不断用浮盈滚仓加杠杆死磕少数几只高波动股票，把一次顺风好运误当成无敌神技最终满盘归零。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2021年3月Archegos家族办公室百亿TRS隐形杠杆穿仓",
+        "code": "QUANT_CRISIS_2021_ARCHEGOS",
+        "mechanism": "Bill Hwang通过向高盛、大摩、瑞信、野村等多家投行分散签署场外总收益互换TRS绕开5%举牌披露，以200亿美元本金叠出超1000亿美元仓位死押8只传媒中概股；单一标的增发下跌引爆追保，投行抢跑大宗折价砸盘致瑞信惨亏55亿美元埋下倒闭祸根。",
+        "key_metrics": "5-8倍隐形杠杆、单一重仓股占流通盘超30%-50%、TRS互换绕开信披、投行囚徒困境抢跑砸盘",
+        "desk_usage": "识别单一筹码高度集中且伴随异常大宗折价抛售时的踩踏风险，任何组合严禁叠加高杠杆加极度集中持仓。",
+        "takeaway": "当你重仓占到一只股票流动性极高比例时，你根本没有退出通道——一旦跌破追保线，你的借钱金主就是最快砸死你的对手盘。",
+        "pitfall": "在连胜期不断用浮盈滚仓加杠杆死磕少数几只高波动股票，把一次顺风好运误当成无敌神技最终满盘归零。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_024",
+      "seq": 24,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2024年2月A股量化微盘股DMA流动性负反馈踩踏",
+      "code": "QUANT_CRISIS_2024_DMA",
+      "level": "L3机构",
+      "tags": [
+        "量化尸检",
+        "微盘股踩踏",
+        "DMA"
+      ],
+      "relatedCodes": [
+        "QUANT_CRISIS_2007_QUAKE",
+        "QUANT_FACTOR_NEUTRAL",
+        "QUANT_LIMIT_LIQ_FILTER"
+      ],
+      "summary": "多因子模型必须硬性加入Barra市值/行业/流动性暴露约束(如市值偏离<=0.3倍标准差)，严禁把极端小盘风格赌博伪装成Alpha。",
+      "pitfall": "选基金或自己写多因子策略时只看过去三年超额收益率最高，完全不检查持仓市值分布与流动性集中度，买在拥挤踩踏前夜。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2024年2月A股量化微盘股DMA流动性负反馈踩踏",
+        "code": "QUANT_CRISIS_2024_DMA",
+        "mechanism": "2021-2023年A股微盘股连涨三年，部分量化中性与指增产品大幅放开市值约束重仓倒数5%微盘股并叠加4倍杠杆DMA空股指期货；2024年初大盘护盘拉权重叠加雪球敲入引发风格骤变，微盘多头暴跌跌停卖不出、空头期货反亏触发券商强平连环踩踏，微盘指数数周腰斩。",
+        "key_metrics": "4倍DMA场外互换杠杆、超额基准极端负市值暴露、IM股指期货贴水急扩、小微盘流动性跌停锁死",
+        "desk_usage": "多因子模型必须硬性加入Barra市值/行业/流动性暴露约束(如市值偏离<=0.3倍标准差)，严禁把极端小盘风格赌博伪装成Alpha。",
+        "takeaway": "所有用极端风格漂移换来的超额在风格骤变时都会加倍奉还，低流动性资产叠加杠杆是量化界头号禁区。",
+        "pitfall": "选基金或自己写多因子策略时只看过去三年超额收益率最高，完全不检查持仓市值分布与流动性集中度，买在拥挤踩踏前夜。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_025",
+      "seq": 25,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2012年骑士资本(Knight Capital)45分钟4.4亿美元代码部署惨案",
+      "code": "QUANT_CRISIS_2012_KNIGHT",
+      "level": "L2进阶",
+      "tags": [
+        "量化尸检",
+        "代码工程",
+        "熔断铁律"
+      ],
+      "relatedCodes": [
+        "QUANT_KILL_SWITCH",
+        "QUANT_SEMI_AUTO_SOP",
+        "QUANT_EVENT_BACKTEST"
+      ],
+      "summary": "建立软件发布自动化校验、严禁在生产环境留存死代码，以及最核心原则：风控熔断器Kill Switch必须完全独立于策略进程！",
+      "pitfall": "把风控检查函数和下单逻辑写在同一个脚本里且不做硬性单日最大亏损/最大下单笔数锁死，程序出死循环瞬间打光全部保证金。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2012年骑士资本(Knight Capital)45分钟4.4亿美元代码部署惨案",
+        "code": "QUANT_CRISIS_2012_KNIGHT",
+        "mechanism": "全美最大做市商之一骑士资本在升级交易软件时，工程师漏部署了8台服务器中的第8台，导致旧版休眠废弃测试代码Power Peg被新标志位意外唤醒，45分钟内疯狂高买低卖数百万笔错单亏损4.4亿美元，老牌巨头瞬间濒临破产被低价收购。",
+        "key_metrics": "45分钟亏掉公司4倍年利润、缺乏独立进程硬性单日亏损熔断开关与代码灰度发布核验",
+        "desk_usage": "建立软件发布自动化校验、严禁在生产环境留存死代码，以及最核心原则：风控熔断器Kill Switch必须完全独立于策略进程！",
+        "takeaway": "策略逻辑再天才，一次低级部署失误加缺乏独立硬限额熔断就足以在午饭前彻底毁灭一家机构。",
+        "pitfall": "把风控检查函数和下单逻辑写在同一个脚本里且不做硬性单日最大亏损/最大下单笔数锁死，程序出死循环瞬间打光全部保证金。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_026",
+      "seq": 26,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2020年4月原油宝负油价(-37.63美元)移仓穿仓铁案",
+      "code": "QUANT_CRISIS_2020_WTI_NEG",
+      "level": "L2进阶",
+      "tags": [
+        "商品尸检",
+        "负油价",
+        "移仓红线"
+      ],
+      "relatedCodes": [
+        "CL / WTI Crude",
+        "QUANT_CTA_TREND",
+        "QUANT_KILL_SWITCH"
+      ],
+      "summary": "任何商品期货CTA或移仓策略必须在进入交割月前至少10-15个交易日强制换月至次主力合约，绝不拖延到最后流动性枯竭期。",
+      "pitfall": "做大宗商品期货或挂钩理财产品时不看移仓日历和升贴水结构，拖到交割前夕遭遇逼仓或极端负基差屠杀。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2020年4月原油宝负油价(-37.63美元)移仓穿仓铁案",
+        "code": "QUANT_CRISIS_2020_WTI_NEG",
+        "mechanism": "疫情封锁导致美国库欣交割地储油罐彻底爆满，2020年4月20日WTI 05主力合约到期前一天多头无处接实物被迫不计成本砸盘，期货价格史上首次暴跌至-37.63美元/桶；某挂钩产品未提前移仓且未设负价风控，导致散户不仅本金归零还倒欠巨额穿仓款。",
+        "key_metrics": "期货合约到期移仓日规则、实物交割库容极限、期货负价格数学边界(BSM假设破产改为Bachelier正态模型)",
+        "desk_usage": "任何商品期货CTA或移仓策略必须在进入交割月前至少10-15个交易日强制换月至次主力合约，绝不拖延到最后流动性枯竭期。",
+        "takeaway": "金融模型里所有习以为常的“价格不可能跌破零”假设，在实物存储成本超过商品价值时会被无情击碎。",
+        "pitfall": "做大宗商品期货或挂钩理财产品时不看移仓日历和升贴水结构，拖到交割前夕遭遇逼仓或极端负基差屠杀。",
+        "level": "L2进阶"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_027",
+      "seq": 27,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "2022年伦敦LME镍史诗逼仓与拔网线取消交易事件",
+      "code": "QUANT_CRISIS_2022_LME_NICKEL",
+      "level": "L3机构",
+      "tags": [
+        "商品尸检",
+        "逼仓",
+        "交割品级"
+      ],
+      "relatedCodes": [
+        "QUANT_COINTEGRATION",
+        "QUANT_OU_HALFLIFE",
+        "QUANT_CRISIS_2020_WTI_NEG"
+      ],
+      "summary": "做跨品种套利或企业套保时必须严格核验“手中现货能否直接注册成标准仓单交割”，否则所谓套保会在逼仓时变单边裸空爆仓。",
+      "pitfall": "在商品或股指跨期/跨品种统计套利里不设硬止损，迷信价差迟早回归均值，结果在回归前先被追加保证金强行平仓出局。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "2022年伦敦LME镍史诗逼仓与拔网线取消交易事件",
+        "code": "QUANT_CRISIS_2022_LME_NICKEL",
+        "mechanism": "2022年3月俄乌冲突叠加中国龙头企业巨额套保空头遭遇海外资金精准流动性逼仓，LME伦镍两日内暴涨250%突破10万美元/吨；最终LME罕见宣布停盘并直接作废当天8小时近40亿美元已成交单，引发全球期货交易规则信用大地震。",
+        "key_metrics": "交割品级错配(高冰镍/镍铁vs精炼电解镍交割标准)、极端保证金追缴流动性缺口、交易所极端干预风险",
+        "desk_usage": "做跨品种套利或企业套保时必须严格核验“手中现货能否直接注册成标准仓单交割”，否则所谓套保会在逼仓时变单边裸空爆仓。",
+        "takeaway": "跨品种套利一旦底层交割品级不完全等价，在极端逼仓中就不再是套利而是随时会被抽干现金流的死亡单边押注。",
+        "pitfall": "在商品或股指跨期/跨品种统计套利里不设硬止损，迷信价差迟早回归均值，结果在回归前先被追加保证金强行平仓出局。",
+        "level": "L3机构"
+      }
+    },
+    {
+      "uid": "case_studies_forensics_028",
+      "seq": 28,
+      "moduleId": "case_studies_forensics",
+      "moduleName": "龙头范本与大案",
+      "sheetName": "24_龙头财报范本与量化实盘大案",
+      "group": "实战进阶底座",
+      "color": "#F59E0B",
+      "category": "量化翻车尸检录",
+      "name": "遍历性破产法则(一次归零抹杀全部复利人生)",
+      "code": "QUANT_ERGODICITY_RUIN",
+      "level": "L1入门",
+      "tags": [
+        "遍历性",
+        "风控哲学",
+        "必背"
+      ],
+      "relatedCodes": [
+        "QUANT_VOL_TARGET",
+        "QUANT_CRISIS_2018_XIV",
+        "QUANT_CRISIS_2021_ARCHEGOS"
+      ],
+      "summary": "评估任何高收益策略前先算它的几何增长率与极端最大回撤容忍度，先确保永不出局，再谈复利加速。",
+      "pitfall": "用算术平均收益率评估高波动杠杆策略，忽视高方差带来的复利坍塌与一次尾部黑天鹅清零风险。",
+      "fields": {
+        "category": "量化翻车尸检录",
+        "name": "遍历性破产法则(一次归零抹杀全部复利人生)",
+        "code": "QUANT_ERGODICITY_RUIN",
+        "mechanism": "集合平均(100个人同时玩高杠杆游戏平均赚50%)不等于时间平均(你一个人连续玩100次只要中途爆仓1次，后续收益乘以0永久归零)；这是所有量化风控、半凯利仓位与严禁借债满仓的终极数学第一性原理。",
+        "key_metrics": "几何复利增速 g ≈ μ - 0.5*σ^2(方差拖累)、回撤50%需涨100%回本、半凯利仓位上限",
+        "desk_usage": "评估任何高收益策略前先算它的几何增长率与极端最大回撤容忍度，先确保永不出局，再谈复利加速。",
+        "takeaway": "资本市场是一场无限次重复博弈，活下去拥有留在牌桌上的资格，比任何单年翻倍战绩都重要一万倍。",
+        "pitfall": "用算术平均收益率评估高波动杠杆策略，忽视高方差带来的复利坍塌与一次尾部黑天鹅清零风险。",
+        "level": "L1入门"
+      }
     }
   ],
   "futuresContracts": [
@@ -31727,6 +32781,28 @@
         "QUANT_COINTEGRATION",
         "QUANT_VOL_TARGET",
         "QUANT_HRP_OPT"
+      ]
+    },
+    {
+      "id": "preset_flagship_cases",
+      "title": "四大行业真龙头财报估值锚同屏对照",
+      "desc": "招行/工行 vs 中国神华 vs 贵州茅台 vs 英伟达/微软 — 看懂不同商业模式的终极财务密码",
+      "codes": [
+        "CASE_CMB_ICBC",
+        "CASE_SHENHUA_FCF",
+        "CASE_MOUTAI_POOL",
+        "CASE_NVDA_CAPEX_SBC"
+      ]
+    },
+    {
+      "id": "preset_quant_disasters",
+      "title": "全球四大史诗级量化与高杠杆爆仓尸检",
+      "desc": "2007量化地震 vs 2018 XIV归零 vs 2021 Archegos穿仓 vs 2024微盘股DMA踩踏",
+      "codes": [
+        "QUANT_CRISIS_2007_QUAKE",
+        "QUANT_CRISIS_2018_XIV",
+        "QUANT_CRISIS_2021_ARCHEGOS",
+        "QUANT_CRISIS_2024_DMA"
       ]
     }
   ],
@@ -34810,6 +35886,426 @@
       ],
       "answer": 1,
       "explanation": "金融市场是动态适应的对手盘博弈场，没有任何单一 Alpha 永垂不朽。建立多策略低相关组合 + 客观衰减监控与淘汰纪律，才是量化常青树终极秘诀。"
+    },
+    {
+      "id": "q221",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【龙头财报尸检】某商业银行年报显示：归母净利润同比增长 +6%，但拨备前利润(PPOP)同比 -3%，拨备覆盖率从 182% 骤降至 156%，且逾期90天以上贷款/不良贷款偏离度高达 128%。最专业的机构研判是？",
+      "options": [
+        "业绩稳健正增长，说明风控大幅好转",
+        "极度危险信号！利润正增长完全是靠贴着150%监管红线强行少提拨备挤出来的，且大量实质坏账藏在关注类未认定",
+        "拨备覆盖率下降代表资产质量迎来大拐点",
+        "银行只需看静态 PE 和股息率，无需关注拨备偏离度"
+      ],
+      "answer": 1,
+      "explanation": "拨备覆盖率 150% 是监管底线，偏离度 > 100% 说明不良认定极度宽松藏匿坏账；在 PPOP 负增长时贴线释放拨备做出的正利润是最典型的银行财报雷区！"
+    },
+    {
+      "id": "q222",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【高股息真伪排雷】某煤炭/能源股当下股息率高达 8.5%，但打开现金流量表发现：过去 3 年平均经营现金流(OCF)为 60 亿，资本开支(Capex)为 55 亿，年度分红支出却高达 35 亿，同时有息负债连年攀升。该标的属于？",
+      "options": [
+        "类似中国神华的顶级真金白银现金奶牛",
+        "典型的伪高股息价值陷阱：真实自由现金流 FCF 仅 5 亿，分红覆盖率仅 0.14，本质在靠借新债透支资产负债表派息",
+        "Capex 高说明未来必然暴赚，借债分红最划算",
+        "只要股息率大于 8% 就具备绝对安全边际"
+      ],
+      "answer": 1,
+      "explanation": "真实分红覆盖率 = (OCF - Maintenance Capex) / 分红总额。神华能稳定维持 > 1.2，而该公司仅 5/35 = 0.14，一旦煤价回落或融资收紧，分红断崖与股价暴跌会同时发生！"
+    },
+    {
+      "id": "q223",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【高端消费先行警报】某高端白酒龙头三季报显示：营收同比 +12%，净利润同比 +13%，但资产负债表「合同负债(预收款)」同比大降 42%，同时高频调研显示市场一批价连续半年阴跌至逼近出厂价。此时机构最可能如何反应？",
+      "options": [
+        "利润增长 13% 超预期，立刻上调估值倍数追高",
+        "高度警觉！营收增长可能透支了前期预收蓄水池并伴随压货，一批价倒挂意味着渠道停打款，未来 1~2 季报表极易失速",
+        "合同负债下降说明公司欠别人钱变少了，是重大利好",
+        "白酒公司只看毛利率，不用关心合同负债与渠道批价"
+      ],
+      "answer": 1,
+      "explanation": "合同负债是高端消费的免费蓄水池与下游打款意愿晴雨表；「真实动销 ≈ 营收 + Δ合同负债」，当蓄水池骤降且批价逼近出厂价，机构会提前下杀估值倍数！"
+    },
+    {
+      "id": "q224",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【AI 科技巨头财报透视】某美国云巨头当年财报披露：经营现金流 OCF = 900 亿美元，AI 机房 GPU 资本开支 Capex = 650 亿美元，员工股权激励费用 SBC = 150 亿美元，同时宣布将服务器会计折旧年限从 4 年延长至 6 年。请问其扣除 SBC 后的真实所有者 FCF 是多少？延长折旧会产生什么后果？",
+      "options": [
+        "真实 FCF 为 250 亿美元；延长折旧会同步增加真实自由现金流",
+        "真实 FCF 仅 100 亿美元 (900-650-150)；延长折旧不增加一分钱真现金，仅在短期人为美化账面 EPS 却埋下未来折旧潮隐患",
+        "真实 FCF 为 400 亿美元；SBC 是非现金项不用管",
+        "真实 FCF 为 900 亿美元；Capex 属于投资不该从现金流扣除"
+      ],
+      "answer": 1,
+      "explanation": "SBC 是真实稀释股东权益的薪酬成本（公司需用真金白银回购对冲稀释），真实所有者 FCF = 900 - 650 - 150 = 100 亿美元；延长折旧只是会计摊销魔术，不产生一分钱现金流！"
+    },
+    {
+      "id": "q225",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【强周期资源反直觉定价】铜价历经两年熊市暴跌后，跌破全球 90 分位矿山现金成本线，多家高成本海外矿山宣布停产减供；此时某成本居全球 20 分位的铜业龙头因盈利压缩，静态 PE 反而飙升至 55 倍。按照周期框架应如何研判？",
+      "options": [
+        "PE 高达 55 倍太贵了，等铜价暴涨、PE 跌回 6 倍时再满仓买",
+        "正逼近高赔率周期底部观察窗口！全行业亏现金流倒逼供给刚性出清，低成本龙头活下来将在下一轮供需反转中迎量价双击",
+        "所有矿业股都应该按 15 倍恒定 PE 估值",
+        "90 分位现金成本线毫无意义，商品价格可以无限下跌"
+      ],
+      "answer": 1,
+      "explanation": "这就是经典的强周期「高 PE 买、低 PE 卖」铁律：景气顶点利润虚高造出 6 倍假便宜，景气冰点行业出清、低成本龙头微利反而出现高 PE 下的真实底部安全垫！"
+    },
+    {
+      "id": "q226",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【创新药管线重定价】某未盈利 Biotech 核心肿瘤新药若获批，上市后预期自由现金流净现值为 40 亿美元；原先处于 II 期临床，市场给予成功概率 PoS = 25%。今晨公司公布 III 期临床头对头显著击败现有药王并提交 NDA，机构将 PoS 上调至 75%。仅此一项管线估值理论跃升多少？",
+      "options": [
+        "从 10 亿美元跃升至 30 亿美元（暴增 +20 亿美元）",
+        "毫无变化，因为公司今年仍然没有净利润，PE 依然为负",
+        "从 40 亿美元跌至 30 亿美元",
+        "只能等正式盈利三年后再给估值"
+      ],
+      "answer": 0,
+      "explanation": "rNPV = 预期净现值 × 成功概率 PoS：从 40×25% = 10 亿美元直接阶跃至 40×75% = 30 亿美元，这就是创新药在关键临床读数节点动辄暴涨翻倍的数学根源！"
+    },
+    {
+      "id": "q227",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【个人实盘紧急排雷】你的个人跨资产 ETF 动量脚本在周五收盘推送信号：「明日开盘买入某跨境科技 QDII-ETF 30% 仓位」。你在下单前 30 秒人工终审时发现：该 ETF 场内二级市场价格相对实时估算净值(IOPV)已出现高达 +14.5% 的极端溢价！最正确的实盘动作是？",
+      "options": [
+        "量化必须绝对机械执行，立刻闭眼按市价追买 30%",
+        "立即触发溢价防雷保护：放弃追买该高溢价品种，改为等待溢价回落或切换跟踪同类指数的零溢价场内 ETF / 场外联接基金",
+        "溢价 14.5% 说明大家抢着买，应该加倍买到 60%",
+        "直接修改历史回测代码把该 ETF 从全历史删除"
+      ],
+      "answer": 1,
+      "explanation": "跨境 QDII 额度受限时极易被游资炒出 10%~20% 离谱溢价，一旦额度放开或情绪退潮，即使标的指数没跌，溢价回归就能瞬间让你白亏 14%！下单前核查溢价是个人 ETF 量化的救命铁律！"
+    },
+    {
+      "id": "q228",
+      "module": "snapshot",
+      "level": "L3机构",
+      "question": "【量化突发风控审计】某私募标榜「中证 1000 市场中性产品，过去 3 年年化 18%、最大回撤 2%」，但你扒出其持仓穿透数据发现：多头 70% 集中在市值排全市场倒数 5% 的极小微盘股，并叠加了 4 倍场外 DMA 杠杆。你最应该警惕什么场景？",
+      "options": [
+        "这是最纯粹的无风险统计套利 Alpha，可以放心重仓",
+        "极高危！该产品把极端微盘风格赌博伪装成 Alpha；一旦大盘权重拉升叠加小票流动性枯竭，会触发多空两头挨打加 DMA 强平连环踩踏",
+        "只要空了中证 1000 股指期货，就绝不可能发生回撤",
+        "4 倍杠杆能把夏普比率直接放大 4 倍"
+      ],
+      "answer": 1,
+      "explanation": "这正是 2024 年 2 月 A 股微盘股 DMA 流动性踩踏的完整复刻：多头微盘与空头中证 1000 存在巨大市值错配暴露，风格突变叠加高杠杆强平会在数日内击穿所有历史回撤记录！"
+    },
+    {
+      "id": "q229",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【可转债量化代码排雷】你写了一套「可转债双低策略」，选出价格 68 元、溢价率 18%（双低值仅 86）排名全市场第 1 的某只转债准备重仓买入。核查公告发现其正股连续 12 个交易日收盘价低于 1 元（面值退市倒计时），评级已被下调至 CCC。应如何升级你的代码？",
+      "options": [
+        "价格才 68 元债底保护太厚了，按策略排名第 1 满仓干",
+        "立即在策略前置过滤层硬编码剔除：正股 ST/*ST、正股股价 < 2 元面值退市风险、债项评级低于 A+ 及已发强赎公告转债",
+        "只用价格排序、不看溢价率就能避雷",
+        "可转债历史上从不违约，不用担心面值退市"
+      ],
+      "answer": 1,
+      "explanation": "2024 年后转债“绝不违约”刚兑信仰彻底打破！面值退市正股对应的转债会丧失债底保护暴跌至 30~50 元甚至违约，硬编码信用与退市过滤是现代转债量化的生死线！"
+    },
+    {
+      "id": "q230",
+      "module": "snapshot",
+      "level": "L2进阶",
+      "question": "【实盘执行 Bug 诊断】你在本地开发了一套半自动日频策略，把「单日最大亏损止损熔断」逻辑和「行情接收与下单函数」写在同一个 Python `while True` 循环里，且没有设单日最大成交额上限。这种架构踩了哪条工业大忌？",
+      "options": [
+        "写在一起代码更简洁，是机构最佳实践",
+        "违反「风控熔断器必须独立于策略进程 + 硬性额度上限」原则（参考 2012 骑士资本惨案），一旦下单逻辑死循环或异常跳过止损行会瞬间打光账户",
+        "只要不买期货，股票脚本绝不会出现死循环亏损",
+        "只需把循环休眠时间从 1 秒改成 5 秒就绝对安全"
+      ],
+      "answer": 1,
+      "explanation": "参考 2012 年骑士资本 45 分钟亏光 4.4 亿美元铁案，工业级 `RiskGuard` 熔断层必须在下单网关前独立拦截单笔金额、单日累计换手与单日回撤，严禁与策略信号混写！"
+    },
+    {
+      "id": "q231",
+      "module": "case_studies_forensics",
+      "level": "L1入门",
+      "question": "机构研究员打开一家上市公司年报做 5 分钟快速体检，最推荐的「三张表防骗阅览顺序」是？",
+      "options": [
+        "利润表净利润 → 董事长致辞 → 资产负债表",
+        "先看现金流量表验真自由现金流 → 再看资产负债表查负债与蓄水池 → 最后看利润表验证盈利质量",
+        "只看研报首页目标价和一致预期 EPS",
+        "只看利润表营业收入同比增长率"
+      ],
+      "answer": 1,
+      "explanation": "利润表最易通过会计政策粉饰，而现金流量表与资产负债表（应收/合同负债/有息负债/货币资金利息率）极难长期系统造假，倒序看表能瞬间过滤绝大多数雷股！"
+    },
+    {
+      "id": "q232",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "衡量银行长期能否不依赖频繁定增抽血、完全靠自身盈利支撑资产扩张的「内生资本可持续增速上限公式」是？",
+      "options": [
+        "ROE × 分红率",
+        "ROE × (1 − 分红率)",
+        "净息差 NIM × 拨备覆盖率",
+        "总资产 / 净资产"
+      ],
+      "answer": 1,
+      "explanation": "留存利润比例为 (1 - 分红率)，因此内生核心一级资本增速上限约等于 ROE × (1 - 分红率)。这就是为什么高 ROE 银行能同时做到高分红与稳健扩表而不用摊薄老股东！"
+    },
+    {
+      "id": "q233",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "中国神华这类「煤电运一体化 + 高比例长协煤」龙头，在煤价下行周期依然维持稳健现金流的核心物理对冲机制是？",
+      "options": [
+        "煤价下跌时公司全部停产放假",
+        "煤价下跌虽降低煤炭板块毛利，但同步大幅压低自有火电厂燃煤成本使发电板块利润反向上涨，形成天然内部对冲",
+        "靠不断发行可转债弥补经营现金流",
+        "靠高频炒作煤炭期货赚取投机收益"
+      ],
+      "answer": 1,
+      "explanation": "煤电运一体化叠加 80% 长协煤定价，平抑了周期剧烈波动，将上游资源品转化为类公用事业现金奶牛！"
+    },
+    {
+      "id": "q234",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "为什么像腾讯、苹果这类成熟期超级平台，机构评价股东回报时会重点计算「股息率 + 净注销式回购率」？",
+      "options": [
+        "因为回购股票在任何国家都完全免税且不影响现金流",
+        "持续用自由现金流在低估值区间回购并彻底注销股本，可不断减少分母总股本，驱动每股收益 EPS 与每股内在价值复利抬升",
+        "只要发公告说要回购，哪怕实际只买了 1 股也算高回报",
+        "因为成熟平台不能现金分红"
+      ],
+      "answer": 1,
+      "explanation": "注意必须是「扣除 SBC 股权激励增发后的净注销式回购」，真正让总股本持续缩水，才是等价甚至优于分红的股东真实回报！"
+    },
+    {
+      "id": "q235",
+      "module": "case_studies_forensics",
+      "level": "L3机构",
+      "question": "分析寿险龙头（如中国平安/友邦）时，为什么利率单边大幅下行期往往成为压制保险股估值（哪怕 P/EV 跌至 0.6 倍）的头号达摩克利斯之剑？",
+      "options": [
+        "利率下降会导致保费收入立刻归零",
+        "历史上已售出的长期高预定利率保单负债成本刚性，若长债资产端投资收益率跌破精算假设，将爆发长期「利差损」侵蚀内含价值 EV",
+        "保险公司只允许把钱存银行活期",
+        "利率下行会直接提高保险公司的所得税率"
+      ],
+      "answer": 1,
+      "explanation": "保险负债久期极长且预定利率锁死，资产端长债收益率崩塌会制造严重的久期错配与利差损风险；因此长端国债企稳是保险股反转的宏观先决条件！"
+    },
+    {
+      "id": "q236",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "面对高端制造龙头（如宁德时代）在行业价格战寒冬中的护城河验真，除市占率外最硬核的两项财务指标是？",
+      "options": [
+        "广告营销费用率与高管人数",
+        "固定资产折旧年限激进程度（如 3~5 年加速折旧轻装上阵）+ 行业低谷期相对二三线厂商的「单 Wh 盈利剪刀差」",
+        "公司持有的非主业理财产品数量",
+        "研发费用资本化率越高越好"
+      ],
+      "answer": 1,
+      "explanation": "加速折旧意味着盈利质量极其扎实且未来折旧包袱轻；当二三线全亏现金流退出时龙头仍稳赚单 Wh 净利，行业出清后定价权将更上一层楼！"
+    },
+    {
+      "id": "q237",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "在评估未盈利创新药企（Biotech）生死红线时，机构必算的「现金跑道 (Cash Runway)」是指什么？警戒红线通常是？",
+      "options": [
+        "公司上市首日募集资金总额",
+        "账面自由现金储备 / 单季净烧钱速度；若现金跑道不足 18 个月（6 个季度），公司随时面临折价增发抽血或管线停摆危机",
+        "公司银行授信额度加上在建工程",
+        "公司研发人员总数除以专利数"
+      ],
+      "answer": 1,
+      "explanation": "临床 III 期动辄耗资数亿元，现金跑道就是 Biotech 的氧气瓶；氧气不足 18 个月极易在资本寒冬里被迫挥泪贱卖核心管线或巨幅折价配股！"
+    },
+    {
+      "id": "q238",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "相比正向 DCF 拍脑袋假设未来 10 年增长率，机构更推崇「逆向 DCF (Reverse DCF)」的根本原因是？",
+      "options": [
+        "逆向 DCF 不需要折现率 WACC",
+        "它以当前真实市值为已知输入，反推出市场此刻隐含的未来增速预期，把“预测不可知的未来”转化为“判断当下市场预期是否荒谬透支或极度悲观”",
+        "逆向 DCF 永远会算出股票被低估 50%",
+        "逆向 DCF 只适用于银行股"
+      ],
+      "answer": 1,
+      "explanation": "正如《预期投资》精髓：你很难精准算出 5 年后公司增速是 14% 还是 17%，但你一眼就能判断市场隐含的 35% 增速太疯狂、或隐含的 -3% 增速太悲观！"
+    },
+    {
+      "id": "q239",
+      "module": "case_studies_forensics",
+      "level": "L1入门",
+      "question": "回到自己电脑搭建个人本地量化研究环境时，为什么强烈建议把每日行情存成「Parquet 列式文件（含原始价与复权因子）」，而不是每次跑回测都实时调用免费网络接口？",
+      "options": [
+        "Parquet 文件只能用付费软件打开",
+        "本地列式冷存储读取速度快百倍、体积仅为 CSV 的 1/5~1/10、不受限流封 IP 影响，且确保每次回测数据完全一致可复现",
+        "免费网络接口的数据比本地文件更准确",
+        "Python 无法读取 CSV 文件"
+      ],
+      "answer": 1,
+      "explanation": "将「数据采集落盘层」与「策略研究回测层」彻底分离，是个人从小白脚本迈向工业级研究效率的第一步！"
+    },
+    {
+      "id": "q240",
+      "module": "case_studies_forensics",
+      "level": "L1入门",
+      "question": "对于 10 万~50 万体量的个人投资者，从主观交易切入量化实战，为什么「全球跨资产高流动性 ETF 动量 + 波动率控仓周/月频轮动」通常是最优首选路线？",
+      "options": [
+        "因为 ETF 涨跌幅限制比股票更高，更容易一夜暴富",
+        "0 印花税、超低佣金冲击、无退市与财务造假雷、天然利用股/债/黄金低相关降波，且低频换仓完全避开与百亿私募卷高频硬件",
+        "因为 ETF 永远只涨不跌",
+        "因为只有 ETF 才能在 Python 里回测"
+      ],
+      "answer": 1,
+      "explanation": "避开机构最卷的 5 分钟高频战场，发挥个人无赎回压力、零冲击成本优势，在股/债/黄金/跨境宽基大类轮动上做到极高风控性价比，是个人量化最务实的甜蜜区！"
+    },
+    {
+      "id": "q241",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "个人策略从回测完成到正式全仓上实盘，最稳妥的「四级通关门控」顺序是？",
+      "options": [
+        "回测夏普高 → 周一立刻满仓上杠杆",
+        "样本外 OOS + 2倍滑点通过 → 连续 60 交易日收盘仿真盘跟踪 → 10% 迷你资金试跑 3 个月 → 核对执行损耗后逐步放量",
+        "直接把实盘资金交给来路不明的免费全自动挂机脚本",
+        "回测不满意就改 200 组参数直到样本外也漂亮再立刻满仓"
+      ],
+      "answer": 1,
+      "explanation": "仿真盘与迷你实盘能提前暴露数据延迟、停牌、溢价、滑点和心态扛不住等所有回测里看不见的实战漏洞！"
+    },
+    {
+      "id": "q242",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "每月末做「实盘交割单收益 vs 理论回测收益对账归因 (Tracking Error)」的最大价值在于？",
+      "options": [
+        "方便发朋友圈晒收益率截图",
+        "精准定位实盘跑输（或偏离）理论究竟源自冲击滑点、停牌未成交、QDII 溢价还是主观手痒干预，持续校准回测真实度",
+        "可以自动向券商申请退还亏损本金",
+        "只要整体赚钱就完全没必要对账"
+      ],
+      "answer": 1,
+      "explanation": "实盘对账是打通「理想回测世界」与「残酷实盘世界」的唯一桥梁；很多策略不是逻辑失效，而是死在没被察觉的高摩擦与主观手痒干预上！"
+    },
+    {
+      "id": "q243",
+      "module": "case_studies_forensics",
+      "level": "L3机构",
+      "question": "2007 年 8 月华尔街「量化大地震 (Quant Quake)」中，明明标普大盘平稳且诸多顶级量化基金严格保持了 Beta=0 市场中性，为什么仍在 3 天内惨遭 20%~30% 血洗？",
+      "options": [
+        "因为所有基金同时遭遇了黑客盗号",
+        "因子极度拥挤叠加高杠杆：某大户因次贷危机被迫急抛最易变现的量化仓位，引发全华尔街持有相同多空因子的基金同步触发止损连环踩踏",
+        "因为美联储那天突然把利率加到了 20%",
+        "因为价值因子在 2007 年已经彻底失去了经济学基础"
+      ],
+      "answer": 1,
+      "explanation": "2007 Quant Quake 首次向世界揭示：策略拥挤度 (Crowding) 是隐藏在市场中性面具下的超级系统性流动性风险！"
+    },
+    {
+      "id": "q244",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "2010 年 5 月美股「闪电崩盘 (Flash Crash)」出现埃森哲等蓝筹股 1 美分成交荒诞一幕，给所有量化与普通交易员留下的头号下单铁律是？",
+      "options": [
+        "永远不要买美股蓝筹股",
+        "严禁裸用无价格底线的市价单 (Market Order) 或无保护市价止损单，必须使用带合理偏离保护的限价单",
+        "只能在每日收盘最后一秒下单",
+        "把所有止损单全部取消改为死扛到底"
+      ],
+      "answer": 1,
+      "explanation": "高频做市商遇冲击瞬间撤单会让订单簿出现真空插针，挂无保护市价止损单就会精准在地板价被洗出局！"
+    },
+    {
+      "id": "q245",
+      "module": "case_studies_forensics",
+      "level": "L3机构",
+      "question": "2018 年 2 月做空波动率明星产品 `XIV` 一夜暴跌 96% 触发清盘（「波动率末日 Volmageddon」），其背后的致命自我强化正反馈机制是？",
+      "options": [
+        "发行商卷款跑路",
+        "VIX 单日暴涨引爆反向追踪基金尾盘必须机械化不计成本追高买回巨量 VIX 期货平仓，越买 VIX 越飙升，最终单日暴跌突破清盘红线一夜归零",
+        "美股当天暴跌了 50%",
+        "芝商所那天系统宕机了一整周"
+      ],
+      "answer": 1,
+      "explanation": "这正是负凸性卖波动率策略的典型归宿：平时 6 年赚得稳如印钞机，一次极端左尾叠加机械化被动再平衡轧空就能一夜清盘！"
+    },
+    {
+      "id": "q246",
+      "module": "case_studies_forensics",
+      "level": "L3机构",
+      "question": "2021 年 Archegos 家族办公室之所以能神不知鬼不觉把 200 亿美元本金叠到超 1000 亿美元重仓 8 只股票并躲过 SEC 5% 举牌信披，动用的核心金融工具是？",
+      "options": [
+        "普通散户融资融券账户",
+        "向多家国际投行分散签署场外总收益互换 (Total Return Swap, TRS)，由投行名义持股从而隐藏了实际高杠杆单一控制人",
+        "公募指数 ETF 申购",
+        "银行定期大额存单质押"
+      ],
+      "answer": 1,
+      "explanation": "Archegos 利用各投行间信息不透明，用场外 TRS 叠加出 5~8 倍隐形杠杆集中持股，一旦下跌触发追保，投行抢先大宗砸盘逃生直接把动作慢的瑞信送入深渊！"
+    },
+    {
+      "id": "q247",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "2020 年 4 月「WTI 05 原油期货跌至 -37.63 美元」引发原油宝穿仓惨案，给所有大宗商品 CTA 与个人衍生品交易者划下了哪条铁血红线？",
+      "options": [
+        "原油期货永远不会再有交易量",
+        "严禁拖到临近实物交割流动性枯竭期再移仓，必须在交割月前至少 10~15 个交易日强制换月至次主力合约，并敬畏实物库容极限",
+        "商品期货跌到 1 美元时就是绝对铁底可以满仓抄底",
+        "只要用前复权价格回测就能避免负油价风险"
+      ],
+      "answer": 1,
+      "explanation": "实物交割商品在库容爆满时存储成本远超油价，价格完全可以为负！提前移仓离场远离交割逼仓区是商品量化的铁律！"
+    },
+    {
+      "id": "q248",
+      "module": "case_studies_forensics",
+      "level": "L3机构",
+      "question": "2022 年 LME 伦镍史诗逼仓事件中，原本看似“手里有现货、期货做空套保”的巨量空头之所以险遭灭顶之灾，核心底层漏洞在于？",
+      "options": [
+        "镍金属突然失去了工业用途",
+        "交割品级错配：空头生产的是高冰镍/镍铁，无法直接注册成 LME 交易所规定的精炼电解镍标准仓单交割，逼仓时变相沦为无法交货的裸空",
+        "LME 交易所没有收取保证金",
+        "因为空头采用了波动率倒数控仓"
+      ],
+      "answer": 1,
+      "explanation": "无论是产业套保还是量化跨品种套利，只要底层标的不具备 100% 法律与物理交割等价性，在极端流动性逼仓中都存在无限拉爆风险！"
+    },
+    {
+      "id": "q249",
+      "module": "case_studies_forensics",
+      "level": "L2进阶",
+      "question": "在构建个人多策略组合（如同时运行 ETF 轮动 + 转债双低 + 黄金/CTA）时，以下哪种做法最符合真正的「低相关风险预算与回撤保护」？",
+      "options": [
+        "同时运行 5 套全部满仓小微盘股的策略，以为选股公式不同就分散了风险",
+        "挑选底层收益驱动正交（日收益相关性 < 0.3）的策略按波动率/HRP 配权，并硬性约定组合总回撤达 -10% 自动将风险预算减半",
+        "哪个策略去年赚最多就把 100% 资金全挪过去",
+        "只要策略够多，就完全不需要设定最大回撤止损线"
+      ],
+      "answer": 1,
+      "explanation": "真正的分散看底层风险因子是否正交，而非策略名字是否不同；配合阶梯式回撤去杠杆，才能保证组合绝不遭遇毁灭性深坑！"
+    },
+    {
+      "id": "q250",
+      "module": "case_studies_forensics",
+      "level": "L1入门",
+      "question": "贯穿本终端 11 卷 44 篇与所有量化风控代码的终极数学第一性原理——「遍历性破产法则 (Ergodicity)」告诫我们什么？",
+      "options": [
+        "只要单次赌局的算术期望收益为正，就应该每次满仓加杠杆押注",
+        "人生与复利是时间序列连乘博弈，哪怕 99 次赚大钱，只要中间因为高杠杆/卖左尾黑天鹅归零 1 次，终生复利永久乘以 0！永远先求永不出局，再求复利加速",
+        "高波动率能自然提高几何复利收益率",
+        "历史上出现过的最大回撤就是未来绝对不会跌破的底线"
+      ],
+      "answer": 1,
+      "explanation": "恭喜答完第 250 题终极收官题！遍历性数学告诉我们：活在牌桌上拥有持续复利的资格，永远比任何一年暴赚的虚荣排名重要一万倍！"
     }
   ],
   "knowledgeGraph": {
@@ -35045,16 +36541,6 @@
         "category": 3,
         "degree": 9,
         "symbolSize": 33.8
-      },
-      {
-        "id": "etf_vehicles_004",
-        "name": "南方中证500ETF",
-        "fullName": "南方中证500ETF",
-        "code": "510500.SH",
-        "moduleName": "ETF实盘工具",
-        "category": 3,
-        "degree": 7,
-        "symbolSize": 29.400000000000002
       },
       {
         "id": "etf_vehicles_013",
@@ -35413,7 +36899,7 @@
         "code": "CN10Y",
         "moduleName": "外汇利率债",
         "category": 0,
-        "degree": 41,
+        "degree": 44,
         "symbolSize": 42
       },
       {
@@ -35463,7 +36949,7 @@
         "code": "SPX / ^GSPC / SPXT",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 63,
+        "degree": 64,
         "symbolSize": 42
       },
       {
@@ -35473,7 +36959,7 @@
         "code": "NDX / ^NDX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 35,
+        "degree": 36,
         "symbolSize": 42
       },
       {
@@ -35513,7 +36999,7 @@
         "code": "VIX / ^VIX",
         "moduleName": "全球股指",
         "category": 1,
-        "degree": 41,
+        "degree": 42,
         "symbolSize": 42
       },
       {
@@ -35563,7 +37049,7 @@
         "code": "HSTECH.HK",
         "moduleName": "港台与中概",
         "category": 1,
-        "degree": 19,
+        "degree": 20,
         "symbolSize": 42
       },
       {
@@ -35725,6 +37211,16 @@
         "category": 2,
         "degree": 15,
         "symbolSize": 42
+      },
+      {
+        "id": "quant_trading_eng_030",
+        "name": "实盘事前/事中硬风控",
+        "fullName": "实盘事前/事中硬风控熔断(Kill Switch)",
+        "code": "QUANT_KILL_SWITCH",
+        "moduleName": "量化交易与工程",
+        "category": 4,
+        "degree": 9,
+        "symbolSize": 33.8
       }
     ],
     "links": [
@@ -35779,10 +37275,6 @@
       {
         "source": "cn_equity_013",
         "target": "cn_equity_015"
-      },
-      {
-        "source": "cn_equity_013",
-        "target": "etf_vehicles_004"
       },
       {
         "source": "cn_equity_013",
@@ -35887,10 +37379,6 @@
       {
         "source": "etf_vehicles_001",
         "target": "options_006"
-      },
-      {
-        "source": "etf_vehicles_004",
-        "target": "futures_003"
       },
       {
         "source": "etf_vehicles_025",
@@ -42302,6 +43790,470 @@
         "假设你在 2025 年 1 月回测 A 股基本面多因子时，直接用 `2024-12-31` 的年报净利润选股，犯了哪一条极其隐蔽的未来函数错误？如何用 PIT 数据修复？",
         "为什么专业量化研究需要先用「向量化回测」初筛，再用「事件驱动引擎」做最终实盘前验证？",
         "如果你要上线一套实盘量化脚本，必须内置哪 3 道「防骑士资本悲剧」的硬核自动化风控熔断开关 (Kill Switch)？"
+      ]
+    },
+    {
+      "id": "ch41",
+      "volume": "卷十一 · 龙头财报逐行解剖与量化实盘落地",
+      "volumeCode": "V11",
+      "volumeColor": "#F59E0B",
+      "chapterNum": 41,
+      "title": "银行、能源红利与高端消费财报逐行解剖实战：以招行/工行、神华与茅台为蓝本",
+      "subtitle": "把理论真正落到真实年报科目上——手把手演示如何在 15 分钟内读穿三大现金牛行业的利润蓄水池、真实自由现金流与分红永续性",
+      "level": "L2进阶",
+      "readMinutes": 24,
+      "coreQuestion": "面对银行、煤炭能源和高端消费三类完全不同的财报结构，机构研究员第一眼翻到哪三行数字、怎样用逐行算账识破“伪高股息”与“真现金奶牛”？",
+      "keyEquations": [
+        {
+          "label": "银行真实利润释放与内生资本方程 (Bank Earnings & Capital Self-Funding)",
+          "formula": "归母净利润 ≈ 拨备前利润 (PPOP) − 信用减值计提   |   可持续贷款增速上限 = ROE × (1 − 分红率)",
+          "note": "看银行绝不能只看表面利润增速！拨备覆盖率 430% 的银行（如招行）哪怕营收零增长，只要少提一点拨备就能“人为做出”正增长；反过来拨备仅 150% 的银行已无余粮！"
+        },
+        {
+          "label": "高股息能源股真假分红覆盖率 (True Dividend FCF Coverage)",
+          "formula": "真实分红覆盖率 = (经营现金流净额 OCF − 维持性资本开支 Maintenance Capex) / 年度现金分红总额",
+          "note": "比值 > 1.2 才是“真金白银靠生意赚出来的分红”（如神华煤电运闭环）；若长期 < 0.8 却硬派高息，本质是在借新债发股息（透支资产负债表）！"
+        },
+        {
+          "label": "高端消费真实需求与渠道蓄水池方程 (True Sell-Through Check)",
+          "formula": "真实终端动销增速 ≈ 营业收入 + Δ合同负债 (预收款变动)   |   批价安全垫 = 市场一批价 / 出厂价 − 1",
+          "note": "酒企与品牌消费最怕“压货造假繁荣”：若营收涨 15% 但合同负债暴跌、应收款暴增且一批价逼近出厂价（批零倒挂），就是强弩之末的先行警报！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、案例 1 · 商业银行逐行解剖：招商银行 vs 工商银行的底牌对照",
+          "lead": "商业银行没有“毛利率”和“存货”，它是经营风险的高杠杆机器（资产通常是净资产的 12~15 倍）。打开银行年报，直接翻到**资产负债表附注与资产质量章节**，只核对这 5 个核心科目：",
+          "table": {
+            "headers": [
+              "核心审计指标",
+              "零售之王标杆 (如招商银行特征)",
+              "国有大行标杆 (如工商银行特征)",
+              "机构实战解读与排雷要点"
+            ],
+            "rows": [
+              [
+                "**净息差 (NIM) 与活期存款占比**",
+                "活期零售存款占比高（常达 50%+），负债成本低，NIM 常年显著高于同业",
+                "网点广、对公与储蓄盘子极大，负债成本极稳，但贷款端承担更多基准让利",
+                "息差每收窄 10bp 对百万亿资产银行冲击巨大；看谁能守住**低成本核心存款沉淀**！"
+              ],
+              [
+                "**不良贷款率 & 逾期90天+/不良偏离度**",
+                "不良率 < 1.0%，逾期90天以上贷款/不良贷款 < 70%（认定极其严格）",
+                "不良率约 1.3%~1.4%，偏离度同样严格控制在 80% 以下",
+                "凡是逾期90天+/不良 > 100% 的中小行，说明把坏账藏在“关注类”里没暴露，直接拉黑！"
+              ],
+              [
+                "**拨备覆盖率 (利润蓄水池)**",
+                "常年高达 **400%~450%**（监管红线仅 150%），超额拨备厚如城墙",
+                "稳健维持在 **210%~220%** 左右，安全垫充足但释放弹性低于零售龙头",
+                "拨备覆盖率从 450% 降到 420% 就能平滑整个逆周期的利润波动，这就是顶级银行的余粮！"
+              ],
+              [
+                "**非息收入占比 (财富管理/手续费)**",
+                "高（常达 35%~40%），不消耗资本金的轻资本业务拉高 ROE",
+                "偏低（约 20% 左右），对净利息收入依赖度更高",
+                "资本市场上牛市时，财富管理占比高的银行弹性显著优于纯吃息差银行。"
+              ],
+              [
+                "**核心一级资本充足率 (CET1) & 分红率**",
+                "内生 ROE 高（14%~16%），无需频繁再融资即可支撑 **35%+** 稳定分红",
+                "高分红（30%+）、极低波动、股息率常年对标 `CN10Y` + 300bp 以上",
+                "用 `PB-ROE` 锚定：当低利率下大行股息率达 5% 而 10Y 国债仅 1.8%，险资 `FVOCI` 账户会形成天然铁底买盘！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、案例 2 · 能源红利现金牛逐行解剖：中国神华的「煤电运一体化」护城河",
+          "lead": "普通周期煤炭股一遇煤价腰斩就亏损，为什么神华能在 2021~2025 年低利率周期里成为高股息定海神针？逐行拆开它的报表与商业闭环：",
+          "bullets": [
+            "**① 物理闭环平抑周期（煤 + 铁路 + 港口 + 航运 + 发电）**：神华不仅坐拥开采成本极低的露天大矿，还自有数千公里货运铁路、黄骅港和大型坑口火电厂——当煤价下跌时，下游火电板块利润反向上涨，自动形成天然对冲！",
+            "**② 80% 长协煤比例锁死业绩下限**：普通民营煤企靠现货煤价吃大起大落，神华 80% 以上执行年度/月度长协定价，牺牲了牛市顶端的暴利弹性，却换来了**全周期极低波动的“类公用事业现金流”**。",
+            "**③ 逐行验证自由现金流（FCF）含金量**：翻开现金流量表，神华常年「经营现金流净额 OCF」高达 800~1000 亿元，而核心煤矿与铁路早已建成、每年维持性资本开支（Capex）仅约 300~400 亿元，留下 **500 亿元级净自由现金流**；即便按 70%+ 高分红率每年派现 400 多亿，账上净现金依然厚实——这就是 `真实分红覆盖率 > 1.2` 的教科书典范！",
+            "**④ 反面排雷对照**：如果你看到某高股息标的虽然股息率高达 8%，但打开现金流量表发现 `OCF < Capex`、有息负债年年暴增、或者大股东质押率极高靠分红抽血还债，这就是典型的**高股息价值陷阱 (Value Trap)**！"
+          ]
+        },
+        {
+          "heading": "三、案例 3 · 高端消费永动机逐行解剖：贵州茅台的三大财务密码",
+          "lead": "顶级消费品为什么能享受高于制造业数倍的估值？把茅台的利润表、资产负债表与现金流量表放一起交叉验真，三行数字看透商业本质：",
+          "bullets": [
+            "**密码 1 · 负营运资金占用 + 先款后货**：普通制造业卖货要赊账（应收账款高企），而顶级白酒是经销商先打真金白银进账（反映在资产负债表「**合同负债**」科目，常年高达百亿级），再排队提货——相当于用下游资金免费帮自己运转，几乎不需要任何有息银行借款！",
+            "**密码 2 · 90%+ 毛利率与极高 ROIC（资本回报率）**：生产一瓶高端酒不需要像芯片厂那样每三年砸几百亿重买光刻机（极低维持性 Capex），存货（基酒）放得越久不仅不贬值减值，反而越陈越值钱！这让它的 **净现比（OCF / 净利润）常年稳定在 1.0 以上**，赚回来的每一块钱几乎都能转化为自由现金流。",
+            "**密码 3 · 必须盯紧的唯一核心先行警报——批价与社会库存**：消费龙头从不会死在利润表暴雷那一天，而是先死在**渠道批价持续阴跌 + 终端动销放缓 + 经销商拒打预收款**。一旦市场一批价向出厂价持续收拢、同时合同负债连续两季同比下滑，哪怕当季财报利润仍增长 10%，机构也会提前半年下杀估值倍数！"
+          ],
+          "callout": {
+            "type": "case",
+            "title": "15 分钟财报解剖实操套路（三张表联动铁律）",
+            "text": "下次打开任意一家消费或红利公司的年报，强迫自己按这个顺序只看 5 分钟：① 现金流量表算 `FCF = OCF - 购建固定资产现金`；② 对比 `FCF` 与 `分红 + 回购` 看是不是真金白银；③ 核查 `应收账款/合同负债` 变动验证下游话语权；④ 看 `有息负债/货币资金` 排雷存贷双高；⑤ 去本站「量化实验室 → 逆向 DCF」输入当前市值，反推市场隐含增速是太悲观还是太疯狂！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "CASE_CMB_ICBC",
+        "CASE_SHENHUA_FCF",
+        "CASE_MOUTAI_POOL",
+        "IND_BANK_PB_ROE",
+        "IND_DIV_TRAP"
+      ],
+      "linkedTools": [
+        {
+          "tab": "lab",
+          "label": "去量化精算实验室 · 用双向/逆向 DCF 亲手估值",
+          "hint": "输入神华或茅台的自由现金流与折现率，反推市场隐含增速"
+        },
+        {
+          "tab": "review",
+          "label": "去学习路线与复盘 · 打开年报精读 15 问体检单",
+          "hint": "对照年报 15 问逐项打分排雷，一键归档至个人复盘库"
+        }
+      ],
+      "selfCheck": [
+        "两家银行当年归母净利润均增长 5%，但 A 银行拨备覆盖率从 440% 降到 410%，B 银行拨备覆盖率从 170% 降到 155%，哪家更危险？为什么？",
+        "如何仅用现金流量表两行数字，一分钟拆穿一家“表面股息率 9% 但实际上在借债派息”的伪高股息公司？",
+        "为什么跟踪高端白酒龙头时，二级市场专业研究员盯着「市场一批价」和「合同负债变动」比盯着当季 EPS 增速更紧？"
+      ]
+    },
+    {
+      "id": "ch42",
+      "volume": "卷十一 · 龙头财报逐行解剖与量化实盘落地",
+      "volumeCode": "V11",
+      "volumeColor": "#F59E0B",
+      "chapterNum": 42,
+      "title": "AI 科技、创新药与强周期制造估值逐行解剖实战：英伟达/微软、百济与紫金/宁德",
+      "subtitle": "彻底告别“拿单一静态 PE 套所有行业”的散户死穴——逐行拆穿科技巨头的 Capex 折旧与 SBC 稀释、创新药 rNPV 风险折现和资源周期的成本曲线定价",
+      "level": "L3机构",
+      "readMinutes": 25,
+      "coreQuestion": "同样是 30 倍 PE，为什么有的科技股其实很便宜、有的却贵到离谱？为什么强周期股买在 8 倍 PE 往往亏 50%，而买在 80 倍 PE 甚至亏损时反而赚 3 倍？",
+      "keyEquations": [
+        {
+          "label": "科技巨头真实所有者自由现金流 (True Owner FCF ex-SBC)",
+          "formula": "真实 FCF = 经营现金流 (OCF) − 资本开支 (Capex) − 股权激励费用 (SBC)   ⇒   用 EV / 真实 FCF 估值！",
+          "note": "美股科技公司把 SBC 算作“非现金费用”加回 OCF，但为了抵消稀释必须花真金白银回购股票！不扣除 SBC 的 FCF 往往高估真实赚钱能力 15%~35%！"
+        },
+        {
+          "label": "创新药核心管线风险调整净现值 (Pipeline rNPV)",
+          "formula": "管线 rNPV = Σ [ 预期自由现金流_t × 临床综合成功概率 (PoS) / (1 + WACC)^t ] − 剩余临床研发投入现值",
+          "note": "未盈利 Biotech 根本没有 PE！I 期临床到获批平均 PoS 仅 8%~12%，III 期成功并提交 NDA 后 PoS 跃升至 60%~85%——股价的每次翻倍或腰斩本质就是 PoS 的阶跃重定价！"
+        },
+        {
+          "label": "强周期资源品底部的成本曲线锚定 (Cost Curve & NAV)",
+          "formula": "资源龙头重置安全垫 = (商品长期中枢价 − 自身全维持成本 AISC) × 可采储量折现 + 90 分位行业现金成本边际支撑",
+          "note": "强周期行业景气顶点利润暴涨导致静态 PE 跌到 5~8 倍（最危险的假便宜！）；景气寒冬全行业跌破 90 分位现金成本线纷纷停产减产，龙头微利或微亏 PE 高达 60 倍，反而逼近十年大底！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、案例 1 · AI 科技巨头逐行解剖：英伟达（算力卖水人）与微软（云 Capex 买单人）",
+          "lead": "2023~2026 全球资本市场最核心的博弈就是 AI 算力投资回报闭环。把**卖芯片的英伟达**和**买芯片建数据中心的微软/Meta**放同一张台面拆解，瞬间看懂华尔街在争论什么：",
+          "table": {
+            "headers": [
+              "审计核心视角",
+              "AI 算力龙头 (如 NVIDIA 框架)",
+              "云与 AI 应用巨头 (如 Microsoft/Meta 框架)",
+              "华尔街最警惕的暗坑"
+            ],
+            "rows": [
+              [
+                "**收入性质与可见度**",
+                "数据中心 GPU 硬件 + CUDA 软件生态粘性；订单爆发力惊人但带有**硬件资本开支周期性**",
+                "Azure/Office 订阅制极强粘性（ARR），高复购、现金流极稳",
+                "芯片厂最大风险不是今天业绩差，而是下游四大云厂 Capex 增速一旦见顶放缓，估值先杀一半！"
+              ],
+              [
+                "**Capex 资本化与折旧魔术**",
+                "轻资产 Fabless（台积电代工），Capex 极低，FCF 转化率极高",
+                "每年砸 600~800 亿美元买 GPU 建机房：记在资产负债表 Capex，分 **5~6 年折旧**进利润表",
+                "若 GPU 实际 3 年就被新一代淘汰，把折旧拉长到 6 年会让当下账面 EPS 虚高，未来面临**巨额折旧潮反噬**！"
+              ],
+              [
+                "**毛利率与定价权护城河**",
+                "70%~75% 恐怖硬件毛利率（源于 CUDA 生态与稀缺产能）",
+                "云业务毛利率受算力折旧与电费挤压，需紧盯 **AI 云增量收入能否跑赢新增折旧**",
+                "英伟达毛利率每下滑 200bp，市场都会立刻质疑 ASIC 自研芯片抢份额！"
+              ],
+              [
+                "**SBC 股权激励与逆向 DCF**",
+                "必须把 SBC 视为现金成本从 FCF 中扣除，再用逆向 DCF 检查当前市值隐含的未来 5 年营收增速是否合理",
+                "回购规模必须大幅超过 SBC 增发规模，才能实现**总股本净减少**",
+                "永远别只看 Non-GAAP EPS——Non-GAAP 往往顺手把几十亿美元员工期权薪酬给剔掉了！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、案例 2 · 创新药逐行解剖：百济神州 / 恒瑞医药的 rNPV 算账模板",
+          "lead": "散户炒创新药最容易听故事追高，机构只认一套冷冰冰的**管线拆解算盘（Sum-of-the-Parts rNPV）**：",
+          "bullets": [
+            "**第一步 · 把公司拆成「已上市现金流品种 + 在研管线期权」两部分**：已上市大单品（如泽布替尼在全球放量）按全球目标患者数 × 渗透率 × 年治疗费用（美国定价常为中国 5~10 倍！）× 专利剩余年限折现，看其峰值销售额（Peak Sales）能否打平公司研发与销售费用（**盈亏平衡拐点**）。",
+            "**第二步 · 给每条在研管线乘上严格的临床成功概率 (PoS)**：举个具体数值例——某肿瘤新药若上市后预期年峰值销售 10 亿美元、净现值 30 亿美元，但在 I 期临床阶段成功概率仅 10%，机构只肯给它 `30 × 10% = 3 亿美元` 估值；一旦 II/III 期读出优效头对头数据（Head-to-Head 击败现有药王），PoS 飙升到 75%，该管线估值瞬间跃升至 `22.5 亿美元`！",
+            "**第三步 · 避坑铁律——紧盯出海授权 (BD License-out) 与现金跑道 (Cash Runway)**：国内医保谈判控费背景下，能否通过 FDA 审批或以高额首付款授权给跨国药企（MNC），决定了天花板是 10 亿人民币还是 30 亿美元；同时对尚未盈利的 Biotech，必须算 `账面现金 / 季度净烧钱速度`——现金跑道不足 18 个月的随时面临折价增发抽血！"
+          ]
+        },
+        {
+          "heading": "三、案例 3 · 强周期资源与高端制造解剖：紫金矿业 & 宁德时代",
+          "lead": "周期资源与高端制造最迷人也最凶险的地方在于**反直觉定价**：表面指标最漂亮时往往是顶部，行业哀鸿遍野时往往诞生十倍大牛。",
+          "bullets": [
+            "**① 资源矿业（紫金矿业范本）——盯「低成本矿山储量增量 + 行业 90 分位现金成本」**：矿业真正的阿尔法不是赌明年铜价涨跌，而是在大宗商品寒冬里**逆周期廉价并购世界级高品位铜金矿**，把单吨铜/克金的全维持成本（AISC）死死压在行业 25 分位以下。当铜价跌破全球 90 分位边际成本线、高成本矿山停产减供时，紫金依然赚钱且产能逆势扩张，等待下一轮供需缺口迎来“量价齐升双击”！",
+            "**② 制造出海龙头（宁德时代范本）——盯「单位产能折旧 + 产能利用率差 + 账面现金护城河」**：光伏/锂电等制造周期最大杀手是全行业盲目扩产引发的价格战。怎么识别真龙头？打开报表看两个致命数字：① **折旧年限激进程度**（宁德等顶尖龙头常采用 3~5 年加速折旧，把资产早就折干净了，二三线厂还在背巨额新厂折旧包袱）；② **单 GWh 净利润差额（单瓦/单 Wh 盈利剪刀差）**：当二三线厂商全线亏现金流倒闭出清时，龙头靠良率、规模与海外高溢价订单依然稳稳保持单 Wh 显著正盈利——行业出清完毕后，龙头市占率与定价权反而比出清前更高！"
+          ],
+          "callout": {
+            "type": "pitfall",
+            "title": "六大行业估值铁律一句总结（贴在显示器旁）",
+            "text": "银行看 **PB-ROE 与超额拨备**；红利能源看 **FCF 分红覆盖率**；高端消费看 **合同负债与渠道批价**；AI 科技看 **剔除 SBC 后的 EV/FCF 与 Capex 折旧匹配度**；创新药看 **管线 rNPV × PoS 与出海 BD**；强周期与制造看 **90 分位成本曲线出清 + 龙头单位盈利剪刀差**——永远不要用同一把 PE 尺子量天下！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "CASE_NVDA_CAPEX_SBC",
+        "CASE_BIOTECH_RNPV_CASE",
+        "CASE_ZIJIN_CATL_CYCLE",
+        "IND_TECH_RULE40",
+        "IND_CYCLE_COST_CURVE"
+      ],
+      "linkedTools": [
+        {
+          "tab": "lab",
+          "label": "去量化精算实验室 · 用逆向 DCF 反推科技股预期差",
+          "hint": "输入市值与剔除 SBC 后的真实 FCF，一键检验隐含 5 年增速是否透支"
+        },
+        {
+          "tab": "comparator",
+          "label": "去横向对比台 · 同屏对照五大龙头估值锚",
+          "hint": "在第 19 组预设中同屏对比招行/神华/茅台/英伟达/紫金的核心估值密码"
+        }
+      ],
+      "selfCheck": [
+        "某 AI 云巨头本年经营现金流 800 亿美元，Capex 600 亿美元，SBC 股权激励 120 亿美元，请问它的「名义 FCF」与「剔除 SBC 后的真实所有者 FCF」分别是多少？",
+        "为什么把 GPU 服务器会计折旧年限从 3 年延长到 6 年，会在短期内显著美化利润表 EPS，却不会增加一分钱真实自由现金流？",
+        "为什么在强周期制造价格战最惨烈、二三线厂商全线亏现金流时，反而是研究并跟踪行业成本曲线第一梯队龙头最黄金的窗口？"
+      ]
+    },
+    {
+      "id": "ch43",
+      "volume": "卷十一 · 龙头财报逐行解剖与量化实盘落地",
+      "volumeCode": "V11",
+      "volumeColor": "#F59E0B",
+      "chapterNum": 43,
+      "title": "回到自己电脑：个人低频量化研究环境搭建、本地百万行库与 10~50 万实盘落地指南",
+      "subtitle": "专门为你换回自己电脑写的零踩坑落地手册——从一键配好 Python/uv 环境、搭建免费 AKShare+Parquet 行情库，到 3 条最适合个人资金的低频实盘路径与风控 SOP",
+      "level": "L2进阶",
+      "readMinutes": 23,
+      "coreQuestion": "个人投资者既没有百万级 Wind 终端也没有交易所托管机房，回到自己电脑后究竟怎样用零成本工具搭出一套专业、稳定、真正能落地的个人量化研究与半自动执行闭环？",
+      "keyEquations": [
+        {
+          "label": "个人量化最务实的「甜蜜区定位公式」",
+          "formula": "个人最优战场 = 中低频（日频/周频/月频换仓） × 高流动性标的工具（宽基/跨境/商品ETF · 转债 · 主力期货） × 纪律化风险预算",
+          "note": "千万别拿家用宽带去跟百亿私募卷 5 分钟高频价量！拉长到周频/月频大类轮动、波动率控仓或低频多因子，你的零冲击成本与无赎回压力反而成了压倒机构的超级优势！"
+        },
+        {
+          "label": "个人策略从回测到实盘的「四级通关门控」",
+          "formula": "样本外 OOS 夏普 > 0.8 + 扣 2 倍真实滑点仍盈利 → 连续 60 交易日仿真盘零偏差 → 10% 迷你资金试跑 3 个月 → 逐步放大至目标仓位",
+          "note": "任何没有经历过至少 2~3 个月真实收盘逐日跟踪（纸面仿真盘）的策略，严禁一次性重仓上实盘！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、零踩坑搭建你自己的本地 Python 量化研究环境（10 分钟搞定）",
+          "lead": "回到你自己电脑后，无需任何付费软件，按以下 **4 步极简工业标准**就能搭出媲美专业团队的本地研究机（本仓库已内置完整 `quant_starter/` 实战工程包，克隆下来直接跑！）：",
+          "bullets": [
+            "**第 1 步 · 安装 Python 3.11 + 现代极速包管理器 `uv`（或 Miniconda）**：告别依赖冲突地狱！安装 Python 3.11 后，在命令行运行 `pip install uv`，随后在你的研究目录下 `uv venv .venv` 创建独立虚拟环境，安装核心五件套：`pandas`、`numpy`、`scipy`、`matplotlib`、`akshare`（可选进阶加 `lightgbm`、`statsmodels`、`duckdb`、`pyarrow`）。",
+            "**第 2 步 · 克隆你自己的 FinData Terminal 仓库，直接获得 `quant_starter/` 工程包**：执行 `git clone https://gitee.com/Lucky-BQR/fin-data-academy.git`（国内 Gitee 满速克隆）或 GitHub 地址，进入 `quant_starter/` 目录即可一键运行 4 套已在本机实测通过的真实脚本（ETF 抓取、双动量+波动率控仓回测、多因子 RankIC、协整配对）。",
+            "**第 3 步 · 搭建个人「Parquet + DuckDB」本地免费行情库**：千万不要每次跑回测都实时爬网接口（既慢又易被限流）！正确架构是每天下午 `15:45` 自动运行一次增量拉取脚本，把复权行情、不复权行情、交易日历、宏观利率存成按品种分区的 `.parquet` 列式文件——本地读 10 年全市场日线仅需 **0.2 秒**！",
+            "**第 4 步 · 研究器推荐 VS Code + Jupyter Notebook**：探索性画图与特征实验在 `.ipynb` 笔记本里快速迭代；一旦策略定型，立刻把核心信号与风控逻辑重构进干净的 `.py` 模块文件并用 `git` 做好每次参数改动版本记录！"
+          ]
+        },
+        {
+          "heading": "二、10 万 ~ 50 万个人资金最务实的 3 条低频量化实战路线",
+          "lead": "不同资金体量和风险偏好对应的最优策略截然不同，以下 3 条是经过多年真实市场检验、极度适合个人电脑低频落地的黄金赛道：",
+          "table": {
+            "headers": [
+              "实盘路线",
+              "核心标的池",
+              "调仓频率与核心引擎",
+              "为什么极适合个人落地？"
+            ],
+            "rows": [
+              [
+                "**路线 A · 全球跨资产 ETF 动量+波动率轮动 (最推荐新手首选)**",
+                "沪深300 / 中证500 / 纳指100 / 黄金 / 10年国债 / 货币 ETF（6~10 只高流动性 ETF）",
+                "每周五或每月末收盘计算 20/60 日动量 + 波动率倒数配权，次交易日开盘/尾盘手动或条件单调仓",
+                "**0 印花税、万 0.5~1 超低佣金、无退市暴雷风险、绝不踩微盘股流动性雷**！把年化波动率稳在 10% 左右，长期体验吊打 90% 主动炒股！"
+              ],
+              [
+                "**路线 B · 可转债双低 / 强赎博弈低频轮动**",
+                "全市场 400+ 只场内可转债（剔除评级过低、临近强赎与正股 ST 退市风险债）",
+                "双周/月频按「转债价格 + 100×转股溢价率」排序选前 15~20 只等权分散持有",
+                "天然具备「**下有债底保护、上有下修/正股弹性**」的不对称正凸性，T+0 交易且无印花税；但必须硬编码过滤退市信用雷！"
+              ],
+              [
+                "**路线 C · 股指/商品低频 CTA 趋势跟随 (进阶)**",
+                "中金所 IF/IC/IM 或高流动性大宗主力合约（黄金/铜/原油/螺纹/豆粕）",
+                "多周期均线/唐奇安通道趋势 + 波动率倒数定手数（强制把总保证金占用压在 25% 以下！）",
+                "唯一能**在暴跌熊市和滞胀危机中做空赚钱**的危机 Alpha 引擎；需 50 万+ 资金才能充分多品种分散降波，绝忌单品种重仓扛单！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "三、从半自动信号推送到实盘铁血风控 SOP（严禁裸奔全自动！）",
+          "lead": "个人低频量化（周频/月频调仓）**根本不需要折腾高危的券商非官方破解自动下单接口**！最稳健、最安全、最符合监管的架构是「**全自动算信号 + 推送手机/飞书 + 人工复核 2 分钟下单**」：",
+          "bullets": [
+            "**1. 每日收盘自动体检与推送**：用 Windows 任务计划程序或免费 GitHub Actions，每天收盘后自动拉数据、校验数据缺失/涨跌停、跑出目标权重表，通过飞书/企业微信/邮箱 Webhook 自动把「明日目标调仓清单 + 组合当前回撤状态」发到手机上。",
+            "**2. 下单前 30 秒人工终极核查（防软件 Bug 救命阀）**：亲眼核对三件事——① 今日数据源有没有除权除息跳空误报？② 目标仓位总和有没有超过 100%？③ 单只 ETF/转债是否突发极端溢价（如跨境 QDII 溢价 > 5%）或退市公告？",
+            "**3. 写死在风控模块里的 3 条熔断红线**：① 单标的最大权重上限（ETF ≤ 35%，个股/转债 ≤ 8%）；② 组合从历史高点回撤触及 `-10%` 自动将整体风险预算减半，触及 `-15%` 无条件触发人工停机审计（复查策略逻辑是否已发生体制失效）；③ 实盘每月做一次「**回测理论收益 vs 实际交割单收益**」对账（Tracking Error 归因），把隐性滑点查得明明白白！"
+          ],
+          "callout": {
+            "type": "insight",
+            "title": "你的专属本地量化工程包 `quant_starter/` 已随本仓同步托管！",
+            "text": "打开左侧「量化交易学院 → ⑤ 本地实战工程包」即可查看完整克隆与运行命令。回到自己电脑后，只需 3 条命令把仓库克隆下来，就能立刻跑出你的第一条真实 ETF 跨资产动量回测净值图与多因子分层检验报告！"
+          }
+        }
+      ],
+      "relatedCodes": [
+        "QUANT_LOCAL_STACK",
+        "QUANT_PARQUET_STORAGE",
+        "QUANT_KILL_SWITCH",
+        "QUANT_SLIPPAGE_IMPACT"
+      ],
+      "linkedTools": [
+        {
+          "tab": "quant",
+          "label": "去量化交易学院 · 查看本地工程 quant_starter/ 一键上手指南",
+          "hint": "复制 3 条命令即可在自己电脑跑通 4 套已实测验证的真实 Python 脚本"
+        },
+        {
+          "tab": "drill",
+          "label": "去闪卡·题库·危机 · 挑战 70 道实战诊断与代码抓虫真题",
+          "hint": "把回测防泄露与实盘风控红线刷成永久肌肉记忆"
+        }
+      ],
+      "selfCheck": [
+        "为什么对 10~50 万个人投资者而言，周频/月频「高流动性跨资产 ETF 轮动 + 波动率控仓」的综合性价比往往远高于高频打板或分钟级个股量化？",
+        "为什么低频个人量化更推荐「程序自动算信号推送 + 人工 30 秒核查后下单」，而不是盲目挂载无人值守的全自动脚本？",
+        "每月做「实盘交割单收益 vs 理论回测收益」对账时，如果实盘持续跑输理论回测年化 3% 以上，通常应该重点排查哪 3 个环节？"
+      ]
+    },
+    {
+      "id": "ch44",
+      "volume": "卷十一 · 龙头财报逐行解剖与量化实盘落地",
+      "volumeCode": "V11",
+      "volumeColor": "#F59E0B",
+      "chapterNum": 44,
+      "title": "全球量化与杠杆爆仓真实尸检录：从 2007 量化大地震、2024 微盘股踩踏到 Archegos 穿仓",
+      "subtitle": "所有回测曲线都画不出真正的流动性黑洞——逐案尸检 5 场震惊华尔街与 A 股的量化及高杠杆崩盘铁案，提炼刻进骨子里的终极风控军规",
+      "level": "L3机构",
+      "readMinutes": 24,
+      "coreQuestion": "为什么看似市场中性（Beta = 0）、过去 5 年夏普高达 3.0+ 的顶级量化策略，往往会在短短 3~5 个交易日内遭遇毁灭性崩盘？流动性踩踏的底层传染机制是什么？",
+      "keyEquations": [
+        {
+          "label": "拥挤交易去杠杆死亡螺旋方程 (Crowded Deleveraging Spiral)",
+          "formula": "同类策略资金高度拥挤 → 某大户被迫降杠杆砍仓 → 共同多头暴跌/共同空头暴涨 → 触发全行业止损线同步砍仓 → 市场中性瞬间沦为 100% 同向踩踏！",
+          "note": "历史数据测算的「低相关性」只适用于风平浪静期；一旦触发全市场共同保证金追缴（Margin Call），一切拥挤因子的相关性会在 48 小时内趋近于 1.0！"
+        },
+        {
+          "label": "高杠杆下波动率卖空的负凸性清盘公式",
+          "formula": "单日标的涨幅 > 1 / 杠杆倍数（或反向 VIX 单日暴涨 > 100%） ⇒ 基金净值一夜归零触发强制清盘条款（无法等到次日反弹！）",
+          "note": "「事后半年会涨回来」对无杠杆现货成立，但对带追保线/敲出线的杠杆产品（XIV / DMA / TRS / 融资盘）毫无意义——出局了就永远没有明天！"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "一、五大震惊全球的真实量化与杠杆翻车尸检总表",
+          "lead": "太阳底下没有新鲜事：从 2007 年纽约到 2024 年上海，毁灭顶级量化机构与超级大佬的死因惊人地一致——**高杠杆 + 因子极度拥挤 + 流动性瞬间蒸发**：",
+          "table": {
+            "headers": [
+              "历史铁案",
+              "案发时间与核心策略",
+              "表面安全幻觉",
+              "致命引爆点与崩盘病理",
+              "留给你的铁血教训"
+            ],
+            "rows": [
+              [
+                "**① 2007 量化大地震 (Quant Quake)**",
+                "2007 年 8 月初 · 华尔街顶级多因子股票市场中性基金（高盛 Global Alpha 等）",
+                "严格多空 Beta=0 对冲，历史夏普极高，宏观大盘那周几乎没跌！",
+                "次贷危机初期某大型多策略基金因信贷亏损被迫平仓流动性最好的股票量化仓位 → 引发全华尔街持有**完全相同价值/动量多空组合**的量化基金同步亏爆砍仓！3 天内回撤 20%~30%！",
+                "市场中性不等于零风险！**策略拥挤度 (Crowding)** 本身就是隐蔽的超级系统性因子！"
+              ],
+              [
+                "**② 2010 美股闪电崩盘 (Flash Crash)**",
+                "2010 年 5 月 6 日 · 36 分钟内道指暴跌近 1000 点，随后迅速拉回",
+                "以为美股标普期货流动性无限深、挂市价止损单绝对安全",
+                "大机构用不限价成交量算法抛售 41 亿美元 E-mini 期货 → 高频做市商风控触发集体拔网线撤单 → 订单簿瞬间真空，埃森哲等蓝筹股惊现 **1 美分** 荒诞成交价！",
+                "实盘永远**禁止裸用无保护市价单 (Market Order)**！必须用限价保护单 + 极端价差过滤！"
+              ],
+              [
+                "**③ 2018 波动率末日 (Volmageddon / XIV 归零)**",
+                "2018 年 2 月 5 日 · 做空 VIX 波动率 ETN (`XIV`) 一夜蒸发 96% 被清盘",
+                "过去 6 年做空 VIX 享受极高 Contango 展期收息，回测夏普堪比印钞机",
+                "美股温和回撤仅 4%，却引爆 VIX 单日飙升 **+115%** → 反向追踪 ETF 尾盘被迫机械化不计成本追高买回 VIX 期货平仓 → 形成自我强化的正反馈轧空，20 亿美元一夜清零！",
+                "任何「**日常捡钢镚、极端吐核弹**」的负偏度卖波/卖保险策略，绝不能高杠杆裸奔！"
+              ],
+              [
+                "**④ 2021 Archegos 家族办公室百亿穿仓**",
+                "2021 年 3 月 · Bill Hwang 通过多家投行总收益互换 (`TRS`) 叠出 5~8 倍隐形杠杆重仓 8 只中概/传媒股",
+                "用场外衍生品 `TRS` 规避 SEC 5% 举牌披露，市场以为筹码分散稳固",
+                "重仓股 ViacomCBS 突发增发下跌触发追保 → 高盛/大摩抢先大宗折价砸盘逃生，反应慢半拍的瑞信（Credit Suisse）惨亏 **55 亿美元**并最终埋下倒闭导火索！",
+                "**单一集中度 + 高杠杆 + 流动性幻觉**是必死组合；对手盘知道你在追保线边上时绝不会手软！"
+              ],
+              [
+                "**⑤ 2024 年 2 月 A 股量化微盘股 DMA 踩踏**",
+                "2024 年 1~2 月 · 部分私募「小微盘多头 + 股指期货空头」中性与 **4 倍杠杆 DMA**",
+                "过去 3 年微盘股指数年化 30%+，微盘多头对冲中证500/1000 跑出逆天超额曲线",
+                "风格急切大盘护盘权重股拉升（空头期货大亏）+ 小微盘暴跌（多头暴亏）→ 形成「**两头挨打 + 基差急贴水 + 4 倍 DMA 触及平仓线强平微盘股**」的连环踩踏，数周内微盘指数暴跌超 40%！",
+                "绝不能把**极端风格暴露（微盘/低流动性）**包装成纯净 Alpha，更严禁在低流动性资产上叠加高杠杆！"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "二、用量化数学复盘 2024 年 2 月微盘股踩踏：为什么“风格暴露 ≠ Alpha”？",
+          "lead": "2024 年初的 A 股微盘股流动性踩踏，是送给中国新一代量化学习者最宝贵、最直观的教材。用我们卷十学过的 Barra 归因一眼就能看穿病因：",
+          "bullets": [
+            "**伪装的超级 Alpha**：许多号称中证 500/1000 指增或中性产品，为了在过去三年刷出高超额排名，偷偷放开了市值暴露约束——**基准是中证 1000（中等市值），实盘却重仓买了市值排全市场倒数 5% 的极小微盘壳股**！",
+            "**平时赚爽，翻车致命**：当风格顺风时，微盘股每天涨，基差贴水低，叠加 4 倍 DMA 杠杆年化轻易干到 40%~80%；但一旦汇金大举买入沪深 300/上证 50 托底、雪球敲入叠加小票流动性枯竭，多头微盘跌停卖不出，空头中证 1000 期货反而因为大家恐慌砸盘贴水扩大或对冲失配，触发券商自营盘强制平仓微盘股，3 天击穿所有历史统计模型！",
+            "**终极解药（回到卷十的铁律）**：真正能穿越十年的稳健多因子模型，必须**严控市值/行业/流动性偏离度约束**（例如市值暴露限制在 `±0.3σ` 以内，单日成交额低于 3000 万的僵尸股直接剔除股票池）——宁可平时少赚 5% 的“风格赌博钱”，也绝不拿本金去赌流动性踩踏！"
+          ]
+        },
+        {
+          "heading": "三、全典终章收官：写给你自己一辈子的 6 条量化与投资铁血军规",
+          "lead": "读完这 11 卷 44 篇深度专著，如果未来五年你只能记住 6 句话，请把下面这 6 条写进你的复盘扉页和每一份策略代码的顶部注释里：",
+          "bullets": [
+            "**军规 1 · 敬畏宏观水龙头，永远先看水位再选鱼**：US10Y、DXY、中美利率走廊与信用利差决定了资产定价的地心引力；逆水行舟事倍功半，顺水推舟事半功倍。",
+            "**军规 2 · 永远坚持「宁可模糊地正确，绝不精确地造假」**：回测里漏写一行 `shift(1)` 或多调 50 次参数就能造出夏普 4.0 的假圣杯；只相信**逻辑简单清晰、扣 2 倍滑点依然赚钱、样本外稳健存活**的朴素规律。",
+            "**军规 3 · 绝不把高杠杆叠在低流动性资产或负偏度卖波策略上**：活过黑天鹅比多赚那 10% 重要一万倍，遍历性数学决定了“爆仓一次，复利永久归零”。",
+            "**军规 4 · 跨资产低相关分散是宇宙中唯一的免费午餐**：把中国权益、全球科技/美股、长久期国债、黄金/商品 CTA 放进同一张风险预算表里，比在单一赛道里猜明天涨跌高明十倍。",
+            "**军规 5 · 定期写下「可证伪的复盘档案」并用事后回看打自己脸**：人脑天生会篡改记忆美化自己，只有白纸黑字存下的宏观快照与 KPI 校验，才能逼出真正的认知跃迁。",
+            "**军规 6 · 保持持续学习与独立思考，把工具当武器而非预言机**：愿这座你亲手搭建的 **FinData Terminal** 陪你在未来十年的全球金融周期里，看得清全局、算得明底账、守得住纪律、走得远且稳！"
+          ]
+        }
+      ],
+      "relatedCodes": [
+        "QUANT_CRISIS_2007_QUAKE",
+        "QUANT_CRISIS_2018_XIV",
+        "QUANT_CRISIS_2021_ARCHEGOS",
+        "QUANT_CRISIS_2024_DMA",
+        "QUANT_KILL_SWITCH"
+      ],
+      "linkedTools": [
+        {
+          "tab": "drill",
+          "label": "去闪卡·题库·危机 · 亲手演练 12 场史诗危机盲测穿越",
+          "hint": "把历史翻车教训变成自己亲手按下的风险控制决策"
+        },
+        {
+          "tab": "quant",
+          "label": "去量化交易学院 · 查看 12 大代码红线与风控熔断源码",
+          "hint": "把单日回撤止损与流动性过滤真正写进可运行的 Python 代码"
+        }
+      ],
+      "selfCheck": [
+        "2007 年 8 月华尔街“量化大地震”中，明明市场大盘平稳且基金保持了 Beta=0 市场中性，为什么仍会在 3 天内惨遭 20%~30% 暴跌？",
+        "2024 年 2 月 A 股微盘股 DMA 流动性踩踏的核心机制是什么？为什么把重仓微盘股伪装成“纯净 Alpha”在极端风格切换时会酿成灾难？",
+        "为什么 `XIV` 做空波动率基金和 `Archegos` 高杠杆互换盘都说明了“事后半年能涨回来”对带强制平仓线的杠杆资金毫无意义？"
       ]
     }
   ],

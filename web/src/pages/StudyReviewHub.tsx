@@ -102,8 +102,8 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 3 ~ 5 周 · 穿透底层原理',
     color: '#8B5CF6',
     goal: '彻底掌握贷款创造存款、离岸欧洲美元、国际收支循环、宏观五大流派、微观博弈护城河以及亲手做三张表 DCF 估值。',
-    chapterIds: ['ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch17', 'ch18', 'ch34', 'ch36'],
-    moduleIds: ['industry_kpis', 'crisis_history', 'finance_strategies', 'corp_econ_models', 'valuation_flows', 'data_dictionary', 'sector_val_forensics'],
+    chapterIds: ['ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15', 'ch17', 'ch18', 'ch34', 'ch36', 'ch41', 'ch42'],
+    moduleIds: ['industry_kpis', 'crisis_history', 'finance_strategies', 'corp_econ_models', 'valuation_flows', 'data_dictionary', 'sector_val_forensics', 'case_studies_forensics'],
     practiceActions: [
       { label: '亲手跑一遍 DCF 三张表估值建模台', hint: '体验 5×5 WACC × g 敏感性热力矩阵', kind: 'lab', target: 'dcf_v8' },
       { label: '推演 12 大宏观冲击情景与 9 条产业链', hint: '建立“牵一发而动全身”跨资产条件反射', kind: 'tab', target: 'sandbox' },
@@ -144,11 +144,11 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 13 ~ 16 周 · 从数学原理到实盘工程',
     color: '#14B8A6',
     goal: '彻底打通数理统计平稳性/多重检验、AKShare/FRED 取数与 PIT 财报防泄露、多因子中性化/协整配对/CTA/LightGBM/HRP 工业级 Python 源码与实盘 7 大防造假风控闭环。',
-    chapterIds: ['ch37', 'ch38', 'ch39', 'ch40'],
-    moduleIds: ['quant_trading_eng'],
+    chapterIds: ['ch37', 'ch38', 'ch39', 'ch40', 'ch43', 'ch44'],
+    moduleIds: ['quant_trading_eng', 'case_studies_forensics'],
     practiceActions: [
-      { label: '进入量化交易学院 · 浏览器交互回测与9套源码', hint: '亲手调节换手成本、勾选未来函数作弊开关并复制完整可运行 Python 源码', kind: 'tab', target: 'quant' },
-      { label: '挑战 60 道盘面快照与量化代码抓虫真题', hint: '识别 shift(1) 未来泄露、Scaler 前瞻、退市幸存者偏差与一字板假成交', kind: 'tab', target: 'drill' },
+      { label: '进入量化交易学院 · 回测台 / 9套源码 / quant_starter 本地包', hint: '在浏览器实测未来函数作弊对比，并克隆 quant_starter 回自己电脑一键跑通', kind: 'tab', target: 'quant' },
+      { label: '挑战 70 道盘面快照、龙头财报与量化代码抓虫真题', hint: '识别银行拨备粉饰、SBC 稀释、shift(1) 未来泄露与微盘股 DMA 踩踏', kind: 'tab', target: 'drill' },
     ],
   },
 ];

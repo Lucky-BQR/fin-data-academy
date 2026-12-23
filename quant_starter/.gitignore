@@ -1,0 +1,6 @@
+# 忽略本地运行生成的行情缓存与回测输出图片
+data/
+output/
+.venv/
+__pycache__/
+*.pyc

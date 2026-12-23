@@ -446,6 +446,28 @@ COMPARE_PRESETS = [
             "QUANT_HRP_OPT",
         ],
     },
+    {
+        "id": "preset_flagship_cases",
+        "title": "四大行业真龙头财报估值锚同屏对照",
+        "desc": "招行/工行 vs 中国神华 vs 贵州茅台 vs 英伟达/微软 — 看懂不同商业模式的终极财务密码",
+        "codes": [
+            "CASE_CMB_ICBC",
+            "CASE_SHENHUA_FCF",
+            "CASE_MOUTAI_POOL",
+            "CASE_NVDA_CAPEX_SBC",
+        ],
+    },
+    {
+        "id": "preset_quant_disasters",
+        "title": "全球四大史诗级量化与高杠杆爆仓尸检",
+        "desc": "2007量化地震 vs 2018 XIV归零 vs 2021 Archegos穿仓 vs 2024微盘股DMA踩踏",
+        "codes": [
+            "QUANT_CRISIS_2007_QUAKE",
+            "QUANT_CRISIS_2018_XIV",
+            "QUANT_CRISIS_2021_ARCHEGOS",
+            "QUANT_CRISIS_2024_DMA",
+        ],
+    },
 ]
 
 # 40 道高密度机构级数据端盲测闯关题库
