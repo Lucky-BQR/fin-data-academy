@@ -2,6 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==================== FinData Terminal v13.0 四主题高定设计令牌 ==================== */
+:root,
+html[data-theme='light'] {
+  --fd-bg: #F6F8FB;
+  --fd-sidebar: rgba(255, 255, 255, 0.94);
+  --fd-header: rgba(255, 255, 255, 0.88);
+  --fd-surface: #FFFFFF;
+  --fd-surface-sub: #F1F5F9;
+  --fd-border: rgba(15, 23, 42, 0.09);
+  --fd-accent: #2563EB;
+  --fd-gold: #B47B2B;
+  --fd-card-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --fd-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -12px rgba(15, 23, 42, 0.08);
+  --fd-grid-line: rgba(37, 99, 235, 0.035);
+}
+
+/* 方案 A 主打：曜石黑金（顶级买方机构/私募研究台美学） */
+html[data-theme='obsidian'] {
+  --fd-bg: #080A0F;
+  --fd-sidebar: rgba(12, 14, 20, 0.96);
+  --fd-header: rgba(12, 14, 20, 0.86);
+  --fd-surface: #10131C;
+  --fd-surface-sub: #0B0D14;
+  --fd-border: rgba(212, 168, 83, 0.14);
+  --fd-accent: #D4A853;
+  --fd-gold: #E2B866;
+  --fd-card-sheen: inset 0 1px 0 rgba(245, 215, 150, 0.08);
+  --fd-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -15px rgba(0, 0, 0, 0.72);
+  --fd-grid-line: rgba(212, 168, 83, 0.03);
+}
+
+/* 方案 B 主打：彭博钛蓝（极致冷峻高密度交易台科技蓝黑风） */
+html[data-theme='terminal'] {
+  --fd-bg: #050914;
+  --fd-sidebar: rgba(8, 14, 28, 0.96);
+  --fd-header: rgba(8, 14, 28, 0.88);
+  --fd-surface: #0B1222;
+  --fd-surface-sub: #070C18;
+  --fd-border: rgba(56, 189, 248, 0.16);
+  --fd-accent: #38BDF8;
+  --fd-gold: #F59E0B;
+  --fd-card-sheen: inset 0 1px 0 rgba(125, 211, 252, 0.1);
+  --fd-card-shadow: 0 1px 0 rgba(56, 189, 248, 0.04), 0 12px 32px -14px rgba(2, 6, 23, 0.8);
+  --fd-grid-line: rgba(56, 189, 248, 0.048);
+}
+
+/* 方案 A 护眼书房：暖纸墨感（经济学人/Kindle 长文沉浸护眼纸感） */
+html[data-theme='paper'] {
+  --fd-bg: #F3EDE2;
+  --fd-sidebar: rgba(248, 243, 234, 0.96);
+  --fd-header: rgba(248, 243, 234, 0.9);
+  --fd-surface: #FAF6EE;
+  --fd-surface-sub: #EFE8DA;
+  --fd-border: rgba(107, 83, 52, 0.16);
+  --fd-accent: #9A5B13;
+  --fd-gold: #B47B2B;
+  --fd-card-sheen: inset 0 1px 0 rgba(255, 253, 248, 0.85);
+  --fd-card-shadow: 0 1px 2px rgba(72, 54, 30, 0.05), 0 8px 20px -14px rgba(72, 54, 30, 0.12);
+  --fd-grid-line: rgba(120, 88, 48, 0.032);
+}
+
 @layer base {
   * {
     @apply border-slate-200 dark:border-slate-800/80;
@@ -11,11 +72,146 @@
   html,
   body {
     overflow-x: hidden;
+    background-color: var(--fd-bg);
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* 曜石黑金全局表面覆写：赋予所有深色卡片精致炭黑与微光描边 */
+html[data-theme='obsidian'] .fd-app-shell {
+  background-color: var(--fd-bg);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(212, 168, 83, 0.08), transparent 65%),
+    linear-gradient(to right, var(--fd-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fd-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+html[data-theme='obsidian'] .dark\:bg-\[\#0D1321\],
+html[data-theme='obsidian'] .dark\:bg-\[\#0B111E\] {
+  background-color: var(--fd-surface) !important;
+  box-shadow: var(--fd-card-sheen), var(--fd-card-shadow);
+}
+
+html[data-theme='obsidian'] .dark\:bg-\[\#070B14\],
+html[data-theme='obsidian'] .dark\:bg-\[\#080D18\],
+html[data-theme='obsidian'] .dark\:bg-\[\#090E1A\] {
+  background-color: var(--fd-surface-sub) !important;
+}
+
+html[data-theme='obsidian'] .dark\:border-slate-800,
+html[data-theme='obsidian'] .dark\:border-slate-800\/90 {
+  border-color: rgba(212, 168, 83, 0.14) !important;
+}
+
+/* 彭博钛蓝全局表面覆写：高密度冷峻精密交易台感 */
+html[data-theme='terminal'] .fd-app-shell {
+  background-color: var(--fd-bg);
+  background-image:
+    radial-gradient(ellipse 65% 35% at 50% -12%, rgba(56, 189, 248, 0.11), transparent 65%),
+    linear-gradient(to right, var(--fd-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fd-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+html[data-theme='terminal'] .dark\:bg-\[\#0D1321\],
+html[data-theme='terminal'] .dark\:bg-\[\#0B111E\] {
+  background-color: var(--fd-surface) !important;
+  box-shadow: var(--fd-card-sheen), var(--fd-card-shadow);
+}
+
+html[data-theme='terminal'] .dark\:border-slate-800,
+html[data-theme='terminal'] .dark\:border-slate-800\/90 {
+  border-color: rgba(56, 189, 248, 0.16) !important;
+}
+
+/* 瓷白研报表面精致度增强 */
+html[data-theme='light'] .fd-app-shell {
+  background-color: var(--fd-bg);
+  background-image:
+    linear-gradient(to right, var(--fd-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fd-grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* 书房暖纸全局表面覆写：经济学人/Kindle 护眼纸质手感 */
+html[data-theme='paper'] .fd-app-shell {
+  background-color: var(--fd-bg);
+  color: #2B2319;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(180, 123, 43, 0.06), transparent 70%);
+}
+
+html[data-theme='paper'] .bg-white,
+html[data-theme='paper'] .bg-white\/95,
+html[data-theme='paper'] .bg-white\/90 {
+  background-color: var(--fd-surface) !important;
+  box-shadow: var(--fd-card-sheen), var(--fd-card-shadow);
+}
+
+html[data-theme='paper'] .bg-slate-50,
+html[data-theme='paper'] .bg-slate-50\/70,
+html[data-theme='paper'] .bg-slate-50\/80,
+html[data-theme='paper'] .bg-slate-100,
+html[data-theme='paper'] .bg-slate-100\/70,
+html[data-theme='paper'] .bg-slate-100\/80 {
+  background-color: var(--fd-surface-sub) !important;
+}
+
+html[data-theme='paper'] .border-slate-200,
+html[data-theme='paper'] .border-slate-200\/90,
+html[data-theme='paper'] .border-slate-200\/80,
+html[data-theme='paper'] .border-slate-100 {
+  border-color: var(--fd-border) !important;
+}
+
+html[data-theme='paper'] .text-slate-900,
+html[data-theme='paper'] .text-slate-800 {
+  color: #261F16 !important;
+}
+
+html[data-theme='paper'] .text-slate-700,
+html[data-theme='paper'] .text-slate-600 {
+  color: #4A3E30 !important;
+}
+
+html[data-theme='paper'] .text-slate-500 {
+  color: #746450 !important;
+}
+
+/* 精致杂志阅读字体栈（深度学院正文标题与长文） */
+.font-editorial {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, "Times New Roman", serif;
+}
+
+/* 轻量丝滑页面入场动效 */
+@keyframes fdFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fd-page-enter {
+  animation: fdFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 奢华微光卡片悬停效果 */
+.fd-bento-card {
+  position: relative;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 220ms ease;
+}
+
+.fd-bento-card:hover {
+  border-color: color-mix(in srgb, var(--fd-accent) 42%, transparent);
 }
 
 .tabular-nums {
@@ -47,20 +243,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
-}
-
-/* 终端网格微质感背景 */
-.terminal-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background: rgba(148, 163, 184, 0.56);
 }
 
 /* 3D 闪卡翻转效果 */
@@ -78,4 +266,18 @@
 
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+
+/* 打印一页公式速查海报优化 */
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

@@ -1,5 +1,5 @@
-// FinData Terminal v12.0 离线缓存 Service Worker（有网自动秒更 + 断网 100% 离线可用）
-const CACHE_NAME = 'findata-terminal-v12-cache';
+// FinData Terminal v13.0 离线缓存 Service Worker（有网自动秒更 + 断网 100% 离线可用）
+const CACHE_NAME = 'findata-terminal-v13-cache';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

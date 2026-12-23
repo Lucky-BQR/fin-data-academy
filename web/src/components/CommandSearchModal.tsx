@@ -50,6 +50,13 @@ const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
     desc: '一屏四宫格总览每月央行/QRA 窗口、财报回购黑窗、10 大商品季节性与中美资金面暗流',
   },
   {
+    key: 'formulas_v13',
+    action: { type: 'lab', id: 'formulas_v13' },
+    title: '金融核心 24 条底层公式一页速查墙 (支持打印 PDF)',
+    keywords: '公式 速查 海报 cheat sheet 费雪 泰勒 cip 锁汇 erp dcf fcff 杜邦 roic dv01 凸性 拔靴 irr 基差 凯利 grinold 夏普 卡玛 方差拖累',
+    desc: '一页聚合宏观/财报/固收/衍生品/风控 24 条高频核心公式与实战口诀，支持一键打印',
+  },
+  {
     key: 'dcf_v8',
     action: { type: 'lab', id: 'dcf_v8' },
     title: '双向 DCF & 逆向 DCF (Reverse DCF 预期差反推台)',

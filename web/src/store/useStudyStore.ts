@@ -5,6 +5,7 @@ import type {
   Sm2Rating,
   ReviewLogEntry,
   CrisisDecisionRecord,
+  ThemeMode,
 } from '../types';
 import { db, itemByUid } from '../data/db';
 
@@ -37,8 +38,14 @@ function bumpTodayActivity(
   return next;
 }
 
+function normalizeThemeMode(raw: unknown): ThemeMode {
+  if (raw === 'obsidian' || raw === 'terminal' || raw === 'light' || raw === 'paper') return raw;
+  if (raw === 'dark') return 'obsidian';
+  return 'obsidian';
+}
+
 export interface PersistedStudyState {
-  theme: 'dark' | 'light';
+  theme: ThemeMode;
   statuses: Record<string, StudyStatus>;
   sm2: Record<string, Sm2CardState>;
   bookmarks: string[];
@@ -47,6 +54,7 @@ export interface PersistedStudyState {
   wrongQuizIds: string[];
   solvedQuizIds: string[];
   readChapters: string[];
+  lastChapterId?: string;
   chapterNotes: Record<string, string>;
   reviewLogs: ReviewLogEntry[];
   readBooks: string[];
@@ -55,7 +63,7 @@ export interface PersistedStudyState {
 }
 
 const DEFAULT_STATE: PersistedStudyState = {
-  theme: 'dark',
+  theme: 'obsidian',
   statuses: {},
   sm2: {},
   bookmarks: [],
@@ -64,6 +72,7 @@ const DEFAULT_STATE: PersistedStudyState = {
   wrongQuizIds: [],
   solvedQuizIds: [],
   readChapters: [],
+  lastChapterId: 'ch01',
   chapterNotes: {},
   reviewLogs: [],
   readBooks: [],
@@ -76,7 +85,11 @@ function loadInitial(): PersistedStudyState {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_V2_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw);
-    return { ...DEFAULT_STATE, ...parsed };
+    return {
+      ...DEFAULT_STATE,
+      ...parsed,
+      theme: normalizeThemeMode(parsed?.theme),
+    };
   } catch {
     return DEFAULT_STATE;
   }
@@ -150,15 +163,37 @@ export function useStudyStore() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (state.theme === 'dark') {
+    const mode = normalizeThemeMode(state.theme);
+    root.setAttribute('data-theme', mode);
+    const isDarkTheme = mode === 'obsidian' || mode === 'terminal';
+    if (isDarkTheme) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      const colorMap: Record<ThemeMode, string> = {
+        obsidian: '#080A0F',
+        terminal: '#050914',
+        light: '#F6F8FB',
+        paper: '#F3EDE2',
+      };
+      metaTheme.setAttribute('content', colorMap[mode]);
+    }
   }, [state.theme]);
 
+  const setThemeMode = useCallback((mode: ThemeMode) => {
+    setState((prev) => ({ ...prev, theme: mode }));
+  }, []);
+
   const toggleTheme = useCallback(() => {
-    setState((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }));
+    const order: ThemeMode[] = ['obsidian', 'terminal', 'light', 'paper'];
+    setState((prev) => {
+      const cur = normalizeThemeMode(prev.theme);
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      return { ...prev, theme: next };
+    });
   }, []);
 
   const setItemStatus = useCallback((uid: string, status: StudyStatus) => {
@@ -267,12 +302,17 @@ export function useStudyStore() {
       const exists = prev.readChapters.includes(chapterId);
       return {
         ...prev,
+        lastChapterId: chapterId,
         readChapters: exists
           ? prev.readChapters.filter((id) => id !== chapterId)
           : [...prev.readChapters, chapterId],
         studyActivity: exists ? prev.studyActivity || {} : bumpTodayActivity(prev.studyActivity, 2),
       };
     });
+  }, []);
+
+  const setLastChapterId = useCallback((chapterId: string) => {
+    setState((prev) => (prev.lastChapterId === chapterId ? prev : { ...prev, lastChapterId: chapterId }));
   }, []);
 
   const setChapterNote = useCallback((chapterId: string, text: string) => {
@@ -368,7 +408,7 @@ export function useStudyStore() {
       setState((prev) => ({
         ...DEFAULT_STATE,
         ...payload,
-        theme: payload.theme === 'light' ? 'light' : prev.theme,
+        theme: payload.theme ? normalizeThemeMode(payload.theme) : prev.theme,
       }));
       return { ok: true, msg: '学习进度、SM-2复习排期、收藏与个人笔记已完整恢复！' };
     } catch {
@@ -484,6 +524,7 @@ export function useStudyStore() {
     if (state.wrongQuizIds.length) compact.wrongQuizIds = state.wrongQuizIds;
     if (state.solvedQuizIds.length) compact.solvedQuizIds = state.solvedQuizIds;
     if (state.readChapters.length) compact.readChapters = state.readChapters;
+    if (state.lastChapterId) compact.lastChapterId = state.lastChapterId;
     if (Object.keys(state.chapterNotes).length) compact.chapterNotes = state.chapterNotes;
     if ((state.reviewLogs || []).length) compact.reviewLogs = state.reviewLogs;
     if ((state.readBooks || []).length) compact.readBooks = state.readBooks;
@@ -608,6 +649,7 @@ export function useStudyStore() {
   return {
     state,
     dueReviewUids,
+    setThemeMode,
     toggleTheme,
     setItemStatus,
     reviewSm2Card,
@@ -617,6 +659,7 @@ export function useStudyStore() {
     setCompareUids,
     recordQuizResult,
     toggleChapterRead,
+    setLastChapterId,
     setChapterNote,
     addReviewLog,
     updateReviewRetro,

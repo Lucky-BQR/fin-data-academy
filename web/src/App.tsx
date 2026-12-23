@@ -9,8 +9,6 @@ import {
   Calculator,
   GraduationCap,
   Search,
-  Sun,
-  Moon,
   Menu,
   X,
   Terminal,
@@ -18,10 +16,12 @@ import {
   RotateCcw,
   ClipboardCheck,
   ArrowUp,
+  ChevronDown,
+  ChevronRight,
 } from 'lucide-react';
 import { db } from './data/db';
 import { useStudyStore } from './store/useStudyStore';
-import type { DataItem, NavTab, AcademyChapter } from './types';
+import type { DataItem, NavTab, AcademyChapter, ThemeMode } from './types';
 import { Dashboard } from './pages/Dashboard';
 import type { ReviewDraftSeed } from './pages/StudyReviewHub';
 import type { LabTab } from './pages/QuantLab';
@@ -45,22 +45,54 @@ const DrillCamp = lazy(() => import('./pages/DrillCamp').then((m) => ({ default:
 
 const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 8;
 
-const NAV_ITEMS: { id: NavTab; label: string; sub: string; icon: React.ElementType }[] = [
-  { id: 'dashboard', label: '全景驾驶舱', sub: '24h交易钟 · 进度', icon: LayoutDashboard },
-  { id: 'review', label: '学习路线与复盘', sub: '4阶路线 · 五维日志', icon: ClipboardCheck },
-  { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 32}篇专著`, icon: BookOpen },
-  { id: 'atlas', label: '全球作战地图', sub: '5大图层 · 20经济体', icon: Globe2 },
-  { id: 'explorer', label: '全市场数据百科', sub: `${db.meta.totalModules}模块 ${db.meta.totalItems}条`, icon: Database },
-  { id: 'comparator', label: '横向对比台', sub: `${db.comparePresets.length}组同屏破盲区`, icon: GitCompare },
-  { id: 'sandbox', label: '宏观与作战月历', sub: `${db.macroScenarios.length}情景 · 12月历`, icon: Compass },
-  { id: 'lab', label: '量化精算实验室', sub: '9大交互引擎(含DCF)', icon: Calculator },
-  { id: 'drill', label: '闪卡·题库·危机', sub: `${db.meta.totalQuizzes}题 · 10场穿越`, icon: GraduationCap },
+const THEME_OPTIONS: {
+  id: ThemeMode;
+  label: string;
+  short: string;
+  dot: string;
+  desc: string;
+}[] = [
+  { id: 'obsidian', label: '曜石黑金', short: '曜石金', dot: '#D4A853', desc: '顶级买方曜石黑金风' },
+  { id: 'terminal', label: '彭博钛蓝', short: '钛蓝台', dot: '#38BDF8', desc: '华尔街高密度科技蓝黑风' },
+  { id: 'light', label: '瓷白研报', short: '瓷白', dot: '#2563EB', desc: '投行净白研报风' },
+  { id: 'paper', label: '书房暖纸', short: '暖纸', dot: '#B47B2B', desc: '经济学人护眼暖纸风' },
+];
+
+const NAV_GROUPS: {
+  groupTitle: string;
+  items: { id: NavTab; label: string; sub: string; icon: React.ElementType }[];
+}[] = [
+  {
+    groupTitle: '学习与复盘主线',
+    items: [
+      { id: 'dashboard', label: '全景驾驶舱', sub: '续读 · 热力图 · 时钟', icon: LayoutDashboard },
+      { id: 'review', label: '学习路线与复盘', sub: '八维雷达 · 五维日志', icon: ClipboardCheck },
+      { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 32}篇专著`, icon: BookOpen },
+    ],
+  },
+  {
+    groupTitle: '全球数据底座',
+    items: [
+      { id: 'atlas', label: '全球作战地图', sub: '5大图层 · 20经济体', icon: Globe2 },
+      { id: 'explorer', label: '全市场数据百科', sub: `${db.meta.totalModules}模块 ${db.meta.totalItems}条`, icon: Database },
+      { id: 'comparator', label: '横向对比台', sub: `${db.comparePresets.length}组同屏破盲区`, icon: GitCompare },
+    ],
+  },
+  {
+    groupTitle: '推演 · 精算 · 实战',
+    items: [
+      { id: 'sandbox', label: '宏观与作战月历', sub: `${db.macroScenarios.length}情景 · 12月历`, icon: Compass },
+      { id: 'lab', label: '量化精算实验室', sub: '9大引擎 · 24公式墙', icon: Calculator },
+      { id: 'drill', label: '闪卡·题库·危机', sub: `${db.meta.totalQuizzes}题 · 10场穿越`, icon: GraduationCap },
+    ],
+  },
 ];
 
 export function App() {
   const {
     state,
     dueReviewUids,
+    setThemeMode,
     toggleTheme,
     setItemStatus,
     reviewSm2Card,
@@ -70,6 +102,7 @@ export function App() {
     setCompareUids,
     recordQuizResult,
     toggleChapterRead,
+    setLastChapterId,
     setChapterNote,
     addReviewLog,
     updateReviewRetro,
@@ -98,7 +131,13 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [topicsOpen, setTopicsOpen] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
+
+  const echartsTheme: 'dark' | 'light' =
+    state.theme === 'obsidian' || state.theme === 'terminal' ? 'dark' : 'light';
+  const activeThemeMeta =
+    THEME_OPTIONS.find((t) => t.id === state.theme) || THEME_OPTIONS[0];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -139,6 +178,7 @@ export function App() {
 
   const handleNavigateChapter = (chapterId: string) => {
     setTargetChapterId(chapterId);
+    setLastChapterId(chapterId);
     setActiveTab('academy');
     setMobileMenuOpen(false);
   };
@@ -188,98 +228,138 @@ export function App() {
 
   const renderSidebarContent = () => (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2.5 px-4 py-4 border-b border-slate-200 dark:border-slate-800/90">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md shrink-0">
+      <div className="flex items-center gap-2.5 px-4 py-4 border-b border-slate-200/80 dark:border-slate-800/90">
+        <div
+          className="flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-md shrink-0"
+          style={{
+            background:
+              state.theme === 'obsidian'
+                ? 'linear-gradient(135deg, #E2B866, #A87624)'
+                : state.theme === 'paper'
+                  ? 'linear-gradient(135deg, #B47B2B, #784B14)'
+                  : 'linear-gradient(135deg, #38BDF8, #2563EB)',
+          }}
+        >
           <Terminal className="w-5 h-5" />
         </div>
         <div className="min-w-0">
           <div className="font-bold text-sm tracking-tight text-slate-900 dark:text-white truncate">
             FinData Terminal
           </div>
-          <div className="font-mono text-[10px] text-emerald-500 font-semibold">
-            终极机构版 v{db.meta.version}
+          <div className="font-mono text-[10px] font-semibold flex items-center gap-1.5">
+            <span className="text-emerald-500">v{db.meta.version}</span>
+            <span className="text-slate-400">·</span>
+            <span className="text-slate-500 dark:text-slate-400">{activeThemeMeta.label}</span>
           </div>
         </div>
       </div>
 
-      <nav className="p-3 space-y-1">
-        {NAV_ITEMS.map((nav) => {
-          const active = activeTab === nav.id;
-          return (
-            <button
-              key={nav.id}
-              onClick={() => {
-                setActiveTab(nav.id);
-                setMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                active
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
-              }`}
-            >
-              <nav.icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`} />
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-bold leading-tight">{nav.label}</div>
-                <div className={`text-[10px] mt-0.5 ${active ? 'text-blue-100' : 'text-slate-400'}`}>
-                  {nav.sub}
-                </div>
-              </div>
-              {nav.id === 'academy' && (
-                <span
-                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                    active ? 'bg-white/20 text-white' : 'bg-purple-500/15 text-purple-500'
+      {/* 优雅三分组主导航（清晰留白 + 左光条激活态） */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+        {NAV_GROUPS.map((grp) => (
+          <div key={grp.groupTitle} className="space-y-1">
+            <div className="px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400/90">
+              {grp.groupTitle}
+            </div>
+            {grp.items.map((nav) => {
+              const active = activeTab === nav.id;
+              return (
+                <button
+                  key={nav.id}
+                  onClick={() => {
+                    setActiveTab(nav.id);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`relative w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-left transition ${
+                    active
+                      ? state.theme === 'obsidian'
+                        ? 'bg-amber-500/15 text-amber-200 ring-1 ring-amber-500/30'
+                        : state.theme === 'terminal'
+                          ? 'bg-sky-500/15 text-sky-200 ring-1 ring-sky-400/35'
+                          : state.theme === 'paper'
+                            ? 'bg-amber-800/10 text-[#6F3F0C] ring-1 ring-amber-700/25'
+                            : 'bg-blue-600/10 text-blue-700 ring-1 ring-blue-500/25'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.04]'
                   }`}
                 >
-                  {state.readChapters.length}/{db.academyChapters?.length || 16}
-                </span>
-              )}
-              {nav.id === 'comparator' && state.compareUids.length > 0 && (
-                <span
-                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                    active ? 'bg-white/20 text-white' : 'bg-blue-500/15 text-blue-500'
+                  {active && (
+                    <span
+                      className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full"
+                      style={{ backgroundColor: activeThemeMeta.dot }}
+                    />
+                  )}
+                  <nav.icon
+                    className={`w-4 h-4 shrink-0 ${
+                      active ? '' : 'text-slate-400'
+                    }`}
+                    style={active ? { color: activeThemeMeta.dot } : undefined}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-bold leading-tight">{nav.label}</div>
+                    <div className={`text-[10px] mt-0.5 ${active ? 'opacity-80' : 'text-slate-400'}`}>
+                      {nav.sub}
+                    </div>
+                  </div>
+                  {nav.id === 'academy' && (
+                    <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-purple-500/15 text-purple-500">
+                      {state.readChapters.length}/{db.academyChapters?.length || 32}
+                    </span>
+                  )}
+                  {nav.id === 'comparator' && state.compareUids.length > 0 && (
+                    <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-blue-500/15 text-blue-500">
+                      {state.compareUids.length}
+                    </span>
+                  )}
+                  {nav.id === 'drill' && dueReviewUids.length > 0 && (
+                    <span className="rounded-full bg-amber-500 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                      {dueReviewUids.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+
+        {/* 默认折叠的 20 专题快捷抽屉（让侧边栏清爽通透） */}
+        <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
+          <button
+            onClick={() => setTopicsOpen((v) => !v)}
+            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.04] transition"
+          >
+            <span>{db.meta.totalModules} 专题快捷直达</span>
+            {topicsOpen ? (
+              <ChevronDown className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronRight className="w-3.5 h-3.5" />
+            )}
+          </button>
+
+          {topicsOpen && (
+            <div className="mt-1 space-y-0.5">
+              {db.modules.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => handleNavigateModule(m.id)}
+                  className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition ${
+                    activeTab === 'explorer' && selectedModule === m.id
+                      ? 'bg-slate-200/80 dark:bg-slate-800 font-semibold text-slate-900 dark:text-white'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                   }`}
                 >
-                  {state.compareUids.length}
-                </span>
-              )}
-              {nav.id === 'drill' && dueReviewUids.length > 0 && (
-                <span className="rounded-full bg-amber-500 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
-                  {dueReviewUids.length}
-                </span>
-              )}
-            </button>
-          );
-        })}
+                  <span className="flex items-center gap-2 truncate">
+                    <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: m.color }} />
+                    <span className="truncate">{m.shortName}</span>
+                  </span>
+                  <span className="font-mono text-[10px] text-slate-400 tabular-nums">{m.count}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
 
-      {/* 全专题快捷直达 */}
-      <div className="flex-1 overflow-y-auto px-3 py-2 border-t border-slate-200/80 dark:border-slate-800/70">
-        <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          {db.meta.totalModules} 专题快捷直达
-        </div>
-        <div className="space-y-0.5">
-          {db.modules.map((m) => (
-            <button
-              key={m.id}
-              onClick={() => handleNavigateModule(m.id)}
-              className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition ${
-                activeTab === 'explorer' && selectedModule === m.id
-                  ? 'bg-slate-200/80 dark:bg-slate-800 font-semibold text-slate-900 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
-              }`}
-            >
-              <span className="flex items-center gap-2 truncate">
-                <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: m.color }} />
-                <span className="truncate">{m.shortName}</span>
-              </span>
-              <span className="font-mono text-[10px] text-slate-400 tabular-nums">{m.count}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="border-t border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50/70 dark:bg-[#090E1A]">
+      <div className="border-t border-slate-200/80 dark:border-slate-800 p-3.5 bg-slate-50/70 dark:bg-[#090E1A]">
         <div className="flex items-center justify-between text-[11px] mb-1.5">
           <span className="font-semibold text-slate-600 dark:text-slate-300">全库已掌握</span>
           <span className="font-mono font-bold text-emerald-500 tabular-nums">
@@ -297,8 +377,8 @@ export function App() {
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100 terminal-grid-bg">
-      <aside className="hidden lg:block w-60 shrink-0 border-r border-slate-200 dark:border-slate-800/90 bg-white/95 dark:bg-[#0B111E]/95 sticky top-0 h-screen">
+    <div className="fd-app-shell flex min-h-screen text-slate-900 dark:text-slate-100">
+      <aside className="hidden lg:block w-60 shrink-0 border-r border-slate-200/80 dark:border-slate-800/90 bg-white/95 dark:bg-[#0B111E]/95 backdrop-blur-xl sticky top-0 h-screen">
         {renderSidebarContent()}
       </aside>
 
@@ -363,39 +443,62 @@ export function App() {
             >
               <RotateCcw className="w-4 h-4" />
             </button>
+            {/* 桌面端：四套高定主题一键切换微胶囊（方案A曜石金/瓷白/暖纸 + 方案B彭博钛蓝） */}
+            <div className="hidden md:inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700/90 bg-slate-100/80 dark:bg-[#080D18] p-0.5 gap-0.5">
+              {THEME_OPTIONS.map((t) => {
+                const active = state.theme === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => setThemeMode(t.id)}
+                    title={t.desc}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
+                      active
+                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full shrink-0"
+                      style={{ backgroundColor: t.dot }}
+                    />
+                    <span>{t.short}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 移动端：紧凑单键循环切换四套主题 */}
             <button
               onClick={toggleTheme}
-              title={state.theme === 'dark' ? '切换为浅色研报主题' : '切换为深色终端主题'}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/60 transition"
+              title={`当前：${activeThemeMeta.label}（点击切换四套主题）`}
+              className="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition"
             >
-              {state.theme === 'dark' ? (
-                <>
-                  <Sun className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="hidden sm:inline">研报白</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-3.5 h-3.5 text-blue-500" />
-                  <span className="hidden sm:inline">终端黑</span>
-                </>
-              )}
+              <span
+                className="h-2.5 w-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: activeThemeMeta.dot }}
+              />
+              <span>{activeThemeMeta.short}</span>
             </button>
           </div>
         </header>
 
-        {/* v3.0 全球核心宏观锚点脉搏条（16个实时快照直达详情抽屉） */}
+        {/* 全球核心宏观锚点脉搏条（16个实时快照直达详情抽屉） */}
         <MarketPulseBar onSelectItem={(it) => setDetailItem(it)} />
 
-        {/* 主视图内容区（移动端底部预留原生 TabBar 空间） */}
+        {/* 主视图内容区（带轻量丝滑页面入场动效） */}
         <main className="flex-1 px-3 py-3.5 pb-24 sm:p-6 sm:pb-24 lg:pb-6 max-w-[1600px] w-full mx-auto">
+          <div key={activeTab} className="fd-page-enter">
           {activeTab === 'dashboard' && (
             <Dashboard
-              theme={state.theme}
+              theme={echartsTheme}
+              themeMode={state.theme}
               statuses={state.statuses}
               bookmarks={state.bookmarks}
               solvedQuizIds={state.solvedQuizIds}
               wrongQuizIds={state.wrongQuizIds}
-              readChaptersCount={state.readChapters.length}
+              readChapters={state.readChapters}
+              lastChapterId={state.lastChapterId}
               dueReviewCount={dueReviewUids.length}
               studyActivity={state.studyActivity || {}}
               crisisSolvedCount={Object.keys(state.crisisResults || {}).length}
@@ -404,6 +507,8 @@ export function App() {
               onRecordQuiz={recordQuizResult}
               onOpenCrisis={() => handleNavigateDrill('crisis')}
               onOpenCalendar={() => handleNavigateSandbox('calendar')}
+              onOpenFormulas={() => handleNavigateLab('formulas_v13')}
+              onNavigateChapter={handleNavigateChapter}
               onNavigateModule={handleNavigateModule}
               onNavigateTab={(t) => setActiveTab(t)}
             />
@@ -418,7 +523,7 @@ export function App() {
           >
             {activeTab === 'review' && (
               <StudyReviewHub
-                theme={state.theme}
+                theme={echartsTheme}
                 draftSeed={reviewDraftSeed}
                 statuses={state.statuses}
                 bookmarks={state.bookmarks}
@@ -445,9 +550,10 @@ export function App() {
 
             {activeTab === 'academy' && (
               <Academy
-                initialChapterId={targetChapterId}
+                initialChapterId={targetChapterId || state.lastChapterId}
                 readChapters={state.readChapters}
                 chapterNotes={state.chapterNotes}
+                onTrackChapter={setLastChapterId}
                 onToggleChapterRead={toggleChapterRead}
                 onSetChapterNote={setChapterNote}
                 onSelectItem={(it) => setDetailItem(it)}
@@ -457,7 +563,7 @@ export function App() {
             )}
 
             {activeTab === 'atlas' && (
-              <GlobalAtlas theme={state.theme} onSelectItem={(it) => setDetailItem(it)} />
+              <GlobalAtlas theme={echartsTheme} onSelectItem={(it) => setDetailItem(it)} />
             )}
 
             {activeTab === 'explorer' && (
@@ -487,14 +593,14 @@ export function App() {
 
             {activeTab === 'sandbox' && (
               <MacroSandbox
-                theme={state.theme}
+                theme={echartsTheme}
                 initialSubTab={targetSandboxTab}
                 onSelectItem={(it) => setDetailItem(it)}
                 onStartMonthReview={handleStartMonthReview}
               />
             )}
 
-            {activeTab === 'lab' && <QuantLab theme={state.theme} initialLabTab={targetLabTab} />}
+            {activeTab === 'lab' && <QuantLab theme={echartsTheme} initialLabTab={targetLabTab} />}
 
             {activeTab === 'drill' && (
               <DrillCamp
@@ -512,6 +618,7 @@ export function App() {
               />
             )}
           </Suspense>
+          </div>
         </main>
       </div>
 

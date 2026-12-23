@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Database,
   BookOpen,
@@ -8,25 +8,29 @@ import {
   Trophy,
   ExternalLink,
   ArrowUpRight,
-  Compass,
-  Calculator,
-  GitCompare,
-  GraduationCap,
   ClipboardCheck,
+  BarChart3,
+  LayoutGrid,
+  Link2,
+  Sparkles,
+  ScrollText,
+  Clock,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
 import { GlobalMarketClock } from '../components/GlobalMarketClock';
 import { DailyStudyWidget } from '../components/DailyStudyWidget';
-import type { DataItem, NavTab, StudyStatus } from '../types';
+import type { DataItem, NavTab, StudyStatus, ThemeMode } from '../types';
 
 interface DashboardProps {
   theme: 'dark' | 'light';
+  themeMode: ThemeMode;
   statuses: Record<string, StudyStatus>;
   bookmarks: string[];
   solvedQuizIds: string[];
   wrongQuizIds: string[];
-  readChaptersCount: number;
+  readChapters: string[];
+  lastChapterId?: string;
   dueReviewCount: number;
   studyActivity: Record<string, number>;
   crisisSolvedCount: number;
@@ -35,17 +39,21 @@ interface DashboardProps {
   onRecordQuiz: (quizId: string, isCorrect: boolean) => void;
   onOpenCrisis: () => void;
   onOpenCalendar: () => void;
+  onOpenFormulas: () => void;
+  onNavigateChapter: (chapterId: string) => void;
   onNavigateModule: (moduleId: string, levelFilter?: string) => void;
   onNavigateTab: (tab: NavTab) => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
   theme,
+  themeMode,
   statuses,
   bookmarks,
   solvedQuizIds,
   wrongQuizIds,
-  readChaptersCount,
+  readChapters,
+  lastChapterId,
   dueReviewCount,
   studyActivity,
   crisisSolvedCount,
@@ -54,10 +62,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onRecordQuiz,
   onOpenCrisis,
   onOpenCalendar,
+  onOpenFormulas,
+  onNavigateChapter,
   onNavigateModule,
   onNavigateTab,
 }) => {
   const isDark = theme === 'dark';
+  const [bottomTab, setBottomTab] = useState<'analytics' | 'modules' | 'sources'>('analytics');
+
+  const chapters = db.academyChapters || [];
+  const volumeCount = new Set(chapters.map((c) => c.volumeCode)).size || 8;
+  const readChaptersCount = readChapters.length;
+
+  // 智能定位“一键续读篇章”：优先上次正在读的篇章，若已打卡则同时给出下一篇未读提示
+  const resumeChapter = useMemo(() => {
+    if (lastChapterId) {
+      const exact = chapters.find((c) => c.id === lastChapterId);
+      if (exact) return exact;
+    }
+    const firstUnread = chapters.find((c) => !readChapters.includes(c.id));
+    return firstUnread || chapters[0];
+  }, [chapters, lastChapterId, readChapters]);
+
+  const isResumeRead = resumeChapter ? readChapters.includes(resumeChapter.id) : false;
 
   const stats = useMemo(() => {
     let mastered = 0;
@@ -86,12 +113,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
     };
   }, [statuses]);
 
+  const accentHex =
+    themeMode === 'obsidian'
+      ? '#D4A853'
+      : themeMode === 'terminal'
+        ? '#38BDF8'
+        : themeMode === 'paper'
+          ? '#9A5B13'
+          : '#2563EB';
+
   const moduleBarOption = useMemo(() => {
     const names = db.modules.map((m) => m.shortName);
     const totals = db.modules.map((m) => m.count);
     const done = db.modules.map((m) => stats.perModuleMastered[m.id] || 0);
     const textColor = isDark ? '#94A3B8' : '#475569';
-    const gridLine = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+    const gridLine = isDark ? 'rgba(148,163,184,0.1)' : 'rgba(15,23,42,0.07)';
 
     return {
       tooltip: {
@@ -121,10 +157,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
           name: '全库收录条目',
           type: 'bar',
           data: totals,
-          barMaxWidth: 13,
+          barMaxWidth: 12,
           itemStyle: {
-            color: isDark ? 'rgba(59,130,246,0.35)' : 'rgba(37,99,235,0.22)',
-            borderColor: '#3B82F6',
+            color: isDark ? 'rgba(212,168,83,0.22)' : 'rgba(37,99,235,0.18)',
+            borderColor: accentHex,
             borderWidth: 1,
             borderRadius: [0, 4, 4, 0],
           },
@@ -134,12 +170,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
           type: 'bar',
           barGap: '-100%',
           data: done,
-          barMaxWidth: 13,
+          barMaxWidth: 12,
           itemStyle: { color: '#10B981', borderRadius: [0, 4, 4, 0] },
         },
       ],
     };
-  }, [isDark, stats.perModuleMastered]);
+  }, [isDark, accentHex, stats.perModuleMastered]);
 
   const levelPieOption = useMemo(() => {
     const textColor = isDark ? '#CBD5E1' : '#334155';
@@ -160,13 +196,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
       series: [
         {
           type: 'pie',
-          radius: ['44%', '66%'],
-          center: ['50%', '39%'],
-          itemStyle: { borderRadius: 6, borderColor: isDark ? '#0D1321' : '#FFFFFF', borderWidth: 2 },
+          radius: ['46%', '68%'],
+          center: ['50%', '40%'],
+          itemStyle: { borderRadius: 6, borderColor: isDark ? '#10131C' : '#FFFFFF', borderWidth: 2 },
           label: { show: false },
           data: [
             { value: stats.levelCounts['L1入门'], name: 'L1 入门核心', itemStyle: { color: '#10B981' } },
-            { value: stats.levelCounts['L2进阶'], name: 'L2 进阶实战', itemStyle: { color: '#F59E0B' } },
+            { value: stats.levelCounts['L2进阶'], name: 'L2 进阶实战', itemStyle: { color: '#D4A853' } },
             { value: stats.levelCounts['L3机构'], name: 'L3 机构专业', itemStyle: { color: '#F43F5E' } },
           ],
         },
@@ -174,138 +210,249 @@ export const Dashboard: React.FC<DashboardProps> = ({
     };
   }, [isDark, stats.levelCounts]);
 
+  const heroSurfaceClass =
+    themeMode === 'obsidian'
+      ? 'bg-gradient-to-br from-[#121622] via-[#0E111B] to-[#0A0C12] border-amber-500/20 text-slate-100'
+      : themeMode === 'terminal'
+        ? 'bg-gradient-to-br from-[#0B162C] via-[#081122] to-[#060B17] border-sky-500/25 text-slate-100'
+        : themeMode === 'paper'
+          ? 'bg-gradient-to-br from-[#FDFBF6] via-[#FAF5EA] to-[#F3EAD8] border-amber-800/20 text-[#261F16]'
+          : 'bg-gradient-to-br from-white via-slate-50 to-slate-100/80 border-slate-200 text-slate-900';
+
+  const heroSubTextClass = isDark
+    ? 'text-slate-400'
+    : themeMode === 'paper'
+      ? 'text-[#6A5A45]'
+      : 'text-slate-500';
+
+  const kpiTileClass = isDark
+    ? 'border-white/[0.07] bg-white/[0.03] hover:bg-white/[0.05]'
+    : themeMode === 'paper'
+      ? 'border-amber-900/10 bg-white/60 hover:bg-white'
+      : 'border-slate-200/80 bg-white/80 hover:bg-white';
+
   return (
-    <div className="space-y-6">
-      {/* 顶部终端欢迎横幅 */}
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#0F1E3A] to-[#0B1120] p-4 sm:p-6 text-white shadow-lg">
-        <div className="absolute right-0 top-0 h-full w-1/2 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_70%_30%,#38BDF8,transparent_60%)]" />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 border border-blue-400/30 px-2.5 sm:px-3 py-0.5 text-[11px] sm:text-xs font-medium text-blue-300 mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span className="truncate">
-                FinData Terminal v{db.meta.version} · {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size}卷{db.academyChapters?.length || 24}篇 + {db.meta.totalItems}条机构数据
-              </span>
+    <div className="space-y-5">
+      {/* ==================== 首屏 Bento 指挥舱：左侧全景控制台 + 右侧一键续读卡 ==================== */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        {/* 左 8 列：克制高级主指挥卡 + 4 枚精简内嵌 KPI */}
+        <div
+          className={`lg:col-span-8 relative overflow-hidden rounded-2xl border p-4 sm:p-6 shadow-sm flex flex-col justify-between gap-5 ${heroSurfaceClass}`}
+        >
+          {/* 极淡顶部高定径向光晕 */}
+          <div
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-25 blur-3xl"
+            style={{ background: accentHex }}
+          />
+
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div className="space-y-1.5 min-w-0">
+              <div className="inline-flex items-center gap-2 rounded-full border border-current/15 bg-current/[0.05] px-2.5 py-0.5 text-[11px] font-semibold">
+                <span
+                  className="h-1.5 w-1.5 rounded-full animate-pulse shrink-0"
+                  style={{ backgroundColor: accentHex }}
+                />
+                <span className="font-mono tracking-tight">
+                  FinData Terminal v{db.meta.version}
+                </span>
+                <span className="opacity-65">·</span>
+                <span className="opacity-85 truncate">
+                  {volumeCount} 卷 {chapters.length} 篇 · {db.meta.totalItems} 条机构数据
+                </span>
+              </div>
+
+              <h1 className="font-editorial text-xl sm:text-[26px] font-bold tracking-tight leading-snug">
+                全球金融市场与经济学 · 个人深度研究主阵地
+              </h1>
+
+              <p className={`text-xs sm:text-[13px] max-w-2xl leading-relaxed ${heroSubTextClass}`}>
+                学（8 卷大典与世界地图）→ 算（9 大精算引擎）→ 练（160 题与 10 场危机穿越）→ 复盘（五维日志与八维能力雷达）。
+              </p>
             </div>
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight leading-snug">
-              经济学、金融学与全球资本运行 · 个人全景学习主阵地
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
-              集成 {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size} 大书卷 {db.academyChapters?.length || 32} 篇深度专著、4 阶系统通关路线与五维周期复盘作战室、5 大图层世界作战地图、{db.meta.totalModules} 专题 {db.meta.totalItems} 条机构数据、9 大交互精算引擎及 {db.meta.totalQuizzes} 道真题。
-            </p>
+
+            <div className="flex sm:flex-col gap-2 shrink-0">
+              <button
+                onClick={() => onNavigateTab('review')}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:brightness-110"
+                style={{
+                  background:
+                    themeMode === 'terminal'
+                      ? 'linear-gradient(135deg, #38BDF8, #60A5FA)'
+                      : 'linear-gradient(135deg, #E2B866, #C9963B)',
+                }}
+              >
+                <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
+                路线与复盘室
+              </button>
+              <button
+                onClick={() => onNavigateTab('atlas')}
+                className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                  isDark
+                    ? 'border-white/15 bg-white/5 hover:bg-white/10 text-slate-100'
+                    : 'border-slate-300/80 bg-white/70 hover:bg-white text-slate-800'
+                }`}
+              >
+                <Globe2 className="w-3.5 h-3.5 shrink-0 text-sky-500" />
+                全球作战地图
+              </button>
+            </div>
           </div>
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 shrink-0">
-            <button
-              onClick={() => onNavigateTab('review')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
-            >
-              <ClipboardCheck className="w-4 h-4 shrink-0" />
-              路线与复盘室
-            </button>
-            <button
-              onClick={() => onNavigateTab('academy')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
-            >
-              <BookOpen className="w-4 h-4 shrink-0" />
-              深度学院 ({readChaptersCount}/{db.academyChapters?.length || 32})
-            </button>
-            <button
-              onClick={() => onNavigateTab('atlas')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-400 hover:to-cyan-500 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow transition"
-            >
-              <Globe2 className="w-4 h-4 shrink-0" />
-              全球作战地图
-            </button>
+
+          {/* 4 枚极简高定 KPI 微格（取代过去占满整行的臃肿大卡） */}
+          <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button
               onClick={() => onNavigateTab('explorer')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
+              className={`text-left rounded-xl border p-3 transition ${kpiTileClass}`}
             >
-              <Database className="w-4 h-4 text-cyan-300 shrink-0" />
-              全库百科 ({db.meta.totalItems})
+              <div className={`flex items-center justify-between text-[11px] ${heroSubTextClass}`}>
+                <span>全库数据条目</span>
+                <Database className="w-3.5 h-3.5 text-sky-500" />
+              </div>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="font-mono text-2xl font-bold tabular-nums">{stats.total}</span>
+                <span className="text-[10px] font-semibold text-emerald-500">
+                  {db.meta.totalModules}专题
+                </span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => onNavigateTab('review')}
+              className={`text-left rounded-xl border p-3 transition ${kpiTileClass}`}
+            >
+              <div className={`flex items-center justify-between text-[11px] ${heroSubTextClass}`}>
+                <span>个人掌握度</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+              </div>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="font-mono text-2xl font-bold text-emerald-500 tabular-nums">
+                  {stats.pct}%
+                </span>
+                <span className={`font-mono text-[10px] ${heroSubTextClass}`}>
+                  熟{stats.mastered + stats.familiar}
+                </span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => onNavigateTab('drill')}
+              className={`text-left rounded-xl border p-3 transition ${kpiTileClass}`}
+            >
+              <div className={`flex items-center justify-between text-[11px] ${heroSubTextClass}`}>
+                <span>到期闪卡/收藏</span>
+                <Bookmark className="w-3.5 h-3.5 text-amber-500" />
+              </div>
+              <div className="mt-1.5 flex items-baseline gap-1.5">
+                <span className="font-mono text-2xl font-bold text-amber-500 tabular-nums">
+                  {dueReviewCount}
+                </span>
+                <span className={`font-mono text-[10px] ${heroSubTextClass}`}>
+                  藏{bookmarks.length}
+                </span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => onNavigateTab('drill')}
+              className={`text-left rounded-xl border p-3 transition ${kpiTileClass}`}
+            >
+              <div className={`flex items-center justify-between text-[11px] ${heroSubTextClass}`}>
+                <span>真题盲测进度</span>
+                <Trophy className="w-3.5 h-3.5 text-purple-500" />
+              </div>
+              <div className="mt-1.5 flex items-baseline gap-1">
+                <span className="font-mono text-2xl font-bold tabular-nums">
+                  {solvedQuizIds.length}
+                </span>
+                <span className={`font-mono text-xs ${heroSubTextClass}`}>
+                  /{db.meta.totalQuizzes}
+                </span>
+              </div>
             </button>
           </div>
         </div>
+
+        {/* 右 4 列：「上次读到哪 · 一键续读」书房接续 Bento 卡 */}
+        <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4 fd-bento-card">
+          {resumeChapter && (
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                  <BookOpen className="w-4 h-4 text-amber-500" />
+                  书房一键续读
+                </span>
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  已精读 {readChaptersCount}/{chapters.length} 篇
+                </span>
+              </div>
+
+              <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: `${Math.round((readChaptersCount / Math.max(chapters.length, 1)) * 100)}%`,
+                    backgroundColor: accentHex,
+                  }}
+                />
+              </div>
+
+              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] p-3.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                    style={{ backgroundColor: resumeChapter.volumeColor }}
+                  >
+                    {resumeChapter.volumeCode} · 第 {String(resumeChapter.chapterNum).padStart(2, '0')} 篇
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[10.5px] text-slate-500 font-mono">
+                    <Clock className="w-3 h-3" />
+                    {resumeChapter.readMinutes}分钟
+                    {isResumeRead && <span className="text-emerald-500 font-bold ml-1">已打卡</span>}
+                  </span>
+                </div>
+                <div className="font-editorial font-bold text-sm text-slate-900 dark:text-white leading-snug line-clamp-2">
+                  {resumeChapter.title}
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  {resumeChapter.coreQuestion}
+                </p>
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-2">
+            {resumeChapter && (
+              <button
+                onClick={() => onNavigateChapter(resumeChapter.id)}
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:opacity-90 py-2.5 px-4 text-xs font-bold transition shadow-sm"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-400 dark:text-amber-600" />
+                继续精读第 {String(resumeChapter.chapterNum).padStart(2, '0')} 篇
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={onOpenFormulas}
+                className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] hover:border-amber-500/50 py-1.5 px-2.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition"
+              >
+                <ScrollText className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                24条核心公式墙
+              </button>
+              <button
+                onClick={() => onNavigateTab('comparator')}
+                className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] hover:border-sky-500/50 py-1.5 px-2.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition"
+              >
+                <LayoutGrid className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                13组同屏破盲区
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* 4 张机构级 KPI 终端数字卡（手机端 2x2 紧凑矩阵） */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>全库结构化数据条目</span>
-            <Database className="w-4 h-4 text-blue-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
-              {stats.total}
-            </span>
-            <span className="text-xs text-emerald-500 font-medium">+305% vs v1旧版</span>
-          </div>
-          <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            覆盖 {db.meta.totalModules} 大硬核金融专题模块
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>个人数据端掌握进度</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
-              {stats.pct}%
-            </span>
-            <span className="font-mono text-xs text-slate-500 tabular-nums">
-              已掌握 {stats.mastered} · 熟悉 {stats.familiar}
-            </span>
-          </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500"
-              style={{ width: `${stats.pct}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>SM-2 今日到期复习 / 收藏</span>
-            <Bookmark className="w-4 h-4 text-amber-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-bold text-amber-500 tabular-nums">
-              {dueReviewCount}
-            </span>
-            <span className="text-xs text-slate-500">张待复习 · 收藏 {bookmarks.length}</span>
-          </div>
-          <button
-            onClick={() => onNavigateTab('drill')}
-            className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline"
-          >
-            打开 Anki 记忆闪卡队列 <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>{db.meta.totalQuizzes} 题盲测与盘面诊断进度</span>
-            <Trophy className="w-4 h-4 text-purple-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-3xl font-bold text-purple-600 dark:text-purple-400 tabular-nums">
-              {solvedQuizIds.length}
-              <span className="text-base text-slate-400"> / {db.meta.totalQuizzes}</span>
-            </span>
-          </div>
-          <button
-            onClick={() => onNavigateTab('drill')}
-            className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            挑战 {db.quizBank.filter((q) => q.module === 'snapshot').length} 道实战诊断题 <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* v11.0 重磅新增：16 周连续学习绿格子热力图 + 今日 5 分钟通勤微复盘 */}
+      {/* ==================== 黄金日常区：16 周连续学习热力图 + 今日 5 分钟通勤微复盘 ==================== */}
       <DailyStudyWidget
         studyActivity={studyActivity}
         statuses={statuses}
@@ -319,203 +466,161 @@ export const Dashboard: React.FC<DashboardProps> = ({
         onOpenCalendar={onOpenCalendar}
       />
 
-      {/* v3.0 重磅新增：全球 24 小时跨市场实时交易时间钟 & 交割日倒计时 */}
+      {/* ==================== 全球 24 小时跨市场实时交易时间钟 ==================== */}
       <GlobalMarketClock />
 
-      {/* 图表分析行 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-5 shadow-sm">
-          <div className="mb-2">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              {db.meta.totalModules} 大核心专题数据规模与个人掌握分布
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              实战深潜底座：行业KPI ({db.modules.find((m) => m.id === 'industry_kpis')?.count ?? 37}) · 金融危机 ({db.modules.find((m) => m.id === 'crisis_history')?.count ?? 20}) · 财报策略 ({db.modules.find((m) => m.id === 'finance_strategies')?.count ?? 36}) · 20经济体 ({db.modules.find((m) => m.id === 'global_economies')?.count ?? 20}) · 机构玩家 ({db.modules.find((m) => m.id === 'institutional_players')?.count ?? 30}) · 经济模型 ({db.modules.find((m) => m.id === 'corp_econ_models')?.count ?? 32}) · 金工精算 ({db.modules.find((m) => m.id === 'quant_pricing_fi')?.count ?? 30}) · 货币管道 ({db.modules.find((m) => m.id === 'macro_plumbing_cycles')?.count ?? 30})
-            </p>
-          </div>
-          <EChartBox option={moduleBarOption} height={495} />
-        </div>
-
-        <div className="lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-5 shadow-sm flex flex-col justify-between">
+      {/* ==================== 底部三合一精简洞察区（告别 3 屏冗余长滚） ==================== */}
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 sm:p-5 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              全库 {db.meta.totalItems} 条分层难度结构
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+              全库数据全景、专题矩阵与权威一手源
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              点击下方难度卡片直接筛选进入对应层级学习
+              按需切换查看掌握统计图表、20 大硬核专题入口及 16 个全球免费一手官方网站
             </p>
           </div>
-          <EChartBox option={levelPieOption} height={245} />
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            {(['L1入门', 'L2进阶', 'L3机构'] as const).map((lv) => (
+
+          <div className="flex overflow-x-auto no-scrollbar rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-[#080D18] p-1 gap-1 shrink-0">
+            {(
+              [
+                ['analytics', '掌握分布图表', BarChart3],
+                ['modules', `20大专题矩阵 (${db.meta.totalItems})`, LayoutGrid],
+                ['sources', `权威一手源 (${db.officialSources.length})`, Link2],
+              ] as const
+            ).map(([id, label, Icon]) => (
               <button
-                key={lv}
-                onClick={() => onNavigateModule('all', lv)}
-                className="rounded-lg border border-slate-200 dark:border-slate-800 py-1.5 text-center hover:border-blue-500/50 transition"
+                key={id}
+                onClick={() => setBottomTab(id)}
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  bottomTab === id
+                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
               >
-                <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">{lv}</div>
-                <div className="font-mono text-xs text-slate-500">{stats.levelCounts[lv]}条</div>
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                {label}
               </button>
             ))}
           </div>
         </div>
-      </div>
 
-      {/* 六大实战工作台快捷卡 (3x2 对称阵列) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-        {[
-          {
-            tab: 'academy' as NavTab,
-            icon: BookOpen,
-            color: 'text-purple-500',
-            title: `深度学院 · ${new Set((db.academyChapters || []).map((c) => c.volumeCode)).size}卷 ${db.academyChapters?.length || 32} 篇金融大典`,
-            desc: '涵盖全球数据底座、货币与国际收支、微观博弈与机构玩家、固收DV01/二阶Greeks/肥尾数学、货币地下管道与百年大师思想大合流！',
-          },
-          {
-            tab: 'atlas' as NavTab,
-            icon: Globe2,
-            color: 'text-sky-500',
-            title: '全球金融与资源作战地图',
-            desc: '离线矢量世界地图5大图层：20枢纽开盘脉冲、跨境资金光流、大宗6咽喉、AI芯片链与危机震中！',
-          },
-          {
-            tab: 'comparator' as NavTab,
-            icon: GitCompare,
-            color: 'text-cyan-500',
-            title: '同屏横向对比台',
-            desc: `${db.comparePresets.length}组高频易混预设一键载入：宽基、期权、黄金工具、中美机构玩家硬约束与经济学经典定律同屏拆解。`,
-          },
-          {
-            tab: 'sandbox' as NavTab,
-            icon: Compass,
-            color: 'text-amber-500',
-            title: '宏观沙盘 & 知识星系图',
-            desc: `${db.macroScenarios.length}大宏观冲击推演 + ${db.industryChains.length}条实体产业链(含AI芯片/电网/创新药) + 88枢纽 ECharts 跨资产交互星系图。`,
-          },
-          {
-            tab: 'lab' as NavTab,
-            icon: Calculator,
-            color: 'text-indigo-500',
-            title: '九大机构量化精算实验室 (v8)',
-            desc: '期权多腿/IV Crush、52期货风控、8×8相关性、DV01/IR/肥尾CVaR，及全新 DCF三张表估值、中美曲线骑乘与全天候危机压测！',
-          },
-          {
-            tab: 'drill' as NavTab,
-            icon: GraduationCap,
-            color: 'text-emerald-500',
-            title: `SM-2 闪卡 & ${db.meta.totalQuizzes} 题库`,
-            desc: `Anki 间隔重复记忆调度 + ${db.meta.totalQuizzes} 道机构级真题（含 ${db.quizBank.filter((q) => q.module === 'snapshot').length} 道真实盘面与配置诊断专场）。`,
-          },
-        ].map((card) => (
-          <button
-            key={card.tab}
-            onClick={() => onNavigateTab(card.tab)}
-            className="group text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-4 hover:border-blue-500/60 hover:shadow-md transition-all"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <card.icon className={`w-5 h-5 ${card.color}`} />
-              <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+        {bottomTab === 'analytics' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="lg:col-span-8">
+              <div className="mb-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                20 大核心专题数据规模与个人掌握分布
+              </div>
+              <EChartBox option={moduleBarOption} height={470} />
             </div>
-            <div className="font-bold text-sm text-slate-900 dark:text-white">{card.title}</div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              {card.desc}
-            </p>
-          </button>
-        ))}
-      </div>
 
-      {/* 16 大专题模块矩阵 (4x4 完美对齐) */}
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
-            {db.meta.totalModules} 大数据专题模块全景地图（覆盖 {db.meta.totalItems} 条硬核数据）
-          </h3>
-          <span className="text-xs text-slate-500">点击任意专题进入高密度检索表</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {db.modules.map((m, idx) => {
-            const done = stats.perModuleMastered[m.id] || 0;
-            const pct = Math.round((done / m.count) * 100);
-            return (
-              <button
-                key={m.id}
-                onClick={() => onNavigateModule(m.id)}
-                className="group text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-3.5 hover:border-blue-500/50 transition-all"
-              >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span
-                    className="inline-flex items-center rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-white"
-                    style={{ backgroundColor: m.color }}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300 tabular-nums">
-                    {m.count} 条
-                  </span>
-                </div>
-                <div className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">
-                  {m.shortName}
-                </div>
-                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                  {m.subtitle}
-                </p>
-                <div className="mt-2.5 flex items-center gap-2">
-                  <div className="h-1 flex-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all"
-                      style={{ width: `${pct}%`, backgroundColor: m.color }}
-                    />
-                  </div>
-                  <span className="font-mono text-[10px] text-slate-500 tabular-nums">
-                    {done}/{m.count}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 权威免费一手数据源导航墙 */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-5 shadow-sm">
-        <div className="mb-4">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
-            全球与中国权威免费一手数据源导航
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            核验任何官方指数编制、国债收益率曲线、宏观数据与期货合约细则，直达一手源
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {db.officialSources.map((src) => (
-            <a
-              key={src.name}
-              href={src.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex flex-col justify-between rounded-lg border border-slate-200 dark:border-slate-800/90 bg-slate-50/70 dark:bg-[#0A0F1C] p-3.5 hover:border-blue-500/50 transition"
-            >
+            <div className="lg:col-span-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-[#080D18] p-4 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-500 transition">
-                    {src.name}
-                  </span>
-                  <span className="rounded bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400 shrink-0">
-                    {src.category}
-                  </span>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  全库 {db.meta.totalItems} 条分层难度结构
                 </div>
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  {src.desc}
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  点击下方难度卡片直接筛选进入对应层级学习
                 </p>
               </div>
-              <div className="mt-2 flex items-center gap-1 font-mono text-[11px] text-blue-600 dark:text-blue-400 truncate">
-                <ExternalLink className="w-3 h-3 shrink-0" />
-                <span className="truncate">{src.url}</span>
+              <EChartBox option={levelPieOption} height={240} />
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                {(['L1入门', 'L2进阶', 'L3机构'] as const).map((lv) => (
+                  <button
+                    key={lv}
+                    onClick={() => onNavigateModule('all', lv)}
+                    className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1321] py-1.5 text-center hover:border-amber-500/60 transition"
+                  >
+                    <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                      {lv}
+                    </div>
+                    <div className="font-mono text-xs text-slate-500">
+                      {stats.levelCounts[lv]}条
+                    </div>
+                  </button>
+                ))}
               </div>
-            </a>
-          ))}
-        </div>
-      </div>
+            </div>
+          </div>
+        )}
+
+        {bottomTab === 'modules' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {db.modules.map((m, idx) => {
+              const done = stats.perModuleMastered[m.id] || 0;
+              const pct = Math.round((done / m.count) * 100);
+              return (
+                <button
+                  key={m.id}
+                  onClick={() => onNavigateModule(m.id)}
+                  className="group text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#080D18] p-3.5 hover:border-amber-500/50 transition-all"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span
+                      className="inline-flex items-center rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                      style={{ backgroundColor: m.color }}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300 tabular-nums">
+                      {m.count} 条
+                    </span>
+                  </div>
+                  <div className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors">
+                    {m.shortName}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    {m.subtitle}
+                  </p>
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <div className="h-1 flex-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all"
+                        style={{ width: `${pct}%`, backgroundColor: m.color }}
+                      />
+                    </div>
+                    <span className="font-mono text-[10px] text-slate-500 tabular-nums">
+                      {done}/{m.count}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {bottomTab === 'sources' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {db.officialSources.map((src) => (
+              <a
+                key={src.name}
+                href={src.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50/60 dark:bg-[#080D18] p-3.5 hover:border-amber-500/50 transition"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-amber-500 transition">
+                      {src.name}
+                    </span>
+                    <span className="rounded bg-blue-500/10 px-1.5 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400 shrink-0">
+                      {src.category}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {src.desc}
+                  </p>
+                </div>
+                <div className="mt-2 flex items-center gap-1 font-mono text-[11px] text-blue-600 dark:text-blue-400 truncate">
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                  <span className="truncate">{src.url}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 };

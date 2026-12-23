@@ -33,6 +33,7 @@ interface AcademyProps {
   initialChapterId?: string;
   readChapters: string[];
   chapterNotes: Record<string, string>;
+  onTrackChapter?: (chapterId: string) => void;
   onToggleChapterRead: (chapterId: string) => void;
   onSetChapterNote: (chapterId: string, text: string) => void;
   onSelectItem: (item: DataItem) => void;
@@ -151,6 +152,7 @@ export const Academy: React.FC<AcademyProps> = ({
   initialChapterId,
   readChapters,
   chapterNotes,
+  onTrackChapter,
   onToggleChapterRead,
   onSetChapterNote,
   onSelectItem,
@@ -175,7 +177,8 @@ export const Academy: React.FC<AcademyProps> = ({
 
   useEffect(() => {
     setOpenSelfChecks({});
-  }, [activeId]);
+    if (activeId && onTrackChapter) onTrackChapter(activeId);
+  }, [activeId, onTrackChapter]);
 
   // 实时追踪文章阅读滚动进度条 (0% ~ 100%)
   useEffect(() => {
@@ -613,21 +616,21 @@ export const Academy: React.FC<AcademyProps> = ({
                   <Layers className="w-3.5 h-3.5" /> 共 {current.sections.length} 大核心章节
                 </span>
               </div>
-              <h2 className={`${typo.title} font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug`}>
+              <h2 className={`font-editorial ${typo.title} font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug`}>
                 {current.title}
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 {current.subtitle}
               </p>
 
-              {/* 本篇终极核心问题框 */}
-              <div className="mt-4 rounded-xl border border-blue-500/25 bg-blue-500/5 dark:bg-blue-500/10 p-4 flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+              {/* 本篇终极核心问题框（经济学人左金线杂志引文风） */}
+              <div className="mt-4 rounded-r-xl border-l-[3px] border-amber-500 border-y border-r border-y-amber-500/20 border-r-amber-500/20 bg-amber-500/[0.06] dark:bg-amber-500/[0.08] p-4 flex items-start gap-3">
+                <Sparkles className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                     本篇解决的终极问题
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+                  <div className="mt-1 font-editorial text-[15px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
                     {current.coreQuestion}
                   </div>
                 </div>
@@ -674,13 +677,13 @@ export const Academy: React.FC<AcademyProps> = ({
                   {current.keyEquations.map((eq, i) => (
                     <div
                       key={i}
-                      className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-900 dark:bg-[#070C17] p-4 text-white shadow-sm"
+                      className="rounded-xl border border-amber-500/25 border-l-[3px] border-l-amber-500 bg-[#0C0F17] p-4 text-white shadow-sm"
                     >
-                      <div className="text-[11px] font-semibold text-cyan-400 mb-1.5">{eq.label}</div>
-                      <div className="font-mono text-sm sm:text-base font-bold text-amber-300 leading-relaxed break-words">
+                      <div className="text-[11px] font-semibold text-amber-400/90 mb-1.5">{eq.label}</div>
+                      <div className="font-mono text-sm sm:text-base font-bold text-amber-200 leading-relaxed break-words">
                         {eq.formula}
                       </div>
-                      <div className="mt-2 text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-2">
+                      <div className="mt-2 text-xs text-slate-300 leading-relaxed border-t border-white/10 pt-2">
                         {eq.note}
                       </div>
                     </div>
@@ -694,7 +697,7 @@ export const Academy: React.FC<AcademyProps> = ({
               {current.sections.map((sec, sIdx) => (
                 <section key={sIdx} id={`academy-sec-${sIdx}`} className="space-y-3.5 scroll-mt-32">
                   <h3
-                    className={`${typo.heading} font-bold text-slate-900 dark:text-white flex items-center gap-2.5 pb-1.5 border-b border-slate-100 dark:border-slate-800/80`}
+                    className={`font-editorial ${typo.heading} font-bold text-slate-900 dark:text-white flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-slate-800/80`}
                   >
                     <span
                       className="inline-block h-4 w-1 rounded-full shrink-0"

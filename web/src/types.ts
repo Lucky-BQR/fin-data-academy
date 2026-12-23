@@ -1,4 +1,5 @@
 export type StudyStatus = 'unlearned' | 'familiar' | 'mastered';
+export type ThemeMode = 'obsidian' | 'terminal' | 'light' | 'paper';
 export type NavTab = 'dashboard' | 'atlas' | 'academy' | 'explorer' | 'comparator' | 'sandbox' | 'lab' | 'drill' | 'review';
 export type Sm2Rating = 'again' | 'hard' | 'good' | 'easy';
 

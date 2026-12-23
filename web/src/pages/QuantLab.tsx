@@ -12,6 +12,7 @@ import {
   FileSpreadsheet,
   Activity,
   Umbrella,
+  ScrollText,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
@@ -20,6 +21,7 @@ import {
   YieldCurveEngine,
   PortfolioStressEngine,
 } from '../components/QuantLabV8Engines';
+import { FormulaCheatSheet } from '../components/FormulaCheatSheet';
 import {
   OPTION_STRATEGIES,
   buildPresetLegs,
@@ -42,7 +44,8 @@ export type LabTab =
   | 'dcf_v8'
   | 'dcf_reverse_v10'
   | 'yield_curve_v8'
-  | 'stress_dca_v8';
+  | 'stress_dca_v8'
+  | 'formulas_v13';
 
 interface QuantLabProps {
   theme: 'dark' | 'light';
@@ -492,6 +495,7 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme, initialLabTab }) => {
               ['dcf_v8', 'DCF三张表估值台', FileSpreadsheet],
               ['yield_curve_v8', '中美曲线 & 骑乘推演', Activity],
               ['stress_dca_v8', '全天候定投 & 危机压测', Umbrella],
+              ['formulas_v13', '24条核心公式速查墙', ScrollText],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -1461,6 +1465,9 @@ export const QuantLab: React.FC<QuantLabProps> = ({ theme, initialLabTab }) => {
 
       {/* ==================== TAB 9: v8.0 全天候定投复利 & 四大极端危机压力测试器 ==================== */}
       {activeTab === 'stress_dca_v8' && <PortfolioStressEngine theme={theme} />}
+
+      {/* ==================== TAB 10: v13.0 金融核心 24 公式一页速查墙 ==================== */}
+      {activeTab === 'formulas_v13' && <FormulaCheatSheet />}
     </div>
   );
 };
