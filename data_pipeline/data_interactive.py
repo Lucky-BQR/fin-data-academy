@@ -424,6 +424,28 @@ COMPARE_PRESETS = [
             "STAT_CPI_OER_LAG",
         ],
     },
+    {
+        "id": "preset_quant_bugs",
+        "title": "量化回测四大致命造假暗坑对照",
+        "desc": "未来函数shift(1) vs PIT财报公告日 vs 幸存者偏差 vs 缩水夏普DSR — 宽客防翻车必背",
+        "codes": [
+            "QUANT_LOOKAHEAD_BIAS",
+            "QUANT_PIT_DATA",
+            "QUANT_SURVIVORSHIP",
+            "QUANT_DSR_OVERFIT",
+        ],
+    },
+    {
+        "id": "preset_quant_engines",
+        "title": "四大主流工业量化模型本质对决",
+        "desc": "多因子RankIC中性化 vs 协整OU配对 vs CTA波动率目标 vs HRP层次风险平价",
+        "codes": [
+            "QUANT_MAD_NEUTRAL",
+            "QUANT_COINTEGRATION",
+            "QUANT_VOL_TARGET",
+            "QUANT_HRP_OPT",
+        ],
+    },
 ]
 
 # 40 道高密度机构级数据端盲测闯关题库

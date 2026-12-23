@@ -15,12 +15,14 @@ import {
   Sparkles,
   ScrollText,
   Clock,
+  Cpu,
 } from 'lucide-react';
 import { db } from '../data/db';
 import { EChartBox } from '../components/EChartBox';
 import { GlobalMarketClock } from '../components/GlobalMarketClock';
 import { DailyStudyWidget } from '../components/DailyStudyWidget';
 import type { DataItem, NavTab, StudyStatus, ThemeMode } from '../types';
+import type { QuantHubTab } from './QuantTradingHub';
 
 interface DashboardProps {
   theme: 'dark' | 'light';
@@ -40,6 +42,7 @@ interface DashboardProps {
   onOpenCrisis: () => void;
   onOpenCalendar: () => void;
   onOpenFormulas: () => void;
+  onOpenQuant: (sub?: QuantHubTab) => void;
   onNavigateChapter: (chapterId: string) => void;
   onNavigateModule: (moduleId: string, levelFilter?: string) => void;
   onNavigateTab: (tab: NavTab) => void;
@@ -63,6 +66,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onOpenCrisis,
   onOpenCalendar,
   onOpenFormulas,
+  onOpenQuant,
   onNavigateChapter,
   onNavigateModule,
   onNavigateTab,
@@ -266,7 +270,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </h1>
 
               <p className={`text-xs sm:text-[13px] max-w-2xl leading-relaxed ${heroSubTextClass}`}>
-                学（{volumeCount} 卷大典与世界地图）→ 算（9 大精算引擎）→ 练（{db.meta.totalQuizzes} 题与 12 场危机穿越）→ 复盘（五维日志与八维能力雷达）。
+                学（{volumeCount} 卷大典与世界地图）→ 写（量化回测台与 9 套 Python 源码）→ 算（9 大精算引擎）→ 练（{db.meta.totalQuizzes} 题与 12 场危机穿越）。
               </p>
             </div>
 
@@ -434,6 +438,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <button
+                onClick={() => onOpenQuant('sandbox')}
+                className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal-500/35 bg-teal-500/10 hover:bg-teal-500/20 py-2 px-3 text-[11.5px] font-bold text-teal-700 dark:text-teal-300 transition"
+              >
+                <Cpu className="w-3.5 h-3.5 text-teal-500 shrink-0" />
+                进入独立大类 · 量化交易学院 (回测台 & 9套Python源码)
+              </button>
+              <button
                 onClick={onOpenFormulas}
                 className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] hover:border-amber-500/50 py-1.5 px-2.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition"
               >
@@ -445,7 +456,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] hover:border-sky-500/50 py-1.5 px-2.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition"
               >
                 <LayoutGrid className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                13组同屏破盲区
+                {db.comparePresets.length}组同屏破盲区
               </button>
             </div>
           </div>

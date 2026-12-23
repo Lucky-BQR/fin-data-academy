@@ -62,12 +62,12 @@ const SKILL_AXES: SkillAxisSpec[] = [
   },
   {
     id: 'derivatives_quant',
-    name: '衍生品与金工量化',
-    shortName: '衍生品金工',
-    chapterIds: ['ch07', 'ch16', 'ch26', 'ch27', 'ch28'],
-    moduleIds: ['options', 'etf_vehicles', 'finance_strategies'],
-    practiceLabel: '演练多腿期权 & IV Crush',
-    practiceAction: { kind: 'lab', target: 'options' },
+    name: '衍生品与量化交易工程',
+    shortName: '衍生与量化',
+    chapterIds: ['ch07', 'ch16', 'ch26', 'ch27', 'ch28', 'ch37', 'ch38', 'ch39', 'ch40'],
+    moduleIds: ['options', 'etf_vehicles', 'finance_strategies', 'quant_trading_eng'],
+    practiceLabel: '实测量化回测与9套Python源码',
+    practiceAction: { kind: 'tab', target: 'quant' },
   },
   {
     id: 'institutional_micro',
@@ -75,7 +75,7 @@ const SKILL_AXES: SkillAxisSpec[] = [
     shortName: '机构微观',
     chapterIds: ['ch05', 'ch09', 'ch19'],
     moduleIds: ['institutional_players', 'calendar_rules', 'data_dictionary'],
-    practiceLabel: '同屏对比 13 组机构易混点',
+    practiceLabel: `同屏对比 ${db.comparePresets.length} 组机构易混点`,
     practiceAction: { kind: 'tab', target: 'comparator' },
   },
   {

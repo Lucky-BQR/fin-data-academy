@@ -7,6 +7,7 @@ import {
   GitCompare,
   Compass,
   Calculator,
+  Cpu,
   GraduationCap,
   Search,
   Menu,
@@ -25,6 +26,7 @@ import type { DataItem, NavTab, AcademyChapter, ThemeMode } from './types';
 import { Dashboard } from './pages/Dashboard';
 import type { ReviewDraftSeed } from './pages/StudyReviewHub';
 import type { LabTab } from './pages/QuantLab';
+import type { QuantHubTab } from './pages/QuantTradingHub';
 import type { SandboxSubTab } from './pages/MacroSandbox';
 import type { MonthlyBattlePlan } from './components/AnnualBattleCalendar';
 import type { DrillMode } from './pages/DrillCamp';
@@ -41,9 +43,10 @@ const Explorer = lazy(() => import('./pages/Explorer').then((m) => ({ default: m
 const Comparator = lazy(() => import('./pages/Comparator').then((m) => ({ default: m.Comparator })));
 const MacroSandbox = lazy(() => import('./pages/MacroSandbox').then((m) => ({ default: m.MacroSandbox })));
 const QuantLab = lazy(() => import('./pages/QuantLab').then((m) => ({ default: m.QuantLab })));
+const QuantTradingHub = lazy(() => import('./pages/QuantTradingHub').then((m) => ({ default: m.QuantTradingHub })));
 const DrillCamp = lazy(() => import('./pages/DrillCamp').then((m) => ({ default: m.DrillCamp })));
 
-const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 8;
+const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 10;
 
 const THEME_OPTIONS: {
   id: ThemeMode;
@@ -67,7 +70,13 @@ const NAV_GROUPS: {
     items: [
       { id: 'dashboard', label: '全景驾驶舱', sub: '续读 · 热力图 · 时钟', icon: LayoutDashboard },
       { id: 'review', label: '学习路线与复盘', sub: '八维雷达 · 五维日志', icon: ClipboardCheck },
-      { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 32}篇专著`, icon: BookOpen },
+      { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 40}篇专著`, icon: BookOpen },
+    ],
+  },
+  {
+    groupTitle: '量化交易与代码工程',
+    items: [
+      { id: 'quant', label: '量化交易学院', sub: '回测台 · Python全栈', icon: Cpu },
     ],
   },
   {
@@ -124,6 +133,7 @@ export function App() {
   const [levelFilter, setLevelFilter] = useState<string>('all');
   const [targetChapterId, setTargetChapterId] = useState<string | undefined>(undefined);
   const [targetLabTab, setTargetLabTab] = useState<LabTab | undefined>(undefined);
+  const [targetQuantTab, setTargetQuantTab] = useState<QuantHubTab | undefined>(undefined);
   const [targetSandboxTab, setTargetSandboxTab] = useState<SandboxSubTab | undefined>(undefined);
   const [targetDrillMode, setTargetDrillMode] = useState<DrillMode | undefined>(undefined);
   const [reviewDraftSeed, setReviewDraftSeed] = useState<ReviewDraftSeed | undefined>(undefined);
@@ -186,6 +196,12 @@ export function App() {
   const handleNavigateLab = (labTab: LabTab) => {
     setTargetLabTab(labTab);
     setActiveTab('lab');
+    setMobileMenuOpen(false);
+  };
+
+  const handleNavigateQuant = (sub?: QuantHubTab) => {
+    if (sub) setTargetQuantTab(sub);
+    setActiveTab('quant');
     setMobileMenuOpen(false);
   };
 
@@ -302,7 +318,12 @@ export function App() {
                   </div>
                   {nav.id === 'academy' && (
                     <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-purple-500/15 text-purple-500">
-                      {state.readChapters.length}/{db.academyChapters?.length || 36}
+                      {state.readChapters.length}/{db.academyChapters?.length || 40}
+                    </span>
+                  )}
+                  {nav.id === 'quant' && (
+                    <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-teal-500/15 text-teal-500">
+                      9源码
                     </span>
                   )}
                   {nav.id === 'comparator' && state.compareUids.length > 0 && (
@@ -508,6 +529,7 @@ export function App() {
               onOpenCrisis={() => handleNavigateDrill('crisis')}
               onOpenCalendar={() => handleNavigateSandbox('calendar')}
               onOpenFormulas={() => handleNavigateLab('formulas_v13')}
+              onOpenQuant={handleNavigateQuant}
               onNavigateChapter={handleNavigateChapter}
               onNavigateModule={handleNavigateModule}
               onNavigateTab={(t) => setActiveTab(t)}
@@ -602,6 +624,17 @@ export function App() {
 
             {activeTab === 'lab' && <QuantLab theme={echartsTheme} initialLabTab={targetLabTab} />}
 
+            {activeTab === 'quant' && (
+              <QuantTradingHub
+                theme={echartsTheme}
+                initialSubTab={targetQuantTab}
+                readChapters={state.readChapters}
+                onNavigateChapter={handleNavigateChapter}
+                onNavigateModule={(mid) => handleNavigateModule(mid)}
+                onNavigateTab={(t) => setActiveTab(t)}
+              />
+            )}
+
             {activeTab === 'drill' && (
               <DrillCamp
                 initialMode={targetDrillMode}
@@ -659,16 +692,16 @@ export function App() {
             );
           })}
 
-          {/* 第 5 键：驾驶舱、9大实验室、160题与全20专题抽屉 */}
+          {/* 第 5 键：驾驶舱、量化交易学院、9大实验室、220题与全23专题抽屉 */}
           <button
             onClick={() => setMobileMenuOpen(true)}
             className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition ${
-              ['dashboard', 'comparator', 'sandbox', 'lab', 'drill'].includes(activeTab)
+              ['dashboard', 'comparator', 'sandbox', 'lab', 'quant', 'drill'].includes(activeTab)
                 ? 'text-blue-600 dark:text-blue-400'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            {['dashboard', 'comparator', 'sandbox', 'lab', 'drill'].includes(activeTab) && (
+            {['dashboard', 'comparator', 'sandbox', 'lab', 'quant', 'drill'].includes(activeTab) && (
               <span className="absolute top-0 left-1/2 -translate-x-1/2 h-0.5 w-7 rounded-full bg-blue-600 dark:bg-blue-400" />
             )}
             <div className="relative">
@@ -701,6 +734,7 @@ export function App() {
         onSelectItem={(it) => setDetailItem(it)}
         onNavigateChapter={handleNavigateChapter}
         onNavigateLab={handleNavigateLab}
+        onNavigateQuant={handleNavigateQuant}
         onNavigateSandbox={handleNavigateSandbox}
         onNavigateDrill={handleNavigateDrill}
         onNavigateTab={(t) => setActiveTab(t)}

@@ -485,6 +485,27 @@ MODULES: List[Dict[str, Any]] = [
             ("level", "难度", 9),
         ],
     },
+    {
+        "id": "quant_trading_eng",
+        "sheet_name": "23_量化交易策略与代码工程字典",
+        "short_name": "量化交易与工程",
+        "title": "量化交易底层数理统计、多因子/CTA/配对套利、机器学习防泄露与实盘工程全栈词典",
+        "subtitle": "深度学习量化交易与代码工程核心底座：涵盖ADF平稳性、协整OU半衰期、MAD去极值中性化、Rank IC、波动率目标CTA、Purged CV、HRP优化、PIT数据与实盘熔断架构",
+        "group": "实战进阶底座",
+        "color": "#14B8A6",
+        "columns": [
+            ("id_num", "序号", 7),
+            ("category", "量化工程域", 18),
+            ("name", "核心原理/模型/工程术语", 26),
+            ("code", "核心代码/英文简称", 24),
+            ("formula", "数学本质公式或算法逻辑", 36),
+            ("python_impl", "Python核心实现思路/库", 32),
+            ("desk_usage", "量化私募与交易台实战用法", 34),
+            ("key_params", "核心阈值与工程验收标准", 28),
+            ("pitfall", "致命代码Bug与过拟合排雷", 42),
+            ("level", "难度", 9),
+        ],
+    },
 ]
 
 # 权威免费数据源导航（供 Excel 仪表盘和网站驾驶舱共用）

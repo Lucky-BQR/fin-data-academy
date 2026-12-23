@@ -11,6 +11,7 @@ import {
 import { db } from '../data/db';
 import type { DataItem, NavTab } from '../types';
 import type { LabTab } from '../pages/QuantLab';
+import type { QuantHubTab } from '../pages/QuantTradingHub';
 import type { SandboxSubTab } from '../pages/MacroSandbox';
 import type { DrillMode } from '../pages/DrillCamp';
 import { LEVEL_BADGE } from './DetailDrawer';
@@ -21,6 +22,7 @@ interface CommandSearchModalProps {
   onSelectItem: (item: DataItem) => void;
   onNavigateChapter: (chapterId: string) => void;
   onNavigateLab: (labTab: LabTab) => void;
+  onNavigateQuant: (sub: QuantHubTab) => void;
   onNavigateSandbox: (sub: SandboxSubTab) => void;
   onNavigateDrill: (mode: DrillMode) => void;
   onNavigateTab: (tab: NavTab) => void;
@@ -28,7 +30,11 @@ interface CommandSearchModalProps {
 
 type ToolSearchEntry = {
   key: string;
-  action: { type: 'lab'; id: LabTab } | { type: 'sandbox'; sub: SandboxSubTab } | { type: 'drill'; mode: DrillMode };
+  action:
+    | { type: 'lab'; id: LabTab }
+    | { type: 'quant'; sub: QuantHubTab }
+    | { type: 'sandbox'; sub: SandboxSubTab }
+    | { type: 'drill'; mode: DrillMode };
   title: string;
   keywords: string;
   desc: string;
@@ -36,9 +42,30 @@ type ToolSearchEntry = {
 
 const LAB_ENGINE_INDEX: ToolSearchEntry[] = [
   {
+    key: 'quant_backtest_sandbox',
+    action: { type: 'quant', sub: 'sandbox' },
+    title: '量化交易交互回测与未来函数对比实验台 (v15 独立大类)',
+    keywords: '量化 回测 backtest cta 趋势 均值回归 z-score 双动量 风险平价 未来函数 shift(1) 滑点 样本外 oos 过拟合',
+    desc: '浏览器实时跑 504 日多体制回测：自由调换手成本与波动率控仓，一键勾选对比漏写 shift(1) 假圣杯曲线',
+  },
+  {
+    key: 'quant_python_recipes',
+    action: { type: 'quant', sub: 'code' },
+    title: '9 套工业级 Python 量化源码武器库 (AKShare/多因子/CTA/协整/LightGBM/HRP)',
+    keywords: 'python 代码 源码 akshare yfinance fred parquet pit merge_asof 多因子 rankic mad ols 中性化 协整 adf ou 半衰期 lightgbm purged hrp kill switch dsr',
+    desc: '从免费取数、PIT财报清洗到事件驱动撮合、风险熔断与缩水夏普 DSR，逐行中文注释一键复制运行',
+  },
+  {
+    key: 'quant_redlines',
+    action: { type: 'quant', sub: 'redlines' },
+    title: '量化回测 12 大错误 vs 正确代码红线对照台',
+    keywords: '红线 造假 未来函数 幸存者偏差 前复权 涨跌停 一字板 前瞻泄露 scaler purged cv 过拟合 实盘 爆仓',
+    desc: '用左右真实 Python 代码 Diff 扒光 12 大新手与伪大师最常犯的回测造假与实盘爆仓 Bug',
+  },
+  {
     key: 'crisis_time_machine',
     action: { type: 'drill', mode: 'crisis' },
-    title: '历史危机盲测穿越模拟器 (10 场史诗战役)',
+    title: '历史危机盲测穿越模拟器 (12 场史诗战役)',
     keywords: '危机 穿越 盲测 2008 雷曼 2015 杠杆 2020 熔断 2022 股债双杀 理财赎回 qra 雪球 日元套息 924 演练',
     desc: '遮住年份仅看盘面快照决策：实时复利结算 ¥100万模拟净值 + 大师复盘心法',
   },
@@ -129,6 +156,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
   onSelectItem,
   onNavigateChapter,
   onNavigateLab,
+  onNavigateQuant,
   onNavigateSandbox,
   onNavigateDrill,
   onNavigateTab,
@@ -223,7 +251,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="全站聚合秒搜：32篇学院 / 9大精算引擎 / 12宏观情景 / 701条百科（如 DCF、Vanna、QRA、红利税）..."
+            placeholder={`全站聚合秒搜：${db.academyChapters?.length || 40}篇学院 / 量化源码回测 / 9大引擎 / ${db.meta.totalItems}条百科（如 Python、协整、HRP、DCF、QRA）...`}
             className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
           />
           <button
@@ -316,6 +344,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
                   key={lab.key}
                   onClick={() => {
                     if (lab.action.type === 'lab') onNavigateLab(lab.action.id);
+                    else if (lab.action.type === 'quant') onNavigateQuant(lab.action.sub);
                     else if (lab.action.type === 'sandbox') onNavigateSandbox(lab.action.sub);
                     else onNavigateDrill(lab.action.mode);
                     onClose();
@@ -414,7 +443,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
         </div>
 
         <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 px-4 py-2 text-[11px] text-slate-400 bg-slate-50 dark:bg-[#090E1A]">
-          <span>聚合覆盖 32 篇专著 · 9 大引擎 · 12 情景 · {db.meta.totalItems} 条数据</span>
+          <span>聚合覆盖 {db.academyChapters?.length || 40} 篇专著 · 量化交易与Python工程 · 9 大引擎 · {db.meta.totalItems} 条数据</span>
           <span>ESC 关闭</span>
         </div>
       </div>

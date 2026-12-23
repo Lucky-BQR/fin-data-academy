@@ -137,6 +137,20 @@ const ROADMAP_STAGES: RoadmapStage[] = [
       { label: '实测固收 DV01 凸性 & Grinold IR / 肥尾 CVaR', hint: '感受量化大数定律与幂律肥尾毁灭倍数', kind: 'lab', target: 'fi_quant_v7' },
     ],
   },
+  {
+    id: 'stage5',
+    stageCode: 'STAGE 05',
+    title: '量化交易与 Python 代码工程全栈实战（独立大类）',
+    weeks: '第 13 ~ 16 周 · 从数学原理到实盘工程',
+    color: '#14B8A6',
+    goal: '彻底打通数理统计平稳性/多重检验、AKShare/FRED 取数与 PIT 财报防泄露、多因子中性化/协整配对/CTA/LightGBM/HRP 工业级 Python 源码与实盘 7 大防造假风控闭环。',
+    chapterIds: ['ch37', 'ch38', 'ch39', 'ch40'],
+    moduleIds: ['quant_trading_eng'],
+    practiceActions: [
+      { label: '进入量化交易学院 · 浏览器交互回测与9套源码', hint: '亲手调节换手成本、勾选未来函数作弊开关并复制完整可运行 Python 源码', kind: 'tab', target: 'quant' },
+      { label: '挑战 60 道盘面快照与量化代码抓虫真题', hint: '识别 shift(1) 未来泄露、Scaler 前瞻、退市幸存者偏差与一字板假成交', kind: 'tab', target: 'drill' },
+    ],
+  },
 ];
 
 const BIAS_OPTIONS = [
@@ -292,7 +306,7 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
               系统学习路线图 & 个人周期复盘作战室
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-              按 4 大阶段循序攻克全站 8 卷 32 篇专著、20 专题 701 条数据与 9 大实验室；定期用五维背离仪表盘写下可证伪复盘档案，三个月后回看校验真知！
+              按 5 大阶段循序攻克全站 {new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 10} 卷 {totalChapters} 篇专著、{db.meta.totalModules} 专题 {db.meta.totalItems} 条数据、量化交易学院与 9 大精算引擎；定期用五维背离仪表盘写下可证伪复盘档案！
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-2.5 shrink-0">
@@ -323,7 +337,7 @@ export const StudyReviewHub: React.FC<StudyReviewHubProps> = ({
         <div className="flex overflow-x-auto no-scrollbar gap-1.5 w-full sm:w-auto">
           {(
             [
-              ['roadmap', '4阶系统通关路线图', Map],
+              ['roadmap', '5阶系统通关路线图', Map],
               ['journal', `个人周期复盘作战台 (${reviewLogs.length})`, ClipboardCheck],
               ['annual_books', `年报15问 & 24本原典 (${readBooks.length}/24)`, FileSearch],
               ['weakness', `错题 · 笔记 · 收藏 (${wrongQuestions.length + notedChapters.length + bookmarkedItems.length})`, BookMarked],
