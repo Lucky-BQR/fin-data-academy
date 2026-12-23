@@ -48,7 +48,7 @@ const QuantLab = lazy(() => import('./pages/QuantLab').then((m) => ({ default: m
 const QuantTradingHub = lazy(() => import('./pages/QuantTradingHub').then((m) => ({ default: m.QuantTradingHub })));
 const DrillCamp = lazy(() => import('./pages/DrillCamp').then((m) => ({ default: m.DrillCamp })));
 
-const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 12;
+const ACADEMY_VOLUME_COUNT = new Set((db.academyChapters || []).map((c) => c.volumeCode)).size || 13;
 
 const THEME_OPTIONS: {
   id: ThemeMode;
@@ -72,7 +72,7 @@ const NAV_GROUPS: {
     items: [
       { id: 'dashboard', label: '全景驾驶舱', sub: '续读 · 热力图 · 时钟', icon: LayoutDashboard },
       { id: 'review', label: '学习路线与复盘', sub: '八维雷达 · 五维日志', icon: ClipboardCheck },
-      { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 48}篇专著`, icon: BookOpen },
+      { id: 'academy', label: '深度学院大典', sub: `${ACADEMY_VOLUME_COUNT}卷 ${db.academyChapters?.length || 52}篇专著`, icon: BookOpen },
     ],
   },
   {
@@ -322,7 +322,7 @@ export function App() {
                   </div>
                   {nav.id === 'academy' && (
                     <span className="rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold bg-purple-500/15 text-purple-500">
-                      {state.readChapters.length}/{db.academyChapters?.length || 48}
+                      {state.readChapters.length}/{db.academyChapters?.length || 52}
                     </span>
                   )}
                   {nav.id === 'quant' && (

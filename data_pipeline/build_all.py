@@ -30,12 +30,14 @@ from data_part8_academy_v9 import ACADEMY_CHAPTERS_V9
 from data_part8_academy_v10 import ACADEMY_CHAPTERS_V10
 from data_part8_academy_v11 import ACADEMY_CHAPTERS_V11
 from data_part8_academy_v12 import ACADEMY_CHAPTERS_V12
+from data_part8_academy_v13 import ACADEMY_CHAPTERS_V13
 from data_part9_v6_expansion import INSTITUTIONAL_PLAYERS_DATA, CORP_ECON_MODELS_DATA
 from data_part10_v7_deep import QUANT_PRICING_FI_DATA, MACRO_PLUMBING_CYCLES_DATA
 from data_part11_v14_deep import YIELD_ALT_CRYPTO_DATA, SECTOR_VAL_FORENSICS_DATA
 from data_part12_v15_quant import QUANT_TRADING_ENG_DATA
 from data_part13_v16_cases import CASE_STUDIES_FORENSICS_DATA
 from data_part14_v17_fundamentals import FUNDAMENTAL_RESEARCH_GUIDE_DATA
+from data_part15_v18_survival import PRACTICAL_SURVIVAL_GUIDE_DATA
 from data_interactive import MACRO_SCENARIOS, INDUSTRY_CHAINS, COMPARE_PRESETS, QUIZ_BANK
 from data_quiz_v3 import QUIZ_BANK_V3_EXTRA
 from data_quiz_v6 import QUIZ_BANK_V6_EXTRA
@@ -44,6 +46,7 @@ from data_quiz_v14 import QUIZ_BANK_V14_EXTRA
 from data_quiz_v15 import QUIZ_BANK_V15_EXTRA
 from data_quiz_v16 import QUIZ_BANK_V16_EXTRA
 from data_quiz_v17 import QUIZ_BANK_V17_EXTRA
+from data_quiz_v18 import QUIZ_BANK_V18_EXTRA
 from build_excel import generate_excel
 
 
@@ -51,8 +54,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
 WORKSPACE_ROOT = os.path.dirname(PROJECT_ROOT)
 
-EXCEL_OUTPUT_PATH = os.path.join(WORKSPACE_ROOT, "全球与中国金融市场全景数据手册_终极机构版v10.xlsx")
-HANDBOOK_COPY_PATH = os.path.join(PROJECT_ROOT, "handbook", "全球与中国金融市场全景数据手册_终极机构版v10.xlsx")
+EXCEL_OUTPUT_PATH = os.path.join(WORKSPACE_ROOT, "全球与中国金融市场全景数据手册_终极机构版v11.xlsx")
+HANDBOOK_COPY_PATH = os.path.join(PROJECT_ROOT, "handbook", "全球与中国金融市场全景数据手册_终极机构版v11.xlsx")
 JSON_OUTPUT_PATH = os.path.join(PROJECT_ROOT, "web", "src", "data", "database.json")
 
 
@@ -83,6 +86,7 @@ def assemble_dataset() -> Dict[str, List[Dict[str, Any]]]:
         "quant_trading_eng": QUANT_TRADING_ENG_DATA,
         "case_studies_forensics": CASE_STUDIES_FORENSICS_DATA,
         "fundamental_research_guide": FUNDAMENTAL_RESEARCH_GUIDE_DATA,
+        "practical_survival_guide": PRACTICAL_SURVIVAL_GUIDE_DATA,
     }
 
 
@@ -96,6 +100,7 @@ def extract_primary_code(item: Dict[str, Any]) -> str:
 
 def extract_summary(item: Dict[str, Any]) -> str:
     for k in (
+        "action_guide",
         "plain_meaning",
         "strategic_chokepoint",
         "desk_usage",
@@ -232,7 +237,7 @@ def build_knowledge_graph(unified: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[str, Any]], all_quizzes: List[Dict[str, Any]]):
-    assert len(MODULES) == 25, f"期望25大模块，当前为{len(MODULES)}"
+    assert len(MODULES) == 26, f"期望26大模块，当前为{len(MODULES)}"
     total = 0
     level_counts = {"L1入门": 0, "L2进阶": 0, "L3机构": 0}
 
@@ -278,8 +283,9 @@ def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[st
         + ACADEMY_CHAPTERS_V10
         + ACADEMY_CHAPTERS_V11
         + ACADEMY_CHAPTERS_V12
+        + ACADEMY_CHAPTERS_V13
     )
-    assert len(academy_chapters) == 48, f"深度学院期望48篇，当前为{len(academy_chapters)}"
+    assert len(academy_chapters) == 52, f"深度学院期望52篇，当前为{len(academy_chapters)}"
     ch_ids = set()
     valid_tabs = {"dashboard", "academy", "atlas", "explorer", "comparator", "sandbox", "lab", "drill", "review", "quant"}
     for ch in academy_chapters:
@@ -289,12 +295,12 @@ def validate_all(dataset: Dict[str, List[Dict[str, Any]]], unified: List[Dict[st
         for tool in ch.get("linkedTools", []):
             assert tool.get("tab") in valid_tabs, f"篇章 {ch['id']} 外链无效 tab: {tool.get('tab')}"
 
-    print(f"[校验通过 v17.0] {len(MODULES)} 大模块合计 {total} 条机构级金融数据！")
+    print(f"[校验通过 v18.0] {len(MODULES)} 大模块合计 {total} 条机构级金融数据！")
     print(f"[难度分布] L1入门: {level_counts['L1入门']} | L2进阶: {level_counts['L2进阶']} | L3机构: {level_counts['L3机构']}")
-    print(f"[题库规模] 合计 {len(all_quizzes)} 道高含金量真题（含 {sum(1 for q in all_quizzes if q['module'] == 'snapshot')} 道盘面/财报/行研/代码抓虫诊断题）")
+    print(f"[题库规模] 合计 {len(all_quizzes)} 道高含金量真题（含 {sum(1 for q in all_quizzes if q['module'] == 'snapshot')} 道盘面/财报/行研/防骗/代码抓虫诊断题）")
     print(f"[宏观推演 & 产业链] {len(MACRO_SCENARIOS)} 个跨资产情景 | {len(INDUSTRY_CHAINS)} 条实体产业链 | {len(COMPARE_PRESETS)} 组同屏对比")
     print(f"[全球作战地图] 20金融枢纽 | {len(GLOBAL_ATLAS['capitalFlows'])}条资金流 | {len(GLOBAL_ATLAS['commodityNodes'])}个大宗产区与咽喉 | {len(GLOBAL_ATLAS['techNodes'])}个AI芯片节点 | {len(GLOBAL_ATLAS['crisisEpicenters'])}个危机震中")
-    print(f"[深度学院] 12 大书卷 · {len(academy_chapters)} 篇机构级深度长文专著（含卷十二零基础财报/行业/公司分析必修课）")
+    print(f"[深度学院] 13 大书卷 · {len(academy_chapters)} 篇（一年52周终极完全体，含卷十三查数据/起步实操/防骗手册）")
 
 
 def main():
@@ -309,14 +315,15 @@ def main():
         + QUIZ_BANK_V15_EXTRA
         + QUIZ_BANK_V16_EXTRA
         + QUIZ_BANK_V17_EXTRA
+        + QUIZ_BANK_V18_EXTRA
     )
     validate_all(dataset, unified, all_quizzes)
 
-    # 1. 生成终极机构版 Excel v10.0 并同步至仓库 handbook 目录
+    # 1. 生成终极机构版 Excel v11.0 并同步至仓库 handbook 目录
     generate_excel(dataset, EXCEL_OUTPUT_PATH)
     os.makedirs(os.path.dirname(HANDBOOK_COPY_PATH), exist_ok=True)
     shutil.copy2(EXCEL_OUTPUT_PATH, HANDBOOK_COPY_PATH)
-    print(f"[Excel v10.0 已生成并同步] {EXCEL_OUTPUT_PATH} -> {HANDBOOK_COPY_PATH}")
+    print(f"[Excel v11.0 已生成并同步] {EXCEL_OUTPUT_PATH} -> {HANDBOOK_COPY_PATH}")
 
     # 2. 构建跨资产知识星系图
     knowledge_graph = build_knowledge_graph(unified)
@@ -367,11 +374,12 @@ def main():
         + ACADEMY_CHAPTERS_V10
         + ACADEMY_CHAPTERS_V11
         + ACADEMY_CHAPTERS_V12
+        + ACADEMY_CHAPTERS_V13
     )
 
     db_payload = {
         "meta": {
-            "version": "17.0",
+            "version": "18.0",
             "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "totalItems": len(unified),
             "totalModules": len(MODULES),
@@ -394,13 +402,13 @@ def main():
 
     with open(JSON_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(db_payload, f, ensure_ascii=False, indent=2)
-    print(f"[JSON v17.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
+    print(f"[JSON v18.0 已生成] {JSON_OUTPUT_PATH} ({os.path.getsize(JSON_OUTPUT_PATH) / 1024:.1f} KB)")
 
-    # 4. 同步生成全本 12 卷 48 篇离线精装 Markdown 电子书至项目根目录
-    ebook_path = os.path.join(PROJECT_ROOT, "FinData深度学院全典_12卷48篇完整电子书.md")
+    # 4. 同步生成全本 13 卷 52 篇离线精装 Markdown 电子书至项目根目录
+    ebook_path = os.path.join(PROJECT_ROOT, "FinData深度学院全典_13卷52篇完整电子书.md")
     md_lines = [
-        "# 经济学、现代金融学、二级市场数据端、量化工程与买方基本面投研全典（12 卷 48 篇终极完全体电子书）",
-        f"> FinData Terminal v17.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
+        "# 经济学、现代金融学、二级市场数据端、量化工程、买方基本面与反割韭菜全典（13 卷 52 篇 · 一年 52 周终极完全体电子书）",
+        f"> FinData Terminal v18.0 单一数据源自动编译 | 生成时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}",
         "",
         "## 全书总目录",
         "",

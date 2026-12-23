@@ -24,7 +24,7 @@ interface UserGuideModalProps {
   onOpenBackup: () => void;
 }
 
-type GuideSection = 'start' | 'roadmap' | 'modules' | 'daily' | 'sync';
+type GuideSection = 'start' | 'roadmap' | 'modules' | 'daily' | 'sync' | 'survival';
 
 export const UserGuideModal: React.FC<UserGuideModalProps> = ({
   open,
@@ -61,7 +61,7 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
-                FinData Terminal v17.0 · 全站详细使用指南
+                FinData Terminal v18.0 · 全站详细使用指南（一年 52 周完全体）
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 专为零基础小白到买方进阶打造的 3 分钟上手手册与 4 阶段通关路线
@@ -77,21 +77,22 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
           </button>
         </div>
 
-        {/* 5 大指南目录标签（手机横滑不换行） */}
+        {/* 6 大指南目录标签（手机横滑不换行） */}
         <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-2 bg-white dark:bg-[#0B111E]">
           {(
             [
-              ['start', '1. 极速上手与神器', Sparkles],
-              ['roadmap', '2. 小白4阶段学法', Compass],
-              ['modules', '3. 10大板块功能速查', Layers],
-              ['daily', '4. 日常节奏与快捷键', Clock],
-              ['sync', '5. 手机离线与换机迁移', Smartphone],
+              ['start', '1. 极速上手', Sparkles],
+              ['roadmap', '2. 4阶段学法', Compass],
+              ['survival', '3. 查数据与防骗', ShieldCheck],
+              ['modules', '4. 10大板块', Layers],
+              ['daily', '5. 节奏快捷键', Clock],
+              ['sync', '6. 离线与迁移', Smartphone],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
               key={id}
               onClick={() => setSec(id)}
-              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                 sec === id
                   ? 'bg-amber-500 text-slate-950 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -112,7 +113,7 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
                   一句话看懂这个网站：它是你的“私人买方研究学院 + 实战沙盘”
                 </div>
                 <p>
-                  这不是实时盯盘软件，而是一座汇集 <strong>12 卷 48 篇深度专著 · 25 大专题 855 条数据百科 · 280 道真题 · 12 场危机盲测 · 9 大精算引擎 · 独立量化交易学院</strong> 的终身学习终端。完全免费、无广告、支持断网离线使用！
+                  这不是实时盯盘软件，而是一座汇集 <strong>13 卷 52 篇深度专著（每周 1 篇刚好学满一年）· 26 大专题 880 条数据百科 · 300 道真题 · 12 场危机盲测 · 9 大精算引擎 · 独立量化交易学院</strong> 的终身学习终端。完全免费、无广告、支持断网离线使用！
                 </p>
               </div>
 
@@ -263,6 +264,69 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({
                   </ul>
                 </div>
               ))}
+            </div>
+          )}
+
+          {sec === 'survival' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/[0.06] p-3.5">
+                <div className="text-xs font-bold text-cyan-700 dark:text-cyan-300">
+                  卷十三（Ch49~Ch52）小白现实落地速查卡 · 随时点开照着做、一辈子不踩收割坑！
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {(
+                    [
+                      ['ch49', 'Ch49 查数据全导航'],
+                      ['ch50', 'Ch50 上班族起步实操'],
+                      ['ch51', 'Ch51 新闻与研报黑话'],
+                      ['ch52', 'Ch52 金融防骗照妖镜'],
+                    ] as const
+                  ).map(([cid, lb]) => (
+                    <button
+                      key={cid}
+                      onClick={() => jumpChapter(cid)}
+                      className="rounded-lg border border-cyan-500/40 bg-white dark:bg-[#0D1321] hover:border-cyan-400 px-2.5 py-1 text-[11px] font-bold text-slate-800 dark:text-slate-100 transition"
+                    >
+                      {lb} ↗
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] p-3.5 space-y-1.5">
+                  <div className="font-bold text-slate-900 dark:text-white">① 黄金 6 站免费查一手数据</div>
+                  <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                    <li>• <strong>原版年报 / 招股书 / 调研纪要</strong>：巨潮资讯网 <code>cninfo.com.cn</code></li>
+                    <li>• <strong>ETF 实时溢价 / 可转债双低 / 期指贴水</strong>：集思录 <code>jisilu.cn</code></li>
+                    <li>• <strong>美债10Y(DGS10) / 信用利差 / 降息概率</strong>：<code>FRED</code> + <code>CME FedWatch</code></li>
+                    <li>• <strong>中债10Y / 宽基10年估值分位</strong>：中债网 + 理杏仁 / 韭圈儿</li>
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#080D18] p-3.5 space-y-1.5">
+                  <div className="font-bold text-slate-900 dark:text-white">② 卖方研报与财经新闻 5 条黑话速译</div>
+                  <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                    <li>• 评级降为<strong>「中性 / 观望」</strong> = 卖方最高级别“快跑卖出”警报！</li>
+                    <li>• <strong>「短期承压，静待拐点」</strong> = 业绩很难看且短期没好转；</li>
+                    <li>• <strong>「多元布局第二曲线」</strong> = 老主业见顶被迫跨界；</li>
+                    <li>• <strong>高送转 / 框架协议</strong> = 纯数字游戏或无约束大饼，查大股东解禁！</li>
+                  </ul>
+                </div>
+
+                <div className="md:col-span-2 rounded-xl border border-rose-500/30 bg-rose-500/[0.05] p-3.5 space-y-1.5">
+                  <div className="font-bold text-rose-600 dark:text-rose-400">
+                    ③ 终身防割韭菜「5 条铁血护身符」（大额转钱前默念一遍！）
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700 dark:text-slate-200">
+                    <div>1. 只走国家持牌大券商/大银行一级官方 App，陌生链接转账 100% 诈骗；</div>
+                    <div>2. 凡承诺“保本保息年化 &gt; 5%~8%”违背不可能三角，直接拉黑；</div>
+                    <div>3. 兜售“年化 80% 全自动量化软件 / 免费荐股涨停群”100% 是假回测或杀猪盘；</div>
+                    <div>4. 买保险/理财必用 Excel <code>IRR()</code> 拆穿“20年翻倍=单利5%(真实复利仅3.53%)”话术；</div>
+                    <div className="sm:col-span-2">5. 任何急着催你“今晚最后额度、马上打款”的转身就走——真正好资产永远等你先查完年报再决定！</div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 

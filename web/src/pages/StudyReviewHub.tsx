@@ -88,8 +88,8 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     weeks: '第 1 ~ 2 周 · 建立大局观',
     color: '#3B82F6',
     goal: '打通 US10Y / DXY / 中国社融 OMO 四大定价阀门、看懂全球 20 大经济体地理大局，彻底扫清指数与实盘 ETF 暗坑。',
-    chapterIds: ['ch01', 'ch02', 'ch03', 'ch04', 'ch05'],
-    moduleIds: ['macro', 'fx_rates', 'global_equity', 'cn_equity', 'hk_overseas_cn', 'etf_vehicles', 'global_economies'],
+    chapterIds: ['ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch49', 'ch50', 'ch51', 'ch52'],
+    moduleIds: ['macro', 'fx_rates', 'global_equity', 'cn_equity', 'hk_overseas_cn', 'etf_vehicles', 'global_economies', 'practical_survival_guide'],
     practiceActions: [
       { label: '巡检全球作战地图 5 大图层', hint: '先建立全球枢纽、资金光流与 6 大海上咽喉空间感', kind: 'tab', target: 'atlas' },
       { label: '去横向对比台扫清宽基/ETF混淆', hint: '中证1000 vs 国证1000、沪深300 vs A500', kind: 'tab', target: 'comparator' },
